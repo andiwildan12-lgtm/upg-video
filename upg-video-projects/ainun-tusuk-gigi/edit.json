@@ -70,19 +70,11 @@
  "zooms": [],
  "cards": [
   {
-   "type": "sela",
+   "type": "v3d",
    "from": "c2@0.3",
    "to": "c2@end",
    "title": "Di sela gigi",
-   "fase2": 10.7,
-   "label1": [
-    "Tusuk gigi: ",
-    "bisa melukai gusi"
-   ],
-   "label2": [
-    "Benang gigi: ",
-    "aman untuk gusi"
-   ]
+   "src": "sela3d.mp4"
   },
   {
    "type": "checklist",

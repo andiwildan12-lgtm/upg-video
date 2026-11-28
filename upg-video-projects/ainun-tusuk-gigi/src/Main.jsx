@@ -227,6 +227,16 @@ const SelaCard = ({c, t}) => {
 	);
 };
 
+const V3dCard = ({c, t}) => (
+	<AbsoluteFill>
+		<Sequence from={Math.round(c.from * FPS)} layout="none">
+			<OffthreadVideo src={staticFile(`clips/${c.src}`)} muted style={{position: 'absolute', left: 0, top: 0, width: W, height: H}} />
+		</Sequence>
+		<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,247,239,.92) 0%, rgba(255,247,239,0) 22%)'}} />
+		<CardTitle text={c.title} t={t} at={c.from + 0.1} />
+	</AbsoluteFill>
+);
+
 const Cards = ({t}) => {
 	const c = cardAt(t);
 	if (!c) return null;
@@ -237,6 +247,7 @@ const Cards = ({t}) => {
 			{c.type === 'checklist' && <ChecklistCard c={c} t={t} />}
 			{c.type === 'judul' && <JudulCard c={c} t={t} />}
 			{c.type === 'sela' && <SelaCard c={c} t={t} />}
+			{c.type === 'v3d' && <V3dCard c={c} t={t} />}
 		</AbsoluteFill>
 	);
 };
