@@ -321,7 +321,7 @@ window.render=function(T){
   // bottle
   const BT=(T>=K.obat-0.2&&T<K.kabar)||(T>=K.cara3&&T<K.ingat);bottle.visible=BT;if(BT){const t0=T<K.kabar?K.obat-0.2:K.cara3;const k=back(P(T,t0,0.5));bottle.position.set(F.x+1.1,cl(-2.5,-0.3,k),F.z+1.4);bottle.rotation.y=-0.4;}
   // wall
-  if(WALL){const k=ease(P(T,K.tembok+1.2,K.masalah-K.tembok-1.6));drawWall(k,T);wdrops.forEach(m=>{const u=(T*1.4+m.userData.ph)%1;m.visible=T>=K.tembok+0.9;m.position.set(cl(1.5,-1.4,u),m.userData.y+0.3*Math.sin(u*4),cl(2.2,0.08,u));});}
+  if(WALL){const k=ease(P(T,K.tembok+1.9,K.masalah-K.tembok-2.2));drawWall(k,T);wdrops.forEach(m=>{const u=(T*1.4+m.userData.ph)%1;m.visible=T>=K.tembok+1.7;m.position.set(cl(1.5,-1.4,u),m.userData.y+0.3*Math.sin(u*4),cl(2.2,0.08,u));});}
   // ---- camera ----
   const at=(h,dist,sd)=>V(F.x+sd,h,F.z+dist);const LK=(h)=>V(F.x,h,F.z);const WG=(x,y,z)=>V(-60+x,y,z);
   const shots=[
@@ -350,7 +350,7 @@ window.render=function(T){
   const TOP=V(F.x,2.35,F.z+0.4);
   if(T>=K.t1&&T<K.t2-0.4)tag(0,'fluoride menempel',TOP,T,K.t1+0.8,K.t2-0.45,-60);
   else if(T>=K.t3&&T<K.tembok)tag(0,'fluoride terbilas',TOP,T,K.t3+1.0,K.tembok-0.1,-60);
-  else if(WALL)tag(0,'catnya luntur',WG(0,3.2,0.1),T,K.tembok+1.4,K.masalah-0.1,-40);
+  else if(WALL)tag(0,'catnya luntur',WG(0,3.2,0.1),T,K.tembok+2.0,K.masalah-0.1,-40);
   else if(T>=K.obat&&T<K.kabar)tag(0,'+ obat kumur',V(F.x+1.1,1.5,F.z+1.4),T,K.obat+0.2,K.kabar-0.1,-40);
   else if(T>=K.cara1&&T<K.cara2)tag(0,'ludahkan, jangan dikumur',TOP,T,K.cara1+0.4,K.cara2-0.1,-60);
   else if(T>=K.cara2&&T<K.cara3)tag(0,'sedikit air, sekali',TOP,T,K.cara2+0.4,K.cara3-0.1,-60);
