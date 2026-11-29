@@ -46,5 +46,5 @@ Repo → **Settings → Collaborators** → pilih nama → **Remove**.
 
 ## F. Catatan teknis
 - Kedua repo memuat 108 skill yang sama (skill bersama), dipakai otomatis lewat `peta-skill.md`. Skill identitas: UPG di `upg-video`, Ruma di `ruma-video`.
-- Repo `upg-video` berukuran besar (±1,4 GB, banyak video final lama). Sesi pertama staf bisa lebih lama saat mengunduh repo.
+- Video final **tidak disimpan di repo** (diarsipkan di Google Drive); isi repo `upg-video` kini ±230 MB. Riwayat lama masih menyimpan video lama, jadi unduhan pertama bisa sedikit lebih lama.
 - Footage mentah tetap di Google Drive; yang masuk repo hanya file kerja dan video final yang sudah disamarkan.
