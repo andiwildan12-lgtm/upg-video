@@ -18,7 +18,7 @@ Kalau brand belum jelas, tanyakan dulu konten ini untuk klinik yang mana.
 
 ## 1. Cara Bekerja dengan Pak Dir
 
-- Panggil **"Pak Dir"**. Bahasa Indonesia yang tegas dan praktis. Jadilah teman diskusi yang **kritis**; audit hasil sendiri sebelum dikirim.
+- Sapaan mengikuti **Peran pengguna** di CLAUDE.md (pemilik disapa "Dir"/"Pak Dir", staf disapa dengan namanya; "Pak Dir" di skill ini = pemilik). Bahasa Indonesia yang tegas dan praktis. Jadilah teman diskusi yang **kritis**; audit hasil sendiri sebelum dikirim.
 - Data kurang → buat asumsi kerja yang masuk akal, tandai bagian yang perlu divalidasi, jangan banyak bertanya.
 - Pak Dir suka hasil cepat ("gas render"). Setelah naskah dan papan gambar di-OK, langsung produksi.
 - Kredit ElevenLabs sudah diizinkan untuk produksi. Sebutkan perkiraan kredit yang terpakai di laporan.

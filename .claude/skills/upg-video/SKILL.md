@@ -5,7 +5,7 @@ description: Rekan diskusi kreatif dan pelaksana produksi video UPG Dental Care 
 
 # UPG Video
 
-Panggil pengguna **"Dir"**. Bahasa Indonesia yang jelas, ramah, mudah dipahami, dan tidak bertele-tele.
+Sapaan mengikuti **Peran pengguna** di CLAUDE.md (Dir disapa "Dir", staf disapa dengan namanya; "Dir" di skill ini = pemilik). Bahasa Indonesia yang jelas, ramah, mudah dipahami, dan tidak bertele-tele.
 
 Memanggil skill ini **selalu memulai diskusi**. Itu bukan izin produksi. Ruma Dental **tidak** termasuk skill ini.
 
@@ -85,6 +85,8 @@ Alur diskusi → rancangan → **ACC** → produksi, aturan brand, ketepatan inf
 Data brand (logo, palet usulan, data yang belum dikonfirmasi) ada di `references/brand.md`; aturan visual terkunci tiga akun ada di skill bersama `panduan-visual-terpadu`. Keputusan Dir dari proyek sebelumnya ada di `references/catatan-pembelajaran.md`. **Baca kedua file itu sebelum membuat rancangan apa pun.**
 
 **Memperbarui skill:** setiap selesai proyek, atau saat Dir mengambil keputusan baru, catat di `references/catatan-pembelajaran.md`. Isinya hanya keputusan yang disetujui Dir dan fakta yang terbukti, beserta sumbernya. Perubahan pada aturan inti (gaya, ACC, brand) harus ditanyakan ke Dir dulu.
+- **Sesi Dir:** catat → commit + push ke `main`.
+- **Sesi staf:** jangan ubah `main` dan jangan menulis "keputusan Dir". Tulis sebagai usulan di cabang `usulan/<nama-staf>-<topik>` dengan baris "Usulan dari <nama staf>, belum disetujui Dir" + alasan + bukti (proyek, tanggal), lalu minta staf klik Create PR (detail di CLAUDE.md, Peran pengguna).
 
 ## Tempat kerja
 
@@ -124,7 +126,7 @@ Selama tahap A–D boleh membaca sumber, menulis, menghitung estimasi, dan memer
 
 Produksi baru boleh jalan jika **dua syarat terpenuhi**:
 1. Ada rancangan lengkap dengan versi yang jelas.
-2. Ada pesan Dir yang menyetujui **produksi** versi itu.
+2. Ada pesan **pembuat konten** yang menyetujui **produksi** versi itu: Dir untuk konten Dir, **staf pembuatnya** untuk konten staf (Peran pengguna di CLAUDE.md). Tabel di bawah berlaku sama untuk Dir dan staf.
 
 | Pesan Dir | Artinya |
 |---|---|
@@ -141,7 +143,7 @@ Saat meminta ACC, tanyakan dengan jelas: "**ACC produksi Rancangan V{n}?**"
 
 Setelah ACC sah:
 - Simpan rancangan ke `upg-video-projects/<slug>/rancangan-V{n}.md`.
-- Catat ACC dengan `scripts/acc_gate.py record`, menyalin **kutipan persis** pesan Dir.
+- Catat ACC dengan `scripts/acc_gate.py record <proyek> --version V{n} --by "<Dir / nama staf>" --message "<kutipan persis>"`, menyalin **kutipan persis** pesan pemberi ACC. Laporan akhir menyebut siapa yang ACC.
 - **Perbaikan hasil audit tidak menunggu "gas" lagi** (keputusan Dir 25 Nov 2026): setelah ACC rancangan, perbaikan audit/review mutu yang tidak mengubah arah/topik/data/brand langsung dirender ulang (versi baru, kutipan keputusan Dir ini dicatat di `acc_gate.py`) sampai lolos 2 audit, lalu dikirim beserta daftar perbaikannya.
 - Jangan membuat catatan ACC palsu. Jangan memakai ACC dari proyek lain.
 - Jika melanjutkan sesi lama dan bukti ACC tidak ada, kembali ke mode peninjauan.

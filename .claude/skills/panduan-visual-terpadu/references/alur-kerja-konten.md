@@ -36,5 +36,5 @@ H1 pertanyaan asli pasien · H2 kalimat dokter paling tegas/mengejutkan · H3 ak
 ## 4. Untuk anggota tim baru
 - Kirim link folder Drive footage + sebut **brand & cabang**, dokter, dan izin pasien.
 - Sebutkan nama Anda di awal sesi (sapaan "Dir" hanya untuk owner).
-- Jawab tawaran paket aset (langkah 2), lalu ACC di tiap papan gambar dengan kata jelas: **acc / gas / ok / setuju**. **Semua anggota tim boleh memberi ACC**; Pak Dir memantau dan membimbing.
+- Jawab tawaran paket aset (langkah 2), lalu ACC di tiap papan gambar dengan kata jelas: **acc / gas / ok / setuju**. **ACC konten staf diberikan staf pembuatnya** (tercatat dengan nama); Dir memantau dan membimbing. Perubahan aturan/data/skill dari staf = **usulan** di cabang `usulan/<nama>-<topik>` (CLAUDE.md, Peran pengguna).
 - Tidak ada yang diunggah otomatis; video dikirim di chat, unggah manual.
