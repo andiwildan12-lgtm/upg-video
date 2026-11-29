@@ -39,6 +39,10 @@ Baca file ini di awal setiap proyek. Isinya keputusan yang sudah disetujui Dir d
 | Komposisi konten promo | ±60% edukasi di depan, ±40% promo. Harga muncul setelah penjelasan | Happy Hour Scaling |
 | Promo dengan syarat | Tulis "S&K berlaku" kecil di kartu promo. Admin harus punya jawaban baku untuk S&K | Happy Hour Scaling |
 
+## Usulan staf (belum disetujui Dir)
+
+- **Usulan dari Rina, belum disetujui Dir.** TikTok: potongan pembuka (3 detik pertama) sebaiknya langsung kalimat dokter, tanpa jeda di awal. Alasan: di proyek `arham-psa-scaling-tiktok` (29 Nov 2026) jeda di awal terasa lambat. Bukti: pengamatan Rina pada proyek itu (belum ada data views/retensi). Menyentuh gaya hook per akun, jadi menunggu keputusan Dir.
+
 ## Data promo terkonfirmasi (cek ulang sebelum dipakai lagi)
 
 - Happy Hour scaling **Rp200.000**, Senin–Jumat **10.00–14.00**, **wajib booking**, ada S&K, periode tidak ditampilkan (Dir, 15 Nov 2026).
