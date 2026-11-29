@@ -32,3 +32,11 @@ quote-cards-and-text-graphics
 theme-factory
 thumbnail-design
 ux-copy
+# Skill eksternal (29 Nov 2026, dari Pak Dir): awesome-claude-skills (Apache-2.0) + superpowers (MIT)
+content-research-writer
+competitive-ads-extractor
+image-enhancer
+brainstorming
+writing-plans
+verification-before-completion
+systematic-debugging
