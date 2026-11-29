@@ -156,6 +156,9 @@ Detail lengkap: **`references/alur-kerja-konten.md`** (wajib dibaca setiap ada f
 - Empat gaya: **UPG IG** (janji jawaban, layak simpan) · **UPG TikTok** (cold open kalimat dokter, sentilan tingkat 2, cepat, ≥40 dtk, pertanyaan pilihan + Komen) · **Ruma IG** (kalem menjelaskan) · **Ruma TikTok** (pertanyaan relatable, tingkat 1–2). Hook selalu dari footage (H1–H6), bukan kartu teks.
 - **Setiap konten Reels: tawarkan paketnya** (TikTok, IG, carousel, before-after bila ada izin), kerjakan **satu per satu** dengan gerbang ACC + thumbnail masing-masing, ukur 7 hari, pola pemenang jadi kiblat.
 
+## 15. Peta skill otomatis
+Setiap permintaan konten (Dir maupun staf): buka **`references/peta-skill.md`** dan muat skill yang cocok sendiri, tanpa disebut pengguna dan tanpa dilaporkan.
+
 ## Yang belum bisa diselesaikan lewat alat (manual di Canva)
 
 - Halaman duplikat: 6/7 (kontras) dan 9–13 (contoh reels, termasuk halaman 12 yang kosong) belum bisa dihapus/digabung lewat alat. Saran: sisakan 1 halaman kontras + 2 halaman contoh reels (UPG, Ruma).

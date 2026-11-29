@@ -1,0 +1,53 @@
+# Peta Skill Otomatis (Dir & staf; keputusan Dir 29 Nov 2026)
+
+Tujuan: pengguna cukup bilang **apa yang mau dibuat**. Claude sendiri memuat skill yang cocok dari tabel ini (tanpa disebut pengguna, tanpa dilaporkan). Urutan selalu: **skill brand/cabang dulu** (identitas, data resmi) → skill tugas → filter akhir (`antislop` + `verification-before-completion`).
+
+## Selalu dimuat untuk konten apa pun
+| Brand | Skill identitas (wajib) |
+|---|---|
+| UPG (umum) | `upg-video` + `panduan-visual-terpadu` |
+| UPG Antang / Hertasning | + `upg-antang-video` / `upg-hertasning-video` |
+| Ruma (video) | `ruma-dental-video` + `panduan-visual-terpadu` |
+| Ruma (grafis statis) | `desain-grafis-ruma` |
+| @dalamgigi | `dalamgigi` (format 3D sendiri) |
+| GrowWith | `panduan-visual-terpadu` §11 |
+Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywriting` teks) dan `verification-before-completion`.
+
+## Peta tugas → skill
+| Permintaan pengguna (contoh) | Skill yang dimuat otomatis |
+|---|---|
+| "Ini footage, bisa jadi konten apa?" | `analisis-footage-konten`, `idea-generation-and-ideation`, `content-pillars`, `alur-kerja-konten.md` (tawarkan paket aset) |
+| "Bikin Reels IG" | `reels-script`, `hook-writer`, `short-form-video-script`, `educational-content-and-how-to`, `produksi-video-klinik`, `instagram-reels-publishing` |
+| "Bikin TikTok" | `tiktok-script`, `hook-writer`, `short-form-video-script`, `tiktok-growth`, `produksi-video-klinik`, `tiktok-video-publishing` |
+| "Versi IG dan TikTok dari footage yang sama" | `cross-platform-repurposing`, `experimentation-and-ab-testing`, + dua baris di atas |
+| Dokter menjelaskan ke kamera / konsultasi | `talking-head-and-piece-to-camera`, `storytelling-and-narrative` |
+| Testimoni pasien | `social-proof-and-testimonials`, `storytelling-and-narrative` (izin tertulis) |
+| Before-after | `before-after-and-transformation`, `social-proof-and-testimonials` (izin tertulis, tanpa klaim berlebihan) |
+| POV staf / suasana klinik / di balik layar | `behind-the-scenes-and-founder`, `storytelling-and-narrative` |
+| Motion / animasi / 3D gigi | `motion-klinik-gigi`, `produksi-video-klinik` (pustaka 3D), `scripting-and-storyboarding` |
+| Papan gambar / storyboard | `scripting-and-storyboarding`, `writing-plans` |
+| Thumbnail / sampul Reels | `thumbnail-design`, `design-critique`, `image-enhancer` (bila foto di-zoom) |
+| Carousel IG | `carousel-writer`, `educational-content-and-how-to`, `infographic-and-data-viz`, `accessibility-review` |
+| Poster / flyer / feed statis | `canvas-design`, `design-and-templates`, `quote-cards-and-text-graphics`, `design-critique`, `accessibility-review` |
+| Infografis / kartu ringkasan | `infographic-and-data-viz`, `accessibility-review` |
+| Caption & hashtag | `caption-writer`, `hashtag-strategy`, `instagram-seo` / `social-seo` |
+| Hook / judul | `hook-writer`, `content-research-writer` |
+| Iklan Meta/TikTok berbayar | `ad-creative`, `marketing-psychology`, `offers` (promo hanya dari data resmi) |
+| Promo / program ajak teman | `offers`, `referrals`, `marketing-psychology` |
+| Rencana konten mingguan/bulanan | `content-calendar`, `batch-content-plan`, `content-pillars`, `seasonal-and-moment-marketing` |
+| Ide konten / kehabisan ide | `idea-generation-and-ideation`, `brainstorming`, `trend-jacking` |
+| Strategi akun / akun tidak tumbuh | `instagram-growth` / `tiktok-growth`, `profile-optimization`, `content-strategy` |
+| Bio / profil akun | `profile-optimization` |
+| Siapa penonton kita / riset pasien / ulasan Google | `audience-research`, `customer-research` |
+| Bedah konten/iklan kompetitor atau yang viral | `viral-reverse-engineering`, `competitive-ads-extractor` |
+| Laporan angka 7 hari / evaluasi konten | `analytics-and-reporting`, `experimentation-and-ab-testing` (angka asli saja) |
+| Balas komentar / DM | `reply-and-comment-writer`, `community-management` |
+| Komentar negatif / krisis | `crisis-and-moderation` (manusia yang memutuskan) |
+| Gambar AI / edit foto | `image-prompt` (+ `nano-banana`/`ideogram`/`flux`), `ai-image-editing` |
+| Kolaborasi influencer / UGC | `ugc-and-influencer` |
+| Render error / hasil aneh | `systematic-debugging` |
+
+## Aturan pakai
+- Skill teknik umum tidak boleh mengalahkan identitas brand, data resmi, gerbang ACC, privasi pasien, atau larangan unggah otomatis.
+- Tidak perlu menyebut skill yang dipakai di laporan. Pengguna tidak perlu menyebut nama skill.
+- Kalau permintaan tidak ada di tabel, pilih skill terdekat dari daftar di CLAUDE.md.

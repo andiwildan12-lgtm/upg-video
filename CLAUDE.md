@@ -19,6 +19,8 @@
 
 ## Aturan repo
 
+- **Skill dipicu sendiri oleh Claude (keputusan Dir 29 Nov 2026):** setiap kali Dir atau staf meminta/membahas konten, Claude langsung membuka `.claude/skills/panduan-visual-terpadu/references/peta-skill.md` dan memuat semua skill yang cocok (skill brand dulu, lalu skill tugas, terakhir antislop + verifikasi). Pengguna **tidak perlu menyebut nama skill**, dan Claude **tidak perlu melaporkan** skill yang dipakai.
+
 - Bahasa Indonesia yang jelas, praktis, dan tidak bertele-tele. Sapaan mengikuti **Peran pengguna** di atas.
 - Untuk semua pekerjaan video atau konten iklan UPG, **pakai skill `upg-video`** (`.claude/skills/upg-video/SKILL.md`) dan ikuti aturannya, terutama gerbang ACC.
 - Setiap proyek disimpan di `upg-video-projects/<slug>/`.
