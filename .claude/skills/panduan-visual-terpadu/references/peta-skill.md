@@ -11,7 +11,7 @@ Tujuan: pengguna cukup bilang **apa yang mau dibuat**. Claude sendiri memuat ski
 | Ruma (grafis statis) | `desain-grafis-ruma` |
 | @dalamgigi | `dalamgigi` (format 3D sendiri) |
 | GrowWith | `panduan-visual-terpadu` §11 |
-Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywriting` teks) dan `verification-before-completion`.
+Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywriting` teks) dan `verification-before-completion`. Disiplin kerja selalu: `karpathy-guidelines` (revisi = bedah, sederhana dulu, asumsi disebut, selesai = sudah dicek).
 
 ## Peta tugas → skill
 | Permintaan pengguna (contoh) | Skill yang dimuat otomatis |
@@ -46,6 +46,20 @@ Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywri
 | Gambar AI / edit foto | `image-prompt` (+ `nano-banana`/`ideogram`/`flux`), `ai-image-editing` |
 | Kolaborasi influencer / UGC | `ugc-and-influencer` |
 | Render error / hasil aneh | `systematic-debugging` |
+| Gaya tulisan terasa "AI" / rapikan bahasa caption & naskah | `writing-style-and-tone`, `voice-builder`, `antislop-copywriting` |
+| Strategi akun & target angka | `social-strategy`, `goals-and-kpis`, `content-audit` |
+| Bedah akun kompetitor | `competitor-analysis`, `viral-reverse-engineering` |
+| Konten lama mau dipakai ulang | `content-recycling`, `cross-platform-repurposing` |
+| Polling / kuis / Story interaktif | `interactive-content`, `story-writer` |
+| Opini dokter / luruskan mitos | `contrarian-and-opinion`, `educational-content-and-how-to` |
+| Daftar "5 tanda…" / "3 kebiasaan…" | `listicle-and-roundup`, `carousel-writer` |
+| TikTok foto geser (photo mode) | `tiktok-photo-mode` |
+| Narasi AI / musik / SFX berlisensi | `ai-voiceover`, `ai-music-and-sound`, `ai-video` |
+| Rencana edit di CapCut (tim) | `capcut` |
+| Cek spesifikasi sebelum unggah manual | `platform-specs-and-validation` |
+| Pekerjaan banyak langkah / beberapa video sekaligus | `writing-plans`, `executing-plans`, `dispatching-parallel-agents`, `subagent-driven-development` |
+| Membuat/memperbaiki skill (sesi Dir; staf = usulan) | `skill-creator`, `writing-skills` |
+| Halaman/tampilan responsif | `antislop-layoutmobile`, `antislop-ui` |
 
 ## Aturan pakai
 - Skill teknik umum tidak boleh mengalahkan identitas brand, data resmi, gerbang ACC, privasi pasien, atau larangan unggah otomatis.
