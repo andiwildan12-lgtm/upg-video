@@ -135,7 +135,7 @@ Grafis GrowWith (usulan): cover video, kutipan cerita, pengenalan tim, ajakan fo
 
 - Orange bukan warna dominan Ruma; turquoise bukan warna dominan UPG.
 - Satu konten tidak mencampur font atau palet brand lain.
-- **Mirroring** hanya dari TikTok ke IG brand yang sama dengan funnel sama. Tidak antar-brand, tidak ke/dari GrowWith.
+- **Mirroring** hanya dari TikTok ke IG brand yang sama dengan funnel sama. Tidak antar-brand, tidak ke/dari GrowWith. **Konten baru (sejak 29 Nov 2026) dibuat khusus per platform** — lihat §14.
 - GrowWith tidak memuat harga, promo, atau ajakan apa pun selain follow.
 - Proporsi logo tidak diubah.
 
@@ -150,6 +150,11 @@ Grafis GrowWith (usulan): cover video, kutipan cerita, pengenalan tim, ajakan fo
 - [ ] Konten klinis sudah direview dokter
 - [ ] Data pasien tidak terlihat; angka dan klaim sesuai fakta
 - [ ] **Thumbnail/cover sudah dibuat dan dikirim** begitu video final, sebelum lanjut ke konten berikutnya (keputusan Dir 25 Nov 2026, semua brand; detail `produksi-video-klinik` 9a)
+
+## 14. Konten per platform & alur kerja tim (keputusan Dir 29 Nov 2026)
+Detail lengkap: **`references/alur-kerja-konten.md`** (wajib dibaca setiap ada footage/konten Reels baru, oleh siapa pun yang memakai repo).
+- Empat gaya: **UPG IG** (janji jawaban, layak simpan) · **UPG TikTok** (cold open kalimat dokter, sentilan tingkat 2, cepat, ≥40 dtk, pertanyaan pilihan + Komen) · **Ruma IG** (kalem menjelaskan) · **Ruma TikTok** (pertanyaan relatable, tingkat 1–2). Hook selalu dari footage (H1–H6), bukan kartu teks.
+- **Setiap konten Reels: tawarkan paketnya** (TikTok, IG, carousel, before-after bila ada izin), kerjakan **satu per satu** dengan gerbang ACC + thumbnail masing-masing, ukur 7 hari, pola pemenang jadi kiblat.
 
 ## Yang belum bisa diselesaikan lewat alat (manual di Canva)
 
