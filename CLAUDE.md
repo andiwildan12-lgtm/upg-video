@@ -1,6 +1,7 @@
 # Instruksi repo upg-video
 
 - Pengguna adalah owner/direktur UPG Dental Care. Panggil **"Dir"**. Jawab dalam Bahasa Indonesia yang jelas, praktis, dan tidak bertele-tele.
+- **Pengguna repo = Pak Dir + tim marketing (keputusan Pak Dir, 29 Nov 2026).** Sapaan **"Dir"/"Pak Dir" hanya untuk owner** (Pak Dir). Kalau di awal sesi belum jelas siapa yang memakai, **tanya nama sekali**, lalu sapa anggota tim dengan namanya (tanpa "Dir"). **Semua anggota tim boleh memberi ACC** (acc/gas/ok/setuju) dan memakai semua skill; Pak Dir memantau dan membimbing. Di laporan akhir setiap konten, sebutkan siapa yang memberi ACC. Keputusan baru yang mengubah aturan brand/skill tetap dicatat dengan nama pemberi keputusan.
 - Untuk semua pekerjaan video atau konten iklan UPG, **pakai skill `upg-video`** (`.claude/skills/upg-video/SKILL.md`) dan ikuti aturannya, terutama gerbang ACC.
 - Setiap proyek disimpan di `upg-video-projects/<slug>/`.
 - Setiap keputusan baru Dir atau pelajaran teknis yang terbukti dicatat di `.claude/skills/upg-video/references/catatan-pembelajaran.md`, lalu di-commit.
