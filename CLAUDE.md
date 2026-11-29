@@ -14,7 +14,7 @@
 
 ### Sesi Dir
 - Alur tetap seperti biasa: keputusan Dir langsung dicatat, commit dan push ke `main` boleh.
-- "**Tinjau usulan dari <nama>**" / "**tinjau usulan terbaru**": cari pull request atau cabang `usulan/` (`git fetch origin` + `git branch -r | grep usulan/`), jelaskan dengan bahasa sederhana (apa yang berubah, di skill mana, risikonya, bertentangan dengan aturan yang ada atau tidak), lalu **tunggu keputusan Dir**.
+- "**Tinjau usulan dari <nama>**" / "**tinjau usulan terbaru**": cari pull request atau cabang `usulan/` (`git ls-remote origin "refs/heads/usulan/*"`, lalu `git fetch origin <cabang>` dan `git diff main FETCH_HEAD`), jelaskan dengan bahasa sederhana (apa yang berubah, di skill mana, risikonya, bertentangan dengan aturan yang ada atau tidak), lalu **tunggu keputusan Dir**.
 - **Disetujui:** gabungkan ke `main` di repo yang bersangkutan, ubah keterangan "Usulan dari …, belum disetujui Dir" menjadi "Keputusan Dir <tanggal>, diusulkan <nama>", push, laporkan. **Ditolak/minta ubah:** tulis komentar alasannya di pull request (atau di obrolan bila akses PR tidak ada).
 
 ## Aturan repo
