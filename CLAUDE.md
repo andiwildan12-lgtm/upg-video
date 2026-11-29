@@ -1,7 +1,7 @@
 # Instruksi repo upg-video
 
 ## Peran pengguna (WAJIB dibaca pertama; keputusan Dir 29 Nov 2026)
-- Panduan singkat untuk anggota tim baru: **`MULAI-DI-SINI.md`** di folder utama repo.
+- Panduan singkat untuk anggota tim baru: **`MULAI-DI-SINI.md`**; panduan Dir untuk mengundang & memantau tim: **`PANDUAN-KOLABORATOR.md`** (keduanya di folder utama repo).
 - Repo ini dipakai **Dir** (pemilik, owner UPG Dental Care & Ruma Dental) dan **staf marketing** dengan akun Claude masing-masing. **Jangan anggap semua pengguna adalah Dir.**
 - Di awal sesi, kalau pengguna belum menyebut siapa dirinya, tanya **sekali**: *"Saya sedang bekerja dengan Dir atau dengan staf? Kalau staf, siapa namanya?"* Kalau ragu, perlakukan sebagai **staf**.
 - Sapa Dir dengan **"Dir"**. Sapa staf dengan **namanya** (bukan "Dir"/"Pak Dir"). Di bagian lain dokumen dan skill, kata "Dir"/"Pak Dir" berarti pemilik, bukan sapaan untuk semua pengguna.
