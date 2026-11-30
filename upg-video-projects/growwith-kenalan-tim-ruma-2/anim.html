@@ -37,7 +37,7 @@ window.frz=(i,d,pos)=>{pos=pos||i;const t=T[i-1],k=Math.floor(d*30+1e-6),sh=k<4?
  const cx=-950*(1-back(cl((d-.12)/.32)));
  const fl=0.88*(1-cl(d/.16));
  document.getElementById('w').innerHTML=`<div style="position:absolute;inset:0;transform:translate(${sh[0]}px,${sh[1]}px) scale(1.03)">
-  <img class=f src="p${i}_bg.png"><img class="f st" src="p${i}_st.png" style="transform:scale(${sc})"></div>
+  <img class=f src="p${i}_bgC.png"><img class="f st" src="p${i}_stC.png" style="transform:scale(${sc})"></div>
   <div class=card style="transform:translateX(${cx}px) rotate(-6deg)"><p class=n>${t[0]}</p><p class=r>${t[1]}</p>
    <span class=j style="transform:scale(${pop(d,.5,.25)})">(${t[2]})</span></div>
   <div class=ct style="transform:scale(${pop(d,.3,.2)})">${pos}</div>
