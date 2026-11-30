@@ -44,7 +44,7 @@ Papan gambar: `papan-gambar-V3.jpg` (gaya freeze) + `papan-logo-V7.jpg` (logo be
 | 3,1–34,1 | 10 orang × 3,1 dtk | **1,5 dtk klip asli** (Dwi menghampiri → pose) → kilat putih + "cekrek" + guncang kecil 3 frame → **1,6 dtk freeze dari foto**: latar hitam-putih lembut, orang = stiker berwarna bergaris putih yang memantul (1,10 → 1,00), kartu hijau miring meluncur masuk dari kiri (nama + peran, teks hitam), julukan blok orange pop, angka urutan (1, 2, 3, …) kanan atas |
 | 34,1–37,2 | Dwi (12/12) | sama persis, hanya Dwi yang berwarna |
 | 37,9–40,9 | Penutup GrowWith | latar soft white: "Ini baru sebagian tim Ruma." → blok orange "Follow GrowWith buat kenalan sama yang lain." (tanpa WA/alamat) |
-| 40,9–43,7 | Animasi logo (baru) | latar soft white; logo utuh lebar 760 px di tengah: "Grow" lalu "With" meluncur dari kiri, ikon gigi UPG lalu Ruma muncul memantul, baris "UPG Dental Care × Ruma Dental" naik, logo membesar pelan 3%. Logo kecil di atas disembunyikan di bagian ini. Masuk dengan crossfade 0,2 dtk dari penutup. |
+| 40,9–43,7 | Animasi logo (baru) | latar soft white; logo utuh lebar 520 px di tengah (diperkecil atas permintaan Dwi, tidak memenuhi layar): "Grow" lalu "With" meluncur dari kiri, ikon gigi UPG lalu Ruma muncul memantul, baris "UPG Dental Care × Ruma Dental" naik, logo membesar pelan 3%. Logo kecil di atas disembunyikan di bagian ini. Masuk dengan crossfade 0,2 dtk dari penutup. |
 
 Standar GrowWith: logo utama GrowWith di atas tengah (lebar 220 px, y 110, tanpa latar putih, garis tepi putih ±2 px); teks hitam di atas blok hijau/orange; label nama dan peran tiap orang; teks penting di y 270–1680.
 
