@@ -40,7 +40,7 @@ window.frz=(i,d,pos)=>{pos=pos||i;const t=T[i-1],k=Math.floor(d*30+1e-6),sh=k<4?
   <img class=f src="p${i}_bg.png"><img class="f st" src="p${i}_st.png" style="transform:scale(${sc})"></div>
   <div class=card style="transform:translateX(${cx}px) rotate(-6deg)"><p class=n>${t[0]}</p><p class=r>${t[1]}</p>
    <span class=j style="transform:scale(${pop(d,.5,.25)})">(${t[2]})</span></div>
-  <div class=ct style="transform:scale(${pop(d,.3,.2)})">${pos}/12</div>
+  <div class=ct style="transform:scale(${pop(d,.3,.2)})">${pos}</div>
   <div class=fl style="opacity:${fl}"></div>`;};
 window.ttl=t=>{const p=eo(cl((t-0.1)/0.22));const o=t>2.05?cl((2.2-t)/0.15):1;
  document.getElementById('w').innerHTML=`<div class=ttl style="opacity:${p*o};transform:scale(${0.88+0.12*p})"><span>Kenalan sama</span><span class=o>tim Ruma Dental, yuk!</span></div>`;};
