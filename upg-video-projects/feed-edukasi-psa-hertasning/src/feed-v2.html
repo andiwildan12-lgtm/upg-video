@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<!-- V2 "lebih natural" (permintaan Tika): foto asli drg. Arham di ruang konsultasi UPG Hertasning, tanpa ilustrasi vektor & tanpa kartu-kartu;
+     teks mengalir seperti dokter menjelaskan. Fakta PSA senada video PSA UPG sebelumnya; tanda keluhan = pengetahuan umum, perlu dicek dokter. -->
+<style>
+@font-face{font-family:Nunito;font-weight:600;src:url(nunito-latin-600-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
+:root{--krem:#FFF7EF;--or:#FA7209;--ortua:#CF6515;--ink:#2A2A2A;--muted:#5E5046}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:var(--krem);font-family:Nunito,sans-serif;color:var(--ink)}
+.foto{position:absolute;left:0;top:0;width:1080px;height:560px;background:url(foto-arham.jpg) center/cover}
+.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,247,239,.55),rgba(255,247,239,0) 30%)}
+.logo{position:absolute;left:56px;top:44px;height:66px;z-index:2}
+.isi{position:absolute;left:64px;right:64px;top:604px}
+h1{font-weight:900;font-size:54px;line-height:1.12}
+.p{margin-top:22px;font-weight:600;font-size:28px;line-height:1.42}
+.p b{font-weight:800}
+h2{margin-top:30px;font-weight:900;font-size:30px;color:var(--ortua)}
+ol{margin-top:10px;padding-left:0;list-style:none;counter-reset:n}
+ol li{counter-increment:n;position:relative;padding-left:46px;margin-top:8px;font-weight:600;font-size:27px;line-height:1.36}
+ol li:before{content:counter(n)".";position:absolute;left:0;font-weight:900;color:var(--ortua)}
+.kecil{margin-top:24px;font-weight:600;font-size:25px;line-height:1.4;color:var(--muted)}
+.kaki{position:absolute;left:64px;right:64px;bottom:36px;padding-top:16px;border-top:2px solid #EAD9C6;display:flex;justify-content:space-between;font-weight:800;font-size:24px;color:var(--muted)}
+</style></head>
+<body>
+<div class="foto"></div>
+<img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care">
+<div class="isi">
+  <h1>Kenapa dokter menyarankan<br>perawatan saluran akar?</h1>
+  <p class="p">Kalau lubang sudah sampai ke saraf, ditambal saja biasanya belum cukup. Sarafnya perlu dibersihkan dulu lewat <b>perawatan saluran akar (PSA)</b>, supaya giginya tetap bisa dipertahankan.</p>
+  <h2>Yang dikerjakan dokter</h2>
+  <ol>
+    <li>Saraf yang sakit dibersihkan dari dalam gigi.</li>
+    <li>Saluran akar dibilas sampai bersih dan kering.</li>
+    <li>Saluran akar diisi, lalu gigi ditutup tambalan.</li>
+  </ol>
+  <p class="kecil">Kadang selesai sekali datang, kadang perlu beberapa kali. Yang penting, jangan berhenti di tengah jalan.</p>
+</div>
+<div class="kaki"><span>Simpan untuk nanti</span><span>@upg.dentalcare</span></div>
+</body></html>
