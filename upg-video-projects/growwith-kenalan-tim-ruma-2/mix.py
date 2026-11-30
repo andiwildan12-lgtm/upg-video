@@ -1,0 +1,16 @@
+"""Audio opsi B (dipilih Dwi 30 Nov 2026): cekrek tiap freeze + whoosh saat kartu meluncur + pop julukan + pop kecil n/12; judul & penutup pop.
+Tanpa musik, tanpa suara klip. Pakai: python3 mix.py <timeline.json> <folder sfx> <out.wav>"""
+import json, subprocess, sys
+tl=json.load(open(sys.argv[1])); X=sys.argv[2]; OUT=sys.argv[3]; T=tl['durasi']
+ev=[('pop',0.1,-8)]
+for z in tl['frz']:
+    t=z['t']; ev+= [('click',t-0.02,-2),('whoosh',t+0.08,-12),('pop',t+0.30,-17),('pop',t+0.50,-8)]
+ev+=[('pop',tl['end'],-8),('pop',tl['end']+0.3,-8)]
+a=['ffmpeg','-nostdin','-v','error','-y']; fl=[]; lab=[]
+for k,(n,t,db) in enumerate(ev):
+    a+=['-i',f'{X}/sfx_{n}.mp3']; ms=int(max(0,t)*1000)
+    fl.append(f'[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={db}dB,adelay={ms}|{ms}[s{k}]'); lab.append(f'[s{k}]')
+k=len(ev); fl.append(f'anullsrc=r=48000:cl=stereo,atrim=0:{T}[z]'); lab.append('[z]')
+fl.append(''.join(lab)+f'amix=inputs={k+1}:normalize=0,apad=whole_dur={T},atrim=0:{T},volume=4dB,alimiter=limit=0.89:level=0[out]')
+a+=['-filter_complex',';'.join(fl),'-map','[out]','-c:a','pcm_s16le',OUT]
+subprocess.run(a,check=True); print('ok',len(ev),'efek')

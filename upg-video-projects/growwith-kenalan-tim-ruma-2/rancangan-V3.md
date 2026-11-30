@@ -6,9 +6,9 @@ Riwayat: V1–V2 dibuat dengan gaya Ruma (repo ruma-video). V3 (permintaan Dwi, 
 - Gaya: palet GrowWith (hijau #01AB7A, orange #F28621, teks hitam #020202, latar penutup #F3F4F7), Montserrat; **tanpa logo** (keputusan Dir 27 Nov); sapaan "Kak" kecuali Baptu, "drg." tetap (keputusan Dir 27 Nov)
 - Footage: Drive "Pengenalan Tim RUMA" (11 klip + 11 foto, 25 & 27 Nov 2026). Gaya acuan: video referensi tren "freeze + stiker" di folder Referensi.
 - Data nama, peran, julukan: dari video GrowWith sebelumnya (README `growwith-kenalan-tim-ruma`). Dwi = pemandu, ikut diperkenalkan (12/12).
-- Durasi ±40,2 dtk · 9:16
+- Durasi ±40,9 dtk · 9:16
 
-## Naskah
+## Naskah narasi
 Tidak ada narasi. Teks layar = kartu nama per orang (persis dari video GrowWith sebelumnya; julukan ditulis dalam kurung):
 
 | # | Klip · foto | Nama | Jabatan | Sifat |
@@ -36,15 +36,16 @@ Papan gambar: `papan-gambar-V3.jpg` (contoh frame freeze asli: pembuka Kak Saldi
 
 | Detik | Adegan | Isi |
 |---|---|---|
-| 0,0–3,1 | Kak Saldi + judul | format sama dengan orang lain, judul di atas klip |
+| 0,0–3,8 | Kak Saldi + judul | format sama dengan orang lain (klip 2,2 dtk), judul di atas klip |
 | 3,1–34,1 | 10 orang × 3,1 dtk | **1,5 dtk klip asli** (Dwi menghampiri → pose) → kilat putih + "cekrek" + guncang kecil 3 frame → **1,6 dtk freeze dari foto**: latar hitam-putih lembut, orang = stiker berwarna bergaris putih yang memantul (1,10 → 1,00), kartu hijau miring meluncur masuk dari kiri (nama + peran, teks hitam), julukan blok orange pop, penanda n/12 kanan atas |
 | 34,1–37,2 | Dwi (12/12) | sama persis, hanya Dwi yang berwarna |
 | 37,2–40,2 | Penutup GrowWith | latar soft white: "Ini baru sebagian tim Ruma." → blok orange "Follow GrowWith buat kenalan sama yang lain." (tanpa WA/alamat/logo) |
 
 Standar GrowWith: tanpa logo; teks hitam di atas blok hijau/orange; label nama dan peran tiap orang; teks penting di y 270–1680.
 
-## Audio
-Mengikuti pilihan Dir untuk video GrowWith sebelumnya (27 Nov, opsi A): **klik kamera tiap freeze + pop saat julukan muncul**, sisanya hening. Tanpa musik, tanpa suara asli klip (pernah terdengar sumbang/bocor). Musik bisa ditambahkan saat unggah bila Dir/akun memutuskan.
+## Audio (opsi B, dipilih Dwi 30 Nov 2026)
+Cekrek (klik kamera) tiap freeze + whoosh pendek saat kartu meluncur + pop saat julukan muncul + pop kecil saat penanda n/12 muncul; sisanya hening. **Tanpa musik, tanpa suara asli klip** (dicek 30 Nov: klip hampir hening atau berisi bising latar; tidak ada tawa/sapaan yang terdengar; mengikuti pilihan Dir 27 Nov untuk video GrowWith sebelumnya).
+Pembuka Kak Saldi: klip 2,2 dtk supaya judul sempat terbaca (total ±40,9 dtk).
 
 ## Catatan
 - Klip Kak Hardi dan Kak Uswah berlatar rak helm dan papan "Jadwal Tim Bencana": tetap dipakai, mengikuti video sebelumnya (keputusan Dwi).
