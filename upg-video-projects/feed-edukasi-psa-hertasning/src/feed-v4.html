@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<!-- V4 (audit antislop atas V3, permintaan Tika "masih AI slop"):
+     dibuang: kapsul subjudul (R-09), kotak berbingkai + lingkaran angka 1-2-3 (R-05/R-14), oranye di semua elemen (aksen hanya 1: stabilo di judul),
+     radius & bayangan seragam (R-11/R-12), ikon garis tipis (R-04). Satu foto asli besar, teks mengalir seperti dokter menjelaskan. -->
+<style>
+@font-face{font-family:Nunito;font-weight:600;src:url(nunito-latin-600-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
+:root{--krem:#FFF7EF;--or:#FA7209;--ink:#2A2A2A;--muted:#5E5046;--garis:#E6D4C0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:var(--krem);font-family:Nunito,sans-serif;color:var(--ink)}
+.logo{position:absolute;left:64px;top:52px;height:64px}
+h1{position:absolute;left:64px;right:64px;top:160px;font-weight:900;font-size:56px;line-height:1.16}
+/* satu-satunya aksen: stabilo oranye di bagian yang jadi inti pesan */
+h1 mark{background:linear-gradient(transparent 58%,rgba(250,114,9,.55) 58%,rgba(250,114,9,.55) 92%,transparent 92%);color:inherit;padding:0 4px}
+.kiri{position:absolute;left:64px;top:356px;width:500px}
+.kiri p{font-weight:600;font-size:27px;line-height:1.48}
+.kiri p+p,.kiri ol+p{margin-top:20px}
+.kiri .lead{font-weight:800}
+.kiri ol{margin:12px 0 0 0;padding-left:34px}
+.kiri li{font-weight:600;font-size:27px;line-height:1.45;padding-left:4px}
+.kiri li+li{margin-top:6px}
+.kiri li::marker{font-weight:900}
+.foto{position:absolute;right:64px;top:362px;width:420px;height:464px;object-fit:cover;object-position:0 0;border-radius:6px}
+.ket{position:absolute;right:64px;top:840px;width:420px;font-weight:600;font-size:21px;line-height:1.35;color:var(--muted)}
+.kontak{position:absolute;left:64px;right:64px;bottom:52px;padding-top:20px;border-top:2px solid var(--garis);font-weight:600;font-size:23px;line-height:1.5;color:var(--muted)}
+.kontak b{font-weight:800;color:var(--ink)}
+</style></head>
+<body>
+<img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care">
+<h1>Lubangnya sudah <mark>sampai ke saraf</mark>.<br>Kenapa tidak ditambal saja?</h1>
+
+<div class="kiri">
+  <p class="lead">Kalau saraf di dalam gigi sudah kena, tambalan saja belum menyelesaikan masalahnya.</p>
+  <p>Sarafnya perlu dibersihkan dulu lewat perawatan saluran akar (PSA), supaya giginya tetap bisa dipertahankan.</p>
+  <p>Di kursi dokter, prosesnya kurang lebih begini:</p>
+  <ol>
+    <li>Saraf yang sakit dibersihkan dari dalam gigi.</li>
+    <li>Saluran akar dibilas sampai bersih dan kering.</li>
+    <li>Salurannya diisi, lalu gigi ditutup tambalan.</li>
+  </ol>
+  <p>Ada yang selesai sekali datang, ada yang perlu beberapa kali. Yang penting, jangan berhenti di tengah jalan.</p>
+</div>
+
+<img class="foto" src="foto-monitor.jpg" alt="drg. Ainun menunjukkan gigi pasien di layar">
+<p class="ket">drg. Ainun menjelaskan kondisi gigi lewat layar di UPG Dental Care Hertasning.</p>
+
+<div class="kontak"><b>WhatsApp</b> 0896-7341-5806 &nbsp;·&nbsp; <b>Instagram</b> @upg.dentalcare<br><b>Alamat</b> Jl. Letjen Hertasning No.50, Makassar</div>
+</body></html>
