@@ -1,21 +1,18 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><title>Cover GrowWith Kenalan Tim</title><style>
-/* Cover GrowWith "Kenalan sama tim Ruma Dental" v2 (30 Nov 2026, konten Dwi): latar soft white, logo utama di atas, judul blok hijau + orange,
-   kolase 12 stiker (orang berwarna bergaris putih, sama dengan video) 4 x 3, miring acak halus. Semua teks di zona 3:4 (y 240-1680). */
+/* Cover GrowWith "Kenalan sama tim Ruma Dental" v2 (30 Nov 2026, permintaan Dwi: pakai bagian Dwi saja).
+   Dasar = foto bagian Dwi (latar hitam-putih, hanya Dwi berwarna bergaris putih), diperbesar 1,38x supaya Dwi di tengah (cv_bg.png/cv_st.png dibuat dari p12_bg/p12_st, tanpa pantulan), logo utama di atas,
+   judul blok hijau + orange. Teks di zona 3:4 (y 240-1680). */
 @font-face{font-family:M;src:url(montserrat-latin-700-normal.woff2);font-weight:700}
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1920px;position:relative;overflow:hidden;background:#F3F4F7;font-family:M,sans-serif;color:#020202}
-.lg{position:absolute;left:50%;top:250px;width:300px;transform:translateX(-50%)}
-.ttl{position:absolute;left:0;right:0;top:420px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.ttl span{font:700 84px/1.1 M;background:#01AB7A;padding:12px 30px 18px;border-radius:14px}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;background:#ddd;font-family:M,sans-serif;color:#020202}
+.f{position:absolute;inset:0;width:1080px;height:1920px}
+.st{filter:drop-shadow(0 18px 30px rgba(0,0,0,.28))}
+.lg{position:absolute;left:50%;top:240px;width:280px;transform:translateX(-50%);filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
+.ttl{position:absolute;left:0;right:0;top:390px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ttl span{font:700 84px/1.1 M;background:#01AB7A;padding:12px 30px 18px;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.2)}
 .ttl span.o{background:#F28621}
-.g{position:absolute;left:30px;right:30px;top:700px;height:960px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,310px);gap:10px 8px}
-.g div{display:flex;align-items:center;justify-content:center;overflow:visible}
-.g img{height:290px;width:auto;max-width:250px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
 </style></head><body>
+<img class=f src="cv_bg.png"><img class="f st" src="cv_st.png">
 <img class=lg src="lg-utama.png" alt="GrowWith">
 <div class=ttl><span>Kenalan sama</span><span class=o>tim Ruma Dental</span></div>
-<div class=g id=g></div>
-<script>
-const P=[2,3,4,5,6,7,8,9,10,1,11,12],R=[-4,3,-2,4,2,-3,4,-2,-3,2,-4,3];
-g.innerHTML=P.map((p,k)=>`<div><img src="cv_${p}.png" style="transform:rotate(${R[k]}deg)"></div>`).join('');
-</script></body></html>
+</body></html>
