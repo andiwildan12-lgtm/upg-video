@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Nunito;font-weight:600;src:url(nunito-latin-600-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
+:root{--krem:#FFF7EF;--or:#FA7209;--ortua:#CF6515;--ink:#2A2A2A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:var(--krem);font-family:Nunito,sans-serif;color:var(--ink)}
+.foto{position:absolute;inset:-20px;background:url(bg-klinik.jpg) center/cover;filter:blur(3px) saturate(1.05)}
+.lapis{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,247,239,.50) 0%,rgba(255,247,239,.58) 40%,rgba(255,247,239,.80) 70%,rgba(255,247,239,.90) 100%)}
+.wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:210px 90px 0}
+.logo{height:116px}
+.cabang{margin-top:26px;font-weight:800;font-size:34px;color:#7A3608;letter-spacing:.5px} /* cokelat-oranye tua UPG: oranye tua hanya 2,9:1 di atas foto */
+h1{margin-top:44px;font-weight:900;font-size:94px;line-height:1.06;text-align:center}
+.card{margin-top:44px;width:100%;background:#fff;border-radius:44px;padding:44px 50px 46px;text-align:center;
+  box-shadow:0 14px 40px rgba(120,60,0,.08)}
+.hari{font-weight:800;font-size:54px}
+.garis{height:4px;background:#F1E4D6;margin:30px 30px}
+.label{font-weight:800;font-size:36px;color:#6b5a4c}
+.jam{margin-top:6px;font-weight:900;font-size:128px;line-height:1.05;color:var(--ortua);white-space:nowrap}
+.wita{font-weight:900;font-size:52px;color:var(--ink)}
+.catatan{margin-top:40px;font-weight:600;font-size:36px;line-height:1.35;text-align:center}
+.catatan b{font-weight:800}
+.wa{margin-top:40px;width:100%;background:var(--ortua);color:#fff;border-radius:36px;padding:28px 40px;text-align:center}
+.wa .t{font-weight:800;font-size:34px}
+.wa .n{margin-top:4px;font-weight:900;font-size:64px}
+.alamat{margin-top:20px;font-weight:600;font-size:30px;color:#6b5a4c}
+/* V3: teks putih diminta Tika; putih di atas #FA7209 hanya 2,81:1 (Hard Gate panduan UPG), jadi kotak memakai oranye tua #CF6515 (putih 3,8:1, lolos untuk huruf besar-tebal) */
+</style></head>
+<body><div class="foto"></div><div class="lapis"></div><div class="wrap">
+  <img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care">
+  <h1 style="margin-top:56px">Perubahan<br>Jam Operasional</h1>
+  <div class="card">
+    <div class="hari">Senin, 7 Desember 2026</div>
+    <div class="garis"></div>
+    <div class="label">Klinik buka pukul</div>
+    <div class="jam">13.00–22.00</div>
+    <div class="wita">WITA</div>
+  </div>
+  <p class="catatan">Mulai Selasa, 8 Desember 2026,<br>jam buka kembali seperti biasa.<br><b>Terima kasih atas pengertiannya.</b></p>
+  <div class="wa"><div class="t">Info &amp; reservasi via WhatsApp</div><div class="n">0896-7341-5806</div></div>
+  <div class="alamat">Jl. Letjen Hertasning No.50, Makassar</div>
+</div></body></html>
