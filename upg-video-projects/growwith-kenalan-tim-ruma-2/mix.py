@@ -1,11 +1,14 @@
-"""Audio opsi B (dipilih Dwi 30 Nov 2026) + efek gerak V4 (tepuk=snap, berbalik=whoosh tipis, menunjuk=ding): cekrek tiap freeze + whoosh saat kartu meluncur + pop julukan + pop kecil n/12; judul & penutup pop.
+"""Audio V7: hook detik pertama + transisi geser + animasi logo + opsi B (dipilih Dwi 30 Nov 2026) + efek gerak V4 (tepuk=snap, berbalik=whoosh tipis, menunjuk=ding): cekrek tiap freeze + whoosh saat kartu meluncur + pop julukan + pop kecil n/12; judul & penutup pop.
 Tanpa musik, tanpa suara klip. Pakai: python3 mix.py <timeline.json> <folder sfx> <out.wav>"""
 import json, subprocess, sys
 tl=json.load(open(sys.argv[1])); X=sys.argv[2]; OUT=sys.argv[3]; T=tl['durasi']
-ev=[('pop',0.1,-8)]
+ev=[('pop',0.1,-8),('whoosh',0.0,-8),('shimmer',0.1,-14)]   # hook detik pertama (V7)
 for z in tl['frz']:
-    t=z['t']; ev+= [('click',t-0.02,-2),('whoosh',t+0.08,-12),('pop',t+0.30,-17),('pop',t+0.50,-8)]
+    t=z['t']; ev+= [('click',t-0.02,-2),('whoosh',t+0.08,-16),('pop',t+0.30,-17),('pop',t+0.50,-8)]
 ev+=[('pop',tl['end'],-8),('pop',tl['end']+0.3,-8)]
+ev+=[('whoosh',t-0.25,-8) for t in tl.get('transisi',[])]          # transisi geser (V7)
+L0=tl.get('logo')
+if L0 is not None: ev+=[('whoosh',L0+0.10,-12),('whoosh',L0+0.30,-16),('pop',L0+0.55,-8),('pop',L0+0.75,-8),('shimmer',L0+1.0,-12)]   # animasi logo (V7)
 G={'tepuk':('snap',-10,0.45),'balik':('whoosh',-16,0.6),'tunjuk':('notif',-13,0.7)}   # efek gerak (Rancangan V4)
 for c in tl['klip']:
     for k,t in c['efek']: ev.append((G[k][0],t,G[k][1]))
