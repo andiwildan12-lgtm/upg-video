@@ -1,0 +1,255 @@
+{
+ "judul": "TikTok: Kirain titik hitam di gigi cuma noda? (drg. Ainun, UPG Hertasning) - konten Tika",
+ "gaya": 1,
+ "cuts": [
+  {
+   "clip": "IMG_1485",
+   "in": 5.6,
+   "out": 10.85,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 1.0,
+   "say": "Ini yang titik hitam itu, sudah tanda awalnya lubang.",
+   "speech_from": 5.7,
+   "speech_to": 10.8
+  },
+  {
+   "clip": "IMG_1462",
+   "in": 8.35,
+   "out": 11.2,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 1.0,
+   "say": "Kalau sikat gigi, sering berdarah di sebelah situ?",
+   "speech_from": 8.4,
+   "speech_to": 11.0,
+   "blur": [
+    [
+     0,
+     1700,
+     540,
+     220
+    ]
+   ]
+  },
+  {
+   "clip": "IMG_1462",
+   "in": 11.2,
+   "out": 14.75,
+   "flash": false,
+   "scale": 1.2,
+   "vol": 1.0,
+   "fx": 560,
+   "fy": 640,
+   "tx": 540,
+   "ty": 760,
+   "say": "Iya. Selalu berdarah atau jarang? Selalu.",
+   "speech_from": 11.3,
+   "speech_to": 14.6,
+   "blur": [
+    [
+     0,
+     1700,
+     540,
+     220
+    ]
+   ]
+  },
+  {
+   "clip": "IMG_1464",
+   "in": 0.5,
+   "out": 4.0,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 0,
+   "say": "Dan ini yang biasa tidak kita jangkau dengan sikat gigi,",
+   "speech_from": 0.55,
+   "speech_to": 3.95
+  },
+  {
+   "clip": "IMG_1464",
+   "in": 4.0,
+   "out": 7.63,
+   "flash": false,
+   "scale": 1.2,
+   "vol": 0,
+   "fx": 560,
+   "fy": 820,
+   "tx": 540,
+   "ty": 800,
+   "say": "makanya karang giginya lebih tebal di daerah situ.",
+   "speech_from": 4.05,
+   "speech_to": 7.5
+  },
+  {
+   "clip": "IMG_1472",
+   "in": 1.0,
+   "out": 3.0,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 0,
+   "caption": false
+  },
+  {
+   "clip": "IMG_1475",
+   "in": 0.5,
+   "out": 3.7,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 0,
+   "say": "Kalau sakit, ngilu sekali, angkat tangan kiri.",
+   "speech_from": 0.6,
+   "speech_to": 3.6
+  },
+  {
+   "clip": "IMG_1474",
+   "in": 2.0,
+   "out": 3.5,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 0,
+   "caption": false
+  },
+  {
+   "clip": "IMG_1485",
+   "in": 12.98,
+   "out": 15.95,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 1.0,
+   "say": "Kalau misalnya kita biarkan, bisa jadi tambah dalam.",
+   "speech_from": 13.05,
+   "speech_to": 15.85
+  },
+  {
+   "clip": "IMG_1487",
+   "in": 15.65,
+   "out": 20.3,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 1.0,
+   "say": "Kalau misalnya sudah pernah sakit atau ngilu, itu perlu perawatan saluran akar dulu.",
+   "speech_from": 15.75,
+   "speech_to": 20.2
+  },
+  {
+   "clip": "IMG_1461",
+   "in": 2.5,
+   "out": 5.55,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 0,
+   "blur": [
+    [
+     380,
+     1130,
+     340,
+     180
+    ],
+    [
+     60,
+     1520,
+     560,
+     300
+    ]
+   ],
+   "say": "Nanti selanjutnya harus scaling 6 bulan sekali.",
+   "speech_from": 2.55,
+   "speech_to": 5.45
+  },
+  {
+   "clip": "IMG_1483",
+   "in": 3.0,
+   "out": 8.5,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 0,
+   "caption": false
+  }
+ ],
+ "replace": {},
+ "keep_case": [
+  "drg.",
+  "Ainun"
+ ],
+ "hl": [
+  "titik",
+  "hitam",
+  "lubang",
+  "berdarah",
+  "tebal",
+  "ngilu",
+  "dalam",
+  "saluran",
+  "akar",
+  "6"
+ ],
+ "titles": [
+  {
+   "kind": "hook",
+   "text": "Kirain titik hitam\ndi gigi cuma noda?",
+   "from": 0.05,
+   "to": "c0@end",
+   "y": 300,
+   "size": 84
+  }
+ ],
+ "stickers": [],
+ "zooms": [],
+ "cards": [
+  {
+   "type": "opsi",
+   "from": "c11@0.3",
+   "to": "c11@end",
+   "title": "Kamu pernah lihat titik hitam di gigimu?",
+   "ask": 38.4,
+   "ajak": "Jawab di komentar 👇",
+   "items": [
+    {
+     "at": "c11@0.6",
+     "k": "A",
+     "text": "Pernah, belum dicek"
+    },
+    {
+     "at": "c11@1.1",
+     "k": "B",
+     "text": "Pernah, sudah ditambal"
+    },
+    {
+     "at": "c11@1.6",
+     "k": "C",
+     "text": "Belum pernah lihat"
+    }
+   ]
+  }
+ ],
+ "nametag": {
+  "name": "drg. Ainun",
+  "from": "c0@0.4",
+  "to": "c0@3.0"
+ },
+ "music": null,
+ "logo": false,
+ "end": {
+  "sec": 3.0,
+  "cta": "Komen",
+  "komen": true
+ },
+ "sfx": [
+  {
+   "at": "c3@0",
+   "file": "ucap-1468a.mp3",
+   "vol": 1.0
+  },
+  {
+   "at": "c6@0",
+   "file": "ucap-1469.mp3",
+   "vol": 1.0
+  },
+  {
+   "at": "c10@0",
+   "file": "ucap-1468b.mp3",
+   "vol": 1.0
+  }
+ ]
+}
