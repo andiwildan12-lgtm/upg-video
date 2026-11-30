@@ -8,7 +8,7 @@
    "out": 14.6,
    "flash": false,
    "scale": 1.0,
-   "vol": 0.2,
+   "vol": 0,
    "caption": false
   },
   {
@@ -112,14 +112,6 @@
    "flash": false,
    "scale": 1.0,
    "vol": 1.0,
-   "blur": [
-    [
-     60,
-     1280,
-     560,
-     520
-    ]
-   ],
    "say": "Sama, usahakan tiap 6 bulan scaling.",
    "speech_from": 31.85,
    "speech_to": 34.0
