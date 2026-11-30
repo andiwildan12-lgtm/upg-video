@@ -1,6 +1,6 @@
 # Rancangan V7 · GrowWith: Kenalan sama tim Ruma Dental (versi baru, Instagram Reels)
 
-Riwayat: V7 (revisi Dwi 30 Nov 2026): (1) logo diberi **garis tepi putih sedang (±4 px)** dan **dinaikkan** ke y 110; (2) **posisi foto/stiker tiap orang seragam**: rombongan di tengah horizontal, puncak kepala ±y 820, latar ikut bergeser (area kosong diisi pantulan dinding); (3) **efek suara hook di detik pertama**. Sisanya sama dengan V6.
+Riwayat: V7 (revisi Dwi 30 Nov 2026): (1) logo diberi **garis tepi putih tipis (±2 px, diturunkan dari 4 px atas permintaan Dwi)** dan **dinaikkan** ke y 110; (2) **posisi foto/stiker tiap orang seragam**: rombongan di tengah horizontal, puncak kepala ±y 820, latar ikut bergeser (area kosong diisi pantulan dinding); (3) **efek suara hook di detik pertama**. Sisanya sama dengan V6.
 V6 (revisi Dwi 30 Nov 2026): logo **tanpa latar/cahaya putih**, hanya **logo utama** (tulisan GrowWith + 2 ikon gigi, tanpa baris "UPG Dental Care × Ruma Dental"), **lebih kecil** (lebar 220 px, y 150); penanda urutan cukup **angka saja** (1, 2, 3, …), tanpa "/12". Sisanya sama dengan V5.
 V5 (revisi Dwi setelah lihat render v2, 30 Nov 2026): **logo GrowWith (UPG Dental Care × Ruma Dental, file dari Dwi) di atas tengah sepanjang video** + **transisi geser cepat antar-orang dengan efek suaranya**. Kartu nama diturunkan 65 px supaya tidak bertabrakan dengan logo. Isi, urutan, efek gerak, dan durasi sama dengan V4.
 V4 (revisi Dwi setelah lihat render v1, 30 Nov 2026): urutan kembali seperti video lama (**Kak Hardi pembuka**), dan **efek suara saat Dwi menepuk / orangnya berbalik / Dwi menunjuk kamera**. Potongan klip digeser (panjang tetap 1,5 dtk; Kak Hardi 2,2 dtk) supaya momen menepuk & berbalik ikut terlihat. Bagian lain sama dengan V3.
@@ -45,7 +45,7 @@ Papan gambar: `papan-gambar-V3.jpg` (gaya freeze) + `papan-logo-V7.jpg` (logo be
 | 34,1–37,2 | Dwi (12/12) | sama persis, hanya Dwi yang berwarna |
 | 37,2–40,2 | Penutup GrowWith | latar soft white: "Ini baru sebagian tim Ruma." → blok orange "Follow GrowWith buat kenalan sama yang lain." (tanpa WA/alamat/logo) |
 
-Standar GrowWith: logo utama GrowWith di atas tengah (lebar 220 px, y 110, tanpa latar putih, garis tepi putih ±4 px); teks hitam di atas blok hijau/orange; label nama dan peran tiap orang; teks penting di y 270–1680.
+Standar GrowWith: logo utama GrowWith di atas tengah (lebar 220 px, y 110, tanpa latar putih, garis tepi putih ±2 px); teks hitam di atas blok hijau/orange; label nama dan peran tiap orang; teks penting di y 270–1680.
 
 ## Transisi (baru di V5)
 - **Freeze → klip orang berikutnya** (dan freeze terakhir → penutup): geser cepat ke kiri (whip) 8 frame (±0,27 dtk) dengan motion blur; gambar lama keluar ke kiri, gambar baru masuk dari kanan. Durasi total tetap ±40,9 dtk.
