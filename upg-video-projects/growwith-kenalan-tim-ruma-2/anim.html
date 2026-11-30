@@ -23,6 +23,8 @@ body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:M,
 .end{position:absolute;inset:0;background:#F3F4F7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:0 90px;text-align:center}
 .end p{font:700 64px/1.2 M}
 .end .o{background:#F28621;padding:12px 26px;border-radius:12px;font:700 48px/1.25 M}
+.lg{position:absolute;inset:0;background:#F3F4F7}
+.lg img{position:absolute;display:block}
 </style></head><body><div id="w"></div><script>
 const T=[["Kak Saldi","Perawat","Sigap tanpa disuruh"],["Kak Hardi","Helper","Penjaga helm paling ramah"],["Kak Dian","Admin Rekam Medis","Si paling rapi berkas"],
 ["Kak Nurul","Admin Online","Balas chat secepat kilat"],["Kak Jibri","Front Office","Senyum pertama di Ruma"],["Kak Alya","Admin Rekam Medis","Teliti sampai titik koma"],
@@ -46,4 +48,14 @@ window.ttl=t=>{const p=eo(cl((t-0.1)/0.22));const o=t>2.05?cl((2.2-t)/0.15):1;
  document.getElementById('w').innerHTML=`<div class=ttl style="opacity:${p*o};transform:scale(${0.88+0.12*p})"><span>Kenalan sama</span><span class=o>tim Ruma Dental, yuk!</span></div>`;};
 window.end=d=>{const a=eo(cl(d/0.3)),b=eo(cl((d-0.3)/0.3));
  document.getElementById('w').innerHTML=`<div class=end><p style="opacity:${a};transform:translateY(${(1-a)*16}px)">Ini baru sebagian tim Ruma.</p><span class=o style="opacity:${b};transform:translateY(${(1-b)*16}px)">Follow GrowWith buat kenalan sama yang lain.</span></div>`;};
+// animasi logo penutup (permintaan Dwi 30 Nov 2026): Grow & With meluncur, 2 ikon gigi pop, tagline naik; logo utuh lebar 760 px di tengah
+const LS=760/1438, LX=(1080-760)/2, LY=960-669*LS/2;
+const LP={grow:[20,20,803],with:[20,299,803],'gigi-upg':[831,20,250],'gigi-ruma':[1112,20,307],tagline:[0,579,1438]};
+window.lg=d=>{const z=1+0.03*cl((d-1.2)/1.6);let h='';
+ const im=(k,op,tx,ty,sc)=>{const [x,y,w]=LP[k];return `<img src="lg-${k}.png" style="left:${LX+x*LS}px;top:${LY+y*LS}px;width:${w*LS}px;opacity:${op};transform:translate(${tx}px,${ty}px) scale(${sc});transform-origin:50% 60%">`};
+ const sl=(a)=>{const p=cl((d-a)/0.35);return [p>0?1:0,-420*(1-back(p))]};
+ const [o1,x1]=sl(0.10),[o2,x2]=sl(0.30);
+ h+=im('grow',o1,x1,0,1)+im('with',o2,x2,0,1)+im('gigi-upg',d>=0.55?1:0,0,0,pop(d,.55,.28))+im('gigi-ruma',d>=0.75?1:0,0,0,pop(d,.75,.28));
+ const t=eo(cl((d-1.0)/0.35));h+=im('tagline',t,0,24*(1-t),1);
+ document.getElementById('w').innerHTML=`<div class=lg style="transform:scale(${z})">${h}</div>`;};
 </script></body></html>
