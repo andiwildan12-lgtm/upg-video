@@ -1,4 +1,4 @@
-# Perkenalan dokter Gaya 4. Pakai: python3 kenalan_sorotan.py C <folder-kerja>  (C = sorotan, gaya resmi; A/B = alternatif yang tidak dipilih Dir)
+# Alat tambahan C: perkenalan dokter "sorotan". Pakai: python3 kenalan_sorotan.py C <folder-kerja>  (C = sorotan, gaya resmi; A/B = alternatif yang tidak dipilih Dir)
 # Isi folder kerja: fr/%03d.jpg (frame 1080x1920 potongan dokter), masks.npy (rembg u2net_human_seg, uint8, buang potongan di atas kepala), sub/p_*.png (lapisan subtitle), txt_C.png (judul dari alt_text.html), out/.
 import glob, sys, numpy as np
 from PIL import Image, ImageFilter

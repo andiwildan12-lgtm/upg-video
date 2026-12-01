@@ -3,7 +3,7 @@ name: apple-motion
 description: Write Remotion (React) videos in the style of Apple's short, fast, upbeat recap videos (WWDC recaps, event recaps, feature intros) - pacing, kinetic typography, springs and easing, transitions, device/UI shots, beat and voice-over sync, music, SFX and loudness - using numbers measured frame by frame from six Apple recaps. Use when asked for an "Apple-style", keynote-style or WWDC-recap-style video, a product/launch/feature recap, kinetic typography, or any Remotion composition that should feel like Apple motion design.
 ---
 
-> **Catatan repo (keputusan Dir 1 Des 2026, skill bersama):** acuan ritme & tipografi kinetik (pegas, durasi masuk, kecepatan potong, loudness). Font SF/Inter dan warna Apple **tidak** dipakai: font & warna dari skill brand. Tidak menyebut/meniru merek Apple di konten klinik. Musik tetap mengikuti aturan brand (organik UPG tanpa musik). Dipakai untuk menunjang Gaya 4 Editorial UPG (judul tiga lapis, objek 3D melayang).
+> **Catatan repo (keputusan Dir 1 Des 2026, skill bersama):** acuan ritme & tipografi kinetik (pegas, durasi masuk, kecepatan potong, loudness). Font SF/Inter dan warna Apple **tidak** dipakai: font & warna dari skill brand. Tidak menyebut/meniru merek Apple di konten klinik. Musik tetap mengikuti aturan brand (organik UPG tanpa musik). Dipakai untuk menunjang alat tambahan visual UPG (judul tiga lapis, ilustrasi 2.5D).
 
 # apple-motion
 

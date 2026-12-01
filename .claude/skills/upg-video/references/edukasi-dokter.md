@@ -59,8 +59,8 @@ Font OFL di `assets/` (GAYA3-FONTS-OFL-LICENSE), disalin otomatis oleh setup.
 - Satu fokus per layar: saat ada judul + caption + penghitung, jangan tambah stiker.
 - Judul retro: jaga margin kanan ≥120 px (tombol Reels); 2 baris lebih baik dari 3.
 
-## 1c. Gaya 4 — Editorial (keputusan Dir 1 Des 2026)
-Panduan lengkap: `references/gaya4-editorial.md` (template `gaya4/`). Ringkas: judul tiga lapis serif+amber, **subtitle penuh** pill gelap, perkenalan dokter "sorotan" + zoom kamera, ilustrasi 2.5D dengan garis ke lokasi asli, panel penjelas di dinding, **tanpa bunyi perpindahan** (SFX maks. 1–2). Butuh footage wajah dokter terlihat (tanpa face shield). Aturan §2 di bawah tentang "bunyi perpindahan otomatis" **tidak berlaku** untuk Gaya 4.
+## 1c. Alat tambahan visual (keputusan Dir 1 Des 2026)
+Unsur dari uji coba "Gaya 4" (kini arsip latihan) boleh ditambahkan ke Gaya 1/3/jalur 5: lihat `references/alat-tambahan.md`. Claude menyarankan 1–3 alat yang cocok di rancangan, menjelaskan, dan menampilkannya di papan gambar. Opsi "tanpa bunyi perpindahan" belum mengubah aturan bunyi di §2.
 
 ## 2. Keputusan Dir untuk jalur ini
 - Tujuan default: **Reels organik** (tanpa harga/promo, tanpa nomor WA di end card) kecuali Dir bilang iklan.
