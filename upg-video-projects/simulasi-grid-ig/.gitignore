@@ -1,2 +1,4 @@
 tile/*.jpg
 out/
+v2/tile/*.jpg
+v2/out/
