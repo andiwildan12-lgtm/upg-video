@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');const path=require('path');
+(async()=>{const b=await chromium.launch();for(const v of ['vital','mati','ngilu','lapisan']){const p=await b.newPage({viewport:{width:900,height:1100}});await p.goto('file://'+path.join(__dirname,'tooth25d.html')+'?v='+v);await p.waitForFunction('window.DONE');await p.screenshot({path:path.join(__dirname,`tooth25d_${v}.png`),omitBackground:true});await p.close();}await b.close();})();
