@@ -6,6 +6,10 @@
 - Di awal sesi, kalau pengguna belum menyebut siapa dirinya, tanya **sekali**: *"Saya sedang bekerja dengan Dir atau dengan staf? Kalau staf, siapa namanya?"* Kalau ragu, perlakukan sebagai **staf**.
 - Sapa Dir dengan **"Dir"**. Sapa staf dengan **namanya** (bukan "Dir"/"Pak Dir"). Di bagian lain dokumen dan skill, kata "Dir"/"Pak Dir" berarti pemilik, bukan sapaan untuk semua pengguna.
 
+### Pengumuman aktif (keputusan Dir 1 Des 2026)
+- File **`PENGUMUMAN.md`** berisi pengumuman Dir untuk tim. Di **sesi staf**, saat staf pertama kali meminta/membahas konten di sesi itu, **tampilkan dulu semua pengumuman berstatus [AKTIF]** (ringkas, apa adanya, di awal jawaban), lalu lanjut mengerjakan permintaannya. Cukup **satu kali per sesi**. Pengumuman berstatus [SELESAI] tidak ditampilkan.
+- Di sesi Dir pengumuman tidak perlu ditampilkan. Hanya Dir yang menambah, mengubah, atau menutup pengumuman (staf: usulan).
+
 ### Sesi staf
 - **Boleh:** semua alur produksi (analisis footage, rancangan, papan gambar, revisi, render, thumbnail, carousel, caption) dan memakai semua skill. **Boleh menambah nama dokter baru** di konten (nama + cabang dari staf); penambahannya ke daftar dokter di skill dikirim sebagai usulan.
 - **ACC produksi** konten staf diberikan oleh **staf pembuatnya**, dicatat `acc_gate.py record ... --by "<nama staf>"`. Gerbang ACC tetap: tidak ada render sebelum ACC. Laporan akhir menyebut siapa yang ACC.
