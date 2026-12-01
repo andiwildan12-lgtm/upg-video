@@ -1,4 +1,4 @@
-# Uji gaya "Gaya 4 — Editorial" (belum ACC, uji coba gaya)
+# Rancangan V1 — Uji "Gaya 4 — Editorial" (papan ACC Dir 1 Des 2026)
 
 **Asal:** referensi Dir 1 Des 2026 (rekaman layar Reels review laptop, Drive `1Axf6XFudqed9OrTGODfmFx2CU6OVToBD`). Dir: "usahakan ada gaya referensi 1–9, coba dipakai semua".
 **Footage uji:** proyek `firdha-ngilu-sekali` (drg. Firdha, 26 Nov 2026; klip IMG_1389, IMG_1401, IMG_9882, VID_20261126_140712, VID_20261126_150412). Proyek asli **tidak disentuh**; ini pembanding A/B gaya saja.
@@ -22,3 +22,7 @@
 - Font serif miring Instrument Serif (OFL) jadi font kedua UPG khusus Gaya 4?
 - Label merah #E0312B: warna di luar palet UPG (dipakai hanya untuk penegasan kecil).
 Privasi: wajah pasien di panel 3–4 dimosaik; close-up hanya mulut/hidung (sama dengan versi asli).
+
+## Keputusan Dir (1 Des 2026, "gaskan instal dan acc papan")
+Papan V1 di-ACC. Tiga keputusan terbuka dianggap **setuju** (asumsi, belum dikonfirmasi eksplisit): penutup 2 dtk → loop ke hook; font kedua Instrument Serif Italic (OFL) khusus Gaya 4; merah #E0312B hanya untuk label/lingkaran kecil.
+Audio: suara asli dokter + SFX perpindahan, **tanpa musik** (aturan organik UPG).
