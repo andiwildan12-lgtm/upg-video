@@ -59,6 +59,9 @@ Font OFL di `assets/` (GAYA3-FONTS-OFL-LICENSE), disalin otomatis oleh setup.
 - Satu fokus per layar: saat ada judul + caption + penghitung, jangan tambah stiker.
 - Judul retro: jaga margin kanan ≥120 px (tombol Reels); 2 baris lebih baik dari 3.
 
+## 1c. Gaya 4 — Editorial (keputusan Dir 1 Des 2026)
+Panduan lengkap: `references/gaya4-editorial.md` (template `gaya4/`). Ringkas: judul tiga lapis serif+amber, **subtitle penuh** pill gelap, perkenalan dokter "sorotan" + zoom kamera, ilustrasi 2.5D dengan garis ke lokasi asli, panel penjelas di dinding, **tanpa bunyi perpindahan** (SFX maks. 1–2). Butuh footage wajah dokter terlihat (tanpa face shield). Aturan §2 di bawah tentang "bunyi perpindahan otomatis" **tidak berlaku** untuk Gaya 4.
+
 ## 2. Keputusan Dir untuk jalur ini
 - Tujuan default: **Reels organik** (tanpa harga/promo, tanpa nomor WA di end card) kecuali Dir bilang iklan.
 - **Penutup standar organik UPG** (sejak v3.11): `"end": {"sec": 3.0, "line1": "<1 kalimat penutup sesuai isi>", "cta": "Simpan untuk nanti"}`. CTA ikut funnel: TOFU "Simpan untuk nanti"/"Bagikan ke …", MOFU "Tanya lewat DM", atau `"komen": true`. Tanpa wajah dokter, tanpa nama cabang, tanpa teks nama klinik tambahan (logo mendatar putih sudah cukup).

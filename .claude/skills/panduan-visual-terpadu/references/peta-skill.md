@@ -24,6 +24,7 @@ Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywri
 | Testimoni pasien | `social-proof-and-testimonials`, `storytelling-and-narrative` (izin tertulis) |
 | Before-after | `before-after-and-transformation`, `social-proof-and-testimonials` (izin tertulis, tanpa klaim berlebihan) |
 | POV staf / suasana klinik / di balik layar | `behind-the-scenes-and-founder`, `storytelling-and-narrative` |
+| Gaya 4 Editorial (judul tiga lapis, pill gelap, objek 3D melayang, lingkaran merah, loop) / tipografi kinetik / transisi | `remotion-motion-graphics`, `apple-motion`, `video-shotcraft`, `motion-klinik-gigi`, `produksi-video-klinik` |
 | Motion / animasi / 3D gigi | `motion-klinik-gigi`, `produksi-video-klinik` (pustaka 3D), `scripting-and-storyboarding` |
 | Papan gambar / storyboard | `scripting-and-storyboarding`, `writing-plans` |
 | Thumbnail / sampul Reels | `thumbnail-design`, `design-critique`, `image-enhancer` (bila foto di-zoom) |
