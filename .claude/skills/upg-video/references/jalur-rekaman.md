@@ -1,5 +1,7 @@
 # Jalur EDIT REKAMAN
 
+> **Gaya baku sejak 1 Des 2026 (keputusan Dir, `references/gaya-baku.md`):** template `rekaman/` memakai subtitle S1 (kalimat diam, putih bergaris tepi + kata kunci `hl` oranye), label teks layar = **label kertas B** (`labels[]`, opsional `"top"` = label kecil oranye), dan **logo UPG oranye kiri atas sepanjang video** (`LOGO_BUG`). Kartu promo dan end card WA tidak berubah.
+
 Untuk video yang sudah direkam Dir/tim (mis. dokter menjelaskan scaling ke kamera). Claude mengedit:
 potongan, caption per kata, label/poin, kartu promo, logo, end card WA, dan musik latar opsional.
 Perangkat diadaptasi dari skill `shortform-edit` dan sudah diuji di Claude Code (15 Nov 2026).

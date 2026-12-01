@@ -4,6 +4,8 @@ Dibuat atas permintaan Dir (20 Nov 2026): *"jadikan skill untuk konten khusus ed
 Pakai jalur ini saat Dir mengirim **rekaman dokter yang berbicara ke kamera** (biasanya banyak take dari DJI Mimo/HP) dan
 ingin dijadikan **Reels edukasi bergaya "Gaya 1"**. Untuk iklan promo dengan kartu harga, tetap pakai EDIT REKAMAN.
 
+> **Gaya baku sejak 1 Des 2026 (keputusan Dir, semua jalur; detail `references/gaya-baku.md`):** hook footage, **label kertas B** menggantikan pill putih + emoji, **subtitle S1** (kalimat utuh diam, putih bergaris tepi + 1–2 kata kunci oranye, tanpa penanda pembicara) menggantikan caption per kata, **logo UPG oranye kiri atas** sepanjang video, name tag kertas "drg. Nama". Bila bagian lain dokumen ini masih menyebut "pill emoji" atau "caption per kata 1–3 kata", yang berlaku adalah gaya baku ini. Gaya lama hanya bila Dir minta (`"caption_mode": "per-kata"`).
+
 ## 0. Katalog format baku konten organik UPG (keputusan Dir 25 Nov 2026: "jangan sampai rasa tiap konten berbeda")
 **Format "montase urut jam rekam" (dulu B, contoh Video B drg. Naya) DIHAPUS dari pilar konten UPG** (keputusan Dir 25 Nov 2026: "monetase jam buang aja, jadi pilar konten gak cocok"); jangan diusulkan lagi, termasuk ide "Berapa lama sih…?" dari skill `analisis-footage-konten`.
 Setiap analisis footage WAJIB memilih salah satu format ini sebelum menulis rancangan. Jangan mengarang struktur baru; kalau tidak ada yang cocok, laporkan ke Dir.
@@ -125,3 +127,13 @@ Nama file wajib: `pop, whoosh, swish, ding, typing, message, scratch, zoom, spar
 - Teks di area aman (y 250–1520, tidak di kanan ±120 px).
 - Ejaan istilah & nama dokter benar; tidak ada klaim "pasti tidak sakit".
 - Claude tidak bisa mendengar: Dir cek salah ucap, potongan kata, dan keseimbangan musik/SFX.
+
+## 8. Jalur 5 — HALAMAN KERTAS PERKENALAN DOKTER (keputusan Dir 1 Des 2026)
+Asal: trial `upg-video-projects/trial-kertas-arham-full` (V1–V5). Dir: "halaman kertas perkenalan dokter itu jadi gaya video yang lain … gaya video yang 5".
+- **Urutan:** hook footage (c0, ±3 dtk, `titles.kind:"hook"`) → **halaman kertas** (c1, footage dokter saat pertama tampil/bertanya, ±3–4 dtk, suara asli) → footage organik jalur 4 (label kertas B per langkah, subtitle S1) → kartu checklist (opsional) → penutup standar.
+- **Halaman kertas** dibuat skrip `edukasi/scripts/halaman_kertas.py` (bukan Remotion): latar kertas bertekstur, foto guntingan berbingkai putih + 2 selotip yang videonya tetap berjalan, label nama kertas sobek "drg. Nama" berstabilo, subtitle kalimat gelap + kata kunci oranye di bawah foto, logo oranye kiri atas. **Tanpa goyang/stop-motion** (koreksi Dir: tidak cocok dengan footage organik). 0,65 dtk terakhir foto membesar halus menjadi footage penuh; potongan berikutnya = klip yang sama lanjut dari `out`, jadi sambungannya tidak terlihat.
+- **Bukan hook, hanya sekali:** halaman kertas tidak dijadikan hook (koreksi Dir V2) dan tidak disebar di banyak titik video (koreksi Dir trial 9,8 dtk).
+- **edit.json:** `"kertas": {"cut": 1, "nama": "drg. Arham", "crop": [100, 420, 900, 1100]}` (crop = area wajah+badan dokter di frame 1080×1920; hindari mosaik besar). Potongan c1 tanpa pill/judul, `caption: true`. Name tag `nametag` tidak dipakai (nama sudah di kertas). Subtitle rapi: isi `"kalimat": [...]` (kalimat utuh bertanda baca, urut, jumlah kata sama dengan transkrip; token `+kata` = kata terucap yang tidak ada di transkrip).
+- **Produksi:** `build_timeline.py` → `render_edukasi.py papan` (ACC) → `render_edukasi.py final` → `halaman_kertas.py <proyek> buat` (cek `work/kertas-cek.jpg`) → `halaman_kertas.py <proyek> gabung out/<slug>-V{n}.mp4` → kirim `out/<slug>-V{n}-kertas.mp4` (loudnorm −14). Audit 2× seperti biasa, termasuk sambungan detik masuk/keluar halaman kertas (lembar 4 fps).
+- **Motion** bila diperlukan di gaya ini: **2,5D, bukan 3D** (arahan Dir).
+

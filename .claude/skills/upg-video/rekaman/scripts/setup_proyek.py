@@ -27,6 +27,8 @@ for f in TPL.iterdir():
 for f in ASSETS.glob("nunito-latin-*-normal.woff2"):
     shutil.copy2(f, P / "public" / "fonts" / f.name)
 shutil.copy2(ASSETS / "logo-upg-dental-care.jpg", P / "public" / "logo-upg-dental-care.jpg")
+shutil.copy2(ASSETS / "logo-upg-mendatar.png", P / "public" / "logo-upg-mendatar.png")  # logo pojok oranye (keputusan Dir 1 Des 2026)
+shutil.copy2(ASSETS / "courier-prime-latin-700-normal.woff2", P / "public" / "fonts" / "courier-prime-latin-700-normal.woff2")  # label kertas
 
 gi = P / ".gitignore"
 if not gi.exists():

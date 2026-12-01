@@ -14,31 +14,37 @@ const fade = (t, from, to, d = 0.25) => Math.min(prog(t, from, from + d), 1 - pr
 const fontFace = `
 @font-face{font-family:Nunito;font-weight:600;src:url(${staticFile('fonts/nunito-latin-600-normal.woff2')}) format("woff2")}
 @font-face{font-family:Nunito;font-weight:800;src:url(${staticFile('fonts/nunito-latin-800-normal.woff2')}) format("woff2")}
-@font-face{font-family:Nunito;font-weight:900;src:url(${staticFile('fonts/nunito-latin-900-normal.woff2')}) format("woff2")}`;
+@font-face{font-family:Nunito;font-weight:900;src:url(${staticFile('fonts/nunito-latin-900-normal.woff2')}) format("woff2")}
+@font-face{font-family:"Courier Prime";font-weight:700;src:url(${staticFile('fonts/courier-prime-latin-700-normal.woff2')}) format("woff2")}`;
+const MONO = '"Courier Prime", monospace';
 
-// Caption: kata muncul dari blur. Kata hl = kotak oranye + teks putih (teks oranye tipis sulit dibaca).
-const Word = ({w, t}) => {
-	const p = prog(t, w.at, w.at + 0.16);
-	const base = {display: 'inline-block', margin: '0 8px', fontSize: 80, fontWeight: 900, lineHeight: 1.15, opacity: p,
-		filter: `blur(${(1 - p) * 10}px)`, transform: `translateY(${(1 - p) * 16}px)`};
-	return w.hl
-		? <span style={{...base, color: '#fff', background: C.or, borderRadius: 18, padding: '2px 18px'}}>{w.text}</span>
-		: <span style={{...base, color: '#fff', textShadow: '0 3px 10px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.9)'}}>{w.text}</span>;
-};
+// Subtitle S1 (keputusan Dir 1 Des 2026, semua jalur): kalimat tampil utuh & diam, putih bergaris tepi gelap, kata kunci (hl) oranye.
+const OUTLINE = '0 0 2px #141414, 3px 3px 0 #141414, -3px -3px 0 #141414, 3px -3px 0 #141414, -3px 3px 0 #141414, 0 4px 0 #141414, 0 -4px 0 #141414, 4px 0 0 #141414, -4px 0 0 #141414, 0 6px 14px rgba(0,0,0,.45)';
+const Word = ({w}) => <span style={{display: 'inline-block', margin: '0 8px', fontSize: 72, fontWeight: 900, lineHeight: 1.2,
+	color: w.hl ? C.or : '#fff', textShadow: OUTLINE}}>{w.text}</span>;
 const Captions = ({t}) => {
 	const g = CAPTIONS.find((c) => t >= c.from && t < c.to);
 	if (!g) return null;
-	return <div style={{position: 'absolute', left: 90, right: 150, top: 1260, textAlign: 'center'}}>{g.words.map((w, i) => <Word key={i} w={w} t={t} />)}</div>;
+	return <div style={{position: 'absolute', left: 90, right: 150, top: 1260, textAlign: 'center'}}>{g.words.map((w, i) => <Word key={i} w={w} />)}</div>;
 };
 
+// Label = kertas sobek + selotip + teks mesin ketik berstabilo oranye (keputusan Dir 1 Des 2026, semua jalur). l.top = label kecil oranye (opsional).
+const SOBEK = 'polygon(0% 6%, 8% 1%, 17% 5%, 27% 0%, 38% 4%, 49% 1%, 60% 5%, 71% 0%, 82% 4%, 92% 1%, 100% 5%, 99% 50%, 100% 95%, 90% 100%, 79% 96%, 68% 100%, 57% 95%, 46% 99%, 35% 95%, 24% 100%, 13% 96%, 3% 100%, 0% 94%, 1% 50%)';
 const Label = ({l, t}) => {
 	const a = fade(t, l.from, l.to);
 	if (a <= 0) return null;
 	const top = l.pos === 'center' ? 820 : 300;
 	return (
-		<div style={{position: 'absolute', left: 90, right: 150, top, textAlign: 'center', opacity: a, transform: `translateY(${(1 - a) * 30}px)`}}>
-			<span style={{display: 'inline-block', background: 'rgba(255,255,255,.94)', color: C.ink, fontWeight: 900, fontSize: 64, lineHeight: 1.15,
-				padding: '18px 34px', borderRadius: 28, boxShadow: '0 12px 30px rgba(0,0,0,.25)'}}>{l.text}</span>
+		<div style={{position: 'absolute', left: 0, right: 0, top, display: 'flex', justifyContent: 'center', opacity: a, transform: `translateY(${(1 - a) * -30}px)`}}>
+			<div style={{position: 'relative', transform: 'rotate(-2deg)', filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.28))', maxWidth: 940}}>
+				<div style={{background: '#FFFDF7', clipPath: SOBEK, padding: '18px 44px 22px 44px'}}>
+					{l.top && <div style={{fontWeight: 900, fontSize: 36, color: C.or, letterSpacing: 1}}>{l.top}</div>}
+					<div style={{fontFamily: MONO, fontWeight: 700, fontSize: 60, color: C.ink, lineHeight: 1.15}}>
+						<span style={{background: 'linear-gradient(transparent 38%, rgba(250,114,9,.47) 38%, rgba(250,114,9,.47) 92%, transparent 92%)', padding: '0 6px',
+							boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>{l.text}</span></div>
+				</div>
+				<div style={{position: 'absolute', right: -16, top: -14, width: 140, height: 40, background: 'rgba(236,224,196,.85)', transform: 'rotate(-8deg)'}} />
+			</div>
 		</div>
 	);
 };
@@ -62,13 +68,10 @@ const Promo = ({t}) => {
 	);
 };
 
-// Logo kecil memudar saat kartu promo tampil (agar tidak bertabrakan).
-const LogoBug = ({t}) => (
-	<div style={{position: 'absolute', right: 140, top: 250, width: 150, height: 150, borderRadius: 30, background: '#fff', overflow: 'hidden',
-		opacity: PROMO ? 1 - fade(t, PROMO.from - 0.2, PROMO.to + 0.2, 0.25) : 1,
-		boxShadow: '0 8px 24px rgba(0,0,0,.25)'}}>
-		<Img src={staticFile('logo-upg-dental-care.jpg')} style={{width: '100%', height: '100%'}} />
-	</div>
+// Logo UPG oranye mendatar di kiri atas, tampil sepanjang video sebagai cap UPG (keputusan Dir 1 Des 2026, semua jalur).
+const LogoBug = () => (
+	<Img src={staticFile('logo-upg-mendatar.png')} style={{position: 'absolute', left: 60, top: 160, width: 270,
+		filter: 'drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 2px 8px rgba(0,0,0,.25))'}} />
 );
 
 const EndCard = ({t0, t}) => {
