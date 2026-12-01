@@ -2,17 +2,8 @@
  "judul": "TRIAL kertas-hook: Habis scaling kok gigi terasa bercelah? (drg. Arham, UPG Hertasning)",
  "cuts": [
   {
-   "clip": "VID_20261126_110148",
-   "in": 4.5,
-   "out": 6.5,
-   "flash": false,
-   "scale": 1.0,
-   "vol": 0.25,
-   "caption": false
-  },
-  {
    "clip": "IMG_1363",
-   "in": 0.0,
+   "in": 3.6,
    "out": 6.48,
    "flash": false,
    "scale": 1.0,
@@ -95,32 +86,32 @@
    "kind": "pill",
    "emoji": "👋",
    "text": "Ditanya dulu",
-   "from": "c1@0",
-   "to": "c1@end",
+   "from": "c0@0",
+   "to": "c0@end",
    "y": 300
   },
   {
    "kind": "pill",
    "emoji": "💡",
    "text": "Dijelaskan sebelum mulai",
-   "from": "c2@0",
-   "to": "c2@end",
+   "from": "c1@0",
+   "to": "c1@end",
    "y": 300
   },
   {
    "kind": "pill",
    "emoji": "🪥",
    "text": "Dibersihkan",
-   "from": "c3@0",
-   "to": "c6@end",
+   "from": "c2@0",
+   "to": "c5@end",
    "y": 300
   },
   {
    "kind": "pill",
    "emoji": "🪞",
    "text": "Kenapa terasa bercelah?",
-   "from": "c7@0",
-   "to": "c7@end",
+   "from": "c6@0",
+   "to": "c6@end",
    "y": 300
   }
  ],
@@ -129,28 +120,23 @@
  "cards": [
   {
    "type": "checklist",
-   "from": "c8@0.1",
-   "to": "c8@end",
+   "from": "c7@0.1",
+   "to": "c7@end",
    "title": "Kapan scaling lagi?",
    "items": [
     {
-     "at": "c8:6",
+     "at": "c7:6",
      "emoji": "📅",
      "text": "Usahakan tiap 6 bulan"
     },
     {
-     "at": "c8:setahun",
+     "at": "c7:setahun",
      "emoji": "⏳",
      "text": "Paling lama setahun"
     }
    ]
   }
  ],
- "nametag": {
-  "name": "drg. Arham",
-  "from": "c1@0.3",
-  "to": "c1@end"
- },
  "music": null,
  "logo": false,
  "end": {

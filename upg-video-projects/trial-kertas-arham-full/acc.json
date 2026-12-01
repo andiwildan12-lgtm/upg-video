@@ -1,10 +1,10 @@
 {
   "status": "ACC_PRODUKSI",
-  "version": "V1",
-  "draft_file": "rancangan-V1.md",
-  "draft_sha256": "5bc55053dd84f2d21fc62ed64865c5fddcb1e13f208bbe041d40ea6d747e7594",
+  "version": "V2",
+  "draft_file": "rancangan-V2.md",
+  "draft_sha256": "cc9e5167002b03bed6dd7c184b8b10a86b5fe9d149cc947646681bdf21022f3e",
   "acc_by": "Dir",
-  "user_message": "Coba render saya dulu, saya lihat dulu hasilnya. Kalau mau pakai motion pakai 2,5D ya, jangan 3D.",
-  "scope": "Render trial (bukan aturan), tanpa unggah",
-  "recorded_at": "2026-12-01T14:32:44+00:00"
+  "user_message": "Coba render saya dulu, saya lihat dulu hasilnya.",
+  "scope": "Revisi trial sesuai arahan Dir: halaman kertas fokus perkenalan dokter (bukan aturan), tanpa unggah",
+  "recorded_at": "2026-12-01T14:40:36+00:00"
 }
