@@ -1,0 +1,24 @@
+/* Contoh gaya desain feed/story UPG (usulan untuk ACC Dir, 1 Des 2026).
+   Brand terkunci: krem #FFF7EF, oranye #FA7209, oranye tua #CF6515, teks #2A2A2A, Nunito saja, logo asli. */
+@font-face{font-family:Nunito;font-weight:600;src:url(aset/nunito-latin-600-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(aset/nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(aset/nunito-latin-900-normal.woff2)}
+:root{--krem:#FFF7EF;--or:#FA7209;--or2:#CF6515;--ink:#2A2A2A;--kertas:#FFFDF7}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;font-family:Nunito;color:var(--ink);background:var(--krem)}
+body.story{height:1920px}
+.kanvas{position:relative;width:100%;height:100%;background:var(--krem) url(aset/grain.png);overflow:hidden}
+.logo{position:absolute;left:64px;top:58px;width:230px}
+.rubrik{position:absolute;right:64px;top:66px;font-weight:900;font-size:24px;letter-spacing:3px;color:var(--or2)}
+/* kertas sobek + selotip (turunan label kertas video, huruf Nunito) */
+.sobek{background:var(--kertas);clip-path:polygon(0% 7%,7% 1%,15% 6%,24% 0%,33% 5%,42% 1%,52% 6%,61% 0%,70% 5%,79% 1%,88% 6%,96% 1%,100% 6%,99% 50%,100% 94%,92% 100%,83% 95%,74% 100%,65% 94%,56% 99%,47% 95%,38% 100%,29% 94%,20% 99%,11% 95%,3% 100%,0% 93%,1% 50%)}
+.bayang{filter:drop-shadow(0 10px 14px rgba(60,30,0,.18))}
+.selotip{position:absolute;width:150px;height:42px;background:rgba(233,219,186,.85)}
+.stabilo{background:linear-gradient(transparent 40%,rgba(250,114,9,.5) 40%,rgba(250,114,9,.5) 90%,transparent 90%);padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* foto berbingkai */
+.foto{position:absolute;background:#fff;padding:16px;box-shadow:0 18px 30px rgba(60,30,0,.18)}
+.foto img{display:block;width:100%;height:100%;object-fit:cover}
+.nomor{display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;background:var(--or);color:#fff;font-weight:900;font-size:30px;flex:none}
+.cta{position:absolute;left:64px;right:64px;bottom:58px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:30px}
+.cta .garis{flex:1;height:3px;background:var(--ink);opacity:.15;margin:0 24px}
+.cta .tombol{background:var(--ink);color:#fff;border-radius:999px;padding:14px 30px;font-weight:900;font-size:28px}
