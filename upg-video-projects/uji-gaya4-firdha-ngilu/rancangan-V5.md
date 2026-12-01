@@ -55,7 +55,7 @@ Papan: `out/papan-gaya4-V4-kartu-dokter.jpg`.
 ## Revisi V5 (Dir: kertas "tetap bergerak ... natural, tadi kayak foto saja")
 | Sebelum (V4) | Sesudah (V5) | Alasan |
 |---|---|---|
-| Foto di kartu & sosok pop-out = 1 frame diam | **Footage hidup**: isi bingkai dan sosok dokter yang keluar bergerak mengikuti video (90 frame, cutout rembg per frame + penghalusan tepi antar-frame) | Permintaan Dir |
+| Foto di kartu & sosok pop-out = 1 frame diam, sosok dibesarkan 12% | **Footage hidup**: isi bingkai dan sosok dokter yang keluar bergerak mengikuti video (90 frame, cutout rembg per frame + penghalusan tepi antar-frame); sosok **tidak dibesarkan** (pas 1:1 dengan video, kepala cukup menembus batas bingkai) — Dir: "terkesan memaksa karena agak naik" | Permintaan Dir |
 Pratinjau gerak: `out/pratinjau-V5-kartu-hidup.mp4` (2,5–6,5 dtk). Bagian lain = V4.
 
 ## Naskah narasi
