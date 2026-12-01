@@ -39,6 +39,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font
 .panel .st .tx small{display:block;font:italic 400 44px/1 Serif;color:#7A3608;margin-bottom:10px}
 .panel .st .tx b{color:var(--oranye)}
 .lead{position:absolute;inset:0}
+@font-face{font-family:Caveat;src:url(caveat-latin-700-normal.woff2)}
+.bd{position:absolute;inset:0;background:rgba(18,14,10,.62)}
+.paper{position:absolute;left:130px;top:395px;width:800px;height:975px;background:#FBF6EC;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.05) inset;transform-origin:50% 60%}
+.paper .ph{position:absolute;left:50px;top:60px;width:700px;height:560px;overflow:hidden;background:#ddd}
+.paper .ph img{display:block;width:700px;height:560px}
+.paper .dk{position:absolute;left:50px;top:-101.5px;width:700px;height:722px;transform-origin:287px 721px}
+.paper .tape{position:absolute;background:rgba(232,214,170,.82);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.paper .nm{position:absolute;left:50px;top:648px;font:900 74px/1 Nunito;color:#2A2A2A;padding:10px 26px 16px;background:rgba(248,192,0,.92);transform:rotate(-1.5deg)}
+.paper .jd{position:absolute;left:56px;right:40px;top:760px;font:700 76px/0.95 Caveat;color:#3A2A22}
 svg{position:absolute;inset:0}
 #flash{position:absolute;inset:0;background:#fff}
 </style></head><body><div id=root></div>
@@ -61,6 +70,7 @@ for(const e of D.items){
   else if(e.k==='sub'){n=el(`<div class=sub style="top:${e.y||1410}px"><span>${e.text.replace(/\*(.+?)\*/g,'<b>$1</b>')}</span></div>`);}
   else if(e.k==='panel'){n=el(`<div class=panel><div class=hd>${e.title}</div><div class=dots>${e.steps.map(()=>'<i></i>').join('')}</div>${e.steps.map((r,i)=>`<div class="st s${i}"><img src="${r.img}"><div class=tx><small>${r.small}</small>${r.text}</div></div>`).join('')}</div>`);}
   else if(e.k==='lead'){n=el(`<svg class=lead viewBox="0 0 1080 1920">${e.lines.map(l=>`<path d="M${l[0]} ${l[1]} Q ${l[4]} ${l[5]} ${l[2]} ${l[3]}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 12" opacity=".9" pathLength="1000"/>`).join('')}<circle cx="${e.dot[0]}" cy="${e.dot[1]}" r="13" fill="#fff" stroke="#E0312B" stroke-width="5"/></svg>`);}
+  else if(e.k==='paper'){n=el(`<div class=L style="inset:0"><div class=bd></div><div class=paper><div class=ph><img src="paper_foto.jpg"></div><img class=dk src="paper_dokter.png"><div class=tape style="left:-30px;top:30px;width:150px;height:44px;transform:rotate(-38deg)"></div><div class=tape style="right:-34px;top:36px;width:150px;height:44px;transform:rotate(36deg)"></div><div class=nm>${e.name}</div><div class=jd>${e.title}</div></div></div>`);}
   else if(e.k==='obj'){n=el(`<div class=L style="left:${e.x}px;top:${e.y}px"><img class=obj src="${e.src}" style="position:relative;height:${e.h}px;filter:sepia(.14) saturate(.92) brightness(.97) drop-shadow(0 18px 22px rgba(40,25,10,.45))"><div class=objlab style="left:${e.lx||20}px;top:${e.h+20}px">${e.lab}</div></div>`);}
   else if(e.k==='circle'){n=el(`<svg viewBox="0 0 1080 1920"><path d="${e.d}" fill="none" stroke="#E0312B" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="1" /></svg>`);}
   else if(e.k==='card'){n=el(`<div class=L style="inset:0"><div class=card></div><div class=num>${e.title}</div>${e.rows.map((r,i)=>`<div class="row r${i}" style="top:${420+i*360}px"><img src="${r.img}"><div class=tx><small>${r.small}</small>${r.text}</div></div>`).join('')}</div>`);}
@@ -88,6 +98,14 @@ window.setT=function(t){
         st.style.opacity=(t<r.at&&i>0)?0:(i===0?1:cl((t-r.at)/0.15))*(1-b);st.style.transform=`translateX(${(i===0?0:(1-a)*90)-b*90}px)`;});}
     else if(e.k==='lead'){const p=eo(lt/0.5);n.querySelectorAll('path').forEach(q=>{q.style.strokeDasharray=`14 12`;q.style.clipPath='';});n.style.opacity=out;n.querySelector('circle').setAttribute('r',13*sp(lt/0.3));
       n.querySelectorAll('path').forEach(q=>{q.style.opacity=.9*p;});}
+    else if(e.k==='paper'){const bd=n.querySelector('.bd'),p=n.querySelector('.paper'),dk=n.querySelector('.dk'),nm=n.querySelector('.nm'),jd=n.querySelector('.jd');
+      const ex=t>e.to-0.22?eo((t-(e.to-0.22))/0.22):0; const i=sp(lt/0.4);
+      bd.style.opacity=Math.min(cl(lt/0.2),1-ex);
+      const z=1+0.05*cl((lt-0.4)/(e.to-e.from-0.7));
+      p.style.transform=`translateY(${(1-i)*500}px) rotate(${-8+5.5*i}deg) scale(${z+ex*0.12})`;p.style.opacity=1-ex;dk.parentNode&&0;
+      const pop=sp((t-e.pop)/0.45); dk.style.opacity=t<e.pop?0:cl((t-e.pop)/0.12); dk.style.transform=`scale(${1+0.12*(t<e.pop?0:pop)})`;
+      nm.style.opacity=cl((lt-0.45)/0.15); nm.style.transform=`rotate(-1.5deg) translateX(${(1-sp((lt-0.45)/0.3))*-40}px)`;
+      jd.style.opacity=cl((lt-0.7)/0.2); jd.style.clipPath=`inset(0 ${100-100*eo((lt-0.7)/0.6)}% 0 0)`;}
     else if(e.k==='obj'){const x=sp(lt/0.4);n.style.opacity=Math.min(cl(lt/0.12),out);n.style.transform=`translateY(${Math.sin((t+e.x)*2.2)*8}px) scale(${0.3+0.7*x}) rotate(${(e.rot||0)+(1-x)*-20}deg)`;n.style.transformOrigin='50% 60%';}
     else if(e.k==='circle'){n.querySelector('path').style.strokeDashoffset=1-eo(lt/0.45);n.style.opacity=out;}
     else if(e.k==='card'){const x=sp(lt/0.35);n.style.opacity=Math.min(cl(lt/0.1),cl((e.to-t)/0.25));n.style.transform=`scale(${1.04-0.04*x})`;
