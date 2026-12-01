@@ -1,10 +1,10 @@
 {
   "status": "ACC_PRODUKSI",
-  "version": "V3",
-  "draft_file": "rancangan-V3.md",
-  "draft_sha256": "0d09ee15ca5d4dd32b116c3d1b8132464bb37eb5adb429c19de53e53d0b4de69",
+  "version": "V4",
+  "draft_file": "rancangan-V4.md",
+  "draft_sha256": "1a9e58db22cdbee5b8fe966eda924653c40f8da0a2b4037ac2469212a6d176e5",
   "acc_by": "Dir",
   "user_message": "acc",
-  "scope": "Render video uji Gaya 4 V3 sesuai papan-gaya4-V3 (tidak termasuk unggah media sosial)",
-  "recorded_at": "2026-12-01T14:03:26+00:00"
+  "scope": "Render video uji Gaya 4 V4 sesuai papan V4 kartu dokter (tidak termasuk unggah media sosial)",
+  "recorded_at": "2026-12-01T14:33:36+00:00"
 }
