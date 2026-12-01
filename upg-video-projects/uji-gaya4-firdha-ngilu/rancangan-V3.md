@@ -44,3 +44,11 @@ Papan: `out/papan-gaya4-V2.jpg`.
 |---|---|---|
 | Gigi 3D (three.js, kilap realistis) | **Gigi 2.5D**: penampang datar (email/dentin/saraf), ketebalan samping krem, bayangan lantai, garis tepi tipis (`papan/tooth25d.html`) | Permintaan Dir |
 Tidak diubah: semua bagian lain V2 (subtitle, garis ke mulut, panel, posisi). Papan: `out/papan-gaya4-V3.jpg`.
+
+## Naskah narasi
+Tanpa narasi AI, tanpa musik. Ucapan asli drg. Firdha (subtitle, urut tayang):
+
+Gimana, ada keluhan sejauh ini dengan giginya yang sudah dirawat? dengan gigi sebelahnya ada yang masih aktif sarafnya, ada yang sudah nekrosis atau mati. Jadi kalau sakitnya ada kita rasa tapi sedikit-sedikit. Nah, kalau ini hampir secara keseluruhan masih vital kita punya saraf. Jadi ngilu sekali. Nah, kalau ngilu sekali itu tandanya dia mendekati saluran akar. Cuman itu tetap saya bersihkan dan tetap saya kasih lapisan supaya dia regenerasi kita punya sel. Tapi kalau ternyata regenerasinya tidak berhasil, entah dia sakit atau ngilu sekali kita rasa. Dan itu berarti gigi ini harus dirawat saluran akar.
+
+## Storyboard
+Lihat papan `out/papan-gaya4-V3.jpg` (15 panel) dan `papan/tl-V3.json` (waktu tiap elemen).
