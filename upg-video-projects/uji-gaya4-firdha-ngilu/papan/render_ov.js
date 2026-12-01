@@ -7,5 +7,5 @@ const srv=http.createServer((q,s)=>{const p=path.join(dir,decodeURIComponent(q.u
 (async()=>{fs.mkdirSync(out,{recursive:true});const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1920}});
 await pg.addInitScript(`window.TL=${JSON.stringify(TL)}`);await pg.goto('http://localhost:8773/ov.html');await pg.waitForFunction('window.READY');
 const times=probe?probe.split(',').map(Number):[...Array(Math.round(TL.dur*30)).keys()].map(i=>i/30);
-for(let i=0;i<times.length;i++){await pg.evaluate(t=>setT(t),times[i]);await pg.screenshot({path:path.join(out,probe?`p_${times[i].toFixed(2)}.png`:`${String(i).padStart(5,'0')}.png`),omitBackground:true});}
+for(let i=0;i<times.length;i++){await pg.evaluate(t=>setT(t),times[i]);await pg.evaluate(()=>Promise.all([...document.images].map(im=>im.complete&&im.naturalWidth?0:new Promise(res=>{im.onload=im.onerror=res;}))));await pg.screenshot({path:path.join(out,probe?`p_${times[i].toFixed(2)}.png`:`${String(i).padStart(5,'0')}.png`),omitBackground:true});}
 await b.close();srv.close();})();
