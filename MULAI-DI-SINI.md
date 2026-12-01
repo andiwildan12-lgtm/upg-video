@@ -11,6 +11,16 @@ Repo ini dipakai Dir dan staf marketing untuk membuat konten UPG Dental Care / R
 ## Alur satu konten
 Footage → Claude menawarkan paket (TikTok, IG Reels, carousel, before-after bila ada izin) → pilih → rancangan + papan gambar → Anda balas **acc / gas / ok / setuju** → video dibuat & dicek 2× → video dikirim di chat → thumbnail → **Anda unggah manual**. Setelah 7 hari, kirim angkanya ke Claude untuk dicatat.
 
+## Baru: gaya video UPG (keputusan Dir, 1 Des 2026)
+Semua video **UPG** sekarang otomatis memakai gaya baku ini (tidak perlu diminta, juga tidak boleh diganti tanpa izin Dir):
+- **Hook footage**: dibuka dengan footage asli penuh layar + judul hook.
+- **Label kertas**: penanda langkah di atas kepala berupa kertas sobek berselotip, tulisan mesin ketik berstabilo oranye (tanpa emoji).
+- **Subtitle**: satu kalimat utuh tampil diam, putih bergaris tepi, 1–2 kata kunci oranye. Tidak ada label "dokter/pasien" saat orang bicara; nama dokter hanya muncul saat perkenalan dokter.
+- **Logo UPG oranye** di kiri atas sepanjang video.
+
+Gaya video ke-5 **"Halaman Kertas Perkenalan Dokter"**: hook footage → dokter diperkenalkan di halaman kolase kertas (foto guntingan + label "drg. Nama") → footage organik → penutup. Cara minta: *"Pakai gaya video 5 (halaman kertas perkenalan dokter) untuk footage drg. … UPG …"*.
+Contoh hasil: proyek `upg-video-projects/trial-kertas-arham-full` (drg. Arham, "Habis scaling kok gigi terasa bercelah?").
+
 ## Yang tidak bisa diubah staf
 Harga, promo, nomor WA, alamat, klaim klinis; warna/font/logo/gaya brand; aturan privasi pasien; pilar & gaya hook; aturan ACC; skill. Kalau perlu perubahan, minta Claude menulisnya sebagai **usulan** (cabang `usulan/<nama>-<topik>`), lalu klik **Create PR** agar Dir meninjau. Nama dokter baru boleh langsung dipakai di konten.
 
