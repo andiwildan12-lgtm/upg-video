@@ -81,16 +81,20 @@ _d = ImageDraw.Draw(note); _f = F("courier-prime-latin-700-normal", 80)
 _hl = Image.new("RGBA", note.size, (0, 0, 0, 0)); ImageDraw.Draw(_hl).rectangle((npd + 22, npd + 30, npd + 30 + _d.textlength("drg. Arham", font=_f) + 10, npd + 108), fill=OR + (150,))
 note.alpha_composite(_hl); _d.text((npd + 30, npd + 22), "drg. Arham", font=_f, fill=DARK)
 fcap = F("nunito-latin-900-normal", 64)
-CAPS = [(0.05, 1.75, [("masalahnya", 0.05), ("apa?", 0.4)]), (1.82, 3.0, [("karang", 1.82), ("gigi.", 2.6)])]
+CAPS = [(0.05, 1.75, [("Masalahnya", 0.05), ("apa?", 0.4)], "drg. Arham"), (1.82, 3.0, [("Karang", 1.82), ("gigi.", 2.6)], "Pasien")]
 def draw_caption(can, t, alpha):
     if alpha <= 0: return
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    for a, b, words in CAPS:
+    ft = F("nunito-latin-900-normal", 32)
+    for a, b, words, who in CAPS:
         if a <= t < b:
+            tw_ = d.textlength(who, font=ft) + 40; pas = who == "Pasien"
+            d.rounded_rectangle((W / 2 - tw_ / 2, 1488, W / 2 + tw_ / 2, 1534), 23, fill=(255, 255, 255) if pas else OR, outline=DARK if pas else None, width=2)
+            d.text((W / 2 - tw_ / 2 + 20, 1491), who, font=ft, fill=DARK if pas else (255, 255, 255))
             sp = d.textlength(" ", font=fcap); tot = sum(d.textlength(w, font=fcap) for w, _ in words) + sp * (len(words) - 1)
             x = W / 2 - tot / 2
             for w, s0 in words:
-                if s0 <= t + 0.02: d.text((x, 1545), w, font=fcap, fill=OR if w.startswith("karang") else DARK)
+                d.text((x, 1545), w, font=fcap, fill=OR if w.lower().startswith(("karang", "gigi")) else DARK)
                 x += d.textlength(w, font=fcap) + sp
     lay.putalpha(lay.getchannel("A").point(lambda v: int(v * alpha))); can.alpha_composite(lay)
 
@@ -116,6 +120,7 @@ proc = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(C_IN), "-i", CLIP, 
     "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
     "-i", "-", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", os.path.join(HERE, "work/intro3.mp4")], stdin=subprocess.PIPE)
+LOGO_POJOK = Image.open(os.path.join(HERE, "work/opsi/logo-pojok-oranye.png")).convert("RGBA")
 last = None
 for i in range(N):
     t = i / FPS
@@ -135,6 +140,7 @@ for i in range(N):
         if t >= 0.5:
             q = eo((t - 0.5) / 0.3); place(can, note, 330, 1370 + (1 - q) * 40, -3, alpha=q * fa)
         draw_caption(can, t, fa)
+    can.alpha_composite(LOGO_POJOK, (40, 140))
     enc.stdin.write(can.convert("RGB").tobytes())
 enc.stdin.close(); enc.wait(); proc.kill()
 print("intro ok", N)
