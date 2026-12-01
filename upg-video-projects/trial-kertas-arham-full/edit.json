@@ -17,7 +17,7 @@
    "flash": false,
    "scale": 1.0,
    "vol": 1.0,
-   "caption": false
+   "caption": true
   },
   {
    "clip": "IMG_1363",
@@ -90,14 +90,17 @@
  ],
  "replace": {},
  "hl": [
-  "karang",
-  "ngilu",
-  "darah",
-  "linu-linu",
-  "terangkat",
+  "6",
   "bercelah",
+  "bulan",
+  "darah",
+  "hilang",
+  "karang",
+  "linu-linu",
+  "ngilu",
   "sendiri",
-  "6"
+  "setahun",
+  "terangkat"
  ],
  "titles": [
   {
@@ -173,5 +176,31 @@
   "drg.",
   "Arham"
  ],
- "sfx": []
+ "sfx": [],
+ "kertas": {
+  "cut": 1,
+  "nama": "drg. Arham",
+  "crop": [
+   100,
+   420,
+   900,
+   1100
+  ]
+ },
+ "kalimat": [
+  "Masalahnya apa?",
+  "Karang gigi.",
+  "Sudah pernah bersihkan karang gigi?",
+  "Belum pernah.",
+  "Jadi kalau scaling itu agak ngilu,",
+  "sama ada keluar darah dari gusi-gusi.",
+  "Jadi ini pasti agak linu-linu kita rasa,",
+  "karena terangkat karang giginya.",
+  "Jadi pasti kita rasa agak bercelah daerah sini.",
+  "Dan nanti darahnya hilang +sendiri.",
+  "Seterusnya, usahakan setiap 6 bulan,",
+  "atau paling lama setahun.",
+  "Kalau bisa 6 bulan, lebih bagus lagi",
+  "untuk ulang scaling."
+ ]
 }

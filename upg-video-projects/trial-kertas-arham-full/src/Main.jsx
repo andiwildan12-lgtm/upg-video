@@ -4,7 +4,7 @@
 // Isi proyek TIDAK diketik di sini: src/timeline.js dibuat oleh scripts/build_timeline.py dari edit.json.
 import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {CAPTIONS, CARDS, COUNTER, CUTS, DOTS, END, GAYA, LOGO, MUSIC, NAMETAG, NOTES, SFX, STICKERS, TITLES, ZOOMS, cutsEnd} from './timeline.js';
-// GAYA 1 = default (caption putih + pill oranye). GAYA 3 = retro: judul slab diketik, caption kotak putih, pill cokelat, coretan tangan, penghitung.
+// Sejak 1 Des 2026 semua gaya memakai label kertas B, subtitle S1 dan logo oranye kiri atas. GAYA 1 = default. GAYA 3 = retro: judul slab diketik, caption kotak putih, pill cokelat, coretan tangan, penghitung.
 const G3 = GAYA === 3;
 // BR = cokelat-oranye tua turunan #CF6515 UPG (antislop audit 001 #10: identitas UPG, bukan cokelat template). Putih di atasnya ±7:1.
 const BR = '#7A3608', CRM = '#FFF1D0';
@@ -262,7 +262,7 @@ const Titles = ({t}) => TITLES.map((k, i) => {
 			</div>
 		);
 	}
-	// TRIAL label kertas sobek (opsi B, ACC Dir 1 Des 2026): kertas tepi sobek + selotip + label kecil oranye + teks mesin ketik berstabilo
+	// Label kertas sobek (gaya baku semua jalur, keputusan Dir 1 Des 2026): kertas tepi sobek + selotip + label kecil oranye + teks mesin ketik berstabilo
 	const jag = (() => { let r = 7 + i * 13; const rnd = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
 		const pts = []; for (let x = 0; x <= 100; x += 3) pts.push(`${x}% ${rnd() * 5}%`); for (let y = 0; y <= 100; y += 8) pts.push(`${100 - rnd() * 1.2}% ${y}%`);
 		for (let x = 100; x >= 0; x -= 3) pts.push(`${x}% ${100 - rnd() * 5}%`); for (let y = 100; y >= 0; y -= 8) pts.push(`${rnd() * 1.2}% ${y}%`);
@@ -308,7 +308,7 @@ const Stickers = ({t}) => STICKERS.map((k, i) => {
 });
 
 // ---------- caption per kata ----------
-const Word = ({w, t, dark}) => { // TRIAL S1 (ACC Dir): kalimat tampil utuh (tidak berjalan), putih + kata kunci oranye
+const Word = ({w, t, dark}) => { // Subtitle S1 (keputusan Dir 1 Des 2026): kalimat tampil utuh & diam, putih bergaris tepi gelap + kata kunci oranye
 	const base = {display: 'inline-block', margin: '0 7px', fontSize: 66, fontWeight: 900, lineHeight: 1.25};
 	const outline = '0 0 2px #141414, 3px 3px 0 #141414, -3px -3px 0 #141414, 3px -3px 0 #141414, -3px 3px 0 #141414, 0 4px 0 #141414, 0 -4px 0 #141414, 4px 0 0 #141414, -4px 0 0 #141414, 0 6px 14px rgba(0,0,0,.45)';
 	if (dark) return <span style={{...base, color: w.hl ? C.or : C.ink}}>{w.text}</span>;
@@ -320,15 +320,10 @@ const Captions = ({t}) => {
 	if (TITLES.some((k) => k.nocap && t >= k.from && t < k.to)) return null; // judul sudah memuat kalimat yang sama
 	const p = cardState(t);
 	const st = p > 0.5 ? {left: PIP.x + PIP.w + 40, right: 120, top: 1250} : {left: 90, right: 150, top: 1240};
-	if (G3) return (
-		<div style={{position: 'absolute', ...st, display: 'flex', justifyContent: 'center'}}>
-			<div style={{background: 'rgba(255,255,255,.96)', borderRadius: 22, padding: '8px 18px', boxShadow: '0 2px 6px rgba(0,0,0,.18)', textAlign: 'center'}}>
-				{g.words.map((w, i) => <Word key={i} w={w} t={t} />)}</div></div>);
-	const pas = g.who === 'Pasien';
-	return <div style={{position: 'absolute', ...st, textAlign: 'center'}}>
-		{g.who && <div style={{display: 'flex', justifyContent: 'center', marginBottom: 6}}><span style={{background: pas ? '#fff' : C.or, color: pas ? C.ink : '#fff',
-			fontWeight: 900, fontSize: 32, padding: '4px 20px', borderRadius: 999, boxShadow: '0 4px 10px rgba(0,0,0,.25)'}}>{g.who}</span></div>}
-		{g.words.map((w, i) => <Word key={i} w={w} t={t} dark={p > 0.5} />)}</div>;
+	// Gaya 3 juga memakai subtitle S1 (keputusan Dir 1 Des 2026: berlaku untuk semua gaya)
+
+	// Tanpa penanda pembicara (keputusan Dir 1 Des 2026); nama dokter cukup di name tag / halaman kertas perkenalan dokter
+	return <div style={{position: 'absolute', ...st, textAlign: 'center'}}>{g.words.map((w, i) => <Word key={i} w={w} t={t} dark={p > 0.5} />)}</div>;
 };
 
 // ---------- coretan tangan + panah (Gaya 3) ----------
@@ -378,17 +373,19 @@ const NameTag = ({t}) => {
 	const v = vis(t, NAMETAG.from, NAMETAG.to, 0.3);
 	if (v <= 0) return null;
 	return (
-		<div style={{position: 'absolute', left: 70, top: 1080, opacity: v, transform: `translateX(${(1 - v) * -60}px)`}}>
-			<div style={{background: G3 ? CRM : '#fff', borderRadius: 26, padding: '12px 28px', boxShadow: G3 ? `0 6px 0 ${BR}` : '0 10px 26px rgba(0,0,0,.25)', borderLeft: `12px solid ${G3 ? BR : C.or}`}}>
-				<div style={{fontWeight: 900, fontSize: 46, color: C.ink}}>{NAMETAG.name}</div>
-				{NAMETAG.sub && <div style={{fontWeight: 700, fontSize: 30, color: C.or2}}>{NAMETAG.sub}</div>}
+		// Name tag = label kertas sobek + nama mesin ketik berstabilo (keputusan Dir 1 Des 2026; nama hanya di perkenalan dokter)
+		<div style={{position: 'absolute', left: 60, top: 1060, opacity: v, transform: `translateX(${(1 - v) * -60}px) rotate(-3deg)`, filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.28))'}}>
+			<div style={{background: '#FFFDF7', padding: '14px 30px 16px 30px',
+				clipPath: 'polygon(0% 6%, 8% 1%, 17% 5%, 27% 0%, 38% 4%, 49% 1%, 60% 5%, 71% 0%, 82% 4%, 92% 1%, 100% 5%, 99% 50%, 100% 95%, 90% 100%, 79% 96%, 68% 100%, 57% 95%, 46% 99%, 35% 95%, 24% 100%, 13% 96%, 3% 100%, 0% 94%, 1% 50%)'}}>
+				<div style={{fontFamily: MONO, fontWeight: 700, fontSize: 60, color: C.ink, whiteSpace: 'nowrap'}}>
+					<span style={{background: 'linear-gradient(transparent 38%, rgba(250,114,9,.47) 38%, rgba(250,114,9,.47) 92%, transparent 92%)', padding: '0 6px'}}>{NAMETAG.name}</span></div>
+				{NAMETAG.sub && <div style={{fontWeight: 800, fontSize: 30, color: C.or2}}>{NAMETAG.sub}</div>}
 			</div>
 		</div>
 	);
 };
 
-// Logo kecil kiri atas; memudar saat judul/kartu tampil supaya tidak bertabrakan
-const Logo = ({t}) => { // TRIAL (pilihan Dir 1 Des 2026): logo oranye kiri atas tampil sepanjang video sebagai cap UPG
+const Logo = ({t}) => { // Logo oranye kiri atas tampil sepanjang video sebagai cap UPG (keputusan Dir 1 Des 2026); "logo": false hanya bila Dir minta
 	if (!LOGO) return null;
 	return <Img src={staticFile('logo-upg-mendatar.png')} style={{position: 'absolute', left: 60, top: 160, width: 270,
 		filter: 'drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 2px 8px rgba(0,0,0,.25))'}} />;

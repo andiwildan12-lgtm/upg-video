@@ -4,7 +4,7 @@
 // Isi proyek TIDAK diketik di sini: src/timeline.js dibuat oleh scripts/build_timeline.py dari edit.json.
 import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {CAPTIONS, CARDS, COUNTER, CUTS, DOTS, END, GAYA, LOGO, MUSIC, NAMETAG, NOTES, SFX, STICKERS, TITLES, ZOOMS, cutsEnd} from './timeline.js';
-// GAYA 1 = default (caption putih + pill oranye). GAYA 3 = retro: judul slab diketik, caption kotak putih, pill cokelat, coretan tangan, penghitung.
+// Sejak 1 Des 2026 semua gaya memakai label kertas B, subtitle S1 dan logo oranye kiri atas. GAYA 1 = default. GAYA 3 = retro: judul slab diketik, caption kotak putih, pill cokelat, coretan tangan, penghitung.
 const G3 = GAYA === 3;
 // BR = cokelat-oranye tua turunan #CF6515 UPG (antislop audit 001 #10: identitas UPG, bukan cokelat template). Putih di atasnya ±7:1.
 const BR = '#7A3608', CRM = '#FFF1D0';
@@ -262,15 +262,20 @@ const Titles = ({t}) => TITLES.map((k, i) => {
 			</div>
 		);
 	}
-	const strike = k.strikeAt != null ? prog(t, k.strikeAt, k.strikeAt + 0.25) : 0;
+	// Label kertas sobek (gaya baku semua jalur, keputusan Dir 1 Des 2026): kertas tepi sobek + selotip + label kecil oranye + teks mesin ketik berstabilo
+	const jag = (() => { let r = 7 + i * 13; const rnd = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
+		const pts = []; for (let x = 0; x <= 100; x += 3) pts.push(`${x}% ${rnd() * 5}%`); for (let y = 0; y <= 100; y += 8) pts.push(`${100 - rnd() * 1.2}% ${y}%`);
+		for (let x = 100; x >= 0; x -= 3) pts.push(`${x}% ${100 - rnd() * 5}%`); for (let y = 100; y >= 0; y -= 8) pts.push(`${rnd() * 1.2}% ${y}%`);
+		return `polygon(${pts.join(',')})`; })();
 	return (
-		<div key={i} style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', opacity: v, transform: `scale(${s})`}}>
-			<div style={{position: 'relative', background: '#fff', color: C.ink, fontWeight: 900, fontSize: k.size || 56, padding: '14px 34px', borderRadius: 999,
-				boxShadow: '0 12px 30px rgba(0,0,0,.28)', display: 'flex', alignItems: 'center', gap: 14}}>
-				{k.emoji && <span style={{fontFamily: EMO}}>{k.emoji}</span>}
-				<span style={{opacity: 1 - 0.45 * strike}}>{k.text}</span>
-				{strike > 0 && <div style={{position: 'absolute', left: 20, top: '50%', height: 10, width: `calc(${strike * 100}% - 40px)`, background: C.red,
-					borderRadius: 6, transform: 'rotate(-6deg)'}} />}
+		<div key={i} style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', opacity: v, transform: `translateY(${(1 - v) * -30}px)`}}>
+			<div style={{position: 'relative', transform: 'rotate(-2deg)', filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.28))'}}>
+				<div style={{background: '#FFFDF7', clipPath: jag, padding: '18px 44px 22px 44px'}}>
+					<div style={{fontWeight: 900, fontSize: 36, color: C.or, letterSpacing: 1}}>{k.top || ''}</div>
+					<div style={{fontFamily: MONO, fontWeight: 700, fontSize: k.size || 64, color: C.ink, whiteSpace: 'nowrap', lineHeight: 1.1}}>
+						<span style={{background: 'linear-gradient(transparent 38%, rgba(250,114,9,.47) 38%, rgba(250,114,9,.47) 92%, transparent 92%)', padding: '0 6px'}}>{k.text}</span></div>
+				</div>
+				<div style={{position: 'absolute', right: -16, top: -14, width: 140, height: 40, background: 'rgba(236,224,196,.85)', transform: 'rotate(-8deg)'}} />
 			</div>
 		</div>
 	);
@@ -303,18 +308,11 @@ const Stickers = ({t}) => STICKERS.map((k, i) => {
 });
 
 // ---------- caption per kata ----------
-const Word = ({w, t, dark}) => {
-	const p = prog(t, w.at, w.at + 0.14);
-	const base = {display: 'inline-block', margin: '0 7px', fontSize: 66, fontWeight: 900, lineHeight: 1.25, opacity: p,
-		transform: `translateY(${(1 - p) * 14}px) scale(${w.hl ? pop(t, w.at, 0.3) : 1})`};
-	if (G3) return w.hl
-		? <span style={{...base, fontSize: 58, margin: '0 4px', color: '#fff', background: BR, borderRadius: 14, padding: '0 16px'}}>{w.text}</span>
-		: <span style={{...base, fontSize: 58, margin: '0 4px', color: C.ink}}>{w.text}</span>;
-	return w.hl
-		? <span style={{...base, color: '#fff', background: C.or, borderRadius: 18, padding: '0 18px', boxShadow: '0 8px 20px rgba(0,0,0,.25)'}}>{w.text}</span>
-		: dark
-			? <span style={{...base, color: C.ink}}>{w.text}</span> // mode kartu: latar krem -> teks gelap (putih tidak terbaca)
-			: <span style={{...base, color: '#fff', textShadow: '0 3px 10px rgba(0,0,0,.8), 0 0 3px rgba(0,0,0,.95)'}}>{w.text}</span>;
+const Word = ({w, t, dark}) => { // Subtitle S1 (keputusan Dir 1 Des 2026): kalimat tampil utuh & diam, putih bergaris tepi gelap + kata kunci oranye
+	const base = {display: 'inline-block', margin: '0 7px', fontSize: 66, fontWeight: 900, lineHeight: 1.25};
+	const outline = '0 0 2px #141414, 3px 3px 0 #141414, -3px -3px 0 #141414, 3px -3px 0 #141414, -3px 3px 0 #141414, 0 4px 0 #141414, 0 -4px 0 #141414, 4px 0 0 #141414, -4px 0 0 #141414, 0 6px 14px rgba(0,0,0,.45)';
+	if (dark) return <span style={{...base, color: w.hl ? C.or : C.ink}}>{w.text}</span>;
+	return <span style={{...base, color: w.hl ? C.or : '#fff', textShadow: outline}}>{w.text}</span>;
 };
 const Captions = ({t}) => {
 	const g = CAPTIONS.find((c) => t >= c.from && t < c.to);
@@ -322,10 +320,9 @@ const Captions = ({t}) => {
 	if (TITLES.some((k) => k.nocap && t >= k.from && t < k.to)) return null; // judul sudah memuat kalimat yang sama
 	const p = cardState(t);
 	const st = p > 0.5 ? {left: PIP.x + PIP.w + 40, right: 120, top: 1250} : {left: 90, right: 150, top: 1240};
-	if (G3) return (
-		<div style={{position: 'absolute', ...st, display: 'flex', justifyContent: 'center'}}>
-			<div style={{background: 'rgba(255,255,255,.96)', borderRadius: 22, padding: '8px 18px', boxShadow: '0 2px 6px rgba(0,0,0,.18)', textAlign: 'center'}}>
-				{g.words.map((w, i) => <Word key={i} w={w} t={t} />)}</div></div>);
+	// Gaya 3 juga memakai subtitle S1 (keputusan Dir 1 Des 2026: berlaku untuk semua gaya)
+
+	// Tanpa penanda pembicara (keputusan Dir 1 Des 2026); nama dokter cukup di name tag / halaman kertas perkenalan dokter
 	return <div style={{position: 'absolute', ...st, textAlign: 'center'}}>{g.words.map((w, i) => <Word key={i} w={w} t={t} dark={p > 0.5} />)}</div>;
 };
 
@@ -376,22 +373,22 @@ const NameTag = ({t}) => {
 	const v = vis(t, NAMETAG.from, NAMETAG.to, 0.3);
 	if (v <= 0) return null;
 	return (
-		<div style={{position: 'absolute', left: 70, top: 1080, opacity: v, transform: `translateX(${(1 - v) * -60}px)`}}>
-			<div style={{background: G3 ? CRM : '#fff', borderRadius: 26, padding: '12px 28px', boxShadow: G3 ? `0 6px 0 ${BR}` : '0 10px 26px rgba(0,0,0,.25)', borderLeft: `12px solid ${G3 ? BR : C.or}`}}>
-				<div style={{fontWeight: 900, fontSize: 46, color: C.ink}}>{NAMETAG.name}</div>
-				{NAMETAG.sub && <div style={{fontWeight: 700, fontSize: 30, color: C.or2}}>{NAMETAG.sub}</div>}
+		// Name tag = label kertas sobek + nama mesin ketik berstabilo (keputusan Dir 1 Des 2026; nama hanya di perkenalan dokter)
+		<div style={{position: 'absolute', left: 60, top: 1060, opacity: v, transform: `translateX(${(1 - v) * -60}px) rotate(-3deg)`, filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.28))'}}>
+			<div style={{background: '#FFFDF7', padding: '14px 30px 16px 30px',
+				clipPath: 'polygon(0% 6%, 8% 1%, 17% 5%, 27% 0%, 38% 4%, 49% 1%, 60% 5%, 71% 0%, 82% 4%, 92% 1%, 100% 5%, 99% 50%, 100% 95%, 90% 100%, 79% 96%, 68% 100%, 57% 95%, 46% 99%, 35% 95%, 24% 100%, 13% 96%, 3% 100%, 0% 94%, 1% 50%)'}}>
+				<div style={{fontFamily: MONO, fontWeight: 700, fontSize: 60, color: C.ink, whiteSpace: 'nowrap'}}>
+					<span style={{background: 'linear-gradient(transparent 38%, rgba(250,114,9,.47) 38%, rgba(250,114,9,.47) 92%, transparent 92%)', padding: '0 6px'}}>{NAMETAG.name}</span></div>
+				{NAMETAG.sub && <div style={{fontWeight: 800, fontSize: 30, color: C.or2}}>{NAMETAG.sub}</div>}
 			</div>
 		</div>
 	);
 };
 
-// Logo kecil kiri atas; memudar saat judul/kartu tampil supaya tidak bertabrakan
-const Logo = ({t}) => {
+const Logo = ({t}) => { // Logo oranye kiri atas tampil sepanjang video sebagai cap UPG (keputusan Dir 1 Des 2026); "logo": false hanya bila Dir minta
 	if (!LOGO) return null;
-	const busy = [...TITLES.filter((k) => k.kind !== 'teks' && k.kind !== 'jam'), ...NOTES].some((k) => t > k.from - 0.3 && t < k.to + 0.3) ? 1 : 0;
-	const a = (1 - cardState(t)) * (busy ? 0 : 1);
-	return <Img src={staticFile('logo-upg-mendatar.png')} style={{position: 'absolute', left: 60, top: 250, width: 270, opacity: a * 0.95,
-		filter: 'drop-shadow(0 2px 6px rgba(255,255,255,.9))'}} />;
+	return <Img src={staticFile('logo-upg-mendatar.png')} style={{position: 'absolute', left: 60, top: 160, width: 270,
+		filter: 'drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 2px 8px rgba(0,0,0,.25))'}} />;
 };
 
 // Penutup standar konten organik UPG (keputusan Dir 23 Nov 2026): oranye penuh menyapu dari bawah, logo mendatar putih,
