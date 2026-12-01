@@ -3,7 +3,7 @@ name: remotion-motion-graphics
 description: Create and edit professional motion graphics videos with Remotion (React-based video). Use this skill EVERY time the user wants to create a video, edit a video, animate something, build an intro/outro/logo animation, make a Reel/Short/promo/launch video, add text animations or captions to footage, composite images and B-roll into a video, or mentions Remotion, motion graphics, video rendering, or "make this video look better/less generic". Also trigger when editing an existing Remotion project or when the user complains their video looks basic, generic, or amateur — this skill contains the exact fixes. Always read this skill BEFORE writing any Remotion code.
 ---
 
-> **Catatan repo (keputusan Dir 1 Des 2026, skill bersama):** teknik Remotion umum (gerak berpegas, stagger, caption per kata, verifikasi frame). Warna, font, logo, data resmi, gerbang ACC, privasi pasien, dan aturan tanpa musik organik UPG tetap dari skill brand (`upg-video`/`ruma-dental-video`) + `panduan-visual-terpadu`; kalau bertentangan, aturan brand yang menang. Grain/vignette/BgMesh hanya bila cocok dengan gaya brand. Dipakai untuk menunjang Gaya 4 Editorial UPG.
+> **Catatan repo (keputusan Dir 1 Des 2026, skill bersama):** teknik Remotion umum (gerak berpegas, stagger, caption per kata, verifikasi frame). Warna, font, logo, data resmi, gerbang ACC, privasi pasien, dan aturan tanpa musik organik UPG tetap dari skill brand (`upg-video`/`ruma-dental-video`) + `panduan-visual-terpadu`; kalau bertentangan, aturan brand yang menang. Grain/vignette/BgMesh hanya bila cocok dengan gaya brand. Dipakai untuk menunjang alat tambahan visual UPG.
 
 # Remotion Motion Graphics
 

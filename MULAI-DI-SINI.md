@@ -20,7 +20,7 @@ Semua video **UPG** sekarang otomatis memakai gaya baku ini (tidak perlu diminta
 
 Gaya video ke-5 **"Halaman Kertas Perkenalan Dokter"**: hook footage → dokter diperkenalkan di halaman kolase kertas (foto guntingan + label "drg. Nama") → footage organik → penutup. Cara minta: *"Pakai gaya video 5 (halaman kertas perkenalan dokter) untuk footage drg. … UPG …"*.
 
-Gaya **"Gaya 4 — Editorial"** (untuk rekaman dokter yang wajahnya terlihat, tanpa face shield): judul tiga lapis, perkenalan dokter "sorotan" + zoom kamera, ilustrasi gigi 2.5D, label kertas penjelas, tanpa bunyi perpindahan. Cara minta: *"Pakai Gaya 4 (editorial) untuk footage drg. … UPG …"*. Contoh uji: `upg-video-projects/uji-gaya4-firdha-ngilu`.
+**Alat tambahan visual** (gigi 2.5D + garis penunjuk, lingkaran merah, sorotan dokter + zoom kamera, judul tiga lapis, panel kertas): tidak perlu diminta khusus; Claude akan **menyarankan** yang cocok dengan footage-mu, menjelaskan alasannya, dan menampilkannya di **papan gambar** sebelum kamu ACC.
 Contoh hasil: proyek `upg-video-projects/trial-kertas-arham-full` (drg. Arham, "Habis scaling kok gigi terasa bercelah?").
 
 ## Yang tidak bisa diubah staf
