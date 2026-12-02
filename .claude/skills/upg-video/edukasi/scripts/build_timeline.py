@@ -17,6 +17,7 @@ Waktu event boleh berupa angka (detik video hasil) atau JANGKAR:
   "end"             -> akhir potongan terakhir (awal end card)
 SFX otomatis (sfx_auto, default true): pop tiap stiker, whoosh kartu masuk/keluar, ding item checklist,
 ketik tiap bubble chat, swish judul/pill, sparkle burst. SFX manual di "sfx" ditambahkan di atasnya.
+Bunyi perpindahan (whoosh/swish/zoom otomatis) dibatasi: jarak min. "sfx_jarak" dtk (bawaan 8), zoom tanpa bunyi kecuali "sfx_zoom": true (keputusan Dir 2 Des 2026).
 """
 import json, re, sys
 from pathlib import Path
@@ -177,6 +178,7 @@ counter = walk(E.get("counter")) if E.get("counter") else None
 if counter:
     counter["hits"] = [resolve(h) for h in counter["hits"]]
 sfx = walk(E.get("sfx", []))
+for _x in sfx: _x["manual"] = True
 
 if E.get("sfx_auto", True):
     for s in stickers:
@@ -206,9 +208,10 @@ if E.get("sfx_auto", True):
             sfx.append({"at": b["at"], "file": "message.mp3", "vol": 0.4})
         for l in c.get("lines", []):
             sfx.append({"at": l["at"], "file": "pop.mp3", "vol": 0.4})
-    for z in zooms:
-        if z.get("mode") != "slow":
-            sfx.append({"at": z["from"] - 0.05, "file": "zoom.mp3", "vol": 0.3})
+    if E.get("sfx_zoom", False):   # punch-in/zoom tanpa bunyi (keputusan Dir 2 Des 2026: bunyi perpindahan jangan terlalu sering)
+        for z in zooms:
+            if z.get("mode") != "slow":
+                sfx.append({"at": z["from"] - 0.05, "file": "zoom.mp3", "vol": 0.3})
     if nametag:
         sfx.append({"at": nametag["from"], "file": "click.mp3", "vol": 0.35})
     sfx.append({"at": cuts_end - 0.45, "file": "whoosh.mp3", "vol": 0.5})   # oranye penutup menyapu
@@ -222,7 +225,20 @@ if E.get("sfx_auto", True):
             at = c["start"] - 0.06
             if any(abs(x["at"] - at) < 0.2 for x in sfx):
                 continue
-            sfx.append({"at": at, "file": "whoosh.mp3" if i % 2 else "swish.mp3", "vol": 0.32})
+            sfx.append({"at": at, "file": "whoosh.mp3", "vol": 0.25, "potongan": True})
+# Bunyi perpindahan JARANG (keputusan Dir 2 Des 2026: "boleh ada bunyi perpindahan tapi jangan terlalu sering, itu mengganggu").
+# Whoosh/swish/zoom otomatis disaring: minimal `sfx_jarak` detik (bawaan 8) dari bunyi perpindahan sebelumnya;
+# bunyi penutup selalu dipertahankan. SFX manual ("sfx" di edit.json) tidak disaring.
+_TRANS = {"whoosh.mp3", "swish.mp3", "zoom.mp3"}
+_jarak = float(E.get("sfx_jarak", 8))
+_tutup = cuts_end - 0.45
+_keep, _last = [], -1e9
+for x in sorted(sfx, key=lambda x: x["at"]):
+    if x.get("manual") or x["file"] not in _TRANS or abs(x["at"] - _tutup) < 0.01:
+        _keep.append(x); continue
+    if x["at"] - _last >= _jarak and _tutup - x["at"] >= 3:
+        _keep.append(x); _last = x["at"]
+sfx = [{k: v for k, v in x.items() if k not in ("potongan", "manual")} for x in _keep]
 # SFX otomatis TIDAK boleh menimpa ucapan (koreksi Dir 23 Nov 2026: "ding/klik" menutup kata pertama pasien).
 # Bunyi otomatis yang jatuh di atas kata dipindah ke jeda sebelum kata (maks 0,6 dtk mundur) dan dipelankan; bila tak ada jeda, dibuang.
 _manual = {id(x) for x in walk(E.get("sfx", []))}

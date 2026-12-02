@@ -18,7 +18,7 @@ Dibaca bersama `panduan-visual-terpadu/references/gerbang-mutu.md` (brief → ce
 | Gaya baku | **Hook footage · label kertas B · subtitle S1 · logo oranye kiri atas** (`gaya-baku.md`). Ini menggantikan caption per kata, pill putih + emoji, dan stiker emoji yang masih tertulis di file lama |
 | Subtitle | **S1**: satu kalimat utuh tampil diam, putih tebal bergaris tepi gelap, 1–2 kata kunci oranye. **Tanpa penanda pembicara**. Nama dokter hanya di perkenalan (name tag kertas / halaman kertas) |
 | Musik | **Organik: tanpa musik/backsound** (23 Nov, ditegaskan lagi 27 Nov). **Iklan/rekaman Dir: boleh** musik dari Dir yang berlisensi jelas |
-| Bunyi perpindahan | **Menunggu keputusan Dir** (3.66). Sambil menunggu: bunyi hanya di perpindahan besar (hook → isi, masuk/keluar kartu, penutup) dan **tidak pernah menimpa ucapan**. Tidak ada swoosh otomatis di setiap potongan |
+| Bunyi perpindahan | **Boleh, tapi jarang** (keputusan Dir 2 Des 2026: "boleh ada bunyi perpindahan tapi jangan terlalu sering, itu mengganggu, annoying"). Hanya di perpindahan besar (hook → isi, masuk kartu/halaman kertas, penutup); **jarak minimal ±8 dtk** antar-bunyi perpindahan; satu jenis bunyi lembut (whoosh pelan); **punch-in/zoom tanpa bunyi**; tidak pernah menimpa ucapan. Bawaan `build_timeline.py` (`sfx_jarak` 8, `sfx_zoom` false). Pilihan "tanpa bunyi sama sekali" tetap ada (`alat-tambahan.md` H) |
 | Kilatan putih | Tidak dipakai sebagai bawaan (ditolak 23 Nov) |
 | Ilustrasi | **2,5D** (gigi 2,5D + garis penunjuk, `alat-tambahan.md`). 3D realistis ditolak; pustaka 3D lama hanya untuk jalur MOTION/SERIAL 3D |
 | Penutup organik | Template standar: oranye menyapu, logo putih, **"Jangan tunggu sakit untuk ke dokter gigi."** + 1 tombol ("Simpan untuk nanti" / "Komen"). **Tanpa WA, tanpa wajah dokter, tanpa nama cabang** |
@@ -60,6 +60,5 @@ Disusun dari catatan pembelajaran 15 Nov–2 Des 2026. **Cek daftar ini sebelum 
 10. **Video full motion/animasi** saat footage ada. Utamakan footage asli; motion hanya untuk menjelaskan yang tidak terlihat.
 
 ## 7. Menunggu keputusan Dir
-- Bunyi perpindahan di Gaya 1/3 (dipakai/dikurangi/dihapus).
 - Wajah dokter di **video** iklan (dianggap dilarang seperti desain promo sampai ada keputusan).
 - Gaya desain grafis UPG Antang.
