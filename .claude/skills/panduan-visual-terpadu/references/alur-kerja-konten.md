@@ -1,4 +1,4 @@
-# Alur Kerja Konten Organik per Platform (UPG & Ruma) — template tim
+# Alur Kerja Konten Organik per Platform (UPG & Ruma): template tim
 
 Keputusan Dir, 29 Nov 2026. Berlaku untuk semua orang yang memakai repo `upg-video` dan `ruma-video` (Dir dan tim marketing). Identitas brand (warna, font, logo, data, format per pilar) tetap dari skill brand: UPG → `upg-video` + cabang; Ruma → `ruma-dental-video` / `desain-grafis-ruma`. @dalamgigi punya formatnya sendiri dan **tidak** ikut alur ini.
 
@@ -7,7 +7,7 @@ Konten lama boleh tetap mirroring. Konten baru dibuat **khusus per platform**: s
 
 | Akun | Yang dicari penonton | Hook 0–3 dtk (dari footage) | Teks layar hook | Isi & pacing | Penutup |
 |---|---|---|---|---|---|
-| **UPG IG** (Reels) | konten rapi, layak disimpan & dibagikan | H3 tindakan / H1 pertanyaan pasien / H6 hasil | **janji jawaban**: "Habis PSA, boleh langsung scaling? Ini jawabannya" | urut, jelas, kartu ringkasan | Simpan untuk nanti / Tanya lewat DM |
+| **UPG IG** (Reels) | konten rapi, layak disimpan & dibagikan | H3 tindakan / H1 pertanyaan pasien / H6 hasil | **jawaban langsung dari dokter**: "Habis PSA boleh langsung scaling, asal tambalannya sudah tetap." (isi dicek dokter; hindari formula "...? Ini jawabannya") | urut, jelas, kartu ringkasan | Simpan untuk nanti / Tanya lewat DM |
 | **UPG TikTok** | watch time + diskusi | **H2 kalimat dokter paling tegas, cold open** / H4 reaksi / H1 | **sentilan kebiasaan/mitos (tingkat 2)**: "Kirain habis PSA harus nunggu lama?" | jeda dipangkas, potongan 2–4 dtk, zoom bergantian, **min. 40 dtk** | kartu pertanyaan pilihan (A/B/C atau "tim mana?") + tombol **Komen** |
 | **Ruma IG** | penjelasan tenang & premium | H3 detail tenang / H1 | **kalem, menjelaskan**: "Kenapa gigi dicek dulu sebelum ditambal" | lambat, bersih, blur (bukan mosaik), pilar Ruma §10e | Simpan untuk nanti / Tanyakan langsung |
 | **Ruma TikTok** | relatable, tetap premium | H1 / H2 versi halus | **pertanyaan relatable (tingkat 1–2)**: "Pernah ditambal tapi ngilu lagi?" | sedikit lebih cepat dari IG, tetap tenang | pertanyaan terbuka: "Kamu pernah ngalamin?" |

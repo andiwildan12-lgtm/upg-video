@@ -7,14 +7,14 @@ Kalimat edukasi dari rancangan `behel-cicilan` V3 (sumber AAO, ADA, Cleveland Cl
 ## Teks utama
 | Sudut | Teks | Karakter |
 |---|---|---|
-| A. Keluhan | Gigi berjejal atau renggang bikin kurang percaya diri saat senyum? Behel di UPG bisa dicicil, DP 50%, sisanya 2 kali. | 117 |
+| A. Keluhan | Gigi berjejal atau renggang bisa dirapikan dengan behel. Di UPG bisa dicicil, DP 50%, sisanya 2 kali. | 101 |
 | B. Harga & cicilan | Behel mulai Rp3 jt per rahang. Cukup DP 50%, sisanya dicicil 2 kali. Pilihan metal, keramik, dan self-ligating. | 111 |
 | C. Edukasi | Gigi berjejal lebih sulit dibersihkan, plak mudah menumpuk. Konsultasi behel di UPG Hertasning, bisa dicicil. | 109 |
 
 ## Judul (maks. 40)
 - Behel Bisa Dicicil, DP 50% (26)
 - Behel Mulai Rp3 Jt per Rahang (29)
-- Gigi Berjejal? Konsultasi Dulu (30)
+- Gigi Berjejal Bisa Dirapikan (28)
 
 ## Deskripsi (maks. 30)
 - Jl. Letjen Hertasning No.50 (27)

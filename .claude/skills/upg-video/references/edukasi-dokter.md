@@ -1,4 +1,4 @@
-# Jalur EDUKASI DOKTER & POV STAF (Gaya 1 / Gaya 3) — konten organik UPG dari rekaman asli
+# Jalur EDUKASI DOKTER & POV STAF (Gaya 1 / Gaya 3): konten organik UPG dari rekaman asli
 
 Dibuat atas permintaan Dir (20 Nov 2026): *"jadikan skill untuk konten khusus edukasi UPG"*. Proyek pertama: `edukasi-cabut-firdha`.
 Pakai jalur ini saat Dir mengirim **rekaman dokter yang berbicara ke kamera** (biasanya banyak take dari DJI Mimo/HP) dan
@@ -34,7 +34,7 @@ Unsur tetap semua format: hook putih bayangan, pill langkah, caption per kata ha
 
 Logo kecil di kiri atas **otomatis hilang** saat judul/pill/kartu tampil (pelajaran papan V1: logo kanan atas bertabrakan dengan judul).
 
-## 1b. Gaya 3 (retro) — `"gaya": 3` di edit.json (proyek pertama: pov-nur-fo-hertasning, 20 Nov 2026)
+## 1b. Gaya 3 (retro): `"gaya": 3` di edit.json (proyek pertama: pov-nur-fo-hertasning, 20 Nov 2026)
 Dari panel "Gaya 3" referensi yang sama. Unsur:
 - Judul `kind:"retro"`: huruf slab krem (Alfa Slab One) bergaris cokelat-oranye tua `#7A3608` (turunan oranye UPG; sejak v3.5, sebelumnya cokelat template `#5B3216`), **diketik huruf per huruf** + SFX ketik; `sub` = pill cokelat font mesin ketik (Courier Prime). Maks. ±14 huruf per baris di ukuran 86.
 - Caption: kotak putih, teks gelap; kata sorot = pill cokelat.
@@ -78,7 +78,7 @@ Unsur dari uji coba "Gaya 4" (kini arsip latihan) boleh ditambahkan ke Gaya 1/3/
 - **Jam rekam asli** (`"kind": "jam", "text": "16.42"` per potongan): badge kanan atas untuk konten "X jam dipadatkan"; jam diambil dari metadata klip (`analisis-footage-konten/inventaris.py`, WITA). Urutkan potongan sesuai jam; jangan menulis klaim urutan yang bertentangan dengan jam.
 - **Cek tumpang tindih wajib sebelum render final** (permintaan Dir 23 Nov 2026): `python3 edukasi/scripts/cek_tumpang.py <proyek>` memeriksa semua kotak tulisan (judul, pill, teks, jam, name tag, logo, kartu) yang tampil bersamaan; harus "AMAN". Pola yang terbukti bertabrakan: name tag (y 1080) + kotak teks (y 1150) → taruh teks di y ≥ 1210 saat name tag tampil.
 - **Kalimat penutup TETAP untuk semua konten organik UPG** (keputusan Dir, 23 Nov 2026): **"Jangan tunggu sakit untuk ke dokter gigi."** Yang berganti hanya tombol `cta` sesuai funnel (TOFU "Simpan untuk nanti", MOFU "Tanya lewat DM", atau `komen`). Bank kalimat per topik tidak dipakai lagi.
-- Nama tampil: **"drg. Firdha"** (tanpa nama lengkap) — ikuti pola ini untuk dokter lain, tanyakan namanya sekali.
+- Nama tampil: **"drg. Firdha"** (tanpa nama lengkap); ikuti pola ini untuk dokter lain, tanyakan namanya sekali.
 - Pilih take/lokasi bebas, prioritas **"asal orang singgah nonton"**: hook terkuat di depan, take paling ekspresif.
 - **Tanpa backsound musik untuk konten organik UPG** (keputusan Dir 23 Nov 2026: "kalau full kayak musik gitu saya enggak suka"). Pengganti: bunyi perpindahan otomatis di setiap ganti klip (`sfx_potongan`, bawaan aktif), "kling" (ding) saat pill langkah muncul, ding item checklist, whoosh + pop penutup. `"music": null`.
 - **Emoji stiker harus cocok dengan ekspresi dokter saat itu** (koreksi Dir: dokter tersenyum tapi stiker 😰 = janggal). Emosi pasien (takut/cemas) ditampilkan lewat judul atau kartu chat, bukan stiker di samping wajah dokter yang tersenyum.
@@ -96,7 +96,7 @@ Unsur dari uji coba "Gaya 4" (kini arsip latihan) boleh ditambahkan ke Gaya 1/3/
 
 ## 4. `edit.json` (satu-satunya file yang diisi per proyek)
 Contoh lengkap: `edukasi/contoh-edit.json` (proyek cabut gigi drg. Firdha).
-- `cuts`: `{clip, in, out, fx, fy, scale, flash}` — `fx,fy` = pusat wajah di 1080×1920 (dari deteksi wajah), `scale` ±1.42 untuk rekaman duduk berjarak (wajah lalu digeser ke y≈780 tanpa tepi hitam). `flash:false` untuk potongan yang masuk ke kartu.
+- `cuts`: `{clip, in, out, fx, fy, scale, flash}`: `fx,fy` = pusat wajah di 1080×1920 (dari deteksi wajah), `scale` ±1.42 untuk rekaman duduk berjarak (wajah lalu digeser ke y≈780 tanpa tepi hitam). `flash:false` untuk potongan yang masuk ke kartu.
 - `replace`: koreksi ejaan Whisper (`"engan":"enggan"`, `"pencagutan":"pencabutan"`); nilai `""` = buang token.
 - `hl`: kata yang disorot oranye.
 - `titles`, `stickers`, `zooms`, `cards`, `nametag`, `end`, `music`.
@@ -128,7 +128,7 @@ Nama file wajib: `pop, whoosh, swish, ding, typing, message, scratch, zoom, spar
 - Ejaan istilah & nama dokter benar; tidak ada klaim "pasti tidak sakit".
 - Claude tidak bisa mendengar: Dir cek salah ucap, potongan kata, dan keseimbangan musik/SFX.
 
-## 8. Jalur 5 — HALAMAN KERTAS PERKENALAN DOKTER (keputusan Dir 1 Des 2026)
+## 8. Jalur 5: HALAMAN KERTAS PERKENALAN DOKTER (keputusan Dir 1 Des 2026)
 Asal: trial `upg-video-projects/trial-kertas-arham-full` (V1–V5). Dir: "halaman kertas perkenalan dokter itu jadi gaya video yang lain … gaya video yang 5".
 - **Urutan:** hook footage (c0, ±3 dtk, `titles.kind:"hook"`) → **halaman kertas** (c1, footage dokter saat pertama tampil/bertanya, ±3–4 dtk, suara asli) → footage organik jalur 4 (label kertas B per langkah, subtitle S1) → kartu checklist (opsional) → penutup standar.
 - **Halaman kertas** dibuat skrip `edukasi/scripts/halaman_kertas.py` (bukan Remotion): latar kertas bertekstur, foto guntingan berbingkai putih + 2 selotip yang videonya tetap berjalan, label nama kertas sobek "drg. Nama" berstabilo, subtitle kalimat gelap + kata kunci oranye di bawah foto, logo oranye kiri atas. **Tanpa goyang/stop-motion** (koreksi Dir: tidak cocok dengan footage organik). 0,65 dtk terakhir foto membesar halus menjadi footage penuh; potongan berikutnya = klip yang sama lanjut dari `out`, jadi sambungannya tidak terlihat.

@@ -1,4 +1,6 @@
 /* Gaya baku desain grafis UPG (keputusan Dir 1-2 Des 2026). Jangan ubah warna/huruf/logo: brand style guide UPG.
+   Warna teks (keputusan Dir 2 Des 2026, audit antislop 002 no 1): teks kecil (< 48 px: rubrik, kicker, label clue, kalimat penutup) = var(--ink) #2A2A2A.
+   Oranye #FA7209 untuk stabilo, blok, aksen. Oranye tua var(--or2) #CF6515 hanya untuk judul besar >= 48 px tebal.
    Latar putih, kertas krem, stabilo oranye, Nunito saja, feed 3:4 (1080x1440), pojok kanan atas kosong (ikon Instagram). */
 @font-face{font-family:Nunito;font-weight:600;src:url(aset/nunito-latin-600-normal.woff2)}
 @font-face{font-family:Nunito;font-weight:800;src:url(aset/nunito-latin-800-normal.woff2)}
@@ -14,12 +16,12 @@ body{background:var(--abu);font-family:var(--huruf);color:var(--ink);-webkit-fon
 .kepala{position:absolute;left:64px;top:60px;display:flex;align-items:center;gap:24px}
 .kepala img{width:230px}
 /* label rubrik: huruf biasa, tanpa renggang, tanpa garis pemisah (lantai hallmark, keputusan Dir 2 Des 2026) */
-.kepala .rubrik{font-weight:800;font-size:28px;color:var(--or2)}
+.kepala .rubrik{font-weight:800;font-size:28px;color:var(--ink)}
 .sobek{background:var(--kertas);clip-path:polygon(0% 6%,7% 1%,15% 5%,24% 0%,33% 4%,42% 1%,52% 5%,61% 0%,70% 4%,79% 1%,88% 5%,96% 1%,100% 5%,99.5% 50%,100% 95%,92% 100%,83% 96%,74% 100%,65% 95%,56% 99%,47% 96%,38% 100%,29% 95%,20% 99%,11% 96%,3% 100%,0% 95%,0.5% 50%)}
 .bayang{filter:drop-shadow(0 10px 14px var(--bayang))}
 .stabilo{background:linear-gradient(transparent 40%,var(--stabilo-warna) 40%,var(--stabilo-warna) 90%,transparent 90%);padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 h1{position:absolute;left:64px;right:64px;font-weight:900;letter-spacing:-2px;line-height:1.02;text-wrap:balance}
-.kicker{position:absolute;left:64px;padding:8px 24px 12px;transform:rotate(-2deg);font-weight:900;font-size:32px;color:var(--or2)}
+.kicker{position:absolute;left:64px;padding:8px 24px 12px;transform:rotate(-2deg);font-weight:900;font-size:32px;color:var(--ink)}
 .foto{position:absolute;background:var(--putih);padding:16px;box-shadow:0 16px 26px var(--bayang)}
 .foto .isi{position:relative;width:100%;height:100%;overflow:hidden}
 .foto img{display:block;width:100%;height:100%;object-fit:cover}
@@ -46,7 +48,7 @@ h1{position:absolute;left:64px;right:64px;font-weight:900;letter-spacing:-2px;li
 .kartu-kutip .nama{margin-top:24px;font-weight:900;font-size:32px}
 .nomor{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--or);color:var(--ink);font-weight:900;font-size:32px;flex:none}
 .clue{display:flex;gap:20px;align-items:center;padding:24px 28px 28px;font-weight:800;font-size:32px;line-height:1.2}
-.clue small{display:block;font-weight:800;font-size:24px;color:var(--or2);margin-bottom:4px}
+.clue small{display:block;font-weight:800;font-size:24px;color:var(--ink);margin-bottom:4px}
 .pilihan{position:absolute;width:458px}
 .pilihan .foto{position:relative;height:620px}
 .pilihan .label{position:relative;margin:-40px auto 0;width:440px;display:flex;align-items:center;gap:16px;padding:20px 24px 24px;font-weight:900;font-size:32px;line-height:1.15}

@@ -21,7 +21,7 @@ Drive adalah **perpustakaan footage** milik Dir, dan isinya bisa diperbarui kapa
 
 **Spesifikasi klip:** iPhone, vertikal 1080×1920 (rotasi metadata −90), 60 fps, 2–20 dtk, dengan suara ambient (biasanya dibisukan dan diganti narasi).
 
-## Katalog — Scalling
+## Katalog: Scalling
 | Klip | Isi | Catatan |
 |---|---|---|
 | 3236, 3223, 3235, 3220 | Close-up alat scaling / kaca mulut di gigi | Pas untuk "solusinya scaling" |
@@ -32,7 +32,7 @@ Drive adalah **perpustakaan footage** milik Dir, dan isinya bisa diperbarui kapa
 
 **Izin tampil:** pasien di footage scaling sudah setuju tampil di iklan (dikonfirmasi Dir, 15 Nov 2026).
 
-## Katalog — Suasana Klinik
+## Katalog: Suasana Klinik
 | Klip | Isi |
 |---|---|
 | 3482, 3503, 3504 | **Dinding logo UPG** di resepsionis |
@@ -46,7 +46,7 @@ Drive adalah **perpustakaan footage** milik Dir, dan isinya bisa diperbarui kapa
 
 **Fasilitas terkonfirmasi masih berlaku (Dir, 15 Nov 2026):** snack, minuman, dan es krim gratis; area bermain anak; pojok baca.
 
-## Katalog — Tambal Gigi (dicek 15 Nov 2026)
+## Katalog: Tambal Gigi (dicek 15 Nov 2026)
 Folder B `1vqgJqSfA-x9icTXqZdBcvcOK9JIBAbf5` (3240–3271) dan folder A `1YpKc-VbnHarj3HPx8NLGPV7XCNUy4tN6` (4683–4702).
 | Klip | Isi |
 |---|---|
@@ -57,7 +57,7 @@ Folder B `1vqgJqSfA-x9icTXqZdBcvcOK9JIBAbf5` (3240–3271) dan folder A `1YpKc-V
 | 3240–3244, 3256–3258, 3264–3265, 4689–4694 | Dokter + asisten bekerja |
 | 4683 | Dokter menjelaskan ke pasien dengan tablet |
 
-## Katalog — Behel/Ortho (`1sVGv_szB3nWFQPzPgG90S8qNNLEcdJYi`)
+## Katalog: Behel/Ortho (`1sVGv_szB3nWFQPzPgG90S8qNNLEcdJYi`)
 | Klip | Isi |
 |---|---|
 | 3483, 3486 | Nampan alat steril |

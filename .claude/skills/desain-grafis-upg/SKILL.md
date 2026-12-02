@@ -12,7 +12,7 @@ Gaya baku hasil trial 1-2 Des 2026 (proyek `contoh-desain-feed-upg`, `carousel-c
 ## Aturan tetap (jangan ditawar tanpa Dir)
 | Unsur | Ketentuan |
 |---|---|
-| Warna, logo, huruf | Dari brand style guide UPG (`panduan-visual-terpadu`): oranye #FA7209, oranye tua #CF6515, krem #FFF7EF, teks #2A2A2A; **Nunito saja**; logo asli `logo-upg-mendatar.png`. **Teks di atas oranye = gelap**, bukan putih |
+| Warna, logo, huruf | Dari brand style guide UPG (`panduan-visual-terpadu`): oranye #FA7209, oranye tua #CF6515, krem #FFF7EF, teks #2A2A2A; **Nunito saja**; logo asli `logo-upg-mendatar.png`. **Teks di atas oranye = gelap**, bukan putih. **Teks kecil (< 48 px: rubrik, kicker, label clue, kalimat penutup) = #2A2A2A**; oranye #FA7209 untuk stabilo, blok, aksen; oranye tua #CF6515 hanya untuk judul besar ≥ 48 px tebal (keputusan Dir 2 Des 2026, kontras) |
 | Latar | **Putih** untuk semua feed (pilihan Dir). Krem hanya untuk elemen kertas (label, kartu, daftar) |
 | Ukuran | **Feed & carousel 3:4 = 1080×1440** (tampil utuh di grid profil). **Story 1080×1920 hanya bila Dir/staf minta** |
 | Judul | Besar (±92–120 px), **maks. ±6 kata**, satu bagian berstabilo oranye. Harus terbaca di grid seukuran thumbnail Reels |
@@ -54,17 +54,18 @@ Ritme grid yang disetujui (simulasi `simulasi-grid-ig/v2`): **2 Reels + 1 feed p
 | Carousel edukasi, ucapan dokter + jurnal | `carousel-psa` |
 | Carousel edukasi, langsung dari pedoman/riset | `carousel-scaling-atau-tambal` |
 | Carousel edukasi + promo di akhir | `carousel-scaling-pertama-kali` |
-| Carousel tanya jawab (sumber belum dicantumkan, validasi dokter sebelum tayang) | `carousel-cabut-saat-sakit` |
+| Carousel tanya jawab (isi klinis belum bersumber: **perlu dicek dokter sebelum dipakai ulang**; tiru tata letaknya saja, bukan isinya) | `carousel-cabut-saat-sakit` |
 | Feed promo | `feed-promo-scaling` |
-| Iklan Meta (scaling, behel, PSA) | `iklan-scaling-hertasning`, `iklan-behel-hertasning`, `iklan-psa-hertasning` |
+| Iklan Meta (scaling, behel) | `iklan-scaling-hertasning`, `iklan-behel-hertasning` |
+| Iklan Meta PSA: **contoh pola iklan; harga PSA belum resmi, isi dari Dir sebelum dipakai** (versi A/B harga masih draf) | `iklan-psa-hertasning` |
 | Ucapan hari besar | `ucapan-tahun-baru`, `ucapan-sumpah-pemuda` |
 | Before-after (cabut = pakai lingkaran; bleaching & gigi tiruan = tanpa) | `beforeafter-cabut-geraham`, `beforeafter-bleaching`, `beforeafter-gigi-tiruan-depan` |
 Foto tiap proyek tidak ada di repo; sumbernya di `FOTO.md` proyek itu.
 
 ## Varian iklan berbayar (Meta Ads), pola hasil trial 2 Des 2026
-Dir memilih versi A putih (bukan latar oranye). Contoh: `iklan-scaling-hertasning` (A + story), `iklan-behel-hertasning`, `iklan-psa-hertasning`.
+Dir memilih versi A putih (bukan latar oranye). Contoh: `iklan-scaling-hertasning` (A + story), `iklan-behel-hertasning`, `iklan-psa-hertasning` (pola saja, harga PSA belum resmi).
 - **Ukuran wajib:** feed **4:5 = 1080x1350** (kelas `.canvas.iklan45`; feed iklan Meta memotong 3:4) + **story/reels 9:16** (`.canvas.story`, atas 250 px & bawah 340 px kosong).
-- **Isi:** logo saja (**tanpa label "Promo"**), pembuka keluhan kecil ("Karang gigi menumpuk?"), **judul + harga paling besar** berstabilo, 1-2 baris detail (jadwal/cicilan), **foto tangan dokter saja** (tanpa wajah dokter), "S&K berlaku", ajakan + tombol WA.
+- **Isi:** logo saja (**tanpa label "Promo"**), pembuka keluhan kecil berupa **pernyataan**, bukan pertanyaan yang menebak kondisi penonton (mis. "Karang gigi perlu dibersihkan.", aturan Meta di `caption-platform.md`), **judul + harga paling besar** berstabilo, 1-2 baris detail (jadwal/cicilan), **foto tangan dokter saja** (tanpa wajah dokter), "S&K berlaku", ajakan + tombol WA.
 - Happy Hour ditulis sebagai **"Happy Hour, khusus reservasi Senin–Jumat, jam 10.00–14.00 WITA"**; tanpa snack/es krim.
 - Setiap iklan punya `teks-iklan.md`: 3 teks utama (keluhan, harga, edukasi; ≤125 karakter), judul ≤40, deskripsi ≤30, rencana uji 7 hari (metrik: biaya per chat WA) + tabel log. Kalimat klinis hanya dari ucapan dokter/jurnal yang sudah di-ACC.
 - Paket untuk tim: zip berisi PNG + teks iklan + `BACA-DULU.txt`, disimpan di `dist/` (tidak masuk repo karena foto pasien).
@@ -75,6 +76,7 @@ Gaya baku, tanpa promo, tanpa clipart/kembang api/warna tema lain. Pola yang sed
 **Galeri semua template:** `galeri-template.jpg` di folder skill ini (kirim ke staf bila bertanya "ada desain apa saja").
 
 **Pembagian kerja (keputusan Dir 2 Des 2026):** yang wajib dijaga Claude adalah **gaya** (aturan tetap + template di atas). Perapian teknis kecil (geser posisi, potong foto, ganti kata) boleh dikerjakan tim marketing sendiri, asal hasil akhirnya tetap lolos `desain.py cek`.
+Sisa perapian kecil dan tambahan kecil pada template/contoh juga boleh dikerjakan tim marketing sebagai **usulan** (pesan Dir 2 Des 2026: "sisa edit tambahan-tambahan kecil mungkin akan tim marketing edit tambahkan"); aturan gaya di atas tetap, tidak berubah.
 
 ## Cara tim marketing meminta (contoh kalimat)
 | Mau buat | Kirim ke Claude |
@@ -101,6 +103,7 @@ Aturan: cari lewat WebSearch (sumber utama: PubMed/PMC, pedoman universitas/orga
 2. **Teks dulu**: tulis judul (≤6 kata) + isi per slide di chat. Untuk materi klinis/promo, minta OK teks sebelum desain.
 3. **Siapkan proyek**: `python3 .claude/skills/desain-grafis-upg/scripts/desain.py siapkan upg-video-projects/<slug> <promo|beforeafter|carousel|fakta|tebak|tim>` → taruh foto di `<slug>/foto/`, ubah teks di HTML (jangan ubah `upg.css`).
 4. **Cek**: `desain.py cek <slug>/<file>.html` harus **kesalahan: 0** (alat ini juga memeriksa ukuran iklan 4:5 dan teks yang tertimpa foto/kertas di titik mana pun pada barisnya) (peringatan titik tengah & label kapital juga dibereskan); lalu `node .claude/skills/hallmark/scripts/sloplint.mjs <slug>/<file>.html` (tanpa `--render`): bereskan semua FAIL kecuali pengecualian tetap: "no Hallmark stamp" (aturan website), "pure #fff" (latar putih = keputusan Dir), tanda pisah rentang hari/jam ("Senin–Jumat", "10.00–14.00"), tag foto SEBELUM/SESUDAH huruf kapital, dan stabilo satu bagian judul (ciri khas UPG, disetujui Dir). (ukuran, keluar bidang, teks < 24 px, pojok kanan atas, foto terbaca). Lalu periksa manual dengan daftar `antislop-gesso/references/rules.md` (tanpa emoji ikon, tanpa em dash, tanpa label berlebihan) dan `antislop-copywriting`.
+   **Cara menjalankan di sesi cloud** (modul Python `playwright` belum terpasang): `pip install --target <folder-scratch>/pw playwright`, lalu jalankan dengan `PYTHONPATH=<folder-scratch>/pw PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 .claude/skills/desain-grafis-upg/scripts/desain.py cek ...` (sama untuk `ekspor`). Jangan lewati cek hanya karena modul belum ada.
 5. **Ekspor**: `desain.py ekspor <slug>/<file>.html` → `<slug>/out/*.png`. **Lihat PNG-nya** sebelum dikirim; untuk feed baru, bayangkan di grid (kecilkan ke ±360 px lebar).
 6. **Kirim di chat** + catatan yang perlu divalidasi. Tidak ada unggah otomatis; posting manual oleh tim. ACC akhir oleh Dir (sesi Dir) atau staf pembuat (sesi staf, sesuai CLAUDE.md).
 

@@ -1,6 +1,6 @@
-// Komposisi EDUKASI DOKTER (Gaya 1) — UPG Video.
-// Talking-head dokter + caption per kata + stiker pop + zoom punch-in + kartu ilustrasi (video jadi polaroid)
-// + lapisan SFX + backsound. Kanvas 1080x1920 @30fps.
+// Komposisi EDUKASI DOKTER (Gaya 1 dan Gaya 3), UPG Video.
+// Talking-head dokter + subtitle S1 + label kertas + zoom punch-in + kartu ilustrasi (video jadi polaroid) + SFX secukupnya.
+// Tanpa emoji bawaan (audit antislop 002 no 7): emoji/stiker hanya tampil bila diisi di edit.json, dan hanya bila Dir minta. Kanvas 1080x1920 @30fps.
 // Isi proyek TIDAK diketik di sini: src/timeline.js dibuat oleh scripts/build_timeline.py dari edit.json.
 import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {CAPTIONS, CARDS, COUNTER, CUTS, DOTS, END, GAYA, LOGO, MUSIC, NAMETAG, NOTES, SFX, STICKERS, TITLES, ZOOMS, cutsEnd} from './timeline.js';
@@ -8,6 +8,7 @@ import {CAPTIONS, CARDS, COUNTER, CUTS, DOTS, END, GAYA, LOGO, MUSIC, NAMETAG, N
 const G3 = GAYA === 3;
 // BR = cokelat-oranye tua turunan #CF6515 UPG (antislop audit 001 #10: identitas UPG, bukan cokelat template). Putih di atasnya ±7:1.
 const BR = '#7A3608', CRM = '#FFF1D0';
+// Alfa Slab One (judul retro) dan Caveat (catatan tangan) HANYA untuk Gaya 3 (pengecualian huruf di aturan-berlaku.md §1, keputusan Dir 2 Des 2026).
 const SLAB = '"Alfa Slab One", "Noto Color Emoji", serif', HAND = 'Caveat, "Noto Color Emoji", cursive', MONO = '"Courier Prime", monospace';
 
 const W = 1080, H = 1920, FPS = 30;
@@ -127,13 +128,13 @@ const ChatCard = ({c, t}) => (
 				const me = b.side === 'kanan';
 				return (
 					<div key={i} style={{display: 'flex', justifyContent: me ? 'flex-end' : 'flex-start', alignItems: 'flex-end', gap: 16}}>
-						{!me && <div style={{fontFamily: EMO, fontSize: 64}}>{b.avatar || '😟'}</div>}
+						{!me && b.avatar && <div style={{fontFamily: EMO, fontSize: 64}}>{b.avatar}</div>}
 						<div style={{maxWidth: 660, background: me ? C.or : '#fff', color: me ? '#fff' : C.ink, fontWeight: 800, fontSize: 44, lineHeight: 1.2,
 							padding: '20px 30px', borderRadius: 36, borderBottomLeftRadius: me ? 36 : 8, borderBottomRightRadius: me ? 8 : 36,
 							boxShadow: '0 10px 28px rgba(80,40,0,.14)', transform: `scale(${typing ? 1 : 0.85 + 0.15 * a})`, transformOrigin: me ? '100% 100%' : '0 100%'}}>
 							{typing ? <span style={{letterSpacing: 8, color: C.mute}}>{'•'.repeat(1 + (Math.floor(t * 6) % 3))}</span> : b.text}
 						</div>
-						{me && <div style={{fontFamily: EMO, fontSize: 64}}>{b.avatar || '👩‍⚕️'}</div>}
+						{me && b.avatar && <div style={{fontFamily: EMO, fontSize: 64}}>{b.avatar}</div>}
 					</div>
 				);
 			})}
@@ -163,7 +164,7 @@ const ChecklistCard = ({c, t}) => (
 					<div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, background: '#fff', borderRadius: 32, padding: G3 ? '12px 24px' : '20px 26px',
 						boxShadow: G3 ? 'none' : '0 10px 28px rgba(80,40,0,.12)', border: G3 ? '2px solid rgba(122,54,8,.15)' : 'none', opacity: a, transform: `translateX(${(1 - a) * -80}px)`,
 						outline: ck > 0 && ck < 1 ? `4px solid ${C.yl}` : 'none'}}>
-						<div style={{fontFamily: EMO, fontSize: 60, width: 76, textAlign: 'center'}}>{it.emoji}</div>
+						{it.emoji && <div style={{fontFamily: EMO, fontSize: 60, width: 76, textAlign: 'center'}}>{it.emoji}</div>}
 						<div style={{flex: 1, fontWeight: 900, fontSize: 48, color: C.ink, lineHeight: 1.15}}>{it.text}</div>
 						<Check p={ck} />
 					</div>
@@ -281,7 +282,7 @@ const Titles = ({t}) => TITLES.map((k, i) => {
 	);
 });
 
-// ---------- stiker emoji pop ----------
+// ---------- stiker (hanya bila diisi; tanpa emoji bawaan) ----------
 const Stickers = ({t}) => STICKERS.map((k, i) => {
 	const end = k.at + (k.dur ?? 1.6);
 	if (t < k.at || t > end) return null;
@@ -290,10 +291,16 @@ const Stickers = ({t}) => STICKERS.map((k, i) => {
 		return [...Array(8)].map((_, j) => {
 			const ang = (j / 8) * Math.PI * 2 + 0.3;
 			const r = 40 + 220 * p;
+			if (!k.emoji) { // tanpa emoji: titik oranye sederhana
+				const d = j % 2 ? 16 : 24;
+				return <div key={`${i}-${j}`} style={{position: 'absolute', left: k.x + Math.cos(ang) * r - d / 2, top: k.y + Math.sin(ang) * r - d / 2,
+					width: d, height: d, borderRadius: d / 2, background: C.or, opacity: 1 - p}} />;
+			}
 			return <div key={`${i}-${j}`} style={{position: 'absolute', left: k.x + Math.cos(ang) * r - 30, top: k.y + Math.sin(ang) * r - 30,
-				fontFamily: EMO, fontSize: j % 2 ? 44 : 60, opacity: 1 - p, transform: `rotate(${p * 90}deg)`}}>{k.emoji || '✨'}</div>;
+				fontFamily: EMO, fontSize: j % 2 ? 44 : 60, opacity: 1 - p, transform: `rotate(${p * 90}deg)`}}>{k.emoji}</div>;
 		});
 	}
+	if (!k.emoji && !k.label) return null;
 	const s = pop(t, k.at) * (1 - prog(t, end - 0.2, end));
 	const fl = Math.sin((t - k.at) * 3.2 + i) * 8;
 	const size = k.size || 130;
@@ -307,7 +314,7 @@ const Stickers = ({t}) => STICKERS.map((k, i) => {
 	);
 });
 
-// ---------- caption per kata ----------
+// ---------- subtitle S1 (kalimat utuh) ----------
 const Word = ({w, t, dark}) => { // Subtitle S1 (keputusan Dir 1 Des 2026): kalimat tampil utuh & diam, putih bergaris tepi gelap + kata kunci oranye
 	const base = {display: 'inline-block', margin: '0 7px', fontSize: 66, fontWeight: 900, lineHeight: 1.25};
 	const outline = '0 0 2px #141414, 3px 3px 0 #141414, -3px -3px 0 #141414, 3px -3px 0 #141414, -3px 3px 0 #141414, 0 4px 0 #141414, 0 -4px 0 #141414, 4px 0 0 #141414, -4px 0 0 #141414, 0 6px 14px rgba(0,0,0,.45)';
@@ -362,7 +369,7 @@ const Counter = ({t}) => {
 				boxShadow: `0 7px 0 ${BR}`, transform: `scale(${0.9 + 0.1 * s}) rotate(-2deg)`}}>
 				<span style={{fontFamily: MONO, fontWeight: 700, fontSize: 38, color: BR}}>{COUNTER.label}</span>
 				<span style={{fontFamily: SLAB, fontSize: 64, color: C.or, transform: `scale(${s})`, display: 'inline-block', minWidth: 60, textAlign: 'center'}}>{n}</span>
-				<span style={{fontFamily: EMO, fontSize: 50, transform: `scale(${s})`, display: 'inline-block'}}>{COUNTER.emoji || '❤️'}</span>
+				{COUNTER.emoji && <span style={{fontFamily: EMO, fontSize: 50, transform: `scale(${s})`, display: 'inline-block'}}>{COUNTER.emoji}</span>}
 			</div>
 		</div>
 	);
@@ -379,7 +386,7 @@ const NameTag = ({t}) => {
 				clipPath: 'polygon(0% 6%, 8% 1%, 17% 5%, 27% 0%, 38% 4%, 49% 1%, 60% 5%, 71% 0%, 82% 4%, 92% 1%, 100% 5%, 99% 50%, 100% 95%, 90% 100%, 79% 96%, 68% 100%, 57% 95%, 46% 99%, 35% 95%, 24% 100%, 13% 96%, 3% 100%, 0% 94%, 1% 50%)'}}>
 				<div style={{fontFamily: MONO, fontWeight: 700, fontSize: 60, color: C.ink, whiteSpace: 'nowrap'}}>
 					<span style={{background: 'linear-gradient(transparent 38%, rgba(250,114,9,.47) 38%, rgba(250,114,9,.47) 92%, transparent 92%)', padding: '0 6px'}}>{NAMETAG.name}</span></div>
-				{NAMETAG.sub && <div style={{fontWeight: 800, fontSize: 30, color: C.or2}}>{NAMETAG.sub}</div>}
+				{NAMETAG.sub && <div style={{fontWeight: 800, fontSize: 30, color: C.ink}}>{NAMETAG.sub}</div>}
 			</div>
 		</div>
 	);
@@ -406,7 +413,7 @@ const EndCard = ({t}) => {
 			{END.line2 && <div style={{position: 'absolute', top: 1010, left: 90, right: 90, fontWeight: 800, fontSize: 42, color: C.ink, textAlign: 'center', opacity: prog(t, cutsEnd + 0.8, cutsEnd + 1.1)}}>{END.line2}</div>}
 			<div style={{position: 'absolute', top: 1110, display: 'flex', alignItems: 'center', gap: 14, background: '#fff', borderRadius: 48, padding: '20px 56px',
 				fontWeight: 900, fontSize: 50, color: C.ink, transform: `scale(${pop(t, cutsEnd + 1.0, 0.4)})`}}>
-				{END.komen && <span style={{fontFamily: EMO}}>💬</span>}{cta}</div>
+				{cta}</div>
 		</AbsoluteFill>
 	);
 };

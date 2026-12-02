@@ -1,11 +1,11 @@
 // Komposisi Edit Rekaman UPG Video (Remotion). Diadaptasi dari template skill `shortform-edit`.
 // Overlay didesain di kanvas 1080x1920 lalu di-scale ke resolusi footage (S = lebar / 1080).
-// Isi proyek cukup lewat src/timeline.js — file ini jarang perlu diubah.
+// Isi proyek cukup lewat src/timeline.js; file ini jarang perlu diubah.
 import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {CAPTIONS, CUTS, END_CARD_SEC, LABELS, LOGO_BUG, MUSIC, PROMO, WA, totalSec} from './timeline.js';
 
 const W = 1080, H = 1920;
-const C = {or: '#FA7209', yl: '#F8C000', or2: '#CF6515', ink: '#2A2A2A', bg: '#FFF7EF', wa: '#1FAF55'};
+const C = {or: '#FA7209', yl: '#F8C000', or2: '#CF6515', ink: '#2A2A2A', bg: '#FFF7EF'};
 const FONT = 'Nunito, sans-serif';
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 const prog = (t, a, b) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
@@ -74,15 +74,18 @@ const LogoBug = () => (
 		filter: 'drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 2px 8px rgba(0,0,0,.25))'}} />
 );
 
+// Kartu penutup jalur rekaman (iklan/rekaman Dir): tombol WA gelap #2A2A2A teks putih, sama dengan tombol WA desain grafis (audit antislop 002 no 2, 13).
+// WA wajib diisi dari skill cabang (Hertasning 0896-7341-5806 / Antang 0895-1013-2102); tanpa nilai bawaan supaya cabang tidak tertukar.
 const EndCard = ({t0, t}) => {
+	if (!WA || !String(WA).trim()) throw new Error('WA kosong di src/timeline.js. Isi WA cabang dari skill cabang (Hertasning 0896-7341-5806 / Antang 0895-1013-2102), atau set END_CARD_SEC = 0.');
 	const a = prog(t, t0, t0 + 0.5);
 	return (
 		<AbsoluteFill style={{background: C.bg, opacity: a, alignItems: 'center'}}>
 			<div style={{marginTop: 380, width: 700, height: 700, borderRadius: 60, background: '#fff', overflow: 'hidden', boxShadow: '0 20px 60px rgba(207,101,21,.15)'}}>
 				<Img src={staticFile('logo-upg-dental-care.jpg')} style={{width: '100%', height: '100%'}} />
 			</div>
-			<div style={{marginTop: 90, fontWeight: 800, fontSize: 52, color: C.ink}}>Booking via WhatsApp</div>
-			<div style={{marginTop: 16, background: C.wa, color: '#fff', fontWeight: 900, fontSize: 80, borderRadius: 999, padding: '10px 40px'}}>{WA}</div>
+			<div style={{marginTop: 90, fontWeight: 800, fontSize: 52, color: C.ink}}>Booking lewat WhatsApp</div>
+			<div style={{marginTop: 16, background: C.ink, color: '#fff', fontWeight: 900, fontSize: 80, borderRadius: 999, padding: '10px 40px'}}>{WA}</div>
 		</AbsoluteFill>
 	);
 };

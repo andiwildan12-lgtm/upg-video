@@ -9,12 +9,12 @@ Kalimat klinis dari ucapan drg. Arham (carousel scaling, ACC Dir): karang gigi t
 |---|---|---|
 | A. Keluhan | Karang gigi tidak hilang hanya dengan sikat gigi. Scaling Rp200.000 khusus reservasi Senin–Jumat jam 10.00–14.00 WITA. | 118 |
 | B. Harga & jam | Scaling Rp200.000 di UPG Dental Care Hertasning, khusus reservasi Senin–Jumat jam 10.00–14.00 WITA. Wajib booking dulu. | 119 |
-| C. Kebiasaan | Terakhir scaling kapan? Dokter gigi menyarankan scaling tiap 6 bulan. Reservasi jam 10.00–14.00, cukup Rp200.000. | 113 |
+| C. Kebiasaan | Dokter gigi menyarankan scaling tiap 6 bulan. Reservasi Senin–Jumat jam 10.00–14.00 WITA, Rp200.000. | 100 |
 
 ## Judul (maks. 40)
 - Scaling Rp200.000, Jam 10–14 (28)
-- Karang Gigi? Scaling Rp200.000 (30)
-- Sudah 6 Bulan Belum Scaling? (28)
+- Bersihkan Karang Gigi, Rp200.000 (32)
+- Scaling Disarankan Tiap 6 Bulan (31)
 
 ## Deskripsi (maks. 30)
 - Jl. Letjen Hertasning No.50 (27)

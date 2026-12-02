@@ -1,6 +1,6 @@
 # Jalur EDIT REKAMAN
 
-> **Gaya baku sejak 1 Des 2026 (keputusan Dir, `references/gaya-baku.md`):** template `rekaman/` memakai subtitle S1 (kalimat diam, putih bergaris tepi + kata kunci `hl` oranye), label teks layar = **label kertas B** (`labels[]`, opsional `"top"` = label kecil oranye), dan **logo UPG oranye kiri atas sepanjang video** (`LOGO_BUG`). Kartu promo dan end card WA tidak berubah.
+> **Gaya baku sejak 1 Des 2026 (keputusan Dir, `references/gaya-baku.md`):** template `rekaman/` memakai subtitle S1 (kalimat diam, putih bergaris tepi + kata kunci `hl` oranye), label teks layar = **label kertas B** (`labels[]`, opsional `"top"` = label kecil oranye), dan **logo UPG oranye kiri atas sepanjang video** (`LOGO_BUG`). Kartu promo tidak berubah. **End card WA (2 Des 2026, audit antislop 002):** tombol WA gelap #2A2A2A teks putih (hijau dihapus), teks "Booking lewat WhatsApp", dan `WA` di `timeline.js` **wajib diisi dari skill cabang** (tanpa nilai bawaan; render ditolak bila kosong).
 
 Untuk video yang sudah direkam Dir/tim (mis. dokter menjelaskan scaling ke kamera). Claude mengedit:
 potongan, caption per kata, label/poin, kartu promo, logo, end card WA, dan musik latar opsional.

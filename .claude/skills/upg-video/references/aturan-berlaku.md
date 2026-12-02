@@ -7,10 +7,10 @@ Dibaca bersama `panduan-visual-terpadu/references/gerbang-mutu.md` (brief → ce
 | Hal | Aturan berlaku | Sumber |
 |---|---|---|
 | Palet | Oranye **#FA7209** · Oranye Tua #CF6515 · Teks Gelap **#2A2A2A** · Krem #FFF7EF · Amber #F8C000 (gradasi logo). Berlaku juga untuk **Antang** (kode lama #E8771E/#262626/#F7EEE3 tidak dipakai lagi) | Panduan Visual Terpadu (dikunci) |
-| Huruf | Nunito (judul 900/800, isi). Label kertas: **Courier Prime 700** + label kecil Nunito 900 oranye. Huruf lain hanya dari **alat tambahan visual** (`alat-tambahan.md`) bila dipilih untuk video tertentu | gaya baku 1 Des 2026 |
+| Huruf | Nunito (judul 900/800, isi). Label kertas: **Courier Prime 700** + label kecil Nunito 900 oranye. Huruf lain hanya dari **alat tambahan visual** (`alat-tambahan.md`) bila dipilih untuk video tertentu. **Pengecualian Gaya 3 (retro) edukasi:** Alfa Slab One untuk judul retro dan Caveat untuk catatan tangan, **hanya di Gaya 3** (Panduan Visual Terpadu §3; keputusan Dir 2 Des 2026, audit antislop 002 no 10). Gaya 1 dan jalur lain tetap Nunito + Courier Prime | gaya baku 1 Des 2026 |
 | Logo video | `logo-upg-mendatar.png` **oranye**, lebar 270 px, **x 60 · y 160**, kiri atas, **tampil sepanjang video**, tidak disembunyikan saat label tampil. Posisi y 160 sengaja di atas area aman (pengecualian resmi). Penutup: logo putih | `gaya-baku.md` (menggantikan `visual.md`, `jalur-rekaman.md` pojok kanan, logo transparan/auto-sembunyi) |
 | Logo desain | kiri atas + rubrik di sebelahnya, **pojok kanan atas kosong** | `desain-grafis-upg` |
-| Kontras | Teks di atas oranye = #2A2A2A (bukan putih). Turquoise tidak dipakai UPG | Panduan Visual Terpadu §4 |
+| Kontras | Teks di atas oranye = #2A2A2A (bukan putih). **Teks kecil desain (< 48 px di kanvas 1080) = #2A2A2A**; oranye tua #CF6515 hanya untuk judul besar ≥ 48 px tebal (keputusan Dir 2 Des 2026, audit antislop 002 no 1). Turquoise tidak dipakai UPG | Panduan Visual Terpadu §4 |
 
 ## 2. Video (semua jalur UPG)
 | Hal | Aturan berlaku |

@@ -1,4 +1,4 @@
-# Rancangan V{n} — EDIT REKAMAN — belum ACC produksi
+# Rancangan V{n} (EDIT REKAMAN): belum ACC produksi
 
 **Judul kerja:** …
 **Rekaman sumber:** `sumber/…` · durasi asli … dtk · yang tampil: … (izin: ✅/❓)

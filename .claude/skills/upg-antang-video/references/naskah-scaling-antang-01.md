@@ -1,4 +1,4 @@
-# Naskah Iklan Promo Scaling — UPG Dental Care Antang (v2, 18 Nov 2026)
+# Naskah Iklan Promo Scaling: UPG Dental Care Antang (v2, 18 Nov 2026)
 
 Status: **draf v2 (fokus konversi chat), menunggu OK Pak Dir.**
 Konsep: **Promo Scaling Rp200.000 (normal Rp250–350 rb), kuota terbatas per hari (tanpa angka), tanpa batas jam.**
@@ -7,7 +7,7 @@ Format: 9:16, ±50 dtk + kartu 3 dtk, motion 3D + footage Antang, narator Tio ("
 
 ## Strategi konversi (beda dari v1)
 1. Hook fakta yang "menantang" kebiasaan penonton (sikat sekuat apa pun).
-2. Masalah singkat & konkret (2 kalimat), langsung ke solusi — iklan promo tidak boleh lama di edukasi.
+2. Masalah singkat & konkret (2 kalimat), langsung ke solusi; iklan promo tidak boleh lama di edukasi.
 3. **Harga jangkar**: sebut harga normal dulu, baru harga promo → terasa hemat.
 4. Proses jelas = menurunkan takut (dicek dulu, dokter gigi, alat getar).
 5. **Kelangkaan jujur**: kuota terbatas tiap hari (tanpa angka).
@@ -33,14 +33,14 @@ U-Pe-Ge Dental Care Antang, lantai dua Apotek Wahdah. Buka setiap hari, sampai j
 |---|---|---|---|---|---|
 | 1 | 0–4 | Mau sikat gigi sekuat apa pun, karang nggak bakal hilang | 🎨 3D senyum, karang kuning di pangkal; sikat menggosok cepat, karang tetap | **Disikat ≠ hilang** | sikat cepat, "tok" |
 | 2 | 4–9 | Karang = plak mengeras, makin tebal | 🎨 zoom pangkal gigi, karang menebal | **Plak → mengeras → karang** | pop |
-| 3 | 9–14 | Dibiarkan: gusi meradang, napas kurang segar | 🎨 gusi sedikit memerah (tenang), suasana redup | *Gusi meradang · napas kurang segar* | — |
+| 3 | 9–14 | Dibiarkan: gusi meradang, napas kurang segar | 🎨 gusi sedikit memerah (tenang), suasana redup | *Gusi meradang · napas kurang segar* | - |
 | 4 | 14–17 | Cara membersihkannya: scaling oleh dokter gigi | 🎥 dokter Antang memegang alat scaler | **Scaling = pembersihan karang oleh dokter gigi** | whoosh |
 | 5 | 17–27 | Promo scaling UPG Antang; normal 250–350 rb → cuma 200 rb | 🎨 kartu promo: harga normal muncul lalu **dicoret**, angka **Rp200.000** meledak masuk | *PROMO SCALING* · ~~Rp250–350 rb~~ → **Rp200.000** | pop + "cling" saat coret |
 | 6 | 27–32 | Dicek dulu, lalu dibersihkan alat getar | 🎥 potongan cepat: cek gigi → scaler bekerja | ✅ Dicek dulu ✅ Dikerjakan dokter gigi | scaler pelan |
 | 7 | 32–35 | Gigi licin, napas segar | 🎨 karang terangkat & rontok → gigi bersih bersinar | **Licin & segar** | crack + kilau |
 | 8 | 35–44 | Kuota terbatas → klik chat → ketik SCALING | 🎥 resepsionis tersenyum; animasi panah ↓ ke arah tombol iklan + gelembung chat "SCALING" | 🔥 **Kuota promo terbatas tiap hari** → 💬 **Ketik: SCALING** | notif chat |
 | 9 | 44–50 | Lokasi & jam | 🎥 ruang klinik | 📍 Lt. 2 Apotek Wahdah Antang · ⏰ Setiap hari s/d 22.00 | pop |
-| 10 | 50–53 | — | Kartu: logo UPG ANTANG · PROMO SCALING Rp200.000 · Kuota terbatas/hari · 0895-1013-2102 | | pop |
+| 10 | 50–53 | - | Kartu: logo UPG ANTANG · PROMO SCALING Rp200.000 · Kuota terbatas/hari · 0895-1013-2102 | | pop |
 
 ## C. Checklist 3a
 | Acuan / draf v1 | Masalah | Diganti jadi |
