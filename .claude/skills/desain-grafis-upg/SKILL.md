@@ -34,6 +34,17 @@ Ritme grid yang disetujui (simulasi `simulasi-grid-ig/v2`): **2 Reels + 1 feed p
 
 **Jenis konten baru (keputusan Dir 2 Des 2026: "tim marketing bisa tambah terus"):** Dir dan staf boleh langsung membuat jenis/rubrik baru di proyeknya (mis. "Mitos atau fakta", "Sehari di klinik", "Tanya jawab"), dengan syarat tetap memakai `upg.css` dan aturan tetap di atas (putih, 3:4, judul pendek, kertas + stabilo, pojok kanan atas kosong) dan lolos `desain.py cek`. Untuk dijadikan **template resmi** di skill ini: sesi Dir langsung ditambahkan; sesi staf dikirim sebagai **usulan** (cabang `usulan/<nama>-<topik>`, lihat CLAUDE.md) beserta contoh PNG-nya.
 
+**Contoh resmi (ACC Dir 2 Des 2026, semua sudah di template baku 3:4, lolos `desain.py cek`), tiru strukturnya:**
+| Jenis | Proyek |
+|---|---|
+| Carousel edukasi, ucapan dokter + jurnal | `carousel-psa` |
+| Carousel edukasi, langsung dari pedoman/riset | `carousel-scaling-atau-tambal` |
+| Carousel edukasi + promo di akhir | `carousel-scaling-pertama-kali` |
+| Carousel tanya jawab (sumber belum dicantumkan, validasi dokter sebelum tayang) | `carousel-cabut-saat-sakit` |
+| Feed promo | `feed-promo-scaling` |
+| Before-after (cabut = pakai lingkaran; bleaching & gigi tiruan = tanpa) | `beforeafter-cabut-geraham`, `beforeafter-bleaching`, `beforeafter-gigi-tiruan-depan` |
+Foto tiap proyek tidak ada di repo; sumbernya di `FOTO.md` proyek itu.
+
 **Galeri semua template:** `galeri-template.jpg` di folder skill ini (kirim ke staf bila bertanya "ada desain apa saja").
 
 ## Cara tim marketing meminta (contoh kalimat)

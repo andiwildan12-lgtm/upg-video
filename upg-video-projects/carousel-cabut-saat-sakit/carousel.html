@@ -1,103 +1,66 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Carousel UPG: cabut gigi saat sakit</title><style>
-/* Carousel UPG (draf untuk ACC Dir). Brand terkunci: krem/oranye/oranye tua/teks gelap, Nunito, logo asli. */
-@font-face{font-family:Nunito;font-weight:600;src:url(aset/nunito-latin-600-normal.woff2)}
-@font-face{font-family:Nunito;font-weight:800;src:url(aset/nunito-latin-800-normal.woff2)}
-@font-face{font-family:Nunito;font-weight:900;src:url(aset/nunito-latin-900-normal.woff2)}
-:root{--krem:#FFF7EF;--or:#FA7209;--or2:#CF6515;--ink:#2A2A2A;--kertas:#FFFDF7;--muted:#5d4f43}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#ddd;font-family:Nunito;color:var(--ink);-webkit-font-smoothing:antialiased}
-.canvas{position:relative;overflow:hidden;background:var(--krem) url(aset/grain.png);margin:0 0 40px}
-.canvas.portrait{width:1080px;height:1350px}
-.logo{position:absolute;left:64px;top:58px;width:230px}
-.rubrik{position:absolute;right:64px;top:66px;font-weight:900;font-size:26px;letter-spacing:2px;color:var(--or2)}
-.hal{position:absolute;left:64px;bottom:58px;font-weight:800;font-size:26px;color:var(--muted)}
-.geser{position:absolute;right:64px;bottom:50px;font-weight:900;font-size:28px;display:flex;align-items:center;gap:14px}
-.geser i{display:inline-block;width:60px;height:4px;background:var(--ink);position:relative}
-.geser i:after{content:"";position:absolute;right:-2px;top:-8px;border:10px solid transparent;border-left:14px solid var(--ink);border-right:0}
-.sobek{background:var(--kertas);clip-path:polygon(0% 4%,7% 1%,15% 4%,24% 0%,33% 3%,42% 1%,52% 4%,61% 0%,70% 3%,79% 1%,88% 4%,96% 1%,100% 4%,99.5% 50%,100% 96%,92% 100%,83% 97%,74% 100%,65% 96%,56% 99%,47% 97%,38% 100%,29% 96%,20% 99%,11% 97%,3% 100%,0% 96%,0.5% 50%)}
-.bayang{filter:drop-shadow(0 10px 14px rgba(60,30,0,.16))}
-.stabilo{background:linear-gradient(transparent 40%,rgba(250,114,9,.5) 40%,rgba(250,114,9,.5) 90%,transparent 90%);padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.foto{position:absolute;background:#fff;padding:16px;box-shadow:0 16px 26px rgba(60,30,0,.16)}
-.foto img{display:block;width:100%;height:100%;object-fit:cover}
-.selotip{position:absolute;width:150px;height:42px;background:rgba(233,219,186,.85)}
-h1{font-weight:900;letter-spacing:-1.5px;line-height:1.04;text-wrap:balance}
-.judul{position:absolute;left:64px;right:64px;top:170px}
-.daftar{position:absolute;left:64px;right:64px;padding:46px 52px 52px;transform:rotate(-1deg)}
-.daftar li{list-style:none;display:flex;gap:22px;align-items:flex-start;font-weight:800;font-size:38px;line-height:1.25;padding:20px 0;border-bottom:2px solid rgba(42,42,42,.08)}
-.daftar li:last-child{border-bottom:0}
-.tanda{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:30px;margin-top:2px}
-.ok{background:var(--or)} .tunda{background:var(--ink)}
-.catatan{position:absolute;left:64px;right:64px;font-weight:700;font-size:34px;line-height:1.35;color:var(--muted)}
-.catatan b{color:var(--ink);font-weight:900}
-</style></head><body>
-
-<!-- 1. Sampul -->
-<section class="canvas portrait" data-name="slide-01">
-  <img class="logo" src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"><div class="rubrik">TANYA DOKTER GIGI</div>
-  <div class="judul"><h1 style="font-size:104px">Gigi lagi sakit, boleh <span class="stabilo">langsung dicabut?</span></h1></div>
-  <div class="foto" style="left:380px;top:620px;width:640px;height:560px;transform:rotate(2.5deg)"><img src="foto/konsul-c.jpg" alt="Dokter gigi UPG memeriksa dan bertanya ke pasien" style="object-position:50% 35%"><div class="selotip" style="left:240px;top:-18px;transform:rotate(-4deg)"></div></div>
-  <div class="sobek bayang" style="position:absolute;left:64px;top:700px;width:400px;padding:34px 36px 40px;transform:rotate(-2deg)"><div style="font-weight:900;font-size:40px;line-height:1.2">Jawabannya:<br><span class="stabilo">tergantung kondisinya.</span></div></div>
-  <div class="hal">1 / 6</div><div class="geser">Geser <i></i></div>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="description" content="Carousel UPG: gigi lagi sakit, boleh langsung dicabut?"><title>Carousel UPG: gigi sakit boleh dicabut?</title><link rel="stylesheet" href="upg.css"></head><body>
+<!-- ACC Dir 2 Des 2026, contoh resmi carousel (desain-grafis-upg), dipindah ke template baku 3:4.
+     Isi dibuat sebelum aturan "Sumber isi klinis" (2 Des 2026): baris sumber belum ada, wajib divalidasi dokter/Dir sebelum tayang. -->
+<section class="canvas" data-name="slide-01">
+  <div class="kepala"><img src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"><span class="rubrik">Tanya dokter</span></div>
+  <h1 style="top:220px;font-size:112px">Gigi sakit, boleh <span class="stabilo">langsung dicabut?</span></h1>
+  <div class="foto" style="left:300px;right:64px;top:620px;height:660px;transform:rotate(2deg)"><div class="isi"><img src="foto/konsul-c.jpg" alt="Dokter gigi UPG memeriksa dan bertanya ke pasien" style="object-position:50% 35%"></div><div class="selotip" style="left:260px;top:-18px;transform:rotate(-4deg)"></div></div>
+  <div class="sobek bayang" style="position:absolute;left:64px;top:760px;width:380px;padding:30px 32px 36px;transform:rotate(-2deg);font-weight:900;font-size:38px;line-height:1.2">Jawabannya: <span class="stabilo">tergantung kondisinya.</span></div>
+  <div class="geser">Geser →</div>
 </section>
-
-<!-- 2. Boleh langsung -->
-<section class="canvas portrait" data-name="slide-02">
-  <img class="logo" src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"><div class="rubrik">TANYA DOKTER GIGI</div>
-  <div class="judul"><h1 style="font-size:88px">Biasanya <span class="stabilo">bisa langsung</span> dicabut kalau:</h1></div>
-  <ul class="daftar sobek bayang" style="top:460px">
-    <li><span class="tanda ok">✓</span>Giginya memang sudah perlu dicabut, misalnya lubang besar atau goyang</li>
-    <li><span class="tanda ok">✓</span>Gusi dan pipi tidak bengkak</li>
-    <li><span class="tanda ok">✓</span>Badan sedang sehat, tidak demam</li>
-  </ul>
-  <div class="catatan" style="top:1100px">Sakit gigi saja <b>bukan alasan untuk menunda.</b> Dokter memeriksa dulu, lalu memutuskan.</div>
-  <div class="hal">2 / 6</div><div class="geser">Geser <i></i></div>
+<section class="canvas" data-name="slide-02">
+  <div class="kepala"><img src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"><span class="rubrik">Tanya dokter</span></div>
+  <h1 style="top:220px;font-size:104px">Bisa <span class="stabilo">langsung dicabut</span> kalau:</h1>
+  <div class="tumpuk" style="top:540px;gap:72px">
+    <ul class="daftar sobek bayang" style="padding:48px 56px 52px">
+      <li style="font-size:50px"><span class="tanda ok">✓</span>Gigi memang perlu dicabut, misalnya lubang besar atau goyang</li>
+      <li style="font-size:50px"><span class="tanda ok">✓</span>Gusi dan pipi tidak bengkak</li>
+      <li style="font-size:50px"><span class="tanda ok">✓</span>Badan sehat, tidak demam</li></ul>
+    <div class="catatan" style="font-size:40px">Dokter memeriksa dulu, <b>lalu memutuskan.</b></div>
+  </div>
+  <div class="hal">2 / 6</div><div class="geser">Geser →</div>
 </section>
-
-<!-- 3. Ditunda dulu -->
-<section class="canvas portrait" data-name="slide-03">
-  <img class="logo" src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"><div class="rubrik">TANYA DOKTER GIGI</div>
-  <div class="judul"><h1 style="font-size:88px">Biasanya <span class="stabilo">diredakan dulu</span> kalau:</h1></div>
-  <ul class="daftar sobek bayang" style="top:460px;transform:rotate(1deg)">
-    <li><span class="tanda tunda">!</span>Gusi atau pipi bengkak besar, atau keluar nanah</li>
-    <li><span class="tanda tunda">!</span>Badan demam</li>
-    <li><span class="tanda tunda">!</span>Mulut susah dibuka</li>
-  </ul>
-  <div class="catatan" style="top:1050px">Saat radang berat, obat bius bisa kurang bekerja. Jadi infeksinya ditangani dulu, <b>baru dicabut saat lebih aman dan nyaman.</b></div>
-  <div class="hal">3 / 6</div><div class="geser">Geser <i></i></div>
+<section class="canvas" data-name="slide-03">
+  <div class="kepala"><img src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"><span class="rubrik">Tanya dokter</span></div>
+  <h1 style="top:220px;font-size:104px"><span class="stabilo">Diredakan dulu</span> kalau:</h1>
+  <div class="tumpuk" style="top:540px;gap:72px">
+    <ul class="daftar sobek bayang" style="padding:48px 56px 52px">
+      <li style="font-size:50px"><span class="tanda awas">!</span>Gusi atau pipi bengkak besar, atau keluar nanah</li>
+      <li style="font-size:50px"><span class="tanda awas">!</span>Badan demam</li>
+      <li style="font-size:50px"><span class="tanda awas">!</span>Mulut susah dibuka</li></ul>
+    <div class="catatan" style="font-size:40px">Saat radang berat, obat bius bisa kurang bekerja. Infeksi ditangani dulu, <b>baru dicabut saat lebih aman.</b></div>
+  </div>
+  <div class="hal">3 / 6</div><div class="geser">Geser →</div>
 </section>
-
-<!-- 4. Cerita ke dokter -->
-<section class="canvas portrait" data-name="slide-04">
-  <img class="logo" src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"><div class="rubrik">TANYA DOKTER GIGI</div>
-  <div class="judul"><h1 style="font-size:88px">Sebelum dicabut, <span class="stabilo">ceritakan</span> ke dokter kalau kamu:</h1></div>
-  <ul class="daftar sobek bayang" style="top:560px">
-    <li><span class="tanda ok">1</span>Punya darah tinggi atau gula darah tinggi</li>
-    <li><span class="tanda ok">2</span>Rutin minum obat pengencer darah</li>
-    <li><span class="tanda ok">3</span>Sedang hamil</li>
-  </ul>
-  <div class="catatan" style="top:1110px">Ini bukan berarti tidak boleh dicabut. Dokter hanya <b>menyesuaikan caranya.</b></div>
-  <div class="hal">4 / 6</div><div class="geser">Geser <i></i></div>
+<section class="canvas" data-name="slide-04">
+  <div class="kepala"><img src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"><span class="rubrik">Tanya dokter</span></div>
+  <h1 style="top:220px;font-size:104px"><span class="stabilo">Ceritakan</span> dulu ke dokter:</h1>
+  <div class="tumpuk" style="top:540px;gap:72px">
+    <ul class="daftar sobek bayang" style="padding:48px 56px 52px">
+      <li style="font-size:50px"><span class="tanda ok">1</span>Punya darah tinggi atau gula darah tinggi</li>
+      <li style="font-size:50px"><span class="tanda ok">2</span>Rutin minum obat pengencer darah</li>
+      <li style="font-size:50px"><span class="tanda ok">3</span>Sedang hamil</li></ul>
+    <div class="catatan" style="font-size:40px">Bukan berarti tidak boleh dicabut. Dokter <b>menyesuaikan caranya.</b></div>
+  </div>
+  <div class="hal">4 / 6</div><div class="geser">Geser →</div>
 </section>
-
-<!-- 5. Sambil menunggu -->
-<section class="canvas portrait" data-name="slide-05">
-  <img class="logo" src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"><div class="rubrik">TANYA DOKTER GIGI</div>
-  <div class="judul"><h1 style="font-size:88px">Sambil menunggu <span class="stabilo">jadwal periksa:</span></h1></div>
-  <ul class="daftar sobek bayang" style="top:460px;transform:rotate(-0.5deg)">
-    <li><span class="tanda ok">✓</span>Minum obat pereda nyeri sesuai aturan pakai</li>
-    <li><span class="tanda ok">✓</span>Kumur air hangat, kunyah di sisi yang tidak sakit</li>
-    <li><span class="tanda tunda">✕</span>Jangan menempelkan obat atau tablet langsung ke gusi</li>
-  </ul>
-  <div class="catatan" style="top:1110px">Obat hanya meredakan. <b>Sumber sakitnya tetap perlu ditangani dokter.</b></div>
-  <div class="hal">5 / 6</div><div class="geser">Geser <i></i></div>
+<section class="canvas" data-name="slide-05">
+  <div class="kepala"><img src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"><span class="rubrik">Tanya dokter</span></div>
+  <h1 style="top:220px;font-size:104px">Sambil menunggu <span class="stabilo">jadwal periksa:</span></h1>
+  <div class="tumpuk" style="top:540px;gap:72px">
+    <ul class="daftar sobek bayang" style="padding:48px 56px 52px">
+      <li style="font-size:50px"><span class="tanda ok">✓</span>Minum obat pereda nyeri sesuai aturan pakai</li>
+      <li style="font-size:50px"><span class="tanda ok">✓</span>Kumur air hangat, kunyah di sisi yang tidak sakit</li>
+      <li style="font-size:50px"><span class="tanda awas">✕</span>Jangan menempelkan obat atau tablet ke gusi</li></ul>
+    <div class="catatan" style="font-size:40px">Obat hanya meredakan. <b>Sumber sakitnya tetap perlu ditangani dokter.</b></div>
+  </div>
+  <div class="hal">5 / 6</div><div class="geser">Geser →</div>
 </section>
-
-<!-- 6. Ajakan -->
-<section class="canvas portrait" data-name="slide-06">
-  <img class="logo" src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"><div class="rubrik">TANYA DOKTER GIGI</div>
-  <div class="judul"><h1 style="font-size:96px">Intinya: <span class="stabilo">periksa dulu,</span> dokter yang menentukan kapan aman dicabut.</h1></div>
-  <div class="foto" style="left:64px;top:690px;width:560px;height:470px;transform:rotate(-2deg)"><img src="foto/tindakan-c.jpg" alt="Dokter gigi UPG sedang menangani pasien" style="object-position:50% 40%"><div class="selotip" style="left:-36px;top:-10px;transform:rotate(-30deg)"></div></div>
-  <div class="sobek bayang" style="position:absolute;left:560px;top:760px;width:456px;padding:38px 40px 44px;transform:rotate(1.5deg)"><div style="font-weight:900;font-size:40px;line-height:1.2">Jangan tunggu sakit untuk ke dokter gigi.</div><div style="margin-top:22px;font-weight:800;font-size:30px;color:var(--or2)">Simpan postingan ini, atau tanya lewat DM.</div></div>
-  <div class="hal">6 / 6</div>
+<section class="canvas" data-name="slide-06">
+  <div class="kepala"><img src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"><span class="rubrik">Tanya dokter</span></div>
+  <h1 style="top:220px;font-size:104px">Intinya: <span class="stabilo">periksa dulu.</span></h1>
+  <div class="foto" style="left:64px;top:500px;width:560px;height:660px;transform:rotate(-2deg)"><div class="isi"><img src="foto/tindakan-c.jpg" alt="Dokter gigi UPG sedang menangani pasien" style="object-position:50% 40%"></div><div class="selotip" style="left:-36px;top:-10px;transform:rotate(-30deg)"></div></div>
+  <div class="sobek bayang" style="position:absolute;left:560px;top:620px;width:456px;padding:38px 40px 44px;transform:rotate(1.5deg)"><div style="font-weight:900;font-size:42px;line-height:1.2">Dokter yang menentukan kapan aman dicabut.</div><div style="margin-top:22px;font-weight:800;font-size:30px;color:var(--or2)">Jangan tunggu sakit untuk ke dokter gigi.</div></div>
+  <div class="bawah"><div class="ajak">Simpan, atau tanya lewat DM</div><div class="hal" style="position:static">6 / 6</div></div>
 </section>
 </body></html>
