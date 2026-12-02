@@ -75,6 +75,10 @@ Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywri
 | Potong video panjang jadi klip / subtitle dari rekaman panjang | `captions-and-clipping` |
 | Angka/riset untuk isi konten (survei, data klinik sendiri) | `data-and-original-research` (angka asli saja, sumber dicatat) |
 | Pin Pinterest (bila akun Pinterest dipakai) | `pinterest-pin-design` |
+| Teks terasa buatan AI / rapikan naskah, caption, teks layar (Dir 2 Des 2026) | `humanizer` (pola AI-tell diterapkan ke bahasa Indonesia; isi dan fakta tidak berubah), `antislop-copywriting` |
+| Teks halaman/iklan, judul, janji utama, pesan pembuka | `copywriting` (klaim harus bisa dibuktikan; data hanya dari skill brand), `ad-creative` |
+| Konten organik media sosial (apa yang diposting, format, kalender, skrip pendek) | `social`, `content-strategy` (tanpa unggah otomatis; gaya per akun dari `alur-kerja-konten.md`) |
+| Kode Remotion: membuat/mengubah komposisi, caption, render, Studio | `remotion-best-practices` (router resmi Remotion), `remotion-motion-graphics`; gaya baku brand tetap menang |
 | Koreksi yang berulang mau dijadikan aturan | `gerbang-mutu.md` §5, `learn-taste` (repo UPG) |
 
 ## Aturan pakai
