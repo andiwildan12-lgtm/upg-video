@@ -28,6 +28,7 @@ Semua **feed, carousel, before-after, dan promo** UPG sekarang dibuat Claude den
 - **Latar putih**, ukuran **3:4 (1080×1440)**, judul besar maks. ±6 kata dengan stabilo oranye, kertas sobek + selotip, foto asli berbingkai, logo kiri atas.
 - **Before-after cukup feed** (story hanya kalau diminta), tanpa nama dokter, tanpa tulisan "sudah izin", selalu ada "Hasil tiap orang berbeda-beda." Lingkaran penanda hanya untuk kasus cabut gigi. **Izin tertulis pasien tetap wajib** (sampaikan ke Claude bahwa sudah ada izin).
 - **Promo** hanya memakai data resmi (harga, jadwal, WA).
+- **Isi edukasi** (carousel, fakta gigi) diambil dari ucapan dokter UPG yang dicocokkan dengan jurnal/buku, atau langsung dari jurnal/riset; sumbernya ditulis di slide terakhir.
 - Pola posting yang disarankan: **2 Reels + 1 feed** per baris grid.
 
 Jenis yang tersedia (gambar contoh: `.claude/skills/desain-grafis-upg/galeri-template.jpg`): Promo, Fakta gigi, Tebak 3 clue, Kamu tim mana?, Carousel, Before-after.

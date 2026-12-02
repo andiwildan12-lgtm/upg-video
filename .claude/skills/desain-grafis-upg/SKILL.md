@@ -47,8 +47,14 @@ Ritme grid yang disetujui (simulasi `simulasi-grid-ig/v2`): **2 Reels + 1 feed p
 | Before-after | "Bikin before-after dari 2 foto ini, sudah izin pasien, perawatannya [jenis]" + kirim 2 foto |
 Lampirkan foto bila ada (dokter/klinik/pasien yang sudah izin). Tanpa foto, Claude memakai foto dari footage klinik yang sudah ada.
 
+## Sumber isi klinis (keputusan Dir 2 Des 2026)
+Isi klinis carousel/feed edukasi diambil dengan salah satu cara ini:
+1. **Ucapan dokter UPG** (dari footage/rekaman) **dicocokkan dengan jurnal, pedoman, atau buku teks**. Kalau bertentangan, laporkan ke Dir; jangan ditayangkan dulu.
+2. **Langsung dari jurnal, riset, atau pedoman resmi** (mis. sekolah kedokteran gigi, PDGI, Kemenkes, ADA), walau foto tetap dari footage/foto UPG.
+Aturan: cari lewat WebSearch (sumber utama: PubMed/PMC, pedoman universitas/organisasi profesi; hindari blog/situs jualan), catat daftar sumber di komentar HTML proyek, tulis **baris sumber singkat di slide terakhir** (≥24 px), dan tandai di laporan kalimat mana yang **kesimpulan Claude** (tidak tertulis langsung di sumber). Tanpa angka/statistik yang tidak ada di sumber. Contoh: `carousel-scaling-atau-tambal`.
+
 ## Alur kerja
-1. **Brief singkat**: jenis, topik, data resmi, foto. Kalau data/klaim belum ada → tanya sekali atau tandai "[perlu validasi Dir]".
+1. **Brief singkat**: jenis, topik, data resmi, foto. Isi klinis: ikuti "Sumber isi klinis" di atas; data promo hanya dari data resmi.
 2. **Teks dulu**: tulis judul (≤6 kata) + isi per slide di chat. Untuk materi klinis/promo, minta OK teks sebelum desain.
 3. **Siapkan proyek**: `python3 .claude/skills/desain-grafis-upg/scripts/desain.py siapkan upg-video-projects/<slug> <promo|beforeafter|carousel|fakta|tebak|tim>` → taruh foto di `<slug>/foto/`, ubah teks di HTML (jangan ubah `upg.css`).
 4. **Cek**: `desain.py cek <slug>/<file>.html` harus **kesalahan: 0** (peringatan titik tengah & label kapital juga dibereskan); lalu `node .claude/skills/hallmark/scripts/sloplint.mjs <slug>/<file>.html` (tanpa `--render`): bereskan semua FAIL kecuali pengecualian tetap: "no Hallmark stamp" (aturan website), "pure #fff" (latar putih = keputusan Dir), tanda pisah rentang hari/jam ("Senin–Jumat", "10.00–14.00"), tag foto SEBELUM/SESUDAH huruf kapital, dan stabilo satu bagian judul (ciri khas UPG, disetujui Dir). (ukuran, keluar bidang, teks < 24 px, pojok kanan atas, foto terbaca). Lalu periksa manual dengan daftar `antislop-gesso/references/rules.md` (tanpa emoji ikon, tanpa em dash, tanpa label berlebihan) dan `antislop-copywriting`.
