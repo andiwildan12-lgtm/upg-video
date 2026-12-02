@@ -5,6 +5,8 @@ description: Membuat desain grafis statis UPG Dental Care untuk Instagram (feed 
 
 # Desain grafis UPG (feed Instagram)
 
+> **Cakupan (keputusan Dir 2 Des 2026): skill ini = gaya desain UPG HERTASNING.** UPG Antang akan punya skill/gaya desain sendiri (belum dibuat). Sampai ada, desain untuk Antang **tanya Dir dulu**; jangan anggap gaya ini otomatis berlaku untuk Antang. Data (WA, alamat, harga, isi paket) & footage hanya dari skill `upg-hertasning-video`; jangan tertukar dengan Antang/Ruma.
+
 Gaya baku hasil trial 1-2 Des 2026 (proyek `contoh-desain-feed-upg`, `carousel-cabut-saat-sakit`, `beforeafter-*`, `feed-promo-scaling`, `simulasi-grid-ig`), **di-ACC Dir 2 Des 2026 ("fix mi, sudah bagus")**. Hanya untuk **UPG**; Ruma Dental punya skill sendiri.
 
 ## Aturan tetap (jangan ditawar tanpa Dir)
