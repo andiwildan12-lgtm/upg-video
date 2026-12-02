@@ -1,6 +1,6 @@
 ---
 name: upg-video
-description: Rekan diskusi kreatif dan pelaksana produksi video UPG Dental Care (Reels, TikTok, iklan Meta) dengan lima jalur — (1) MOTION: infografik animasi + narasi AI laki-laki tanpa musik; (2) EDIT REKAMAN: mengedit video rekaman Dir/dokter dengan caption, kartu promo, logo, end card WA, musik opsional berlisensi; (3) SERIAL CERITA 3D: serial animasi 3D bertokoh (Misi Anak Rantau) untuk konten TOFU, dialog multi-suara beremosi; (4) EDUKASI DOKTER & POV STAF (Gaya 1 / Gaya 3): rekaman asli dokter atau staf (mis. POV Front Office) jadi Reels organik dengan subtitle kalimat, label kertas, stiker, zoom, kartu ilustrasi/checklist, judul retro, coretan tangan, penghitung, blur privasi, SFX padat, dan backsound; dicek dengan filter antislop; (5) HALAMAN KERTAS PERKENALAN DOKTER: hook footage lalu dokter diperkenalkan di halaman kolase kertas (foto guntingan + label nama), lalu footage organik. Semua jalur memakai gaya baku UPG (hook footage, label kertas, subtitle kalimat diam dua warna, logo oranye kiri atas). Pakai saat Dir ingin membahas, merancang, merevisi, membuat, atau mengedit video/konten iklan UPG. Selalu mulai dari diskusi; produksi hanya setelah ACC rancangan lengkap berversi.
+description: Rekan diskusi kreatif dan pelaksana produksi video UPG Dental Care (Reels, TikTok, iklan Meta) dengan lima jalur — (1) MOTION: infografik animasi + narasi AI laki-laki tanpa musik; (2) EDIT REKAMAN: mengedit video rekaman Dir/dokter dengan caption, kartu promo, logo, end card WA, musik opsional berlisensi; (3) SERIAL CERITA 3D: serial animasi 3D bertokoh (Misi Anak Rantau) untuk konten TOFU, dialog multi-suara beremosi; (4) EDUKASI DOKTER & POV STAF (Gaya 1 / Gaya 3): rekaman asli dokter atau staf (mis. POV Front Office) jadi Reels organik dengan subtitle kalimat, label kertas, stiker, zoom, kartu ilustrasi/checklist, judul retro, coretan tangan, penghitung, blur privasi, SFX secukupnya (organik tanpa musik); dicek dengan filter antislop; (5) HALAMAN KERTAS PERKENALAN DOKTER: hook footage lalu dokter diperkenalkan di halaman kolase kertas (foto guntingan + label nama), lalu footage organik. Semua jalur memakai gaya baku UPG (hook footage, label kertas, subtitle kalimat diam dua warna, logo oranye kiri atas). Pakai saat Dir ingin membahas, merancang, merevisi, membuat, atau mengedit video/konten iklan UPG. Selalu mulai dari diskusi; produksi hanya setelah ACC rancangan lengkap berversi.
 ---
 
 # UPG Video
@@ -94,7 +94,7 @@ Alur diskusi → rancangan → **ACC** → produksi, aturan brand, ketepatan inf
 | Musik | **Boleh musik latar, hanya file dari Dir dengan lisensi jelas** (keputusan Dir). Volume pelan di bawah suara. Tanpa file berlisensi = tanpa musik |
 | Izin | Orang yang tampil setuju dipakai untuk iklan. **Pasien wajib izin tertulis.** Data atau rekam medis pasien tidak boleh terlihat |
 
-Data brand (logo, palet usulan, data yang belum dikonfirmasi) ada di `references/brand.md`; aturan visual terkunci tiga akun ada di skill bersama `panduan-visual-terpadu`. Keputusan Dir dari proyek sebelumnya ada di `references/catatan-pembelajaran.md`. **Baca kedua file itu sebelum membuat rancangan apa pun.**
+**Mulai dari `references/aturan-berlaku.md`** (satu sumber kebenaran UPG, menang bila ada file lain yang bertentangan) dan `panduan-visual-terpadu/references/gerbang-mutu.md` (brief, cek sebelum draf, revisi jadi aturan). Data brand (logo, palet, data yang belum dikonfirmasi) ada di `references/brand.md`; aturan visual terkunci tiga akun ada di skill bersama `panduan-visual-terpadu`. Keputusan Dir dari proyek sebelumnya ada di `references/catatan-pembelajaran.md`. **Sebelum membuat rancangan: baca `aturan-berlaku.md` (termasuk daftar penyebab revisi tersering).** Catatan pembelajaran dibuka bila perlu riwayat atau detail teknis, tidak wajib dibaca seluruhnya.
 
 **Memperbarui skill:** setiap selesai proyek, atau saat Dir mengambil keputusan baru, catat di `references/catatan-pembelajaran.md`. Isinya hanya keputusan yang disetujui Dir dan fakta yang terbukti, beserta sumbernya. Perubahan pada aturan inti (gaya, ACC, brand) harus ditanyakan ke Dir dulu.
 - **Sesi Dir:** catat → commit + push ke `main`.
@@ -180,7 +180,6 @@ Setelah ACC sah:
 - `references/audio-bahasa.md`: narasi, pelafalan, tanpa musik
 - `references/referensi.md`: 4 reel referensi dan batas pengamatannya
 - `references/produksi.md`: pipeline teknis, kesiapan alat, daftar periksa penyerahan
-- `references/uji-alur.md`: skenario uji perilaku
 - `references/sudut-dan-skor.md`: 3 sudut konten + skor (tahap A)
 - `references/caption-platform.md`: caption Instagram, TikTok, Meta Ads, YouTube Shorts
 - `templates/rancangan.md`: template rancangan berversi

@@ -2,11 +2,15 @@
 
 Tujuan: pengguna cukup bilang **apa yang mau dibuat**. Claude sendiri memuat skill yang cocok dari tabel ini (tanpa disebut pengguna, tanpa dilaporkan). Urutan selalu: **skill brand/cabang dulu** (identitas, data resmi) → skill tugas → filter akhir (`antislop` + `verification-before-completion`).
 
+## Langkah pertama untuk konten apa pun (keputusan Dir 2 Des 2026)
+Baca **`gerbang-mutu.md`** (brief 9 hal → cek Brand/Bukan-AI/Data sebelum draf pertama → revisi jadi aturan) dan **file aturan berlaku brand**: UPG `upg-video/references/aturan-berlaku.md`, Ruma `ruma-dental-video/references/aturan-berlaku.md`. File aturan berlaku menang bila ada yang bertentangan.
+
 ## Selalu dimuat untuk konten apa pun
 | Brand | Skill identitas (wajib) |
 |---|---|
 | UPG (umum) | `upg-video` + `panduan-visual-terpadu` |
 | UPG Antang / Hertasning | + `upg-antang-video` / `upg-hertasning-video` |
+| UPG (grafis statis: feed, carousel, before-after, promo, story, ucapan, iklan Meta) | `desain-grafis-upg` (gaya baku Hertasning; Antang tanya Dir) + `hallmark` (lantai selera desain) |
 | Ruma (video) | `ruma-dental-video` + `panduan-visual-terpadu` |
 | Ruma (grafis statis) | `desain-grafis-ruma` |
 | @dalamgigi | `dalamgigi` (format 3D sendiri) |
@@ -28,8 +32,8 @@ Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywri
 | Motion / animasi / 3D gigi | `motion-klinik-gigi`, `produksi-video-klinik` (pustaka 3D), `scripting-and-storyboarding` |
 | Papan gambar / storyboard | `scripting-and-storyboarding`, `writing-plans` |
 | Thumbnail / sampul Reels | `thumbnail-design`, `design-critique`, `image-enhancer` (bila foto di-zoom) |
-| Carousel IG | `carousel-writer`, `educational-content-and-how-to`, `infographic-and-data-viz`, `accessibility-review` |
-| Poster / flyer / feed statis | `canvas-design`, `design-and-templates`, `quote-cards-and-text-graphics`, `design-critique`, `accessibility-review` |
+| Carousel IG | **UPG: `desain-grafis-upg` · Ruma: `desain-grafis-ruma` (wajib, dulu)**, lalu `carousel-writer`, `educational-content-and-how-to`, `infographic-and-data-viz`, `accessibility-review` |
+| Poster / flyer / feed statis | **UPG: `desain-grafis-upg` · Ruma: `desain-grafis-ruma` (wajib, dulu)**, lalu `canvas-design`, `design-and-templates`, `quote-cards-and-text-graphics`, `design-critique`, `accessibility-review` |
 | Infografis / kartu ringkasan | `infographic-and-data-viz`, `accessibility-review` |
 | Caption & hashtag | `caption-writer`, `hashtag-strategy`, `instagram-seo` / `social-seo` |
 | Hook / judul | `hook-writer`, `content-research-writer` |
@@ -60,9 +64,10 @@ Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywri
 | Cek spesifikasi sebelum unggah manual | `platform-specs-and-validation` |
 | Pekerjaan banyak langkah / beberapa video sekaligus | `writing-plans`, `executing-plans`, `dispatching-parallel-agents`, `subagent-driven-development` |
 | Membuat/memperbaiki skill (sesi Dir; staf = usulan) | `skill-creator`, `writing-skills` |
-| Halaman/tampilan responsif | `antislop-layoutmobile`, `antislop-ui` |
+| Koreksi yang berulang mau dijadikan aturan | `gerbang-mutu.md` §5, `learn-taste` (repo UPG) |
 
 ## Aturan pakai
 - Skill teknik umum tidak boleh mengalahkan identitas brand, data resmi, gerbang ACC, privasi pasien, atau larangan unggah otomatis.
 - Tidak perlu menyebut skill yang dipakai di laporan. Pengguna tidak perlu menyebut nama skill.
 - Kalau permintaan tidak ada di tabel, pilih skill terdekat dari daftar di CLAUDE.md.
+- Skill teknik desain (mis. `ui-ux-pro-max`, `uupm-*`, `theme-factory`, `canvas-design`) **tidak boleh** memberi palet, huruf, atau logo. Pembuatan logo dengan AI dilarang.

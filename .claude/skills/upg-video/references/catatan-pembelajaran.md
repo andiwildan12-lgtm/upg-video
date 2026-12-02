@@ -1,8 +1,8 @@
 # Catatan Pembelajaran UPG Video
 
-**Versi skill: 2.8 (15 Nov 2026)**. Naikkan nomor versi ini setiap kali skill diperbarui. Isi tabel riwayat versi di bagian paling bawah.
+**Versi skill: 3.79 (2 Des 2026)**. Naikkan nomor versi ini setiap kali skill diperbarui. Isi tabel riwayat versi di bagian paling bawah. **Aturan yang sedang berlaku diringkas di `aturan-berlaku.md`**; file ini adalah riwayat (keputusan lama bisa sudah diganti keputusan yang lebih baru).
 
-Baca file ini di awal setiap proyek. Isinya keputusan yang sudah disetujui Dir dan fakta teknis yang sudah terbukti, supaya tidak ditanyakan ulang.
+Buka file ini bila perlu riwayat atau alasan sebuah aturan. Isinya keputusan yang sudah disetujui Dir dan fakta teknis yang sudah terbukti, supaya tidak ditanyakan ulang.
 
 **Aturan mengisi file ini:**
 - Hanya catat keputusan yang **disetujui Dir** atau fakta teknis yang **terbukti** di proyek nyata.
@@ -216,3 +216,4 @@ Baca file ini di awal setiap proyek. Isinya keputusan yang sudah disetujui Dir d
 | 3.76 | 2 Des 2026 | Keputusan Dir: foto/aset yang **diunduh dari internet** (bukan aset UPG) **wajib bebas hak cipta** (domain publik, CC0, lisensi bebas pakai komersial); sumber & lisensi dicatat di `FOTO.md`. Teknis: Wikimedia membatasi API dari sesi cloud (429); unduh lewat thumbnail ukuran baku `upload.wikimedia.org/.../thumb/<a>/<ab>/<nama>/960px-<nama>` dengan User-Agent umum. Trial pertama: ucapan Sumpah Pemuda (foto Jong Batak 1928, domain publik di Indonesia). |
 | 3.77 | 2 Des 2026 | Audit antislop 001 (`anti-slop/audit-001-2026-12-02.md`). Skill `desain-grafis-upg` diperbarui: bagian **varian iklan** (4:5 `iklan45` + 9:16, tanpa label Promo, harga terbesar, foto tangan, teks-iklan.md + uji 7 hari; Dir pilih versi putih) dan **ucapan hari besar** (trial; pola satu gambar kertas besar). `desain.py cek`: ukuran 4:5 dikenali; cek teks tertimpa kini 6 titik per baris & hanya penutup nyata (dulu meloloskan tabrakan story PSA). |
 | 3.78 | 2 Des 2026 | Keputusan Dir ("perbaiki lalu masukkan ke skill; yang penting style-nya, perapian kecil oleh tim marketing"): temuan audit 001 diperbaiki; template resmi baru `iklan.html` (Meta 4:5 + story) dan `ucapan.html` (hari besar, satu gambar utama) + `desain.py siapkan ... iklan|ucapan`. Klaim PSA = "membantu mempertahankan gigi". |
+| 3.79 | 2 Des 2026 | Keputusan Dir ("bersih-bersih repo… 3 prinsip: tidak kayak AI, tidak banyak revisi, sesuai brief & style guide"): **`references/aturan-berlaku.md`** jadi satu sumber kebenaran UPG (menang atas file lain yang bertentangan) + daftar 10 penyebab revisi tersering; **`panduan-visual-terpadu/references/gerbang-mutu.md`** (skill bersama): brief 9 hal → cek Brand/Bukan-AI/Data sebelum draf pertama → penyebab revisi yang muncul 2× jadi aturan. Dibersihkan: 17 skill khusus aplikasi (Swift/React Native/UI web), zip lama, folder uji template, papan & mp3 Antang lama, stub & dokumen motion lama. Diperbaiki: palet Antang (#FA7209), catatan rontgen Antang, logo Hertasning, deskripsi skill (organik tanpa musik). Menunggu Dir: bunyi perpindahan Gaya 1/3, wajah dokter di video iklan, gaya desain Antang. |

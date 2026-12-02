@@ -23,14 +23,15 @@ H1 pertanyaan asli pasien · H2 kalimat dokter paling tegas/mengejutkan · H3 ak
 2. **Tawarkan paket aset** ke pemberi tugas, satu pertanyaan sekaligus, contoh:
    > "Footage ini bisa jadi: (a) Reels **TikTok**, (b) Reels **IG**, (c) **Carousel IG**, (d) **Before-after** (bila ada izin tertulis & foto sebelum/sesudah). Mau dibuat yang mana, dan mulai dari TikTok atau IG?"
    Sertakan di tawaran: beda hook IG vs TikTok untuk topik itu (1 baris masing-masing). Kalau video satu platform sudah ada untuk footage yang sama, cukup buat versi platform lainnya.
-3. **Kerjakan satu-satu** (urutan sesuai pilihan; TikTok dulu atau IG dulu sama-sama boleh). Per aset:
+3. **Sebelum rancangan pertama:** isi brief 9 hal dan jalankan cek Brand/Bukan-AI/Data (`gerbang-mutu.md`).
+4. **Kerjakan satu-satu** (urutan sesuai pilihan; TikTok dulu atau IG dulu sama-sama boleh). Per aset:
    rancangan singkat (cerita inti + storyboard) → **papan gambar** → **ACC** → render final → audit 2× (ucapan↔teks, privasi per 0,5 dtk) → kirim video → setelah OK, **thumbnail/sampul** platform itu (aturan thumbnail brand; video yang dijelaskan dokter → foto dokter).
-4. **Aset berikutnya** dari paket (platform lain → carousel → before-after), tiap aset lewat gerbang ACC sendiri.
-5. **Catat di README** satu baris per aset (nama proyek per platform, mis. `<slug>-tiktok`, `<slug>-carousel`).
-6. **Ukur 7 hari setelah tayang** (angka diisi tim/Dir): IG → simpan, bagikan, jangkauan · TikTok → rata-rata durasi tonton, % sampai habis, komentar. Masukkan ke catatan pembelajaran brand; pola yang menang jadi kiblat konten berikutnya.
+5. **Aset berikutnya** dari paket (platform lain → carousel → before-after), tiap aset lewat gerbang ACC sendiri.
+6. **Catat di README** satu baris per aset (nama proyek per platform, mis. `<slug>-tiktok`, `<slug>-carousel`).
+7. **Ukur 7 hari setelah tayang** (angka diisi tim/Dir): IG → simpan, bagikan, jangkauan · TikTok → rata-rata durasi tonton, % sampai habis, komentar. Masukkan ke catatan pembelajaran brand (UPG `upg-video/references/catatan-pembelajaran.md`, Ruma `ruma-dental-video/references/catatan-pembelajaran.md`); pola yang menang jadi kiblat konten berikutnya.
 
 ## 3. Carousel & before-after (IG)
-- **Carousel**: 5–7 slide, 4:5 (1080×1350): sampul pertanyaan → 1 poin per slide (frame footage/3D + teks pendek) → slide ringkasan → slide "Simpan". Palet/font brand; skill teknik `carousel-writer` + panduan brand.
+- **Carousel**: 5–7 slide, **UPG 3:4 (1080×1440, `desain-grafis-upg`)**, Ruma 4:5 (1080×1350, `desain-grafis-ruma`): sampul pertanyaan → 1 poin per slide (frame footage/3D + teks pendek) → slide ringkasan → slide "Simpan". Palet/font brand; skill teknik `carousel-writer` + panduan brand.
 - **Before-after**: hanya dengan **izin tertulis pasien**, sudut & cahaya sama, tanpa edit hasil, sertakan konteks (perawatan apa, berapa kunjungan) dan "hasil tiap orang bisa berbeda". Wajah disamarkan kecuali izin wajah.
 
 ## 4. Untuk anggota tim baru

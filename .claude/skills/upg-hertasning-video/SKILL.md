@@ -5,7 +5,7 @@ description: Identitas dan data resmi KHUSUS cabang UPG Dental Care HERTASNING (
 
 # Pedoman Video UPG Dental Care HERTASNING
 
-Versi 0.1 (18 Nov 2026). Status: [TERBUKA], data masih dikumpulkan.
+Versi 0.2 (2 Des 2026). Aturan gaya & desain: `upg-video/references/aturan-berlaku.md` dan `desain-grafis-upg` (= gaya desain Hertasning). Data di bawah dipakai sebagai data resmi; yang belum tertulis → tanya Dir.
 
 ## 0. Pemisahan Cabang [WAJIB]
 Lihat tabel di skill `upg-antang-video` bagian 0. Satu video = satu cabang. Footage, WA, alamat, dan isi paket Hertasning **tidak boleh** dipakai untuk Antang atau Ruma.
@@ -16,7 +16,7 @@ Lihat tabel di skill `upg-antang-video` bagian 0. Satu video = satu cabang. Foot
 - Jam buka: 10.00–22.00 WITA setiap hari (dari panduan balasan admin)
 - Alamat: **Jl. Letjen Hertasning No.50, Makassar** (dari Frame Story UPG Dental)
 - Instagram: @upg.dentalcare
-- Logo: sama dengan Antang (`../upg-antang-video/assets/logo_upg_putih.png`)
+- Logo: logo resmi UPG (video: `upg-video/assets/logo-upg-mendatar*.png`; desain: aset `desain-grafis-upg`)
 
 ## 2. Harga behel
 - Mulai Rp3 juta per rahang (metal), DP 50%, sisanya cicil 2x; pilihan metal, keramik, self-ligating.
