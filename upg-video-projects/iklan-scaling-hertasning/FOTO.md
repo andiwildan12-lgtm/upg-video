@@ -2,4 +2,4 @@
 
 | File | Sumber |
 |---|---|
-| `tangan-scaling.jpg` | sama dengan `feed-promo-scaling/FOTO.md` (tangan dokter saja, mata pasien dimosaik) |
+| `tangan-scaling.jpg` | sama dengan `feed-promo-scaling/FOTO.md` (tangan dokter saja, mata pasien dimosaik), dicerahkan 30% (audit antislop 001) |

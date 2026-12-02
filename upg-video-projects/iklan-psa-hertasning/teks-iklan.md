@@ -1,19 +1,19 @@
 # Teks iklan Meta: PSA UPG Hertasning (DRAF, harga menunggu pilihan Dir)
 
 Gambar: `iklan.html` versi A (mulai Rp1 jutaan) atau B (mulai Rp1,5 jutaan), feed 4:5 + story 9:16. Tombol: **Kirim Pesan WhatsApp**.
-Isi klinis dari carousel PSA (ACC Dir): saluran harus bersih & kering (drg. Naya), rubber dam pengaman (drg. Arham, standar AAE). "Belum tentu harus dicabut" = tujuan umum PSA, perlu validasi Dir.
+Isi klinis dari carousel PSA (ACC Dir): saluran harus bersih & kering (drg. Naya), rubber dam pengaman (drg. Arham, standar AAE). Klaim diperhalus: "membantu mempertahankan gigi" (tujuan umum PSA).
 
 ## Teks utama, versi harga A (Rp1 jutaan)
 | Sudut | Teks | Karakter |
 |---|---|---|
-| A. Keluhan | Gigi berlubang dalam belum tentu harus dicabut. Perawatan saluran akar di UPG Hertasning mulai Rp1 jutaan. | 106 |
+| A. Keluhan | Gigi berlubang dalam? Perawatan saluran akar membantu mempertahankan gigi. Di UPG Hertasning mulai Rp1 jutaan. | 110 |
 | B. Harga | Perawatan saluran akar mulai Rp1 jutaan, harga tergantung kondisi gigi. Dikerjakan dokter gigi, pakai rubber dam. | 113 |
 | C. Edukasi | Dirawat saraf kok bolak-balik? Saluran akar harus bersih dan kering dulu. Konsultasi di UPG Hertasning. | 103 |
 
 ## Teks utama, versi harga B (Rp1,5 jutaan)
 | Sudut | Teks | Karakter |
 |---|---|---|
-| A. Keluhan | Gigi berlubang dalam belum tentu harus dicabut. Perawatan saluran akar di UPG Hertasning mulai Rp1,5 jutaan. | 108 |
+| A. Keluhan | Gigi berlubang dalam? Perawatan saluran akar membantu mempertahankan gigi. Di UPG Hertasning mulai Rp1,5 jutaan. | 112 |
 | B. Harga | Perawatan saluran akar mulai Rp1,5 jutaan, harga tergantung kondisi gigi. Dikerjakan dokter gigi, pakai rubber dam. | 115 |
 | C. Edukasi | Dirawat saraf kok bolak-balik? Saluran akar harus bersih dan kering dulu. Konsultasi di UPG Hertasning. | 103 |
 

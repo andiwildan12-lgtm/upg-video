@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Alat desain grafis UPG (keputusan Dir 2 Des 2026).
 
-  python3 desain.py siapkan <folder-proyek> <promo|beforeafter|carousel|fakta|tebak|tim>
+  python3 desain.py siapkan <folder-proyek> <promo|beforeafter|carousel|fakta|tebak|tim|iklan|ucapan>
       -> salin template + upg.css + aset (logo, Nunito) ke upg-video-projects/<slug>/, buat foto/ dan .gitignore (foto & out tidak di-commit)
   python3 desain.py cek <file.html>
       -> tiap .canvas: ukuran 1080x1440 (story 1080x1920, iklan45 1080x1350), isi tidak keluar bidang, teks >= 24 px,
@@ -17,7 +17,8 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 TPL = HERE.parent / "templates"
 JENIS = {"promo": "feed-promo.html", "beforeafter": "feed-beforeafter.html", "carousel": "carousel.html",
-         "fakta": "feed-fakta.html", "tebak": "feed-tebak.html", "tim": "feed-tim.html"}
+         "fakta": "feed-fakta.html", "tebak": "feed-tebak.html", "tim": "feed-tim.html",
+         "iklan": "iklan.html", "ucapan": "ucapan.html"}
 
 JS = r"""() => {
   const out = [];

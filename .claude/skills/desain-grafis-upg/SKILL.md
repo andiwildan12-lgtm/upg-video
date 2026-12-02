@@ -41,6 +41,8 @@ Gaya baku hasil trial 1-2 Des 2026 (proyek `contoh-desain-feed-upg`, `carousel-c
 | **Fakta gigi** | `feed-fakta.html` | Judul pertanyaan + jawaban singkat + foto dokter + **kutipan asli dokter** (dari rekaman/ucapan, bukan karangan) + "Simpan untuk nanti" |
 | **Tebak 3 clue** | `feed-tebak.html` | Foto benda/alat/kondisi + 3 clue pendek (divalidasi dokter). Jawaban tidak ditulis di gambar (di caption/komentar) |
 | **Kamu tim mana?** | `feed-tim.html` | Dua pilihan A/B relatable (menyentil kebiasaan, bukan orangnya), 2 foto asli, label maks. ±4 kata, ajakan "Komen A atau B" |
+| **Iklan Meta (berbayar)** | `iklan.html` | Feed **4:5** (`iklan45`) + story 9:16. Logo saja, pembuka keluhan, judul + harga terbesar, foto tangan dokter saja, S&K, WA. Wajib `teks-iklan.md`. Detail: bagian "Varian iklan" |
+| **Ucapan hari besar** | `ucapan.html` | Feed 3:4 + story 9:16. **Satu gambar utama** (lembar kalender kertas, atau foto tim/arsip bebas hak cipta + kredit), judul pendek berstabilo, satu kalimat hangat ≤12 kata, "Salam hangat dari UPG Dental Care.". Tanpa promo/clipart |
 
 Ritme grid yang disetujui (simulasi `simulasi-grid-ig/v2`): **2 Reels + 1 feed per baris**; Reels (thumbnail gelap) berselang-seling dengan feed putih.
 
@@ -54,6 +56,8 @@ Ritme grid yang disetujui (simulasi `simulasi-grid-ig/v2`): **2 Reels + 1 feed p
 | Carousel edukasi + promo di akhir | `carousel-scaling-pertama-kali` |
 | Carousel tanya jawab (sumber belum dicantumkan, validasi dokter sebelum tayang) | `carousel-cabut-saat-sakit` |
 | Feed promo | `feed-promo-scaling` |
+| Iklan Meta (scaling, behel, PSA) | `iklan-scaling-hertasning`, `iklan-behel-hertasning`, `iklan-psa-hertasning` |
+| Ucapan hari besar | `ucapan-tahun-baru`, `ucapan-sumpah-pemuda` |
 | Before-after (cabut = pakai lingkaran; bleaching & gigi tiruan = tanpa) | `beforeafter-cabut-geraham`, `beforeafter-bleaching`, `beforeafter-gigi-tiruan-depan` |
 Foto tiap proyek tidak ada di repo; sumbernya di `FOTO.md` proyek itu.
 
@@ -65,14 +69,18 @@ Dir memilih versi A putih (bukan latar oranye). Contoh: `iklan-scaling-hertasnin
 - Setiap iklan punya `teks-iklan.md`: 3 teks utama (keluhan, harga, edukasi; ≤125 karakter), judul ≤40, deskripsi ≤30, rencana uji 7 hari (metrik: biaya per chat WA) + tabel log. Kalimat klinis hanya dari ucapan dokter/jurnal yang sudah di-ACC.
 - Paket untuk tim: zip berisi PNG + teks iklan + `BACA-DULU.txt`, disimpan di `dist/` (tidak masuk repo karena foto pasien).
 
-## Ucapan hari besar (masih trial)
-Gaya baku, tanpa promo, tanpa clipart/kembang api/warna tema lain. Pola yang sedang diuji: **satu gambar besar dari unsur kertas** (mis. lembar kalender sobek berpita oranye, `ucapan-tahun-baru`) + judul pendek berstabilo + satu kalimat hangat + "Salam hangat dari UPG Dental Care.". Versi teks saja (`ucapan-sumpah-pemuda`) dinilai Dir "kurang". Foto arsip/internet hanya yang bebas hak cipta + kredit. Feed 3:4 + story 9:16.
+## Ucapan hari besar (keputusan Dir 2 Des 2026)
+Gaya baku, tanpa promo, tanpa clipart/kembang api/warna tema lain. Pola yang sedang diuji: **satu gambar besar dari unsur kertas** (mis. lembar kalender sobek berpita oranye, `ucapan-tahun-baru`) + judul pendek berstabilo + satu kalimat hangat + "Salam hangat dari UPG Dental Care.". Versi teks saja dinilai Dir "kurang": **selalu ada satu gambar utama**. Contoh: `ucapan-tahun-baru` (kalender), `ucapan-sumpah-pemuda` (foto arsip 1928 + kredit). Foto arsip/internet hanya yang bebas hak cipta + kredit. Feed 3:4 + story 9:16.
 
 **Galeri semua template:** `galeri-template.jpg` di folder skill ini (kirim ke staf bila bertanya "ada desain apa saja").
+
+**Pembagian kerja (keputusan Dir 2 Des 2026):** yang wajib dijaga Claude adalah **gaya** (aturan tetap + template di atas). Perapian teknis kecil (geser posisi, potong foto, ganti kata) boleh dikerjakan tim marketing sendiri, asal hasil akhirnya tetap lolos `desain.py cek`.
 
 ## Cara tim marketing meminta (contoh kalimat)
 | Mau buat | Kirim ke Claude |
 |---|---|
+| Iklan Meta | "Bikin iklan [layanan] cabang Hertasning, feed + story + teks iklan" |
+| Ucapan hari besar | "Bikin ucapan [hari besar], feed + story" (lampirkan foto tim bila ada) |
 | Promo | "Bikin feed promo [layanan]" (data harga/jadwal harus sudah resmi; kalau belum ada, Claude bertanya ke Dir) |
 | Fakta gigi | "Bikin feed fakta gigi: [topik], pakai kutipan drg. [nama] dari video [proyek]" |
 | Tebak 3 clue | "Bikin feed tebak 3 clue tentang [alat/kebiasaan]" |
