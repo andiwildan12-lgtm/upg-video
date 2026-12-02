@@ -20,7 +20,7 @@ Gaya baku semua jalur (`references/gaya-baku.md`: hook footage, subtitle S1, lab
 | **E. Panel penjelas kertas + ilustrasi** | 2–3 langkah penjelasan dokter | Ada dinding kosong di atas kepala | Label kertas B (kertas sobek, label kecil oranye, teks Courier berstabilo) + ilustrasi 2.5D, **1 langkah per tampilan**, dokter tetap terlihat. **Tidak boleh layar penuh.** |
 | **F. Punch-in (rasa banyak kamera)** | Potongan bicara yang panjang (>5 dtk) | Rekaman ≥1080p | Pecah jadi lebar ↔ dekat (crop 1,25×, maks. 1,3×), hard cut |
 | **G. Transisi aksen** | 1 momen pindah ke close-up penting | — | Sapuan partikel amber + kata reaksi serif dari ucapan asli ("*nah,*"); **maks. 1 per video** |
-| **H. Tanpa bunyi perpindahan** | Video yang ingin terasa natural | — | Hard cut tanpa swish/klik, pudar suara 0,05 dtk; SFX maks. 1–2 aksen. Dir menilai bunyi di tiap perpindahan "annoying, template, tidak natural". **Belum jadi aturan semua video** (Gaya 1/3 masih bunyi perpindahan otomatis sampai Dir memutuskan) |
+| **H. Tanpa bunyi perpindahan sama sekali** | Video yang ingin terasa sangat natural/kalem | — | Hard cut tanpa swish/klik, pudar suara 0,05 dtk; SFX maks. 1–2 aksen (`"sfx_potongan": false`). Bawaan semua video UPG sudah **jarang** (jarak min. ±8 dtk, keputusan Dir 2 Des 2026); alat ini untuk yang mau lebih sepi lagi |
 
 ## Ditolak Dir (jangan ditawarkan)
 - Kartu penjelas **layar penuh** yang menghilangkan dokter.

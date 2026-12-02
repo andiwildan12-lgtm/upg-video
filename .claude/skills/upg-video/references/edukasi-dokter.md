@@ -16,7 +16,7 @@ Setiap analisis footage WAJIB memilih salah satu format ini sebelum menulis ranc
 | D. Testimoni pasien | MOFU Cerita Pasien / BOFU Testimoni | Video C Kak Nabil | wawancara pasien + izin tertulis | pill pertanyaan → jawaban pasien → selingan footage → penutup MOFU |
 | E. Interaksi duduk sampai pulang | MOFU Sehari di Klinik / Cerita Pasien | `izza-scaling-A` | obrolan dokter-pasien jelas | pill langkah → ucapan asli → penutup |
 **Beda dengan Ruma** (keputusan Dir 25 Nov 2026): pilar & format Ruma ada di skill `ruma-dental-video` §10e (repo `ruma-video`); jangan memakai nama pilar, tampilan, atau nada Ruma di video UPG. Rasa UPG: ramah, hangat, jelas, ramai klinik nyata, pill emoji, caption per kata, mosaik, penutup oranye tanpa WA.
-Unsur tetap semua format: hook putih bayangan, pill langkah, caption per kata hanya untuk ucapan asli, `teks` kotak putih, tanpa musik, bunyi perpindahan, penutup standar ("Jangan tunggu sakit untuk ke dokter gigi." + CTA funnel). Rekaman 1080p: zoom maks. ±1,2×; privasi lewat pilihan shot dulu, mosaik terakhir.
+Unsur tetap semua format: hook putih bayangan, pill langkah, caption per kata hanya untuk ucapan asli, `teks` kotak putih, tanpa musik, bunyi perpindahan jarang (maks. tiap ±8 dtk, keputusan Dir 2 Des 2026), penutup standar ("Jangan tunggu sakit untuk ke dokter gigi." + CTA funnel). Rekaman 1080p: zoom maks. ±1,2×; privasi lewat pilihan shot dulu, mosaik terakhir.
 
 ## 1. Tata bahasa visual "Gaya 1" (dari referensi Dir, folder Drive `1PvuEOaWdiV6EmG_Oc9-Xi2ms2UNIFJu0`)
 | Unsur | Cara di UPG | Kapan |
@@ -60,7 +60,7 @@ Font OFL di `assets/` (GAYA3-FONTS-OFL-LICENSE), disalin otomatis oleh setup.
 - Judul retro: jaga margin kanan ≥120 px (tombol Reels); 2 baris lebih baik dari 3.
 
 ## 1c. Alat tambahan visual (keputusan Dir 1 Des 2026)
-Unsur dari uji coba "Gaya 4" (kini arsip latihan) boleh ditambahkan ke Gaya 1/3/jalur 5: lihat `references/alat-tambahan.md`. Claude menyarankan 1–3 alat yang cocok di rancangan, menjelaskan, dan menampilkannya di papan gambar. Opsi "tanpa bunyi perpindahan" belum mengubah aturan bunyi di §2.
+Unsur dari uji coba "Gaya 4" (kini arsip latihan) boleh ditambahkan ke Gaya 1/3/jalur 5: lihat `references/alat-tambahan.md`. Claude menyarankan 1–3 alat yang cocok di rancangan, menjelaskan, dan menampilkannya di papan gambar. Bunyi perpindahan bawaan sekarang jarang (§2); opsi "tanpa bunyi sama sekali" ada di alat tambahan H.
 
 ## 2. Keputusan Dir untuk jalur ini
 - Tujuan default: **Reels organik** (tanpa harga/promo, tanpa nomor WA di end card) kecuali Dir bilang iklan.
@@ -71,7 +71,7 @@ Unsur dari uji coba "Gaya 4" (kini arsip latihan) boleh ditambahkan ke Gaya 1/3/
   - Teks edukasi = `say` dengan rentang `in+0,3 … out−0,3` (caption per kata); transkrip proyek cukup `{klip: []}` agar hasil halusinasi Whisper ("terima kasih kerana menonton") tidak muncul.
   - Wajah pasien: `samarkan.py --gaya mosaik` (skill bersama, 12g) sebelum `build_timeline.py`.
 - **Hasil audit Video A (23 Nov 2026), jadi bawaan:**
-  - Tanpa kilatan putih antar-potongan (`flash` bawaan false); bunyi perpindahan sudah cukup menandai pergantian.
+  - Tanpa kilatan putih antar-potongan (`flash` bawaan false); hard cut sudah cukup menandai pergantian (bunyi perpindahan jarang, lihat §2).
   - Teks penjelasan tanpa suara memakai judul `"kind": "teks"` (kalimat UTUH 1–2 baris dalam kotak putih, `*kata*` = sorot oranye, y ±1150), BUKAN `say` per kata (per kata hanya untuk ucapan asli yang terdengar; untuk ucapan pendek boleh juga `teks` dalam tanda kutip).
   - Ratakan suara ruangan per potongan: ukur LUFS tiap potongan, set `vol` agar ±−27 LUFS; potongan sangat pelan diberi gain di file klip.
   - Render final memakai loudnorm dua tahap; setelah render, audit minimal 2 kali (lembar frame tiap 0,5 dtk + profil loudness ebur128) sebelum dikirim ke Dir.
@@ -80,7 +80,7 @@ Unsur dari uji coba "Gaya 4" (kini arsip latihan) boleh ditambahkan ke Gaya 1/3/
 - **Kalimat penutup TETAP untuk semua konten organik UPG** (keputusan Dir, 23 Nov 2026): **"Jangan tunggu sakit untuk ke dokter gigi."** Yang berganti hanya tombol `cta` sesuai funnel (TOFU "Simpan untuk nanti", MOFU "Tanya lewat DM", atau `komen`). Bank kalimat per topik tidak dipakai lagi.
 - Nama tampil: **"drg. Firdha"** (tanpa nama lengkap); ikuti pola ini untuk dokter lain, tanyakan namanya sekali.
 - Pilih take/lokasi bebas, prioritas **"asal orang singgah nonton"**: hook terkuat di depan, take paling ekspresif.
-- **Tanpa backsound musik untuk konten organik UPG** (keputusan Dir 23 Nov 2026: "kalau full kayak musik gitu saya enggak suka"). Pengganti: bunyi perpindahan otomatis di setiap ganti klip (`sfx_potongan`, bawaan aktif), "kling" (ding) saat pill langkah muncul, ding item checklist, whoosh + pop penutup. `"music": null`.
+- **Tanpa backsound musik untuk konten organik UPG** (keputusan Dir 23 Nov 2026: "kalau full kayak musik gitu saya enggak suka"). Pengganti: bunyi perpindahan otomatis **jarang** (keputusan Dir 2 Des 2026: "jangan terlalu sering, itu mengganggu"; jarak min. ±8 dtk, `sfx_jarak`; zoom tanpa bunyi, `sfx_zoom`) (`sfx_potongan`, bawaan aktif), "kling" (ding) saat pill langkah muncul, ding item checklist, whoosh + pop penutup. `"music": null`.
 - **Emoji stiker harus cocok dengan ekspresi dokter saat itu** (koreksi Dir: dokter tersenyum tapi stiker 😰 = janggal). Emosi pasien (takut/cemas) ditampilkan lewat judul atau kartu chat, bukan stiker di samping wajah dokter yang tersenyum.
 - Aturan "tanpa mata" tidak berlaku untuk dokter asli. Stiker emoji bukan karakter ilustrasi.
 - Tetap: ACC sebelum produksi, papan gambar boleh setelah naskah/keputusan oke, klaim medis aman.

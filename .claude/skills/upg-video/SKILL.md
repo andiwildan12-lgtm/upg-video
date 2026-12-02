@@ -67,7 +67,7 @@ Alur diskusi → rancangan → **ACC** → produksi, aturan brand, ketepatan inf
 | Bagian | Ketentuan |
 |---|---|
 | Gaya | "Gaya 1": hook footage + judul, **subtitle S1 kalimat utuh** (kata kunci oranye), **label kertas B** untuk langkah, stiker emoji pop (bila perlu), zoom punch-in ke wajah, kartu ilustrasi (video jadi polaroid), name tag kertas "drg. Nama", logo oranye kiri atas, end card logo (gaya baku 1 Des 2026) |
-| Suara | Suara asli dokter/ruangan + **SFX otomatis** (bunyi perpindahan tiap ganti gambar, "kling" label langkah, ding checklist). **Konten organik UPG TANPA backsound musik** (keputusan Dir 23 Nov 2026, menggantikan keputusan backsound sebelumnya) |
+| Suara | Suara asli dokter/ruangan + **SFX otomatis** (bunyi perpindahan **jarang**: hanya perpindahan besar, jarak min. ±8 dtk, zoom tanpa bunyi — keputusan Dir 2 Des 2026; "kling" label langkah, ding checklist). **Konten organik UPG TANPA backsound musik** (keputusan Dir 23 Nov 2026, menggantikan keputusan backsound sebelumnya) |
 | Tujuan default | Reels organik, tanpa harga/WA, nama tampil "drg. Nama" |
 | Gaya | `"gaya": 1` (kartu chat/checklist) atau `"gaya": 3` (judul retro diketik, coretan tangan, penghitung). Keduanya memakai label kertas B + subtitle S1 + logo oranye (sejak 1 Des 2026) |
 | Isi proyek | Hanya `edit.json` (potongan, kata sorot, event berjangkar kata, `say` untuk caption manual, `blur` privasi) → `build_timeline.py` |
