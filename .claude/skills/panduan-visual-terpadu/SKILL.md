@@ -23,7 +23,7 @@ Keputusan Dir: "Canva ikut skill", lalu isi Canva dikunci sebagai aturan skill (
 | GrowWith | mengenalkan orang-orang UPG dan Ruma lewat cerita (akun gabungan) | **TOFU saja** | hidup, jujur, seru diikuti | Hijau #01AB7A + Orange #F28621 | cerita orang; **tanpa** promo, harga, WhatsApp, reservasi, ajakan melamar |
 
 Satu brand, satu rasa: konten UPG tidak memakai palet Ruma, dan sebaliknya. GrowWith punya identitas sendiri.
-Panduan UPG di deck berlaku untuk UPG Hertasning; UPG Antang memakai aturan visual yang sama, data cabang tetap dari skill cabangnya.
+Panduan UPG di deck berlaku untuk UPG Hertasning; UPG Antang memakai aturan visual video yang sama, data cabang tetap dari skill cabangnya. **Desain grafis Antang: tanya Dir dulu** (belum punya gaya desain, keputusan Dir 2 Des 2026).
 
 ## 2. Palet
 
@@ -46,7 +46,7 @@ Proporsi (usulan): putih/soft 50%, hijau 20%, orange 20%, hitam 10%.
 
 - Maksimal 2 keluarga font per desain (kecuali video Gaya 3 UPG).
 - Huruf kapital semua hanya untuk judul retro Gaya 3. Bold hanya untuk informasi penting.
-- Font Ruma "Poppins + Open Sans" (versi lama halaman 3) **sudah diganti** ke Neue Montreal + Montserrat agar sama dengan halaman Ruma. Perlu divalidasi Dir/tim Ruma.
+- Font Ruma "Poppins + Open Sans" (versi lama halaman 3) **sudah diganti** ke Neue Montreal + Montserrat (berlaku; selama file Neue Montreal belum ada, render memakai Montserrat).
 
 **Hierarki ukuran (kanvas 1080 × 1350):** headline 64–90 px · subjudul 40–52 · isi 26–32 · keterangan 20–24 · disclaimer 16–18 · harga dan CTA 40–56 · jarak baris 1,2–1,4×.
 
@@ -67,7 +67,7 @@ Cek cepat: buka di HP, kecerahan sedang. Kalau harus menyipitkan mata, kontras b
 - Posisi: feed edukasi di bawah atau sudut atas · flyer di atas atau bawah · story di atas, ukuran proporsional · banner di area yang mudah terlihat. GrowWith: logo di atas.
 - Layout: hierarki jelas, seimbang, rata konsisten, ruang kosong cukup.
 - **Urutan flyer promo (UPG dan Ruma):** logo → headline → gambar utama → nama layanan → harga → benefit → ajakan reservasi → nomor WhatsApp.
-- Format: feed/carousel 1080 × 1350, story 1080 × 1920.
+- Format: feed/carousel 1080 × 1350, story 1080 × 1920. **Pembaruan UPG 2 Des 2026:** feed/carousel UPG = **3:4 (1080 × 1440), latar putih** (`desain-grafis-upg`); 4:5 hanya untuk iklan Meta.
 - Ruma: lebih banyak putih, teks lebih sedikit, tanpa blok warna besar yang ramai; hindari kata "murah".
 - Tombol carousel "Geser →" boleh (fungsi ajakan geser, bukan dekorasi).
 
@@ -99,7 +99,7 @@ Before-after dan testimoni **wajib izin tertulis pasien**, tanpa klaim berlebiha
 - **Subtitle selalu ada**, maksimal 2 baris, 5–7 kata per baris. UPG Gaya 1/3 memakai caption per kata (1–3 kata per kemunculan); aturan 2 baris tetap jadi batas atas.
 - **Cover/thumbnail:** judul maksimal 6 kata, wajah atau objek jelas, warna brand.
 - **Story:** satu pesan per slide, stiker poll/tanya di tengah layar, tidak di area atas/bawah.
-- UPG: hook teks tebal di sepertiga atas, kata kunci pill oranye #FA7209 dengan teks gelap.
+- UPG: hook teks tebal di sepertiga atas, kata kunci pill oranye #FA7209 dengan teks gelap. **Pembaruan 1 Des 2026:** video UPG memakai **gaya baku** (hook footage, label kertas, subtitle S1 kalimat utuh diam, logo oranye kiri atas), menggantikan caption per kata, pill, dan stiker emoji (`upg-video/references/aturan-berlaku.md`).
 - Ruma: teks Deep Teal tanpa blok, subtitle pill putih (atau putih di atas latar Deep Teal transparan 30%).
 - GrowWith: judul hijau/orange besar, teks isi hitam, subtitle jelas, **label nama dan peran** orang yang tampil.
 
@@ -108,7 +108,7 @@ Before-after dan testimoni **wajib izin tertulis pasien**, tanpa klaim berlebiha
 | | UPG | Ruma | GrowWith (usulan) |
 |---|---|---|---|
 | Animasi teks | fade in, slide up, pop ringan | fade halus; footage slow zoom in/out | jump cut mengikuti cerita |
-| Transisi | white flash / white fade | hampir tanpa transisi, cut bersih | cut langsung |
+| Transisi | white flash / white fade (**sudah tidak bawaan**, lihat aturan berlaku UPG) | hampir tanpa transisi, cut bersih (**video footage Ruma: standar natural 21 Nov 2026**, lihat aturan berlaku Ruma) | cut langsung |
 | SFX | whoosh lembut, click, pop soft (+ ding) | ambience lembut, sangat minim | suara asli lokasi, musik pelan |
 | Overlay | stiker emoji, kartu ilustrasi (polaroid), zoom wajah, blur data pasien | clean, minimalis | label nama dan peran |
 | Layout teks | caption per kata tebal, kata kunci pill oranye teks gelap; Gaya 3: judul retro + coretan | tipis, tanpa stroke, kalimat singkat | teks hitam di atas blok hijau/orange |
@@ -140,6 +140,7 @@ Grafis GrowWith (usulan): cover video, kutipan cerita, pengenalan tim, ajakan fo
 - Proporsi logo tidak diubah.
 
 ## 13. Checklist sebelum unggah (dipakai di daftar periksa penyerahan)
+Cek mutu sebelum draf pertama (brief, Brand/Bukan-AI/Data, penyebab revisi): **`references/gerbang-mutu.md`**.
 
 - [ ] Akun dan brand benar
 - [ ] Warna dan font sesuai panduan
@@ -164,4 +165,4 @@ Setiap permintaan konten (Dir maupun staf): buka **`references/peta-skill.md`** 
 - Halaman duplikat: 6/7 (kontras) dan 9–13 (contoh reels, termasuk halaman 12 yang kosong) belum bisa dihapus/digabung lewat alat. Saran: sisakan 1 halaman kontras + 2 halaman contoh reels (UPG, Ruma).
 - Latar halaman palet UPG (hlm 16) masih oranye lama #E97818 → ganti manual ke #FA7209.
 - Font di gambar contoh (mockup) belum Nunito/Neue Montreal → ganti manual oleh tim desain.
-- Nomor WA Ruma masih placeholder sampai dikonfirmasi.
+- Nomor WA Ruma sudah resmi (0898-7735-463, skill `ruma-dental-video`); di deck Canva perlu diganti manual bila masih placeholder.
