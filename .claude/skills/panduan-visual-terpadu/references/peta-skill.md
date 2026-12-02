@@ -64,6 +64,17 @@ Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywri
 | Cek spesifikasi sebelum unggah manual | `platform-specs-and-validation` |
 | Pekerjaan banyak langkah / beberapa video sekaligus | `writing-plans`, `executing-plans`, `dispatching-parallel-agents`, `subagent-driven-development` |
 | Membuat/memperbaiki skill (sesi Dir; staf = usulan) | `skill-creator`, `writing-skills` |
+| Gerak teks/label/overlay di video, urutan muncul, timing animasi (repo UPG) | `animate`, `choreograph`, `animation-vocabulary`, `review-animations` |
+| Template HTML desain baru / perbaikan template | `frontend-design`, `antislop-ui`, `antislop-layoutmobile`; repo UPG: + `social-post-design`, `antislop-gesso`, `hallmark` |
+| Banner / iklan statis (repo UPG) | `uupm-banner-design`, `uupm-brand`, `ui-ux-pro-max`, `uupm-design`, `uupm-design-system` (pengetahuan teknik saja; palet, huruf, logo dari brand; logo AI dilarang) |
+| Desain dikerjakan di Canva / serah terima ke desainer / sistem desain | `canva`, `design-handoff`, `design-system`, `brand-profile` (profil diisi dari skill identitas brand) |
+| Teks pendek di desain (rubrik, label, tombol) | `ux-copy`, `antislop-copywriting` |
+| Tata letak di layar HP (feed, carousel, story, teks terpotong) | `antislop-layoutmobile`, `accessibility-review` |
+| Pola latar / ilustrasi buatan tangan atau kode (jarang) | `paint`, `algorithmic-art` (tetap palet brand) |
+| YouTube Shorts | `youtube-shorts`, `platform-specs-and-validation` |
+| Potong video panjang jadi klip / subtitle dari rekaman panjang | `captions-and-clipping` |
+| Angka/riset untuk isi konten (survei, data klinik sendiri) | `data-and-original-research` (angka asli saja, sumber dicatat) |
+| Pin Pinterest (bila akun Pinterest dipakai) | `pinterest-pin-design` |
 | Koreksi yang berulang mau dijadikan aturan | `gerbang-mutu.md` §5, `learn-taste` (repo UPG) |
 
 ## Aturan pakai
