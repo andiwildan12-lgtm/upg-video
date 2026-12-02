@@ -4,7 +4,7 @@
   python3 desain.py siapkan <folder-proyek> <promo|beforeafter|carousel|fakta|tebak|tim>
       -> salin template + upg.css + aset (logo, Nunito) ke upg-video-projects/<slug>/, buat foto/ dan .gitignore (foto & out tidak di-commit)
   python3 desain.py cek <file.html>
-      -> tiap .canvas: ukuran 1080x1440 (story 1080x1920), isi tidak keluar bidang, teks >= 24 px,
+      -> tiap .canvas: ukuran 1080x1440 (story 1080x1920, iklan45 1080x1350), isi tidak keluar bidang, teks >= 24 px,
          pojok kanan atas (x > 860, y < 200) kosong karena ditutup ikon Instagram, teks tidak tertutup foto/kartu lain, foto ada (tidak rusak)
   python3 desain.py ekspor <file.html> [-o out]
       -> PNG per .canvas (nama = data-name)
@@ -24,7 +24,7 @@ JS = r"""() => {
   document.querySelectorAll('.canvas').forEach((c, i) => {
     c.scrollIntoView({block: 'start'});   // elementFromPoint hanya melihat area yang tampil di layar
     const name = c.dataset.name || `canvas ${i + 1}`, cr = c.getBoundingClientRect(), issues = [];
-    const story = c.classList.contains('story'), H = story ? 1920 : 1440;
+    const story = c.classList.contains('story'), H = story ? 1920 : (c.classList.contains('iklan45') ? 1350 : 1440);   // iklan45 = varian iklan Meta 4:5
     if (Math.round(cr.width) !== 1080 || Math.round(cr.height) !== H) issues.push(['error', `ukuran ${Math.round(cr.width)}x${Math.round(cr.height)}, harus 1080x${H}`]);
     c.querySelectorAll('img').forEach(im => { if (!im.complete || im.naturalWidth === 0) issues.push(['error', `foto tidak terbaca: ${im.getAttribute('src')}`]); });
     c.querySelectorAll('*').forEach(el => {
@@ -47,8 +47,12 @@ JS = r"""() => {
       // teks tertutup elemen lain (foto/kartu yang menumpuk di atasnya): cek titik tengah tiap baris teks
       for (const q of rg.getClientRects()) {
         if (q.width < 4) continue;
-        const top = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
-        if (top && !el.contains(top) && !top.contains(el)) { issues.push(['error', `teks tertutup elemen lain: ${lbl}`]); break; }
+        // cek beberapa titik (tengah, ujung kiri/kanan, bagian bawah huruf): tabrakan sering hanya di sebagian baris
+        const pts = [[.5,.5],[.1,.5],[.9,.5],[.5,.85],[.1,.85],[.9,.85]];
+        const hit = pts.some(([fx,fy]) => { const t = document.elementFromPoint(q.left + q.width*fx, q.top + q.height*fy); if (!t || el.contains(t) || t.contains(el) || t.closest('[data-decor]')) return false;
+          // hanya hitung penutup yang benar-benar menutup (foto, kertas, tombol, atau berlatar), bukan kotak teks transparan
+          const bg = getComputedStyle(t).backgroundColor; return !!(t.closest('img, .foto, .sobek, .tombol') || (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent')); });
+        if (hit) { issues.push(['error', `teks tertutup elemen lain: ${lbl}`]); break; }
       }
     });
     out.push({name, issues});

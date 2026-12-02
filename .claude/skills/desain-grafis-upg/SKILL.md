@@ -57,6 +57,17 @@ Ritme grid yang disetujui (simulasi `simulasi-grid-ig/v2`): **2 Reels + 1 feed p
 | Before-after (cabut = pakai lingkaran; bleaching & gigi tiruan = tanpa) | `beforeafter-cabut-geraham`, `beforeafter-bleaching`, `beforeafter-gigi-tiruan-depan` |
 Foto tiap proyek tidak ada di repo; sumbernya di `FOTO.md` proyek itu.
 
+## Varian iklan berbayar (Meta Ads), pola hasil trial 2 Des 2026
+Dir memilih versi A putih (bukan latar oranye). Contoh: `iklan-scaling-hertasning` (A + story), `iklan-behel-hertasning`, `iklan-psa-hertasning`.
+- **Ukuran wajib:** feed **4:5 = 1080x1350** (kelas `.canvas.iklan45`; feed iklan Meta memotong 3:4) + **story/reels 9:16** (`.canvas.story`, atas 250 px & bawah 340 px kosong).
+- **Isi:** logo saja (**tanpa label "Promo"**), pembuka keluhan kecil ("Karang gigi menumpuk?"), **judul + harga paling besar** berstabilo, 1-2 baris detail (jadwal/cicilan), **foto tangan dokter saja** (tanpa wajah dokter), "S&K berlaku", ajakan + tombol WA.
+- Happy Hour ditulis sebagai **"Happy Hour, khusus reservasi Senin–Jumat, jam 10.00–14.00 WITA"**; tanpa snack/es krim.
+- Setiap iklan punya `teks-iklan.md`: 3 teks utama (keluhan, harga, edukasi; ≤125 karakter), judul ≤40, deskripsi ≤30, rencana uji 7 hari (metrik: biaya per chat WA) + tabel log. Kalimat klinis hanya dari ucapan dokter/jurnal yang sudah di-ACC.
+- Paket untuk tim: zip berisi PNG + teks iklan + `BACA-DULU.txt`, disimpan di `dist/` (tidak masuk repo karena foto pasien).
+
+## Ucapan hari besar (masih trial)
+Gaya baku, tanpa promo, tanpa clipart/kembang api/warna tema lain. Pola yang sedang diuji: **satu gambar besar dari unsur kertas** (mis. lembar kalender sobek berpita oranye, `ucapan-tahun-baru`) + judul pendek berstabilo + satu kalimat hangat + "Salam hangat dari UPG Dental Care.". Versi teks saja (`ucapan-sumpah-pemuda`) dinilai Dir "kurang". Foto arsip/internet hanya yang bebas hak cipta + kredit. Feed 3:4 + story 9:16.
+
 **Galeri semua template:** `galeri-template.jpg` di folder skill ini (kirim ke staf bila bertanya "ada desain apa saja").
 
 ## Cara tim marketing meminta (contoh kalimat)
@@ -81,7 +92,7 @@ Aturan: cari lewat WebSearch (sumber utama: PubMed/PMC, pedoman universitas/orga
    **Foto/footage belum ada di sesi** (foto pasien memang tidak disimpan di repo): Claude **meminta tim marketing menyediakan footage** (link Google Drive atau unggah), sebutkan adegan apa saja yang dibutuhkan per slide. Untuk membuat ulang/mengubah desain yang sudah ada, lihat `FOTO.md` di folder proyeknya (nama footage, detik, isi). Setiap proyek desain baru menulis `FOTO.md` serupa (keputusan Dir 2 Des 2026).
 2. **Teks dulu**: tulis judul (≤6 kata) + isi per slide di chat. Untuk materi klinis/promo, minta OK teks sebelum desain.
 3. **Siapkan proyek**: `python3 .claude/skills/desain-grafis-upg/scripts/desain.py siapkan upg-video-projects/<slug> <promo|beforeafter|carousel|fakta|tebak|tim>` → taruh foto di `<slug>/foto/`, ubah teks di HTML (jangan ubah `upg.css`).
-4. **Cek**: `desain.py cek <slug>/<file>.html` harus **kesalahan: 0** (peringatan titik tengah & label kapital juga dibereskan); lalu `node .claude/skills/hallmark/scripts/sloplint.mjs <slug>/<file>.html` (tanpa `--render`): bereskan semua FAIL kecuali pengecualian tetap: "no Hallmark stamp" (aturan website), "pure #fff" (latar putih = keputusan Dir), tanda pisah rentang hari/jam ("Senin–Jumat", "10.00–14.00"), tag foto SEBELUM/SESUDAH huruf kapital, dan stabilo satu bagian judul (ciri khas UPG, disetujui Dir). (ukuran, keluar bidang, teks < 24 px, pojok kanan atas, foto terbaca). Lalu periksa manual dengan daftar `antislop-gesso/references/rules.md` (tanpa emoji ikon, tanpa em dash, tanpa label berlebihan) dan `antislop-copywriting`.
+4. **Cek**: `desain.py cek <slug>/<file>.html` harus **kesalahan: 0** (alat ini juga memeriksa ukuran iklan 4:5 dan teks yang tertimpa foto/kertas di titik mana pun pada barisnya) (peringatan titik tengah & label kapital juga dibereskan); lalu `node .claude/skills/hallmark/scripts/sloplint.mjs <slug>/<file>.html` (tanpa `--render`): bereskan semua FAIL kecuali pengecualian tetap: "no Hallmark stamp" (aturan website), "pure #fff" (latar putih = keputusan Dir), tanda pisah rentang hari/jam ("Senin–Jumat", "10.00–14.00"), tag foto SEBELUM/SESUDAH huruf kapital, dan stabilo satu bagian judul (ciri khas UPG, disetujui Dir). (ukuran, keluar bidang, teks < 24 px, pojok kanan atas, foto terbaca). Lalu periksa manual dengan daftar `antislop-gesso/references/rules.md` (tanpa emoji ikon, tanpa em dash, tanpa label berlebihan) dan `antislop-copywriting`.
 5. **Ekspor**: `desain.py ekspor <slug>/<file>.html` → `<slug>/out/*.png`. **Lihat PNG-nya** sebelum dikirim; untuk feed baru, bayangkan di grid (kecilkan ke ±360 px lebar).
 6. **Kirim di chat** + catatan yang perlu divalidasi. Tidak ada unggah otomatis; posting manual oleh tim. ACC akhir oleh Dir (sesi Dir) atau staf pembuat (sesi staf, sesuai CLAUDE.md).
 
