@@ -16,7 +16,6 @@ Konten video UPG Dental Care: Reels, TikTok, dan iklan Meta. Dikerjakan bersama 
 |---|---|
 | `.claude/skills/upg-video/` | Skill UPG Video: aturan brand, alur ACC, jalur MOTION, EDIT REKAMAN, **SERIAL CERITA 3D**, dan **EDUKASI DOKTER & POV STAF** (Gaya 1 / Gaya 3), **panduan visual terkunci UPG · Ruma · GrowWith** (dari Canva), template, skrip, catatan pembelajaran |
 | `dist/skill-upg-video-lengkap.zip` | Semua skill repo ini (UPG, cabang, GrowWith via panduan, + skill bersama) dalam satu unduhan. `dist/skills/<nama>.zip` per skill. Dibuat dengan `bash .claude/scripts/skill-bersama.sh zip` |
-| `dist/upg-video-skill.zip` | Paket skill `upg-video` saja (lama) |
 | `upg-video-projects/<proyek>/` | Satu folder per video: rancangan, catatan ACC, sumber animasi/edit, audio, hasil video |
 | `docs/` | Brief awal skill, audit Canva Panduan Visual Terpadu |
 
