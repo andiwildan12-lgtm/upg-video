@@ -31,7 +31,7 @@ Semua **feed, carousel, before-after, dan promo** UPG sekarang dibuat Claude den
 - **Isi edukasi** (carousel, fakta gigi) diambil dari ucapan dokter UPG yang dicocokkan dengan jurnal/buku, atau langsung dari jurnal/riset; sumbernya ditulis di slide terakhir.
 - Pola posting yang disarankan: **2 Reels + 1 feed** per baris grid.
 
-Jenis yang tersedia (gambar contoh: `.claude/skills/desain-grafis-upg/galeri-template.jpg`): Promo, Fakta gigi, Tebak 3 clue, Kamu tim mana?, Carousel, Before-after. **Semua desain wajib tetap di gaya baku ini** (putih, kertas krem, stabilo oranye, Nunito, logo kiri atas), termasuk nanti story info jam layanan dan ucapan hari besar. Tidak pakai warna, huruf, atau ornamen tema lain.
+Jenis yang tersedia (gambar contoh: `.claude/skills/desain-grafis-upg/galeri-template.jpg`): Promo, Fakta gigi, Tebak 3 clue, Kamu tim mana?, Carousel, Before-after. **Semua desain wajib tetap di gaya baku ini** (putih, kertas krem, stabilo oranye, Nunito, logo kiri atas), termasuk nanti story info jam layanan dan ucapan hari besar. Tidak pakai warna, huruf, atau ornamen tema lain. **Postingan iklan/promo: wajah dokter tidak boleh tampak** (kode etik); cukup tangan dokter saat tindakan, alat, atau hasil.
 
 Cara minta: *"Bikin feed promo scaling"*, *"Bikin feed tebak 3 clue tentang benang gigi"*, *"Bikin carousel: gigi sensitif habis bleaching"*, *"Bikin before-after dari 2 foto ini (sudah izin pasien), perawatannya tambal gigi depan"*.
 

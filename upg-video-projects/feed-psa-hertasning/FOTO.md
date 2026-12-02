@@ -1,5 +1,7 @@
 # Daftar foto (tidak disimpan di repo)
 
+Aturan iklan (Dir 2 Des 2026): wajah dokter tidak boleh tampak, cukup tangan.
+
 | File di `foto/` | Sumber | Isi |
 |---|---|---|
-| `rubberdam.jpg` | sama dengan `carousel-psa/FOTO.md` (`d144336.mp4` detik 9,5, mata pasien dimosaik) | drg. Arham memasang rubber dam |
+| `tangan-psa.jpg` | crop dari `carousel-psa/foto/endo.jpg` (`IMG_3406.MOV` detik 5), area tangan saja, dicerahkan | Tangan dokter membersihkan saluran akar; tanpa wajah dokter, mata pasien tidak tampak |

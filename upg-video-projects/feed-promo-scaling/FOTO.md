@@ -1,7 +1,7 @@
-# Daftar foto (foto tidak disimpan di repo, demi privasi pasien)
+# Daftar foto (tidak disimpan di repo)
 
-Bila desain perlu dibuat ulang/diubah, Claude meminta tim marketing menyediakan footage di bawah ini (link Google Drive atau unggah), lalu memotong ulang ke `foto/`. Mata pasien wajib dimosaik. Footage lain dengan adegan serupa (UPG, cabang yang sama) boleh dipakai.
+Aturan iklan (Dir 2 Des 2026): wajah dokter tidak boleh tampak, cukup tangan.
 
 | File di `foto/` | Sumber | Isi |
 |---|---|---|
-| `tindakan-c.jpg` | Footage drg. Arham, scaling 26 Nov 2026 (proyek `arham-scaling-bercelah`), `IMG_1366` detik 3 | Dokter melakukan scaling |
+| `tangan-scaling.jpg` | sama dengan `carousel-scaling-atau-tambal` alat.jpg (footage drg. Arham, `VID_20261126_105756` detik 5,5) | Tangan dokter + alat scaling; mata pasien dimosaik |
