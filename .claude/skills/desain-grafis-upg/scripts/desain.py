@@ -31,7 +31,12 @@ JS = r"""() => {
       const lbl = (el.innerText || el.getAttribute('src') || el.tagName).trim().slice(0, 30);
       if (r.left < cr.left - 30 || r.right > cr.right + 30 || r.top < cr.top - 30 || r.bottom > cr.bottom + 30) issues.push(['error', `keluar bidang: ${lbl}`]);
       if (!txt) return;
-      const fs = parseFloat(getComputedStyle(el).fontSize);
+      const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('');
+      if (/ · /.test(own)) issues.push(['warn', `titik tengah sebagai pemisah (ganti koma/baris baru): ${lbl}`]);
+      const cs = getComputedStyle(el);
+      if (own.trim().length > 3 && own === own.toUpperCase() && /[A-Z]/.test(own) && parseFloat(cs.letterSpacing) > 1 && !el.closest('.tag'))
+        issues.push(['warn', `label kapital direnggangkan (pakai huruf biasa): ${lbl}`]);
+      const fs = parseFloat(cs.fontSize);
       if (fs < 24) issues.push(['warn', `teks kecil ${fs}px: ${lbl}`]);
       const rg = document.createRange(); rg.selectNodeContents(el);
       if ([...rg.getClientRects()].some(q => q.width > 2 && q.right > cr.left + 860 && q.top < cr.top + 200))
