@@ -24,3 +24,6 @@ upg-video-projects/thumbnail-naya/work/bg_naya-C.jpg
 
 # Video final tidak disimpan di repo (arsip di Google Drive; keputusan Dir 29 Nov 2026)
 upg-video-projects/*/out/*.mp4
+
+# Paket iklan berisi foto pasien (dimosaik): tidak disimpan di repo (keputusan Dir, foto pasien tidak masuk repo)
+dist/paket-iklan-*.zip
