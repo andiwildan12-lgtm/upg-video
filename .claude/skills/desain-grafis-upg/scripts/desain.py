@@ -5,7 +5,7 @@
       -> salin template + upg.css + aset (logo, Nunito) ke upg-video-projects/<slug>/, buat foto/ dan .gitignore (foto & out tidak di-commit)
   python3 desain.py cek <file.html>
       -> tiap .canvas: ukuran 1080x1440 (story 1080x1920), isi tidak keluar bidang, teks >= 24 px,
-         pojok kanan atas (x > 860, y < 200) kosong karena ditutup ikon Instagram, foto ada (tidak rusak)
+         pojok kanan atas (x > 860, y < 200) kosong karena ditutup ikon Instagram, teks tidak tertutup foto/kartu lain, foto ada (tidak rusak)
   python3 desain.py ekspor <file.html> [-o out]
       -> PNG per .canvas (nama = data-name)
 Butuh: pip install playwright (Chrome terpasang dipakai otomatis).
@@ -22,6 +22,7 @@ JENIS = {"promo": "feed-promo.html", "beforeafter": "feed-beforeafter.html", "ca
 JS = r"""() => {
   const out = [];
   document.querySelectorAll('.canvas').forEach((c, i) => {
+    c.scrollIntoView({block: 'start'});   // elementFromPoint hanya melihat area yang tampil di layar
     const name = c.dataset.name || `canvas ${i + 1}`, cr = c.getBoundingClientRect(), issues = [];
     const story = c.classList.contains('story'), H = story ? 1920 : 1440;
     if (Math.round(cr.width) !== 1080 || Math.round(cr.height) !== H) issues.push(['error', `ukuran ${Math.round(cr.width)}x${Math.round(cr.height)}, harus 1080x${H}`]);
@@ -43,6 +44,12 @@ JS = r"""() => {
       if ([...rg.getClientRects()].some(q => q.width > 2 && q.right > cr.left + 860 && q.top < cr.top + 200))
         issues.push(['error', `pojok kanan atas harus kosong (ikon Instagram): ${lbl}`]);
       if (story && (r.top < cr.top + 250 || r.bottom > cr.bottom - 340)) issues.push(['warn', `teks di area tertutup story: ${lbl}`]);
+      // teks tertutup elemen lain (foto/kartu yang menumpuk di atasnya): cek titik tengah tiap baris teks
+      for (const q of rg.getClientRects()) {
+        if (q.width < 4) continue;
+        const top = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+        if (top && !el.contains(top) && !top.contains(el)) { issues.push(['error', `teks tertutup elemen lain: ${lbl}`]); break; }
+      }
     });
     out.push({name, issues});
   });
