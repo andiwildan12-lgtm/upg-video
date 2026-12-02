@@ -56,14 +56,13 @@ Ritme grid yang disetujui (simulasi `simulasi-grid-ig/v2`): **2 Reels + 1 feed p
 | Carousel edukasi + promo di akhir | `carousel-scaling-pertama-kali` |
 | Carousel tanya jawab (isi klinis belum bersumber: **perlu dicek dokter sebelum dipakai ulang**; tiru tata letaknya saja, bukan isinya) | `carousel-cabut-saat-sakit` |
 | Feed promo | `feed-promo-scaling` |
-| Iklan Meta (scaling, behel) | `iklan-scaling-hertasning`, `iklan-behel-hertasning` |
-| Iklan Meta PSA: **contoh pola iklan; harga PSA belum resmi, isi dari Dir sebelum dipakai** (versi A/B harga masih draf) | `iklan-psa-hertasning` |
+| Iklan Meta (scaling, behel, PSA mulai Rp1,5 jutaan) | `iklan-scaling-hertasning`, `iklan-behel-hertasning`, `iklan-psa-hertasning` |
 | Ucapan hari besar | `ucapan-tahun-baru`, `ucapan-sumpah-pemuda` |
 | Before-after (cabut = pakai lingkaran; bleaching & gigi tiruan = tanpa) | `beforeafter-cabut-geraham`, `beforeafter-bleaching`, `beforeafter-gigi-tiruan-depan` |
 Foto tiap proyek tidak ada di repo; sumbernya di `FOTO.md` proyek itu.
 
 ## Varian iklan berbayar (Meta Ads), pola hasil trial 2 Des 2026
-Dir memilih versi A putih (bukan latar oranye). Contoh: `iklan-scaling-hertasning` (A + story), `iklan-behel-hertasning`, `iklan-psa-hertasning` (pola saja, harga PSA belum resmi).
+Dir memilih versi A putih (bukan latar oranye). Contoh: `iklan-scaling-hertasning` (A + story), `iklan-behel-hertasning`, `iklan-psa-hertasning` (harga resmi mulai Rp1,5 jutaan, keputusan Dir 2 Des 2026).
 - **Ukuran wajib:** feed **4:5 = 1080x1350** (kelas `.canvas.iklan45`; feed iklan Meta memotong 3:4) + **story/reels 9:16** (`.canvas.story`, atas 250 px & bawah 340 px kosong).
 - **Isi:** logo saja (**tanpa label "Promo"**), pembuka keluhan kecil berupa **pernyataan**, bukan pertanyaan yang menebak kondisi penonton (mis. "Karang gigi perlu dibersihkan.", aturan Meta di `caption-platform.md`), **judul + harga paling besar** berstabilo, 1-2 baris detail (jadwal/cicilan), **foto tangan dokter saja** (tanpa wajah dokter), "S&K berlaku", ajakan + tombol WA.
 - Happy Hour ditulis sebagai **"Happy Hour, khusus reservasi Senin–Jumat, jam 10.00–14.00 WITA"**; tanpa snack/es krim.

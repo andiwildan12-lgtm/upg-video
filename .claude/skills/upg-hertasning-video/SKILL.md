@@ -23,6 +23,9 @@ Lihat tabel di skill `upg-antang-video` bagian 0. Satu video = satu cabang. Foot
 - Desain Hertasning: "belum termasuk foto rontgen (Rp500 rb) & biaya kontrol".
 - Desain lama memuat "Alat steril" → jangan dipakai lagi (klaim terlarang).
 
+## 2a. Perawatan saluran akar (PSA)
+- **Mulai Rp1,5 jutaan**, harga tergantung kondisi gigi (keputusan Dir 2 Des 2026). Klaim yang dipakai: "membantu mempertahankan gigi" (bukan "tidak harus dicabut").
+
 ## 2b. Promo lain (dari desain Nov 2026)
 - Happy Hour Scaling: Rp200.000 (normal Rp250–350 rb), Senin–Jumat 10.00–14.00 WITA, wajib booking WA. Badge "ada garansi setelah perawatan".
 - Tambal gigi: mulai Rp250 rb-an, harga tergantung kondisi gigi, untuk dewasa & anak.
