@@ -51,7 +51,7 @@ Lampirkan foto bila ada (dokter/klinik/pasien yang sudah izin). Tanpa foto, Clau
 Isi klinis carousel/feed edukasi diambil dengan salah satu cara ini:
 1. **Ucapan dokter UPG** (dari footage/rekaman) **dicocokkan dengan jurnal, pedoman, atau buku teks**. Kalau bertentangan, laporkan ke Dir; jangan ditayangkan dulu.
 2. **Langsung dari jurnal, riset, atau pedoman resmi** (mis. sekolah kedokteran gigi, PDGI, Kemenkes, ADA), walau foto tetap dari footage/foto UPG.
-Aturan: cari lewat WebSearch (sumber utama: PubMed/PMC, pedoman universitas/organisasi profesi; hindari blog/situs jualan), catat daftar sumber di komentar HTML proyek, tulis **baris sumber singkat di slide terakhir** (≥24 px), dan tandai di laporan kalimat mana yang **kesimpulan Claude** (tidak tertulis langsung di sumber). Tanpa angka/statistik yang tidak ada di sumber. Contoh: `carousel-scaling-atau-tambal`.
+Aturan: cari lewat WebSearch (sumber utama: PubMed/PMC, pedoman universitas/organisasi profesi; hindari blog/situs jualan), catat daftar sumber di komentar HTML proyek, tulis **baris sumber singkat di slide terakhir** (≥24 px), dan tandai di laporan kalimat mana yang **kesimpulan Claude** (tidak tertulis langsung di sumber). Tanpa angka/statistik yang tidak ada di sumber. Contoh: cara 1 = `carousel-psa` (ucapan drg. Naya & drg. Arham + Cochrane, AAE; **contoh resmi, ACC Dir 2 Des 2026**, salin strukturnya untuk topik lain); cara 2 = `carousel-scaling-atau-tambal`.
 
 ## Alur kerja
 1. **Brief singkat**: jenis, topik, data resmi, foto. Isi klinis: ikuti "Sumber isi klinis" di atas; data promo hanya dari data resmi.
