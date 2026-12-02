@@ -19,3 +19,16 @@ Cara minta: *"Pakai gaya video 5 (halaman kertas perkenalan dokter) untuk footag
 
 Contoh hasil gaya 5: proyek `upg-video-projects/trial-kertas-arham-full` (drg. Arham, "Habis scaling kok gigi terasa bercelah?").
 Berlaku untuk UPG saja; Ruma Dental belum berubah. Usulan perubahan gaya → sampaikan ke Claude sebagai **usulan** untuk Dir.
+
+---
+
+## [AKTIF] Desain feed Instagram UPG, berlaku mulai 2 Des 2026 (keputusan Dir)
+
+Semua **feed, carousel, before-after, dan promo** UPG sekarang dibuat Claude dengan gaya baku (tidak perlu diminta):
+- **Latar putih**, ukuran **3:4 (1080×1440)**, judul besar maks. ±6 kata dengan stabilo oranye, kertas sobek + selotip, foto asli berbingkai, logo kiri atas.
+- **Before-after cukup feed** (story hanya kalau diminta), tanpa nama dokter, tanpa tulisan "sudah izin", selalu ada "Hasil tiap orang berbeda-beda." Lingkaran penanda hanya untuk kasus cabut gigi. **Izin tertulis pasien tetap wajib** (sampaikan ke Claude bahwa sudah ada izin).
+- **Promo** hanya memakai data resmi (harga, jadwal, WA).
+- Pola posting yang disarankan: **2 Reels + 1 feed** per baris grid.
+
+Cara minta: *"Bikin feed promo scaling"*, *"Bikin carousel: gigi sensitif habis bleaching"*, *"Bikin before-after dari 2 foto ini (sudah izin pasien), perawatannya tambal gigi depan"*.
+

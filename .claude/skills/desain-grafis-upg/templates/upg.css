@@ -1,0 +1,37 @@
+/* Gaya baku desain grafis UPG (keputusan Dir 1-2 Des 2026). Jangan ubah warna/huruf/logo: brand style guide UPG.
+   Latar putih, kertas krem, stabilo oranye, Nunito saja, feed 3:4 (1080x1440), pojok kanan atas kosong (ikon Instagram). */
+@font-face{font-family:Nunito;font-weight:600;src:url(aset/nunito-latin-600-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(aset/nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(aset/nunito-latin-900-normal.woff2)}
+:root{--or:#FA7209;--or2:#CF6515;--ink:#2A2A2A;--kertas:#FFF7EF;--muted:#5d4f43}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#ddd;font-family:Nunito;color:var(--ink);-webkit-font-smoothing:antialiased}
+.canvas{position:relative;overflow:hidden;background:#fff;width:1080px;height:1440px;margin-bottom:40px}
+.canvas.story{height:1920px}
+/* kepala: logo kiri atas + nama rubrik di sebelahnya; kanan atas dibiarkan kosong */
+.kepala{position:absolute;left:64px;top:60px;display:flex;align-items:center;gap:22px}
+.kepala img{width:230px}
+.kepala .rubrik{font-weight:900;font-size:24px;letter-spacing:2px;color:var(--or2);padding-left:22px;border-left:3px solid #eee}
+.sobek{background:var(--kertas);clip-path:polygon(0% 6%,7% 1%,15% 5%,24% 0%,33% 4%,42% 1%,52% 5%,61% 0%,70% 4%,79% 1%,88% 5%,96% 1%,100% 5%,99.5% 50%,100% 95%,92% 100%,83% 96%,74% 100%,65% 95%,56% 99%,47% 96%,38% 100%,29% 95%,20% 99%,11% 96%,3% 100%,0% 95%,0.5% 50%)}
+.bayang{filter:drop-shadow(0 10px 14px rgba(60,30,0,.16))}
+.stabilo{background:linear-gradient(transparent 40%,rgba(250,114,9,.5) 40%,rgba(250,114,9,.5) 90%,transparent 90%);padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h1{position:absolute;left:64px;right:64px;font-weight:900;letter-spacing:-2px;line-height:1.02;text-wrap:balance}
+.kicker{position:absolute;left:64px;padding:8px 24px 12px;transform:rotate(-2deg);font-weight:900;font-size:32px;color:var(--or2)}
+.foto{position:absolute;background:#fff;padding:14px;box-shadow:0 16px 26px rgba(60,30,0,.16)}
+.foto .isi{position:relative;width:100%;height:100%;overflow:hidden}
+.foto img{display:block;width:100%;height:100%;object-fit:cover}
+.selotip{position:absolute;width:150px;height:42px;background:rgba(233,219,186,.85)}
+.tag{position:absolute;left:-10px;top:-28px;padding:10px 28px 14px;font-weight:900;font-size:36px;letter-spacing:2px;transform:rotate(-3deg)}
+.tag.sesudah{background:var(--or);color:var(--ink)}   /* teks di atas oranye = gelap */
+.ket{position:absolute;right:24px;top:24px;padding:10px 22px 12px;font-weight:800;font-size:26px;white-space:nowrap}
+.cincin{position:absolute;border:7px solid var(--or);border-radius:50%}   /* hanya untuk kasus cabut gigi */
+.daftar{position:absolute;left:64px;right:64px;padding:44px 52px 50px;transform:rotate(-1deg);list-style:none}
+.daftar li{display:flex;gap:22px;align-items:flex-start;font-weight:800;font-size:40px;line-height:1.25;padding:20px 0;border-bottom:2px solid rgba(42,42,42,.08)}
+.daftar li:last-child{border-bottom:0}
+.tanda{flex:none;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;margin-top:2px}
+.tanda.ok{background:var(--or);color:var(--ink)} .tanda.awas{background:var(--ink);color:#fff}
+.catatan{position:absolute;left:64px;right:64px;font-weight:700;font-size:34px;line-height:1.35;color:var(--muted)}
+.catatan b{color:var(--ink);font-weight:900}
+.hal{position:absolute;left:64px;bottom:56px;font-weight:800;font-size:26px;color:var(--muted)}
+.geser{position:absolute;right:64px;bottom:56px;font-weight:900;font-size:30px}
+.tombol{background:var(--ink);color:#fff;border-radius:999px;padding:16px 34px;font-weight:900;font-size:34px}
