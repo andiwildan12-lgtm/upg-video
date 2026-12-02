@@ -32,6 +32,8 @@ Gaya baku hasil trial 1-2 Des 2026 (proyek `contoh-desain-feed-upg`, `carousel-c
 
 Ritme grid yang disetujui (simulasi `simulasi-grid-ig/v2`): **2 Reels + 1 feed per baris**; Reels (thumbnail gelap) berselang-seling dengan feed putih.
 
+**Jenis konten baru (keputusan Dir 2 Des 2026: "tim marketing bisa tambah terus"):** Dir dan staf boleh langsung membuat jenis/rubrik baru di proyeknya (mis. "Mitos atau fakta", "Sehari di klinik", "Tanya jawab"), dengan syarat tetap memakai `upg.css` dan aturan tetap di atas (putih, 3:4, judul pendek, kertas + stabilo, pojok kanan atas kosong) dan lolos `desain.py cek`. Untuk dijadikan **template resmi** di skill ini: sesi Dir langsung ditambahkan; sesi staf dikirim sebagai **usulan** (cabang `usulan/<nama>-<topik>`, lihat CLAUDE.md) beserta contoh PNG-nya.
+
 **Galeri semua template:** `galeri-template.jpg` di folder skill ini (kirim ke staf bila bertanya "ada desain apa saja").
 
 ## Cara tim marketing meminta (contoh kalimat)
