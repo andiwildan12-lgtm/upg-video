@@ -23,7 +23,7 @@ Gaya video ke-5 **"Halaman Kertas Perkenalan Dokter"**: hook footage → dokter 
 **Alat tambahan visual** (gigi 2.5D + garis penunjuk, lingkaran merah, sorotan dokter + zoom kamera, judul tiga lapis, panel kertas): tidak perlu diminta khusus; Claude akan **menyarankan** yang cocok dengan footage-mu, menjelaskan alasannya, dan menampilkannya di **papan gambar** sebelum kamu ACC.
 Contoh hasil: proyek `upg-video-projects/trial-kertas-arham-full` (drg. Arham, "Habis scaling kok gigi terasa bercelah?").
 
-**Desain feed Instagram (2 Des 2026):** feed, carousel, before-after, dan promo UPG otomatis memakai gaya baku (latar putih, 3:4, judul pendek, kertas + stabilo oranye). Before-after butuh izin tertulis pasien; promo hanya data resmi. Contoh minta: *"Bikin carousel tentang gigi sensitif"*.
+**Desain feed Instagram (2 Des 2026):** 6 jenis siap pakai (lihat gambar `.claude/skills/desain-grafis-upg/galeri-template.jpg`): **Promo**, **Fakta gigi**, **Tebak 3 clue**, **Kamu tim mana?**, **Carousel**, **Before-after**. Semua latar putih, ukuran 3:4. Contoh minta: *"Bikin feed tebak 3 clue tentang benang gigi"*, *"Bikin carousel 5 slide tentang gigi sensitif"*, *"Bikin before-after dari 2 foto ini, sudah izin pasien, perawatannya tambal gigi depan"*. Before-after butuh izin tertulis pasien; promo hanya data resmi; isi klinis dicek Dir.
 
 ## Yang tidak bisa diubah staf
 Harga, promo, nomor WA, alamat, klaim klinis; warna/font/logo/gaya brand; aturan privasi pasien; pilar & gaya hook; aturan ACC; skill. Kalau perlu perubahan, minta Claude menulisnya sebagai **usulan** (cabang `usulan/<nama>-<topik>`), lalu klik **Create PR** agar Dir meninjau. Nama dokter baru boleh langsung dipakai di konten.

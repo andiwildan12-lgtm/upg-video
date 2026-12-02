@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Alat desain grafis UPG (keputusan Dir 2 Des 2026).
 
-  python3 desain.py siapkan <folder-proyek> <promo|beforeafter|carousel>
+  python3 desain.py siapkan <folder-proyek> <promo|beforeafter|carousel|fakta|tebak|tim>
       -> salin template + upg.css + aset (logo, Nunito) ke upg-video-projects/<slug>/, buat foto/ dan .gitignore (foto & out tidak di-commit)
   python3 desain.py cek <file.html>
       -> tiap .canvas: ukuran 1080x1440 (story 1080x1920), isi tidak keluar bidang, teks >= 24 px,
@@ -16,7 +16,8 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 TPL = HERE.parent / "templates"
-JENIS = {"promo": "feed-promo.html", "beforeafter": "feed-beforeafter.html", "carousel": "carousel.html"}
+JENIS = {"promo": "feed-promo.html", "beforeafter": "feed-beforeafter.html", "carousel": "carousel.html",
+         "fakta": "feed-fakta.html", "tebak": "feed-tebak.html", "tim": "feed-tim.html"}
 
 JS = r"""() => {
   const out = [];
@@ -61,7 +62,7 @@ def main():
     if len(sys.argv) < 3: sys.exit(__doc__)
     cmd = sys.argv[1]
     if cmd == "siapkan":
-        P = Path(sys.argv[2]); j = sys.argv[3] if len(sys.argv) > 3 else sys.exit("jenis: promo | beforeafter | carousel")
+        P = Path(sys.argv[2]); j = sys.argv[3] if len(sys.argv) > 3 else sys.exit("jenis: promo | beforeafter | carousel | fakta | tebak | tim")
         (P / "foto").mkdir(parents=True, exist_ok=True); (P / "out").mkdir(exist_ok=True)
         shutil.copytree(TPL / "aset", P / "aset", dirs_exist_ok=True); shutil.copy2(TPL / "upg.css", P / "upg.css")
         dst = P / JENIS[j]

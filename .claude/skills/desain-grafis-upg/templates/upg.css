@@ -38,3 +38,18 @@ h1{position:absolute;left:64px;right:64px;font-weight:900;letter-spacing:-2px;li
 .hal{position:absolute;left:64px;bottom:56px;font-weight:800;font-size:26px;color:var(--muted)}
 .geser{position:absolute;right:64px;bottom:56px;font-weight:900;font-size:30px}
 .tombol{background:var(--ink);color:var(--putih);border-radius:999px;padding:16px 32px;font-weight:900;font-size:34px}
+/* tumpukan isi yang mengalir (jarak mengikuti panjang isi, tidak ada ruang kosong janggal) */
+.tumpuk{position:absolute;left:64px;right:64px;display:flex;flex-direction:column;gap:48px}
+.tumpuk .daftar,.tumpuk .catatan{position:static;left:auto;right:auto}
+.kartu-kutip{padding:40px 44px 48px;transform:rotate(1.5deg)}
+.kartu-kutip p{font-weight:800;font-size:38px;line-height:1.28}
+.kartu-kutip .nama{margin-top:24px;font-weight:900;font-size:32px}
+.nomor{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--or);color:var(--ink);font-weight:900;font-size:32px;flex:none}
+.clue{display:flex;gap:20px;align-items:center;padding:24px 28px 28px;font-weight:800;font-size:32px;line-height:1.2}
+.clue small{display:block;font-weight:800;font-size:24px;color:var(--or2);margin-bottom:4px}
+.pilihan{position:absolute;width:458px}
+.pilihan .foto{position:relative;height:620px}
+.pilihan .label{position:relative;margin:-40px auto 0;width:440px;display:flex;align-items:center;gap:16px;padding:20px 24px 24px;font-weight:900;font-size:32px;line-height:1.15}
+.atau{position:absolute;width:120px;height:120px;border-radius:50%;background:var(--ink);color:var(--putih);font-weight:900;font-size:36px;display:flex;align-items:center;justify-content:center;z-index:5}
+.bawah{position:absolute;left:64px;right:64px;bottom:56px;display:flex;align-items:center;justify-content:space-between}
+.bawah .ajak{font-weight:900;font-size:34px}

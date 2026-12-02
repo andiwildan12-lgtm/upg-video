@@ -30,5 +30,7 @@ Semua **feed, carousel, before-after, dan promo** UPG sekarang dibuat Claude den
 - **Promo** hanya memakai data resmi (harga, jadwal, WA).
 - Pola posting yang disarankan: **2 Reels + 1 feed** per baris grid.
 
-Cara minta: *"Bikin feed promo scaling"*, *"Bikin carousel: gigi sensitif habis bleaching"*, *"Bikin before-after dari 2 foto ini (sudah izin pasien), perawatannya tambal gigi depan"*.
+Jenis yang tersedia (gambar contoh: `.claude/skills/desain-grafis-upg/galeri-template.jpg`): Promo, Fakta gigi, Tebak 3 clue, Kamu tim mana?, Carousel, Before-after.
+
+Cara minta: *"Bikin feed promo scaling"*, *"Bikin feed tebak 3 clue tentang benang gigi"*, *"Bikin carousel: gigi sensitif habis bleaching"*, *"Bikin before-after dari 2 foto ini (sudah izin pasien), perawatannya tambal gigi depan"*.
 
