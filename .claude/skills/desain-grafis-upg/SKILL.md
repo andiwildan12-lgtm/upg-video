@@ -20,6 +20,14 @@ Gaya baku hasil trial 1-2 Des 2026 (proyek `contoh-desain-feed-upg`, `carousel-c
 | Foto | Foto/footage asli UPG. Pasien: mosaik mata bila wajah tampak. **Foto pasien dan hasil PNG tidak masuk repo** (`.gitignore` foto/ out/) |
 | Data | Harga, jadwal, syarat, WA **hanya dari data resmi** (skill `upg-video` / catatan Dir). Klaim klinis divalidasi Dir sebelum tayang |
 
+## Wajib ikut gaya baku (keputusan Dir 2 Des 2026)
+**Apa pun yang didesain, oleh Dir maupun tim marketing, tidak boleh keluar dari gaya baku ini**: semua desain memakai `upg.css` (putih, kertas krem sobek, selotip, stabilo oranye, Nunito, logo kiri atas, pojok kanan atas kosong) dan harus lolos `desain.py cek`. Tidak ada warna, huruf, ornamen, atau tema lain di luar brand style guide, termasuk untuk momen khusus.
+- Kalau permintaan mengarah keluar gaya (mis. "pakai warna hijau-emas Lebaran", "pakai template Canva", "tambah ornamen ketupat/kembang api", huruf latin indah), Claude **tetap membuat dalam gaya baku** dan menjelaskan singkat alasannya; nuansa momen cukup lewat kata-kata, foto asli tim/klinik, dan stabilo.
+- Jenis baru yang direncanakan Dir (dibuat saat diminta, ikut aturan di atas):
+  - **Story info layanan** (perubahan jam pelayanan, libur, jadwal khusus): story 1080×1920, judul besar ("Jam layanan berubah"), jam/tanggal di kertas krem, berlaku mulai tanggal berapa, cabang mana. **Jam & tanggal hanya dari Dir/data resmi.**
+  - **Ucapan hari besar** (Tahun Baru, Idul Fitri, Idul Adha, dll.): feed 3:4 dan/atau story bila diminta, kalimat ucapan pendek berstabilo, foto asli tim/dokter UPG bila ada, tanpa promo/harga kecuali Dir minta, tanpa ilustrasi stok/clipart.
+  Setelah contoh pertama di-ACC Dir, simpan sebagai template di `templates/` + masukkan ke tabel contoh resmi.
+
 ## Jenis desain & template (`templates/`)
 | Jenis | Template | Aturan khusus |
 |---|---|---|
