@@ -5,7 +5,7 @@ description: Identitas dan data resmi KHUSUS cabang UPG Dental Care HERTASNING (
 
 # Pedoman Video UPG Dental Care HERTASNING
 
-Versi 0.1 (18 Nov 2026). Status: [TERBUKA], data masih dikumpulkan.
+Versi 0.2 (2 Des 2026). Aturan gaya & desain: `upg-video/references/aturan-berlaku.md` dan `desain-grafis-upg` (= gaya desain Hertasning). Data di bawah dipakai sebagai data resmi; yang belum tertulis → tanya Dir.
 
 ## 0. Pemisahan Cabang [WAJIB]
 Lihat tabel di skill `upg-antang-video` bagian 0. Satu video = satu cabang. Footage, WA, alamat, dan isi paket Hertasning **tidak boleh** dipakai untuk Antang atau Ruma.
@@ -16,12 +16,16 @@ Lihat tabel di skill `upg-antang-video` bagian 0. Satu video = satu cabang. Foot
 - Jam buka: 10.00–22.00 WITA setiap hari (dari panduan balasan admin)
 - Alamat: **Jl. Letjen Hertasning No.50, Makassar** (dari Frame Story UPG Dental)
 - Instagram: @upg.dentalcare
-- Logo: sama dengan Antang (`../upg-antang-video/assets/logo_upg_putih.png`)
+- Logo: logo resmi UPG (video: `upg-video/assets/logo-upg-mendatar*.png`; desain: aset `desain-grafis-upg`)
 
 ## 2. Harga behel
 - Mulai Rp3 juta per rahang (metal), DP 50%, sisanya cicil 2x; pilihan metal, keramik, self-ligating.
 - Desain Hertasning: "belum termasuk foto rontgen (Rp500 rb) & biaya kontrol".
 - Desain lama memuat "Alat steril" → jangan dipakai lagi (klaim terlarang).
+
+## 2a. Perawatan saluran akar (PSA)
+- **Mulai Rp1,2 jutaan** (PSA gigi depan Rp1.200.000, geraham kecil Rp1.400.000, geraham besar Rp1.600.000; dengan rubber dam Rp1.800.000–Rp2.000.000), harga tergantung kondisi gigi. Sumber: Pricelist Terbaru (keputusan Dir 3 Des 2026 "ikut pricelist"; menggantikan "mulai Rp1,5 jutaan" 2 Des).
+- **Pricelist lengkap** (4 halaman, 3 Des 2026): `upg-video-projects/katalog-wa-hertasning/katalog.csv` (ringkasan 22 item) = data harga resmi Hertasning. Klaim yang dipakai: "membantu mempertahankan gigi" (bukan "tidak harus dicabut").
 
 ## 2b. Promo lain (dari desain Nov 2026)
 - Happy Hour Scaling: Rp200.000 (normal Rp250–350 rb), Senin–Jumat 10.00–14.00 WITA, wajib booking WA. Badge "ada garansi setelah perawatan".

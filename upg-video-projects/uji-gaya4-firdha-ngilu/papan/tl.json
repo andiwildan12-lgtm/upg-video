@@ -1,0 +1,25 @@
+{"dur":45.48,"items":[
+ {"k":"t3","from":0.05,"to":2.95,"y":1110,"a":"gigi","b":"ngilu sekali,","c":"tanda apa?","at":[0.1,0.4,0.85]},
+ {"k":"tag","from":3.3,"to":7.0,"text":"drg. Firdha"},
+ {"k":"pill","from":4.3,"to":6.4,"text":"ada keluhan?"},
+ {"k":"pill","from":7.35,"to":8.3,"text":"yang sudah dirawat?"},
+ {"k":"obj","from":10.6,"to":15.1,"x":110,"y":290,"h":400,"src":"tooth_vital.png","lab":"vital · hidup","rot":-6},
+ {"k":"obj","from":13.4,"to":15.1,"x":600,"y":320,"h":380,"src":"tooth_mati.png","lab":"nekrosis · mati","lx":-30,"rot":7},
+ {"k":"pill","from":10.45,"to":12.6,"y":1430,"text":"masih aktif sarafnya"},
+ {"k":"pill","from":13.15,"to":15.1,"y":1430,"text":"sudah nekrosis atau mati"},
+ {"k":"pill","from":15.9,"to":17.75,"y":1430,"text":"sakitnya sedikit-sedikit"},
+ {"k":"t3","from":18.6,"to":24.3,"y":1020,"a":"hampir semua sarafnya","b":"masih vital","lab":"jadi ngilu sekali","at":[18.6,20.8,23.2]},
+ {"k":"particles","from":24.25,"to":24.95},
+ {"k":"word","from":24.35,"to":25.2,"y":840,"text":"nah,"},
+ {"k":"circle","from":25.8,"to":27.4,"d":"M430 690 C 530 610, 790 640, 800 780 C 810 920, 590 960, 470 915 C 350 870, 330 760, 440 705"},
+ {"k":"pill","from":25.9,"to":27.4,"text":"mendekati saluran akar"},
+ {"k":"pill","from":28.1,"to":29.45,"text":"tetap saya bersihkan"},
+ {"k":"flash","from":29.5,"to":29.75},
+ {"k":"card","from":29.54,"to":37.0,"title":"dicoba diselamatkan dulu","rows":[
+   {"at":30.2,"img":"tooth_lapisan.png","small":"satu","text":"Dibersihkan, lalu diberi <b>lapisan</b>"},
+   {"at":31.2,"img":"tooth_vital.png","small":"dua","text":"Supaya sel sarafnya <b>beregenerasi</b>"},
+   {"at":34.1,"img":"tooth_ngilu.png","small":"kalau tidak berhasil","text":"Masih sakit / ngilu sekali → <b>rawat saluran akar</b>"}]},
+ {"k":"pill","from":38.5,"to":40.75,"text":"sakit atau ngilu sekali"},
+ {"k":"t3","from":41.4,"to":43.4,"y":1150,"a":"berarti gigi ini harus","b":"rawat saluran akar","bs":104,"at":[41.4,42.3]},
+ {"k":"end","from":43.48,"to":45.48,"cta":"Tanya lewat DM"}
+]}

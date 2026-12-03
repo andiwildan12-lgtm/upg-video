@@ -17,6 +17,7 @@ Waktu event boleh berupa angka (detik video hasil) atau JANGKAR:
   "end"             -> akhir potongan terakhir (awal end card)
 SFX otomatis (sfx_auto, default true): pop tiap stiker, whoosh kartu masuk/keluar, ding item checklist,
 ketik tiap bubble chat, swish judul/pill, sparkle burst. SFX manual di "sfx" ditambahkan di atasnya.
+Bunyi perpindahan (whoosh/swish/zoom otomatis) dibatasi: jarak min. "sfx_jarak" dtk (bawaan 8), zoom tanpa bunyi kecuali "sfx_zoom": true (keputusan Dir 2 Des 2026).
 """
 import json, re, sys
 from pathlib import Path
@@ -109,23 +110,63 @@ def walk(o):
         return {k: (resolve(v) if k in TIME_KEYS else walk(v)) for k, v in o.items()}
     return o
 
-# ---------- caption: grup 1–3 kata ----------
+# ---------- caption ----------
+# Bawaan (keputusan Dir 1 Des 2026, subtitle S1): satu KALIMAT utuh tampil diam (maks 7 kata / 44 huruf),
+# putus di tanda baca atau jeda > 0,6 dtk; kata pertama berhuruf kapital. "caption_mode": "per-kata" = gaya lama 1–3 kata.
+PER_KATA = E.get("caption_mode") == "per-kata"
 captions = []
 for ws in words_by_cut:
     grp = []
     def flush(nxt=None):
         if grp:
             to = min(nxt if nxt else grp[-1]["end"] + 0.35, grp[-1]["end"] + 0.6)
-            captions.append({"from": grp[0]["at"], "to": round(to, 3),
-                             "words": [{"text": g["text"], "at": g["at"], **({"hl": True} if g["key"] in HL else {})} for g in grp]})
+            out = [{"text": g["text"], "at": g["at"], **({"hl": True} if g["key"] in HL else {})} for g in grp]
+            if not PER_KATA and out[0]["text"] and out[0]["text"][0].islower():
+                out[0]["text"] = out[0]["text"][0].upper() + out[0]["text"][1:]
+            captions.append({"from": grp[0]["at"], "to": round(to, 3), "words": out})
     for i, w in enumerate(ws):
-        if grp and (len(grp) >= 3 or sum(len(g["text"]) for g in grp) + len(w["text"]) > 20 or w["at"] - grp[-1]["end"] > 0.35
-                    or ((w["key"] in HL) != (grp[-1]["key"] in HL))):
+        if PER_KATA:
+            putus = len(grp) >= 3 or sum(len(g["text"]) for g in grp) + len(w["text"]) > 20 or w["at"] - grp[-1]["end"] > 0.35 \
+                    or ((w["key"] in HL) != (grp[-1]["key"] in HL)) if grp else False
+        else:
+            putus = (len(grp) >= 7 or sum(len(g["text"]) + 1 for g in grp) + len(w["text"]) > 44 or w["at"] - grp[-1]["end"] > 0.6) if grp else False
+        if putus:
             flush(w["at"]); grp = []
         grp.append(w)
         if w["brk"]:
             flush(ws[i + 1]["at"] if i + 1 < len(ws) else None); grp = []
     flush()
+
+# "kalimat": daftar kalimat utuh (berurutan, bertanda baca) untuk subtitle S1. Kata dicocokkan berurutan dengan kata transkrip
+# (jumlah token harus sama). Token berawalan "+" = kata yang terucap tetapi tidak ada di transkrip (waktunya disisipkan).
+if E.get("kalimat") and not PER_KATA:
+    flat = [w for g in captions for w in g["words"]]
+    ends = {id(w): g["to"] for g in captions for w in g["words"]}
+    toks = [tk for k in E["kalimat"] for tk in k.split()]
+    n_ada = sum(1 for tk in toks if not tk.startswith("+"))
+    if n_ada != len(flat):
+        sys.exit(f"kalimat: {n_ada} kata (tanpa '+') vs {len(flat)} kata transkrip. Kata transkrip:\n" + " ".join(w["text"] for w in flat))
+    new, i = [], 0
+    for k in E["kalimat"]:
+        ws = []
+        for tk in k.split():
+            if tk.startswith("+"):
+                prev = ws[-1]["at"] if ws else (new[-1]["words"][-1]["at"] if new else flat[0]["at"])
+                nxt = flat[i]["at"] if i < len(flat) else prev + 0.5
+                ws.append({"text": tk[1:], "at": round((prev + nxt) / 2, 3), **({"hl": True} if norm(tk[1:]) in HL else {})}); continue
+            w = flat[i]; i += 1
+            ws.append({"text": tk, "at": w["at"], "_to": ends[id(w)], **({"hl": True} if w.get("hl") or norm(tk) in HL else {})})
+        new.append({"from": ws[0]["at"], "to": max(x.get("_to", 0) for x in ws), "words": [{kk: vv for kk, vv in x.items() if kk != "_to"} for x in ws]})
+    captions = new
+# subtitle tidak boleh tumpang tindih: grup berakhir paling lambat saat grup berikutnya mulai
+captions.sort(key=lambda g: g["from"])
+for g1, g2 in zip(captions, captions[1:]):
+    g1["to"] = round(min(g1["to"], g2["from"]), 3)
+for g in captions:   # dan tidak melewati akhir potongan tempat kata terakhirnya diucapkan
+    last = g["words"][-1]["at"]
+    for c in cuts:
+        if c["start"] <= last < c["start"] + c["dur"]:
+            g["to"] = round(min(g["to"], c["start"] + c["dur"]), 3)
 
 titles = walk(E.get("titles", []))
 stickers = walk(E.get("stickers", []))
@@ -137,6 +178,7 @@ counter = walk(E.get("counter")) if E.get("counter") else None
 if counter:
     counter["hits"] = [resolve(h) for h in counter["hits"]]
 sfx = walk(E.get("sfx", []))
+for _x in sfx: _x["manual"] = True
 
 if E.get("sfx_auto", True):
     for s in stickers:
@@ -166,9 +208,10 @@ if E.get("sfx_auto", True):
             sfx.append({"at": b["at"], "file": "message.mp3", "vol": 0.4})
         for l in c.get("lines", []):
             sfx.append({"at": l["at"], "file": "pop.mp3", "vol": 0.4})
-    for z in zooms:
-        if z.get("mode") != "slow":
-            sfx.append({"at": z["from"] - 0.05, "file": "zoom.mp3", "vol": 0.3})
+    if E.get("sfx_zoom", False):   # punch-in/zoom tanpa bunyi (keputusan Dir 2 Des 2026: bunyi perpindahan jangan terlalu sering)
+        for z in zooms:
+            if z.get("mode") != "slow":
+                sfx.append({"at": z["from"] - 0.05, "file": "zoom.mp3", "vol": 0.3})
     if nametag:
         sfx.append({"at": nametag["from"], "file": "click.mp3", "vol": 0.35})
     sfx.append({"at": cuts_end - 0.45, "file": "whoosh.mp3", "vol": 0.5})   # oranye penutup menyapu
@@ -182,7 +225,20 @@ if E.get("sfx_auto", True):
             at = c["start"] - 0.06
             if any(abs(x["at"] - at) < 0.2 for x in sfx):
                 continue
-            sfx.append({"at": at, "file": "whoosh.mp3" if i % 2 else "swish.mp3", "vol": 0.32})
+            sfx.append({"at": at, "file": "whoosh.mp3", "vol": 0.25, "potongan": True})
+# Bunyi perpindahan JARANG (keputusan Dir 2 Des 2026: "boleh ada bunyi perpindahan tapi jangan terlalu sering, itu mengganggu").
+# Whoosh/swish/zoom otomatis disaring: minimal `sfx_jarak` detik (bawaan 8) dari bunyi perpindahan sebelumnya;
+# bunyi penutup selalu dipertahankan. SFX manual ("sfx" di edit.json) tidak disaring.
+_TRANS = {"whoosh.mp3", "swish.mp3", "zoom.mp3"}
+_jarak = float(E.get("sfx_jarak", 8))
+_tutup = cuts_end - 0.45
+_keep, _last = [], -1e9
+for x in sorted(sfx, key=lambda x: x["at"]):
+    if x.get("manual") or x["file"] not in _TRANS or abs(x["at"] - _tutup) < 0.01:
+        _keep.append(x); continue
+    if x["at"] - _last >= _jarak and _tutup - x["at"] >= 3:
+        _keep.append(x); _last = x["at"]
+sfx = [{k: v for k, v in x.items() if k not in ("potongan", "manual")} for x in _keep]
 # SFX otomatis TIDAK boleh menimpa ucapan (koreksi Dir 23 Nov 2026: "ding/klik" menutup kata pertama pasien).
 # Bunyi otomatis yang jatuh di atas kata dipindah ke jeda sebelum kata (maks 0,6 dtk mundur) dan dipelankan; bila tak ada jeda, dibuang.
 _manual = {id(x) for x in walk(E.get("sfx", []))}

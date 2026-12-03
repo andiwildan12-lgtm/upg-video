@@ -1,8 +1,10 @@
-# Jalur EDUKASI DOKTER & POV STAF (Gaya 1 / Gaya 3) — konten organik UPG dari rekaman asli
+# Jalur EDUKASI DOKTER & POV STAF (Gaya 1 / Gaya 3): konten organik UPG dari rekaman asli
 
 Dibuat atas permintaan Dir (20 Nov 2026): *"jadikan skill untuk konten khusus edukasi UPG"*. Proyek pertama: `edukasi-cabut-firdha`.
 Pakai jalur ini saat Dir mengirim **rekaman dokter yang berbicara ke kamera** (biasanya banyak take dari DJI Mimo/HP) dan
 ingin dijadikan **Reels edukasi bergaya "Gaya 1"**. Untuk iklan promo dengan kartu harga, tetap pakai EDIT REKAMAN.
+
+> **Gaya baku sejak 1 Des 2026 (keputusan Dir, semua jalur; detail `references/gaya-baku.md`):** hook footage, **label kertas B** menggantikan pill putih + emoji, **subtitle S1** (kalimat utuh diam, putih bergaris tepi + 1–2 kata kunci oranye, tanpa penanda pembicara) menggantikan caption per kata, **logo UPG oranye kiri atas** sepanjang video, name tag kertas "drg. Nama". Bila bagian lain dokumen ini masih menyebut "pill emoji" atau "caption per kata 1–3 kata", yang berlaku adalah gaya baku ini. Gaya lama hanya bila Dir minta (`"caption_mode": "per-kata"`).
 
 ## 0. Katalog format baku konten organik UPG (keputusan Dir 25 Nov 2026: "jangan sampai rasa tiap konten berbeda")
 **Format "montase urut jam rekam" (dulu B, contoh Video B drg. Naya) DIHAPUS dari pilar konten UPG** (keputusan Dir 25 Nov 2026: "monetase jam buang aja, jadi pilar konten gak cocok"); jangan diusulkan lagi, termasuk ide "Berapa lama sih…?" dari skill `analisis-footage-konten`.
@@ -14,7 +16,7 @@ Setiap analisis footage WAJIB memilih salah satu format ini sebelum menulis ranc
 | D. Testimoni pasien | MOFU Cerita Pasien / BOFU Testimoni | Video C Kak Nabil | wawancara pasien + izin tertulis | pill pertanyaan → jawaban pasien → selingan footage → penutup MOFU |
 | E. Interaksi duduk sampai pulang | MOFU Sehari di Klinik / Cerita Pasien | `izza-scaling-A` | obrolan dokter-pasien jelas | pill langkah → ucapan asli → penutup |
 **Beda dengan Ruma** (keputusan Dir 25 Nov 2026): pilar & format Ruma ada di skill `ruma-dental-video` §10e (repo `ruma-video`); jangan memakai nama pilar, tampilan, atau nada Ruma di video UPG. Rasa UPG: ramah, hangat, jelas, ramai klinik nyata, pill emoji, caption per kata, mosaik, penutup oranye tanpa WA.
-Unsur tetap semua format: hook putih bayangan, pill langkah, caption per kata hanya untuk ucapan asli, `teks` kotak putih, tanpa musik, bunyi perpindahan, penutup standar ("Jangan tunggu sakit untuk ke dokter gigi." + CTA funnel). Rekaman 1080p: zoom maks. ±1,2×; privasi lewat pilihan shot dulu, mosaik terakhir.
+Unsur tetap semua format: hook putih bayangan, pill langkah, caption per kata hanya untuk ucapan asli, `teks` kotak putih, tanpa musik, bunyi perpindahan jarang (maks. tiap ±8 dtk, keputusan Dir 2 Des 2026), penutup standar ("Jangan tunggu sakit untuk ke dokter gigi." + CTA funnel). Rekaman 1080p: zoom maks. ±1,2×; privasi lewat pilihan shot dulu, mosaik terakhir.
 
 ## 1. Tata bahasa visual "Gaya 1" (dari referensi Dir, folder Drive `1PvuEOaWdiV6EmG_Oc9-Xi2ms2UNIFJu0`)
 | Unsur | Cara di UPG | Kapan |
@@ -32,7 +34,7 @@ Unsur tetap semua format: hook putih bayangan, pill langkah, caption per kata ha
 
 Logo kecil di kiri atas **otomatis hilang** saat judul/pill/kartu tampil (pelajaran papan V1: logo kanan atas bertabrakan dengan judul).
 
-## 1b. Gaya 3 (retro) — `"gaya": 3` di edit.json (proyek pertama: pov-nur-fo-hertasning, 20 Nov 2026)
+## 1b. Gaya 3 (retro): `"gaya": 3` di edit.json (proyek pertama: pov-nur-fo-hertasning, 20 Nov 2026)
 Dari panel "Gaya 3" referensi yang sama. Unsur:
 - Judul `kind:"retro"`: huruf slab krem (Alfa Slab One) bergaris cokelat-oranye tua `#7A3608` (turunan oranye UPG; sejak v3.5, sebelumnya cokelat template `#5B3216`), **diketik huruf per huruf** + SFX ketik; `sub` = pill cokelat font mesin ketik (Courier Prime). Maks. ±14 huruf per baris di ukuran 86.
 - Caption: kotak putih, teks gelap; kata sorot = pill cokelat.
@@ -57,6 +59,9 @@ Font OFL di `assets/` (GAYA3-FONTS-OFL-LICENSE), disalin otomatis oleh setup.
 - Satu fokus per layar: saat ada judul + caption + penghitung, jangan tambah stiker.
 - Judul retro: jaga margin kanan ≥120 px (tombol Reels); 2 baris lebih baik dari 3.
 
+## 1c. Alat tambahan visual (keputusan Dir 1 Des 2026)
+Unsur dari uji coba "Gaya 4" (kini arsip latihan) boleh ditambahkan ke Gaya 1/3/jalur 5: lihat `references/alat-tambahan.md`. Claude menyarankan 1–3 alat yang cocok di rancangan, menjelaskan, dan menampilkannya di papan gambar. Bunyi perpindahan bawaan sekarang jarang (§2); opsi "tanpa bunyi sama sekali" ada di alat tambahan H.
+
 ## 2. Keputusan Dir untuk jalur ini
 - Tujuan default: **Reels organik** (tanpa harga/promo, tanpa nomor WA di end card) kecuali Dir bilang iklan.
 - **Penutup standar organik UPG** (sejak v3.11): `"end": {"sec": 3.0, "line1": "<1 kalimat penutup sesuai isi>", "cta": "Simpan untuk nanti"}`. CTA ikut funnel: TOFU "Simpan untuk nanti"/"Bagikan ke …", MOFU "Tanya lewat DM", atau `"komen": true`. Tanpa wajah dokter, tanpa nama cabang, tanpa teks nama klinik tambahan (logo mendatar putih sudah cukup).
@@ -66,16 +71,16 @@ Font OFL di `assets/` (GAYA3-FONTS-OFL-LICENSE), disalin otomatis oleh setup.
   - Teks edukasi = `say` dengan rentang `in+0,3 … out−0,3` (caption per kata); transkrip proyek cukup `{klip: []}` agar hasil halusinasi Whisper ("terima kasih kerana menonton") tidak muncul.
   - Wajah pasien: `samarkan.py --gaya mosaik` (skill bersama, 12g) sebelum `build_timeline.py`.
 - **Hasil audit Video A (23 Nov 2026), jadi bawaan:**
-  - Tanpa kilatan putih antar-potongan (`flash` bawaan false); bunyi perpindahan sudah cukup menandai pergantian.
+  - Tanpa kilatan putih antar-potongan (`flash` bawaan false); hard cut sudah cukup menandai pergantian (bunyi perpindahan jarang, lihat §2).
   - Teks penjelasan tanpa suara memakai judul `"kind": "teks"` (kalimat UTUH 1–2 baris dalam kotak putih, `*kata*` = sorot oranye, y ±1150), BUKAN `say` per kata (per kata hanya untuk ucapan asli yang terdengar; untuk ucapan pendek boleh juga `teks` dalam tanda kutip).
   - Ratakan suara ruangan per potongan: ukur LUFS tiap potongan, set `vol` agar ±−27 LUFS; potongan sangat pelan diberi gain di file klip.
   - Render final memakai loudnorm dua tahap; setelah render, audit minimal 2 kali (lembar frame tiap 0,5 dtk + profil loudness ebur128) sebelum dikirim ke Dir.
 - **Jam rekam asli** (`"kind": "jam", "text": "16.42"` per potongan): badge kanan atas untuk konten "X jam dipadatkan"; jam diambil dari metadata klip (`analisis-footage-konten/inventaris.py`, WITA). Urutkan potongan sesuai jam; jangan menulis klaim urutan yang bertentangan dengan jam.
 - **Cek tumpang tindih wajib sebelum render final** (permintaan Dir 23 Nov 2026): `python3 edukasi/scripts/cek_tumpang.py <proyek>` memeriksa semua kotak tulisan (judul, pill, teks, jam, name tag, logo, kartu) yang tampil bersamaan; harus "AMAN". Pola yang terbukti bertabrakan: name tag (y 1080) + kotak teks (y 1150) → taruh teks di y ≥ 1210 saat name tag tampil.
 - **Kalimat penutup TETAP untuk semua konten organik UPG** (keputusan Dir, 23 Nov 2026): **"Jangan tunggu sakit untuk ke dokter gigi."** Yang berganti hanya tombol `cta` sesuai funnel (TOFU "Simpan untuk nanti", MOFU "Tanya lewat DM", atau `komen`). Bank kalimat per topik tidak dipakai lagi.
-- Nama tampil: **"drg. Firdha"** (tanpa nama lengkap) — ikuti pola ini untuk dokter lain, tanyakan namanya sekali.
+- Nama tampil: **"drg. Firdha"** (tanpa nama lengkap); ikuti pola ini untuk dokter lain, tanyakan namanya sekali.
 - Pilih take/lokasi bebas, prioritas **"asal orang singgah nonton"**: hook terkuat di depan, take paling ekspresif.
-- **Tanpa backsound musik untuk konten organik UPG** (keputusan Dir 23 Nov 2026: "kalau full kayak musik gitu saya enggak suka"). Pengganti: bunyi perpindahan otomatis di setiap ganti klip (`sfx_potongan`, bawaan aktif), "kling" (ding) saat pill langkah muncul, ding item checklist, whoosh + pop penutup. `"music": null`.
+- **Tanpa backsound musik untuk konten organik UPG** (keputusan Dir 23 Nov 2026: "kalau full kayak musik gitu saya enggak suka"). Pengganti: bunyi perpindahan otomatis **jarang** (keputusan Dir 2 Des 2026: "jangan terlalu sering, itu mengganggu"; jarak min. ±8 dtk, `sfx_jarak`; zoom tanpa bunyi, `sfx_zoom`) (`sfx_potongan`, bawaan aktif), "kling" (ding) saat pill langkah muncul, ding item checklist, whoosh + pop penutup. `"music": null`.
 - **Emoji stiker harus cocok dengan ekspresi dokter saat itu** (koreksi Dir: dokter tersenyum tapi stiker 😰 = janggal). Emosi pasien (takut/cemas) ditampilkan lewat judul atau kartu chat, bukan stiker di samping wajah dokter yang tersenyum.
 - Aturan "tanpa mata" tidak berlaku untuk dokter asli. Stiker emoji bukan karakter ilustrasi.
 - Tetap: ACC sebelum produksi, papan gambar boleh setelah naskah/keputusan oke, klaim medis aman.
@@ -91,7 +96,7 @@ Font OFL di `assets/` (GAYA3-FONTS-OFL-LICENSE), disalin otomatis oleh setup.
 
 ## 4. `edit.json` (satu-satunya file yang diisi per proyek)
 Contoh lengkap: `edukasi/contoh-edit.json` (proyek cabut gigi drg. Firdha).
-- `cuts`: `{clip, in, out, fx, fy, scale, flash}` — `fx,fy` = pusat wajah di 1080×1920 (dari deteksi wajah), `scale` ±1.42 untuk rekaman duduk berjarak (wajah lalu digeser ke y≈780 tanpa tepi hitam). `flash:false` untuk potongan yang masuk ke kartu.
+- `cuts`: `{clip, in, out, fx, fy, scale, flash}`: `fx,fy` = pusat wajah di 1080×1920 (dari deteksi wajah), `scale` ±1.42 untuk rekaman duduk berjarak (wajah lalu digeser ke y≈780 tanpa tepi hitam). `flash:false` untuk potongan yang masuk ke kartu.
 - `replace`: koreksi ejaan Whisper (`"engan":"enggan"`, `"pencagutan":"pencabutan"`); nilai `""` = buang token.
 - `hl`: kata yang disorot oranye.
 - `titles`, `stickers`, `zooms`, `cards`, `nametag`, `end`, `music`.
@@ -122,3 +127,13 @@ Nama file wajib: `pop, whoosh, swish, ding, typing, message, scratch, zoom, spar
 - Teks di area aman (y 250–1520, tidak di kanan ±120 px).
 - Ejaan istilah & nama dokter benar; tidak ada klaim "pasti tidak sakit".
 - Claude tidak bisa mendengar: Dir cek salah ucap, potongan kata, dan keseimbangan musik/SFX.
+
+## 8. Jalur 5: HALAMAN KERTAS PERKENALAN DOKTER (keputusan Dir 1 Des 2026)
+Asal: trial `upg-video-projects/trial-kertas-arham-full` (V1–V5). Dir: "halaman kertas perkenalan dokter itu jadi gaya video yang lain … gaya video yang 5".
+- **Urutan:** hook footage (c0, ±3 dtk, `titles.kind:"hook"`) → **halaman kertas** (c1, footage dokter saat pertama tampil/bertanya, ±3–4 dtk, suara asli) → footage organik jalur 4 (label kertas B per langkah, subtitle S1) → kartu checklist (opsional) → penutup standar.
+- **Halaman kertas** dibuat skrip `edukasi/scripts/halaman_kertas.py` (bukan Remotion): latar kertas bertekstur, foto guntingan berbingkai putih + 2 selotip yang videonya tetap berjalan, label nama kertas sobek "drg. Nama" berstabilo, subtitle kalimat gelap + kata kunci oranye di bawah foto, logo oranye kiri atas. **Tanpa goyang/stop-motion** (koreksi Dir: tidak cocok dengan footage organik). 0,65 dtk terakhir foto membesar halus menjadi footage penuh; potongan berikutnya = klip yang sama lanjut dari `out`, jadi sambungannya tidak terlihat.
+- **Bukan hook, hanya sekali:** halaman kertas tidak dijadikan hook (koreksi Dir V2) dan tidak disebar di banyak titik video (koreksi Dir trial 9,8 dtk).
+- **edit.json:** `"kertas": {"cut": 1, "nama": "drg. Arham", "crop": [100, 420, 900, 1100]}` (crop = area wajah+badan dokter di frame 1080×1920; hindari mosaik besar). Potongan c1 tanpa pill/judul, `caption: true`. Name tag `nametag` tidak dipakai (nama sudah di kertas). Subtitle rapi: isi `"kalimat": [...]` (kalimat utuh bertanda baca, urut, jumlah kata sama dengan transkrip; token `+kata` = kata terucap yang tidak ada di transkrip).
+- **Produksi:** `build_timeline.py` → `render_edukasi.py papan` (ACC) → `render_edukasi.py final` → `halaman_kertas.py <proyek> buat` (cek `work/kertas-cek.jpg`) → `halaman_kertas.py <proyek> gabung out/<slug>-V{n}.mp4` → kirim `out/<slug>-V{n}-kertas.mp4` (loudnorm −14). Audit 2× seperti biasa, termasuk sambungan detik masuk/keluar halaman kertas (lembar 4 fps).
+- **Motion** bila diperlukan di gaya ini: **2,5D, bukan 3D** (arahan Dir).
+

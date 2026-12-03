@@ -1,4 +1,4 @@
-# Jalur SERIAL CERITA 3D (TOFU) — "Misi Anak Rantau"
+# Jalur SERIAL CERITA 3D (TOFU): "Misi Anak Rantau"
 
 Format acuan: **Eps 1 V4** (disetujui Dir: "sudah ok sihh mantab mi", 15 Nov 2026) dan **Eps 2 V1**. Pakai jalur ini saat Dir minta konten TOFU berbentuk cerita/serial animasi.
 
@@ -16,9 +16,9 @@ Format acuan: **Eps 1 V4** (disetujui Dir: "sudah ok sihh mantab mi", 15 Nov 202
 |---|---|---|---|
 | **Ijal** (22, kaos oranye, rambut jabrik) | Satria `SCDJ1Fy4al0KS1awS6H9` | Santai, sok bisa, banyak "solusi" ngawur | Indonesia santai, rasa Betawi tipis (kagak, aje). **Ke Dinda: "Kak/Kak Dinda", "aku/Ijal" (bukan "gue")**. Ke Paman: "Om" |
 | **Dinda** (24, hijab biru, baju kuning) | Zulsyifah `QuLloIKxiP3i9uFXzfgD` (pilihan Dir) | Teliti, humor datar, **gampang percaya bacaan internet** | Hampir baku; panggil "Ijal" (bukan "Jal"), sebut diri "Kakak"; ke ayahnya "Bapak" |
-| **Paman/Om** (songkok recca, kemeja hijau, sarung) | Macazzart Makassar Natural `hGKBtk3J6UEQtxLtsVRC` | Hangat, sumber mitos generasi lama | **Maks. 1 partikel Makassar per kalimat** (ji, mi, di') — Dir menilai partikel berlebihan "kaku dan kacau" |
+| **Paman/Om** (songkok recca, kemeja hijau, sarung) | Macazzart Makassar Natural `hGKBtk3J6UEQtxLtsVRC` | Hangat, sumber mitos generasi lama | **Maks. 1 partikel Makassar per kalimat** (ji, mi, di'); Dir menilai partikel berlebihan "kaku dan kacau" |
 | Narator | Denas `arwfiAiEfIHHZCwcYYx2` | Hangat, sedikit jahil, meluruskan fakta | Baku santai |
-| Ibu Ijal | **Tanpa suara**, hanya chat di HP | Penyayang, pengingat | — |
+| Ibu Ijal | **Tanpa suara**, hanya chat di HP | Penyayang, pengingat | - |
 
 ### Rencana musim 1
 | Eps | Judul | Topik | Status |
@@ -31,13 +31,13 @@ Format acuan: **Eps 1 V4** (disetujui Dir: "sudah ok sihh mantab mi", 15 Nov 202
 | 6 | Laporan Anak Mandiri | Rekap 5 pelajaran + mitos Paman (arang/garam) + punchline piring | |
 Benang merah: kalender **HARI x/14** (Eps 1 = 1/14, Eps 2 = 4/14), gusi membaik tapi masih sedikit berdarah → Eps 4.
 
-## 2. Aturan cerita (koreksi Dir — wajib)
+## 2. Aturan cerita (koreksi Dir, wajib)
 1. **Alur maju & logika waktu konsisten.** Jangan kilas balik tanpa tanda; jangan kontradiksi ("janji semalam" lalu "sudah 3 hari berdarah").
 2. **Jangan potong adegan di kalimat yang belum dijawab.** Setiap momen penting punya reaksi (jeda 0,8–1,5 dtk di wajah tokoh).
 3. **Setiap pindah adegan punya alasan:** kartu waktu ("Sore harinya…", "Malamnya…"), tokoh berjalan, narator masuk karena ada pertanyaan/kekeliruan.
 4. **Dialog saling menyahut (sebab-akibat).** Contoh koreksi Dir: Paman baru bilang "gula merah alami" setelah **Ijal bertanya** "aman nggak?"; Dinda menegur dengan **alasan** ("nanti gusimu tambah berdarah"), Ijal menjawab sesuai teguran.
-5. **Tokoh tidak wajib hadir di setiap adegan** — hanya bila logis (Dinda kerja siang, Paman tidur malam). Kehadiran yang dipaksa terasa sandiwara.
-6. **Pola episode: "3 tokoh, 3 mitos"** → gambar membeku abu-abu + label MITOS di atas tiap tokoh → narator meluruskan (dunia di dalam mulut) → kartu YANG BENAR. Mitos Dinda boleh dari **info hoaks di HP** (cap HOAKS, judul artikel fiktif — jangan meniru media nyata).
+5. **Tokoh tidak wajib hadir di setiap adegan**, hanya bila logis (Dinda kerja siang, Paman tidur malam). Kehadiran yang dipaksa terasa sandiwara.
+6. **Pola episode: "3 tokoh, 3 mitos"** → gambar membeku abu-abu + label MITOS di atas tiap tokoh → narator meluruskan (dunia di dalam mulut) → kartu YANG BENAR. Mitos Dinda boleh dari **info hoaks di HP** (cap HOAKS, judul artikel fiktif; jangan meniru media nyata).
 7. **Edukasi tetap 1 topik**, fakta medis dicek Dir sebelum ACC. Dir sudah menilai porsi edukasi Eps 1 "oke".
 8. TOFU: UPG hanya hadir lewat logo & narator; klinik baru tampil di Eps 4.
 
