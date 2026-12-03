@@ -234,7 +234,7 @@ export const Irigasi: React.FC<{ masuk: number; alir: number; at: [number, numbe
 
 export const RubberDam: React.FC<{ muncul: number }> = ({ muncul }) => (
   <group position={[0, 0.05 + 0.6 * (1 - muncul), 0]} scale={[0.6 + 0.4 * muncul, 1, 0.6 + 0.4 * muncul]}>
-    <mesh rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.8, 2.0, 64]} /><meshStandardMaterial color={C.dam} side={THREE.DoubleSide} roughness={0.7} transparent opacity={0.95 * muncul} /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={6}><ringGeometry args={[0.8, 2.0, 64]} /><meshStandardMaterial color={C.dam} side={THREE.DoubleSide} roughness={0.7} transparent opacity={0.95 * muncul} /></mesh>
     <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0.07, 0]}><torusGeometry args={[0.8, 0.035, 12, 64, Math.PI * 1.4]} />{logam}</mesh>
   </group>
 );

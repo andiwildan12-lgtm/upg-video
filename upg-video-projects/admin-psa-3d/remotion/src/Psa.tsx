@@ -1,6 +1,6 @@
 // Komposisi: penjelasan PSA gigi geraham 3D untuk admin WA (Rancangan V2). Durasi adegan = perkiraan; disesuaikan audio nyata setelah ACC.
 import React, { useEffect } from "react";
-import { AbsoluteFill, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
@@ -19,6 +19,9 @@ export const ADEGAN = [
 ] as const;
 export const totalDetik = ADEGAN.reduce((a, s) => a + s.d, 0);
 const SILANG = 8; // frame lebur antar-adegan
+// narasi Denas (satu file): [awal, akhir] detik per adegan, dari stempel kata ElevenLabs
+const NARASI: [number, number][] = [[0, 3.9], [3.95, 6.8], [6.82, 9.9], [10.05, 13.35], [13.5, 16.05], [16.15, 19.65], [19.75, 23.1], [23.12, 27.0], [27.1, 29.4], [29.5, 33.0], [33.02, 36.72], [36.74, 41.74], [41.78, 44.19]];
+const JEDA_SUARA = (id: string) => (id === "mulut" ? 0.5 : 0.35);
 
 const Kamera: React.FC<{ pos: [number, number, number]; lihat: [number, number, number] }> = ({ pos, lihat }) => {
   const { camera, gl } = useThree();
@@ -90,7 +93,7 @@ const Adegan: React.FC<{ id: string; dur: number }> = ({ id, dur }) => {
         <Mulut redup={t(3.2, 4.8)} sorot={t(1.5, 3)} />
       </ThreeCanvas>
     );
-    ui = <>{L("GERAHAM", "Ini prosesnya")}{S("Gigimu disarankan perawatan saluran akar?", "perawatan saluran akar?", 3.4)}</>;
+    ui = <>{L("GERAHAM", "Ini prosesnya")}{S("Gigimu disarankan perawatan saluran akar?", "perawatan saluran akar?", 0.5)}</>;
   }
   if (id === "anatomi") {
     g = { ...g, tembus: t(0.3, 1.8, theme.ease.out) };
@@ -228,6 +231,18 @@ export const Psa: React.FC = () => {
           </Sequence>
         );
       })}
+      {(() => {
+        let t0 = 0;
+        return ADEGAN.map((s, i) => {
+          const awal = t0 + JEDA_SUARA(s.id); t0 += s.d;
+          const [a, b] = NARASI[i];
+          return (
+            <Sequence key={"suara-" + s.id} from={Math.round(awal * fps)} durationInFrames={Math.ceil((b - a) * fps) + 1} name={"suara " + s.id}>
+              <Audio src={staticFile("narasi.mp3")} startFrom={Math.round(a * fps)} endAt={Math.ceil(b * fps)} />
+            </Sequence>
+          );
+        });
+      })()}
       <Grain />
       <Vignette />
     </AbsoluteFill>
