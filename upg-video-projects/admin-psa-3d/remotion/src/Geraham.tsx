@@ -2,6 +2,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { theme } from "./theme";
+import { geometriGeraham } from "./GerahamSdf";
 
 const C = theme.colors;
 const V = (x: number, y: number) => new THREE.Vector2(x, y);
@@ -10,9 +11,7 @@ const mix = (a: string, b: string, t: number) => new THREE.Color(a).lerp(new THR
 // profil mahkota (r,y): leher di y=0, atas di y=0.95
 const MAHKOTA = [V(0.001, -0.05), V(0.4, -0.05), V(0.46, 0.1), V(0.55, 0.35), V(0.6, 0.58), V(0.58, 0.74), V(0.5, 0.84), V(0.36, 0.86), V(0.2, 0.8), V(0.001, 0.78)];
 // batang akar (leher ke percabangan akar), supaya akar menyatu alami
-const BATANG = [V(0.001, 0.02), V(0.42, 0.02), V(0.38, -0.2), V(0.3, -0.38), V(0.001, -0.46)];
 // 5 tonjol kunyah geraham bawah (3 pipi, 2 lidah)
-const TONJOL: [number, number][] = [[-0.3, 0.22], [0, 0.26], [0.3, 0.22], [-0.17, -0.22], [0.2, -0.22]];
 
 // rahang organik (tampak samping): tulang membulat + gusi dengan garis tepi bergelombang
 const ekstrusi = (bentuk: THREE.Shape, tebal: number, bevel: number) => {
@@ -58,10 +57,8 @@ const Akar: React.FC<{ x: number; rz: number; children?: React.ReactNode }> = ({
 );
 
 export const Geraham: React.FC<GerahamProps & { posisi?: [number, number, number]; skala?: number; tanpaRahang?: boolean }> = (p) => {
-  const gMahkota = useMemo(() => new THREE.LatheGeometry(MAHKOTA, 96), []);
-  const gAkar = useMemo(() => new THREE.LatheGeometry(AKAR, 48), []);
   const gSal = useMemo(() => new THREE.LatheGeometry(SALURAN, 32), []);
-  const gBatang = useMemo(() => new THREE.LatheGeometry(BATANG, 64), []);
+  const gUtuh = useMemo(() => geometriGeraham(true), []);
   const gTulang = useMemo(() => ekstrusi(bentukTulang(), 0.8, 0.18), []);
   const gGusi = useMemo(() => ekstrusi(bentukGusi(), 0.85, 0.2), []);
   const batasBersih = 0.6 - p.bersih * 2.35; // atas ke bawah
@@ -74,7 +71,7 @@ export const Geraham: React.FC<GerahamProps & { posisi?: [number, number, number
   const warnaSaraf = mix(C.pulpSehat, C.pulpRadang, p.radang);
   const warnaRongga = mix(mix(C.pulpKosong, "#BFE6F7", p.bilas).getStyle(), C.obat, p.obat);
   const op = 1 - 0.62 * p.tembus;
-  const email = <meshStandardMaterial color={C.enamel} roughness={0.3} transparent opacity={op} depthWrite={p.tembus < 0.5} />;
+  const email = <meshPhysicalMaterial color="#FFF5E6" roughness={0.28} clearcoat={0.75} clearcoatRoughness={0.25} sheen={0.4} sheenColor="#FFF4E2" transparent opacity={op} depthWrite={p.tembus < 0.5} />;
   const saluran = (bahan: React.ReactNode, s = 1) => (
     <>
       <mesh position={[0, 0.2, 0]} scale={[2.3 * s, 0.8 * s, 1.6 * s]} renderOrder={1}><sphereGeometry args={[0.2, 32, 24]} />{bahan}</mesh>
@@ -83,14 +80,8 @@ export const Geraham: React.FC<GerahamProps & { posisi?: [number, number, number
   );
   return (
     <group position={p.posisi ?? [0, 0, 0]} scale={p.skala ?? 1} rotation={[0, p.putar, 0]}>
-      <group scale={[1.3, 1, 1.12]}>
-        <mesh geometry={gMahkota} renderOrder={2}>{email}</mesh>
-        <mesh geometry={gBatang} renderOrder={2}>{email}</mesh>
-        {TONJOL.map(([x, z], i) => (
-          <mesh key={i} position={[x, 0.79, z]} scale={[1, 0.6, 1]} renderOrder={2}><sphereGeometry args={[0.2, 32, 20]} />{email}</mesh>
-        ))}
-      </group>
-      {AKAR_POS.map((a, i) => <Akar key={i} {...a}><mesh geometry={gAkar} renderOrder={2}>{email}</mesh></Akar>)}
+      {/* satu kesatuan mahkota + akar, permukaan organik */}
+      <mesh geometry={gUtuh} renderOrder={2}>{email}</mesh>
       {p.tembus > 0.05 && saluran(<meshStandardMaterial color={warnaRongga} roughness={0.5} />, 0.97)}
       {p.tembus > 0.05 && p.bersih < 1 && saluran(<meshStandardMaterial color={warnaSaraf} roughness={0.5} emissive={C.pulpRadang} emissiveIntensity={0.5 * p.radang} clippingPlanes={[potSaraf]} />, 1.02)}
       {p.isi > 0 && saluran(<meshStandardMaterial color={C.isi} roughness={0.4} clippingPlanes={[potIsi]} />, 1.04)}
@@ -158,12 +149,7 @@ export const Mulut: React.FC<{ redup: number; sorot: number }> = ({ redup, sorot
 
 // mahkota sesuai jenis gigi, supaya geraham di lengkung terlihat seperti geraham (bukan silinder)
 const MahkotaJenis: React.FC<{ jenis: GigiLengkung["jenis"]; geo: THREE.BufferGeometry; bahan: React.ReactNode }> = ({ jenis, geo, bahan }) => {
-  if (jenis === "geraham") return (
-    <group scale={[1.3, 1, 1.12]}>
-      <mesh geometry={geo}>{bahan}</mesh>
-      {TONJOL.map(([x, z], i) => <mesh key={i} position={[x, 0.79, z]} scale={[1, 0.6, 1]}><sphereGeometry args={[0.2, 24, 16]} />{bahan}</mesh>)}
-    </group>
-  );
+  if (jenis === "geraham") return <mesh geometry={geometriGeraham(false, 72)}>{bahan}</mesh>;
   if (jenis === "premolar") return (
     <group>
       <mesh geometry={geo}>{bahan}</mesh>
