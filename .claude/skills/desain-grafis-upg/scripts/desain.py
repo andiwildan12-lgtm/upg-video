@@ -4,7 +4,7 @@
   python3 desain.py siapkan <folder-proyek> <promo|beforeafter|carousel|fakta|tebak|tim|iklan|ucapan>
       -> salin template + upg.css + aset (logo, Nunito) ke upg-video-projects/<slug>/, buat foto/ dan .gitignore (foto & out tidak di-commit)
   python3 desain.py cek <file.html>
-      -> tiap .canvas: ukuran 1080x1440 (story 1080x1920, iklan45 1080x1350), isi tidak keluar bidang, teks >= 24 px,
+      -> tiap .canvas: ukuran 1080x1440 (story 1080x1920, iklan45 1080x1350, kotak 1080x1080), isi tidak keluar bidang, teks >= 24 px,
          pojok kanan atas (x > 860, y < 200) kosong karena ditutup ikon Instagram, teks tidak tertutup foto/kartu lain, foto ada (tidak rusak)
   python3 desain.py ekspor <file.html> [-o out]
       -> PNG per .canvas (nama = data-name)
@@ -25,7 +25,7 @@ JS = r"""() => {
   document.querySelectorAll('.canvas').forEach((c, i) => {
     c.scrollIntoView({block: 'start'});   // elementFromPoint hanya melihat area yang tampil di layar
     const name = c.dataset.name || `canvas ${i + 1}`, cr = c.getBoundingClientRect(), issues = [];
-    const story = c.classList.contains('story'), H = story ? 1920 : (c.classList.contains('iklan45') ? 1350 : 1440);   // iklan45 = varian iklan Meta 4:5
+    const story = c.classList.contains('story'), H = story ? 1920 : (c.classList.contains('iklan45') ? 1350 : (c.classList.contains('kotak') ? 1080 : 1440));   // iklan45 = iklan Meta 4:5, kotak = katalog WA 1:1
     if (Math.round(cr.width) !== 1080 || Math.round(cr.height) !== H) issues.push(['error', `ukuran ${Math.round(cr.width)}x${Math.round(cr.height)}, harus 1080x${H}`]);
     c.querySelectorAll('img').forEach(im => { if (!im.complete || im.naturalWidth === 0) issues.push(['error', `foto tidak terbaca: ${im.getAttribute('src')}`]); });
     c.querySelectorAll('*').forEach(el => {

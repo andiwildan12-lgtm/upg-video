@@ -27,3 +27,5 @@ upg-video-projects/*/out/*.mp4
 
 # Paket iklan berisi foto pasien (dimosaik): tidak disimpan di repo (keputusan Dir, foto pasien tidak masuk repo)
 dist/paket-iklan-*.zip
+
+dist/katalog-wa-*.zip
