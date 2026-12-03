@@ -8,7 +8,39 @@ const V = (x: number, y: number) => new THREE.Vector2(x, y);
 const mix = (a: string, b: string, t: number) => new THREE.Color(a).lerp(new THREE.Color(b), Math.min(1, Math.max(0, t)));
 
 // profil mahkota (r,y): leher di y=0, atas di y=0.95
-const MAHKOTA = [V(0.001, -0.05), V(0.42, -0.05), V(0.5, 0.15), V(0.58, 0.45), V(0.6, 0.7), V(0.55, 0.86), V(0.42, 0.93), V(0.2, 0.9), V(0.001, 0.92)];
+const MAHKOTA = [V(0.001, -0.05), V(0.4, -0.05), V(0.46, 0.1), V(0.55, 0.35), V(0.6, 0.58), V(0.58, 0.74), V(0.5, 0.84), V(0.36, 0.86), V(0.2, 0.8), V(0.001, 0.78)];
+// batang akar (leher ke percabangan akar), supaya akar menyatu alami
+const BATANG = [V(0.001, 0.02), V(0.42, 0.02), V(0.38, -0.2), V(0.3, -0.38), V(0.001, -0.46)];
+// 5 tonjol kunyah geraham bawah (3 pipi, 2 lidah)
+const TONJOL: [number, number][] = [[-0.3, 0.22], [0, 0.26], [0.3, 0.22], [-0.17, -0.22], [0.2, -0.22]];
+
+// rahang organik (tampak samping): tulang membulat + gusi dengan garis tepi bergelombang
+const ekstrusi = (bentuk: THREE.Shape, tebal: number, bevel: number) => {
+  const g = new THREE.ExtrudeGeometry(bentuk, { depth: tebal, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.8, bevelSegments: 10, curveSegments: 40 });
+  g.translate(0, 0, -tebal / 2); g.computeVertexNormals(); return g;
+};
+const bentukTulang = () => {
+  const s = new THREE.Shape();
+  s.moveTo(-1.25, -0.12);
+  s.bezierCurveTo(-1.42, -0.9, -1.36, -1.7, -0.9, -1.92);
+  s.bezierCurveTo(-0.3, -2.06, 0.3, -2.06, 0.9, -1.92);
+  s.bezierCurveTo(1.36, -1.7, 1.42, -0.9, 1.25, -0.12);
+  s.bezierCurveTo(1.0, 0.0, 0.75, -0.2, 0.5, -0.22);
+  s.bezierCurveTo(0.2, -0.25, -0.2, -0.25, -0.5, -0.22);
+  s.bezierCurveTo(-0.75, -0.2, -1.0, 0.0, -1.25, -0.12);
+  return s;
+};
+const bentukGusi = () => {
+  const s = new THREE.Shape();
+  s.moveTo(-1.3, -0.48);
+  s.bezierCurveTo(-0.6, -0.58, 0.6, -0.58, 1.3, -0.48);
+  s.bezierCurveTo(1.36, -0.25, 1.32, 0.0, 1.18, 0.04);
+  s.bezierCurveTo(1.0, 0.07, 0.85, -0.08, 0.62, -0.13);
+  s.bezierCurveTo(0.3, -0.18, -0.3, -0.18, -0.62, -0.13);
+  s.bezierCurveTo(-0.85, -0.08, -1.0, 0.07, -1.18, 0.04);
+  s.bezierCurveTo(-1.32, 0.0, -1.36, -0.25, -1.3, -0.48);
+  return s;
+};
 // akar (r,y): leher y=0 ke ujung y=-1.7
 const AKAR = [V(0.001, -1.7), V(0.05, -1.66), V(0.12, -1.4), V(0.2, -0.8), V(0.27, -0.25), V(0.3, 0.05), V(0.001, 0.05)];
 const SALURAN = [V(0.001, -1.62), V(0.018, -1.55), V(0.035, -1.1), V(0.055, -0.5), V(0.075, 0.02), V(0.001, 0.05)];
@@ -29,6 +61,9 @@ export const Geraham: React.FC<GerahamProps & { posisi?: [number, number, number
   const gMahkota = useMemo(() => new THREE.LatheGeometry(MAHKOTA, 96), []);
   const gAkar = useMemo(() => new THREE.LatheGeometry(AKAR, 48), []);
   const gSal = useMemo(() => new THREE.LatheGeometry(SALURAN, 32), []);
+  const gBatang = useMemo(() => new THREE.LatheGeometry(BATANG, 64), []);
+  const gTulang = useMemo(() => ekstrusi(bentukTulang(), 0.8, 0.18), []);
+  const gGusi = useMemo(() => ekstrusi(bentukGusi(), 0.85, 0.2), []);
   const batasBersih = 0.6 - p.bersih * 2.35; // atas ke bawah
   const batasIsi = UJUNG_AKAR - 0.05 + p.isi * 2.4; // bawah ke atas
   const potSaraf = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), []);
@@ -42,7 +77,7 @@ export const Geraham: React.FC<GerahamProps & { posisi?: [number, number, number
   const email = <meshStandardMaterial color={C.enamel} roughness={0.3} transparent opacity={op} depthWrite={p.tembus < 0.5} />;
   const saluran = (bahan: React.ReactNode, s = 1) => (
     <>
-      <mesh position={[0, 0.24, 0]} scale={[2.0 * s, 1.05 * s, 1.5 * s]} renderOrder={1}><sphereGeometry args={[0.2, 32, 24]} />{bahan}</mesh>
+      <mesh position={[0, 0.2, 0]} scale={[2.3 * s, 0.8 * s, 1.6 * s]} renderOrder={1}><sphereGeometry args={[0.2, 32, 24]} />{bahan}</mesh>
       {AKAR_POS.map((a, i) => <Akar key={i} {...a}><mesh geometry={gSal} renderOrder={1} scale={[s, 1, s]}>{bahan}</mesh></Akar>)}
     </>
   );
@@ -50,8 +85,9 @@ export const Geraham: React.FC<GerahamProps & { posisi?: [number, number, number
     <group position={p.posisi ?? [0, 0, 0]} scale={p.skala ?? 1} rotation={[0, p.putar, 0]}>
       <group scale={[1.3, 1, 1.12]}>
         <mesh geometry={gMahkota} renderOrder={2}>{email}</mesh>
-        {[[-0.22, -0.2], [0.22, -0.2], [-0.22, 0.2], [0.22, 0.2]].map(([x, z], i) => (
-          <mesh key={i} position={[x, 0.86, z]} scale={[1, 0.55, 1]} renderOrder={2}><sphereGeometry args={[0.2, 24, 16]} />{email}</mesh>
+        <mesh geometry={gBatang} renderOrder={2}>{email}</mesh>
+        {TONJOL.map(([x, z], i) => (
+          <mesh key={i} position={[x, 0.79, z]} scale={[1, 0.6, 1]} renderOrder={2}><sphereGeometry args={[0.2, 32, 20]} />{email}</mesh>
         ))}
       </group>
       {AKAR_POS.map((a, i) => <Akar key={i} {...a}><mesh geometry={gAkar} renderOrder={2}>{email}</mesh></Akar>)}
@@ -62,14 +98,19 @@ export const Geraham: React.FC<GerahamProps & { posisi?: [number, number, number
         <mesh position={[0.18, 0.86, 0.22]} scale={[p.lubang * (1 - p.akses), 0.6 * p.lubang * (1 - p.akses), p.lubang * (1 - p.akses)]}><sphereGeometry args={[0.22, 32, 32]} /><meshStandardMaterial color={C.karies} roughness={0.9} /></mesh>
       )}
       {p.akses > 0 && p.sementara === 0 && p.akhir === 0 && (
-        <mesh position={[0, 0.93, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[p.akses, p.akses * 0.8, 1]}><circleGeometry args={[0.3, 48]} /><meshStandardMaterial color="#5A3A2A" roughness={0.9} /></mesh>
+        <mesh position={[0, 0.83, 0]} scale={[1.15 * p.akses, 0.25 * p.akses, 0.9 * p.akses]}><sphereGeometry args={[0.3, 40, 20]} /><meshStandardMaterial color="#5A3A2A" roughness={0.9} /></mesh>
       )}
-      {p.sementara > 0 && <mesh position={[0, 0.9 + 0.06 * p.sementara, 0]} scale={[1.25 * p.sementara, p.sementara, 1.05 * p.sementara]}><cylinderGeometry args={[0.32, 0.36, 0.14, 48]} /><meshStandardMaterial color="#D9D4E8" roughness={0.8} /></mesh>}
-      {p.akhir > 0 && <mesh position={[0, 0.9 + 0.06 * p.akhir, 0]} scale={[1.27 * p.akhir, p.akhir, 1.07 * p.akhir]}><cylinderGeometry args={[0.33, 0.37, 0.15, 48]} /><meshStandardMaterial color="#FFF9EE" roughness={0.25} /></mesh>}
+      {/* tambalan: kubah lembut yang mengikuti permukaan kunyah (bukan cakram datar) */}
+      {p.sementara > 0 && <mesh position={[0, 0.78, 0]} scale={[1.2 * p.sementara, 0.34 * p.sementara, 1.0 * p.sementara]}><sphereGeometry args={[0.42, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#D9D4E8" roughness={0.8} /></mesh>}
+      {p.akhir > 0 && <mesh position={[0, 0.78, 0]} scale={[1.22 * p.akhir, 0.36 * p.akhir, 1.02 * p.akhir]}><sphereGeometry args={[0.42, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#FFF3DC" roughness={0.22} /></mesh>}
       {!p.tanpaRahang && (
         <>
-          <mesh position={[0, -0.95, 0]} renderOrder={3}><boxGeometry args={[2.6, 1.9, 1.4]} /><meshStandardMaterial color={C.gum} roughness={0.6} transparent opacity={0.4} depthWrite={false} /></mesh>
-          <mesh position={[0, -0.02, 0]} scale={[1.3, 1, 1.05]}><cylinderGeometry args={[0.62, 0.66, 0.16, 64]} /><meshStandardMaterial color={C.gum} roughness={0.55} /></mesh>
+          {/* tulang rahang: membulat, krem kemerahan, tembus pandang */}
+          <mesh geometry={gTulang} renderOrder={3}><meshStandardMaterial color="#EBC2B2" roughness={0.7} transparent opacity={0.26} depthWrite={false} /></mesh>
+          {/* gusi: pita merah muda di atas tulang, tepi bergelombang naik di sela gigi */}
+          <mesh geometry={gGusi} renderOrder={4}><meshStandardMaterial color={C.gum} roughness={0.5} transparent opacity={0.42} depthWrite={false} /></mesh>
+          {/* tepi gusi yang memeluk leher gigi */}
+          <mesh position={[0, -0.06, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1.3, 1.12, 1]}><torusGeometry args={[0.44, 0.05, 20, 72]} /><meshStandardMaterial color={C.gum} roughness={0.5} transparent opacity={0.55} depthWrite={false} /></mesh>
         </>
       )}
     </group>
