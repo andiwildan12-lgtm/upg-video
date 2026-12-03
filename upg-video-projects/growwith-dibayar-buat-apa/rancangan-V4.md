@@ -3,12 +3,12 @@
 Revisi dari V3 (permintaan Dwi, 3 Des 2026): **suara di video awal masih bocor, terdengar seperti suara "ngecap". Suara itu dihilangkan, fokus ke suara pertanyaannya saja.**
 
 ## Yang berubah
-**Hanya audio bagian pertanyaan** (detik 0–10,25, klip awal video 44,85–55,1 dtk). Suaranya dibersihkan dalam tiga langkah:
-1. Suara klik/decak mulut ("ngecap") dihapus. Dengung rendah dan desis ruangan diturunkan sedikit.
-2. Di sela-sela kalimat, saat tidak ada yang bicara, suara diturunkan 30 dB. Jadi yang terdengar hanya suara tanya-jawab "Halo Kak Zahra… kayak gimana?".
-3. Ucapan tetap utuh. Sudah dicek dengan transkrip: semua kalimat pertanyaan masih terdengar lengkap.
+**Hanya audio bagian pertanyaan** (detik 0–10,25, klip awal video 44,85–55,1 dtk). Menurut Dwi, bunyi "ck" (decak mulut) terdengar dari "Halo Kak Zahra" sampai sekitar detik 9. Penanganannya:
+1. **Bunyi "ck" dihapus satu per satu.** Sekitar 320 lonjakan bunyi pendek (≤ 8 ms) di frekuensi tinggi dideteksi otomatis, termasuk yang menumpuk di atas suara bicara. Di titik itu hanya bagian frekuensi tinggi yang dibuang, jadi suara vokal tidak ikut terpotong. Skripnya `hapus_ck.py`, ditambah adeclick halus.
+2. **Pembersihan dasar:** desis ruangan diturunkan sedikit. Di jeda antar-kalimat yang benar-benar tanpa suara, volume diturunkan 18 dB. Skripnya `bersih_awal.py`.
+3. **Ucapan tetap utuh.** Sudah dicek dengan transkrip: "Halo Kak Zahra … Bakal dijelasinnya kayak gimana?" terdengar lengkap.
 
-Pratinjau dengar: `pratinjau-suara-awal-sebelum-sesudah.mp3`. Isinya bagian pertanyaan versi lama, jeda 1 detik, lalu versi yang sudah dibersihkan.
+Pratinjau dengar: `pratinjau-suara-awal-sebelum-sesudah.mp3`. Isinya versi lama, jeda 1 detik, lalu versi yang sudah dibersihkan.
 
 Bagian lain sama persis dengan V3 (gambar, teks, urutan, durasi 47,4 dtk), termasuk jawaban Kak Zahra yang tetap suara asli.
 
