@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<!-- UPG Hertasning, feed edukasi PSA (TOFU). Referensi struktur dari Tika (poster klinik lain), isi & visual dibuat ulang:
+     diagram potongan gigi (bukan foto stok), fakta PSA senada ucapan dokter UPG di video PSA sebelumnya. -->
+<style>
+@font-face{font-family:Nunito;font-weight:600;src:url(nunito-latin-600-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
+:root{--krem:#FFF7EF;--or:#FA7209;--ortua:#CF6515;--ink:#2A2A2A;--muted:#5E5046;--garis:#F1E4D6}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:var(--krem);font-family:Nunito,sans-serif;color:var(--ink)}
+.logo{position:absolute;left:64px;top:52px;height:74px}
+.tag{position:absolute;right:64px;top:70px;font-weight:800;font-size:26px;color:var(--ortua)}
+.judul{position:absolute;left:64px;right:64px;top:160px}
+.judul .a{font-weight:900;font-size:60px;line-height:1.1}
+.judul .b{display:inline-block;margin-top:14px;background:var(--or);color:var(--ink);font-weight:900;font-size:64px;line-height:1.1;border-radius:20px;padding:6px 26px}
+.diagram{position:absolute;left:24px;top:352px;width:480px;height:480px}
+.kapan{position:absolute;left:516px;right:48px;top:362px;background:#fff;border-radius:32px;padding:26px 28px 24px;box-shadow:0 10px 30px rgba(120,60,0,.07)}
+.kapan h2{font-weight:900;font-size:34px;line-height:1.15}
+.kapan .inti{margin-top:10px;font-weight:600;font-size:26px;line-height:1.32}
+.kapan .inti b{font-weight:900;color:var(--ortua)}
+.kapan h3{margin-top:16px;font-weight:800;font-size:24px;color:var(--muted)}
+.kapan ul{list-style:none;margin-top:10px}
+.kapan li{position:relative;padding-left:28px;margin-top:8px;font-weight:600;font-size:24px;line-height:1.28}
+.kapan li:before{content:"";position:absolute;left:4px;top:11px;width:12px;height:12px;border-radius:50%;background:var(--or)}
+.kapan .cek{margin-top:14px;font-weight:600;font-size:21px;line-height:1.3;color:var(--muted)}
+.proses{position:absolute;left:48px;right:48px;top:868px}
+.proses h2{font-weight:900;font-size:34px}
+.langkah{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lk{background:#fff;border-radius:22px;padding:16px 20px;display:flex;align-items:center;gap:16px}
+.lk .n{flex:none;width:52px;height:52px;border-radius:50%;background:var(--or);color:var(--ink);font-weight:900;font-size:30px;display:flex;align-items:center;justify-content:center}
+.lk p{font-weight:800;font-size:25px;line-height:1.22}
+.catatan{position:absolute;left:48px;right:48px;top:1136px;font-weight:600;font-size:25px;line-height:1.35;color:var(--ink)}
+.catatan b{font-weight:900}
+.kaki{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--ortua);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 64px;font-weight:800;font-size:26px}
+</style></head>
+<body>
+<img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care">
+<div class="tag">Edukasi gigi</div>
+<div class="judul"><div class="a">Perawatan saluran akar (PSA),</div><div class="b">sebenarnya diapain?</div></div>
+
+<svg class="diagram" viewBox="0 0 575 520">
+  <!-- gusi & tulang -->
+  <defs><linearGradient id="fd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="tl" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#EADBC8"/><stop offset="1" stop-color="#FFF7EF"/></linearGradient><mask id="m"><rect width="520" height="520" fill="url(#fd)"/></mask></defs><g mask="url(#m)"><path d="M40,250 C140,232 200,262 260,258 C320,262 380,232 480,250 L480,520 L40,520 Z" fill="#F4B9AE"/>
+  <path d="M40,300 C150,288 370,288 480,300 L480,520 L40,520 Z" fill="url(#tl)"/></g>
+  <!-- gigi: email (lapisan luar) -->
+  <path d="M170,78 C168,44 352,44 350,78 L362,196 C364,224 344,244 336,268 L316,470 C312,494 288,494 284,470 L268,318 L252,470 C248,494 224,494 220,470 L184,268 C176,244 156,224 158,196 Z" fill="#FFFFFF" stroke="#C9B8A6" stroke-width="3"/>
+  <!-- dentin -->
+  <path d="M188,92 C188,68 332,68 332,92 L342,196 C343,218 326,236 320,262 L302,460 C299,474 292,474 290,460 L272,300 L248,300 L230,460 C228,474 221,474 218,460 L200,262 C194,236 177,218 178,196 Z" fill="#F7E3C4"/>
+  <!-- pulpa: ruang saraf + 2 saluran akar -->
+  <path d="M222,150 C222,128 298,128 298,150 L300,214 C300,232 290,240 284,256 L294,452 C295,462 289,462 288,452 L270,272 L250,272 L232,452 C231,462 225,462 226,452 L236,256 C230,240 220,232 220,214 Z" fill="#E8735E"/>
+  <!-- lubang yang sudah sampai ke saraf -->
+  <path d="M196,70 C214,62 236,70 240,90 C246,112 240,134 232,150 C226,138 214,128 206,112 C198,98 190,84 196,70 Z" fill="#4A3426"/>
+  <!-- label -->
+  <g font-family="Nunito" font-weight="800" font-size="24" fill="#2A2A2A">
+    <line x1="352" y1="70" x2="400" y2="40" stroke="#5E5046" stroke-width="2.5"/><text x="404" y="38">Email</text>
+    <line x1="336" y1="150" x2="400" y2="120" stroke="#5E5046" stroke-width="2.5"/><text x="404" y="118">Dentin</text>
+    <line x1="296" y1="190" x2="400" y2="196" stroke="#5E5046" stroke-width="2.5"/><text x="404" y="194">Pulpa</text>
+    <text x="404" y="220" font-weight="600" font-size="20" fill="#5E5046">saraf &amp;</text>
+    <text x="404" y="242" font-weight="600" font-size="20" fill="#5E5046">pembuluh darah</text>
+    <line x1="290" y1="380" x2="400" y2="380" stroke="#5E5046" stroke-width="2.5"/><text x="404" y="378">Saluran</text><text x="404" y="402">akar</text>
+    <line x1="200" y1="100" x2="112" y2="150" stroke="#5E5046" stroke-width="2.5"/><text x="6" y="170">Lubang</text>
+    <text x="6" y="194" font-weight="600" font-size="20" fill="#5E5046">sampai ke</text>
+    <text x="6" y="216" font-weight="600" font-size="20" fill="#5E5046">saraf</text>
+  </g>
+</svg>
+
+<div class="kapan">
+  <h2>Kapan perlu PSA?</h2>
+  <p class="inti">Saat lubang atau infeksi sudah <b>sampai ke saraf (pulpa)</b>.</p>
+  <h3>Tanda yang sering muncul:</h3>
+  <ul>
+    <li>Ngilu atau nyeri yang lama hilangnya</li>
+    <li>Nyeri berdenyut, sering terasa di malam hari</li>
+    <li>Gusi di sekitar gigi bengkak</li>
+  </ul>
+  <p class="cek">Perlu tidaknya PSA dipastikan lewat pemeriksaan dokter gigi.</p>
+</div>
+
+<div class="proses">
+  <h2>Prosesnya, langkah demi langkah</h2>
+  <div class="langkah">
+    <div class="lk"><div class="n">1</div><p>Saraf yang sakit dibersihkan</p></div>
+    <div class="lk"><div class="n">2</div><p>Saluran dibilas sampai bersih &amp; kering</p></div>
+    <div class="lk"><div class="n">3</div><p>Saluran akar diisi rapat</p></div>
+    <div class="lk"><div class="n">4</div><p>Gigi ditutup tambalan</p></div>
+  </div>
+</div>
+<p class="catatan"><b>Lewat PSA, gigi tetap dipertahankan, tidak perlu dicabut.</b> Bisa selesai dalam satu atau beberapa kunjungan, tergantung kondisi saluran akarnya. Jangan berhenti di tengah jalan, ya.</p>
+<div class="kaki"><span>Simpan untuk nanti</span><span>@upg.dentalcare</span></div>
+</body></html>

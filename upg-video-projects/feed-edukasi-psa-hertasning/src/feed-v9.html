@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<!-- V3: susunan mengikuti contoh flyer behel UPG dari Tika (logo atas tengah, judul, kolom teks kiri + kolom foto kanan, kotak info, pita kontak).
+     Antislop: foto asli footage UPG Hertasning (bukan stok), tanpa blob dekoratif, tanpa huruf kapital semua, teks seperti dokter menjelaskan. -->
+<style>
+@font-face{font-family:Nunito;font-weight:600;src:url(nunito-latin-600-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
+:root{--krem:#FFF7EF;--or:#FA7209;--ortua:#CF6515;--ink:#2A2A2A;--muted:#5E5046;--garis:#EAD9C6}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:var(--krem);font-family:Nunito,sans-serif;color:var(--ink)}
+.logo{position:absolute;left:50%;top:44px;transform:translateX(-50%);height:76px}
+h1{position:absolute;left:60px;right:60px;top:150px;text-align:center;font-weight:900;font-size:62px;line-height:1.1;color:var(--ortua)}
+.sub{position:absolute;left:50%;top:232px;transform:translateX(-50%);white-space:nowrap;background:#fff;border:3px solid var(--or);border-radius:999px;padding:8px 34px;font-weight:800;font-size:32px}
+.kiri{position:absolute;left:64px;top:336px;width:500px}
+.kiri .h{font-weight:900;font-size:46px;line-height:1.12}
+.kiri .s{margin-top:10px;font-weight:800;font-size:31px;line-height:1.3;color:var(--ortua)}
+.kiri .p{margin-top:18px;font-weight:600;font-size:26px;line-height:1.42}
+.kotak{margin-top:26px;border:3px solid var(--or);border-radius:24px;background:#fff;padding:22px 24px 20px}
+.kotak .t{font-weight:900;font-size:28px}
+.kotak ol{list-style:none;counter-reset:n;margin-top:8px}
+.kotak li{counter-increment:n;position:relative;padding-left:40px;margin-top:10px;font-weight:600;font-size:25px;line-height:1.32}
+.kotak li:before{content:counter(n);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--or);color:var(--ink);font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+.catatan{margin-top:20px;font-weight:600;font-size:24px;line-height:1.4;color:var(--muted)}
+.catatan b{color:var(--ink);font-weight:800}
+.kanan{position:absolute;right:40px;top:432px;width:470px} /* V9: foto atas dihapus (permintaan Tika), gambar PSA diperbesar */
+.kanan img{display:block;width:400px;height:398px;object-fit:cover;border-radius:22px}
+.kanan img+img{margin-top:16px}
+.kanan img.psa{width:470px;height:529px;object-fit:contain;border-radius:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 90%,transparent 100%),linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 90%,transparent 100%),linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);mask-composite:intersect} /* V8: foto orang diganti ilustrasi PSA (permintaan Tika) */
+.ket{margin-top:6px;font-weight:600;font-size:20px;color:var(--muted);text-align:center}
+.kontak{position:absolute;left:48px;right:48px;bottom:40px;height:76px;background:#fff;border-radius:999px;box-shadow:0 6px 20px rgba(120,60,0,.08);
+  display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;font-size:21px;white-space:nowrap}
+.kontak span{display:flex;align-items:center;gap:10px}
+.kontak svg{width:28px;height:28px;flex:none}
+.sep{width:3px;height:36px;background:var(--or);border-radius:2px}
+</style></head>
+<body>
+<img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care">
+<h1>Perawatan Saluran Akar (PSA)</h1>
+<div class="sub">Kenapa dokter menyarankannya?</div>
+
+<div class="kiri">
+  <div class="h">Lubang sudah sampai ke saraf?</div>
+  <div class="s">Ditambal saja biasanya belum cukup.</div>
+  <p class="p">Sarafnya perlu dibersihkan dulu lewat PSA, supaya giginya tetap bisa dipertahankan.</p>
+  <div class="kotak">
+    <div class="t">Yang dikerjakan dokter</div>
+    <ol>
+      <li>Saraf yang sakit dibersihkan dari dalam gigi.</li>
+      <li>Saluran akar dibilas sampai bersih dan kering.</li>
+      <li>Saluran akar diisi, lalu gigi ditutup tambalan.</li>
+    </ol>
+  </div>
+  <p class="catatan">Kadang selesai sekali datang, kadang perlu beberapa kali. <b>Yang penting, jangan berhenti di tengah jalan.</b></p>
+</div>
+
+<div class="kanan">
+  <img class="psa" src="gigi3d.png" alt="Ilustrasi PSA: alat membersihkan saluran akar gigi">
+  <div class="ket">Ilustrasi PSA: saluran akar dibersihkan.</div>
+</div>
+
+<div class="kontak">
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="#CF6515" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-3.9A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2.2-1-1 .9a5 5 0 0 1-2.6-2.6l.9-1-1-2.2z" fill="#CF6515" stroke="none"/></svg>0896-7341-5806</span>
+  <i class="sep"></i>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="#CF6515" stroke-width="2.2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="#CF6515" stroke="none"/></svg>upg.dentalcare</span>
+  <i class="sep"></i>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="#CF6515" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jl. Letjen Hertasning No.50, Makassar</span>
+</div>
+</body></html>

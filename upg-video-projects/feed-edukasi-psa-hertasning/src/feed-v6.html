@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<!-- V6 (permintaan Tika): susunan flyer V1 + gambar 3D penampang gigi dari V5 + kontak WA/IG/alamat.
+     Antislop: tanpa label "Edukasi gigi" (eyebrow, R-09), tanpa bayangan kartu (R-12), angka langkah teks biasa (bukan lingkaran oranye, R-05/R-14),
+     bar oranye tebal diganti baris kontak tipis; oranye hanya di stabilo judul + satu frasa kunci. -->
+<style>
+@font-face{font-family:Nunito;font-weight:600;src:url(nunito-latin-600-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
+:root{--krem:#FEF8F1;--or:#FA7209;--ortua:#CF6515;--ink:#2A2A2A;--muted:#5E5046;--garis:#E9D8C5}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:var(--krem);font-family:Nunito,sans-serif;color:var(--ink)}
+.logo{position:absolute;left:56px;top:44px;height:62px}
+.judul{position:absolute;left:56px;right:56px;top:136px}
+.judul .a{font-weight:900;font-size:58px;line-height:1.1}
+.judul .b{display:inline-block;margin-top:10px;background:var(--or);color:var(--ink);font-weight:900;font-size:60px;line-height:1.1;border-radius:14px;padding:4px 22px}
+.gigi{position:absolute;left:40px;top:330px;width:440px;height:495px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
+.ket{position:absolute;left:56px;top:828px;width:420px;font-weight:600;font-size:21px;line-height:1.38;color:var(--muted)}
+.kapan{position:absolute;left:500px;right:56px;top:344px;background:#fff;border-radius:22px;padding:28px 30px 26px}
+.kapan h2{font-weight:900;font-size:34px;line-height:1.15}
+.kapan .inti{margin-top:10px;font-weight:600;font-size:26px;line-height:1.34}
+.kapan .inti b{font-weight:900;color:var(--ortua)}
+.kapan h3{margin-top:18px;font-weight:800;font-size:24px;color:var(--muted)}
+.kapan ul{margin-top:8px;padding-left:26px}
+.kapan li{margin-top:8px;font-weight:600;font-size:24px;line-height:1.3}
+.kapan .cek{margin-top:16px;font-weight:600;font-size:21px;line-height:1.32;color:var(--muted)}
+.proses{position:absolute;left:56px;right:56px;top:912px}
+.proses h2{font-weight:900;font-size:32px}
+.langkah{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lk{background:#fff;border-radius:14px;padding:12px 20px;display:flex;align-items:baseline;gap:14px}
+.lk .n{flex:none;font-weight:900;font-size:28px;color:var(--ortua)}
+.lk p{font-weight:800;font-size:24px;line-height:1.25}
+.catatan{position:absolute;left:56px;right:56px;top:1126px;font-weight:600;font-size:23px;line-height:1.4}
+.catatan b{font-weight:900}
+.kontak{position:absolute;left:56px;right:56px;bottom:34px;padding-top:14px;border-top:2px solid var(--garis);font-weight:600;font-size:22px;line-height:1.5;color:var(--muted)}
+.kontak b{font-weight:800;color:var(--ink)}
+</style></head>
+<body>
+<img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care">
+<div class="judul"><div class="a">Perawatan saluran akar (PSA),</div><div class="b">sebenarnya diapain?</div></div>
+
+<img class="gigi" src="gigi3d.png" alt="Penampang gigi geraham: lubang sampai ke saraf, alat PSA di saluran akar">
+<p class="ket">Lubang sudah tembus ke saraf. Alat kecil masuk untuk membersihkan saluran akar.</p>
+
+<div class="kapan">
+  <h2>Kapan perlu PSA?</h2>
+  <p class="inti">Saat lubang atau infeksi sudah <b>sampai ke saraf (pulpa)</b>.</p>
+  <h3>Tanda yang sering muncul:</h3>
+  <ul>
+    <li>Ngilu atau nyeri yang lama hilangnya</li>
+    <li>Nyeri berdenyut, sering terasa di malam hari</li>
+    <li>Gusi di sekitar gigi bengkak</li>
+  </ul>
+  <p class="cek">Perlu tidaknya PSA dipastikan lewat pemeriksaan dokter gigi.</p>
+</div>
+
+<div class="proses">
+  <h2>Prosesnya, langkah demi langkah</h2>
+  <div class="langkah">
+    <div class="lk"><span class="n">1</span><p>Saraf yang sakit dibersihkan</p></div>
+    <div class="lk"><span class="n">2</span><p>Dibilas sampai bersih &amp; kering</p></div>
+    <div class="lk"><span class="n">3</span><p>Saluran akar diisi rapat</p></div>
+    <div class="lk"><span class="n">4</span><p>Gigi ditutup tambalan</p></div>
+  </div>
+</div>
+<p class="catatan"><b>Lewat PSA, gigi tetap dipertahankan.</b> Bisa selesai dalam satu atau beberapa kunjungan, tergantung kondisi saluran akarnya. Jangan berhenti di tengah jalan, ya.</p>
+
+<div class="kontak"><b>WhatsApp</b> 0896-7341-5806 &nbsp;·&nbsp; <b>Instagram</b> @upg.dentalcare<br><b>Alamat</b> Jl. Letjen Hertasning No.50, Makassar</div>
+</body></html>
