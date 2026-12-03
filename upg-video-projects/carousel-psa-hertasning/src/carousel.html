@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<!-- Carousel edukasi PSA UPG Hertasning (konten Tika), 6 slide 1080x1350.
+     Alur carousel panduan: sampul pertanyaan -> 1 poin per slide -> ringkasan -> simpan + kontak.
+     Gaya mengikuti feed PSA V9 yang disetujui Tika: krem, Nunito, satu aksen oranye per slide (stabilo), tanpa ikon/kapsul/bayangan.
+     Gambar gigi = ilustrasi 3D (AI, ElevenLabs) yang sama dengan feed PSA, diberi label "ilustrasi". -->
+<style>
+@font-face{font-family:Nunito;font-weight:600;src:url(nunito-latin-600-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
+:root{--krem:#FEF8F1;--or:#FA7209;--ortua:#CF6515;--ink:#2A2A2A;--muted:#5E5046;--garis:#E6D4C0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:var(--krem);font-family:Nunito,sans-serif;color:var(--ink)}
+.s{position:absolute;inset:0;display:none}
+.logo{position:absolute;left:64px;top:56px;height:58px}
+.hal{position:absolute;right:64px;top:72px;font-weight:800;font-size:26px;color:var(--muted)}
+mark{background:linear-gradient(transparent 58%,rgba(250,114,9,.55) 58%,rgba(250,114,9,.55) 92%,transparent 92%);color:inherit;padding:0 4px}
+h1{position:absolute;left:64px;right:64px;font-weight:900;line-height:1.12}
+.p{position:absolute;left:64px;right:64px;font-weight:600;font-size:32px;line-height:1.45}
+.p b{font-weight:800}
+.ilu{position:absolute;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
+.ket{position:absolute;font-weight:600;font-size:22px;color:var(--muted)}
+.geser{position:absolute;right:64px;bottom:64px;font-weight:800;font-size:28px;color:var(--ink)}
+.no{position:absolute;left:64px;font-weight:900;font-size:120px;line-height:1;color:var(--ortua)}
+ul.t{position:absolute;left:64px;right:64px;padding-left:36px}
+ul.t li{font-weight:600;font-size:32px;line-height:1.4;margin-top:14px}
+ol.r{position:absolute;left:64px;right:64px;padding-left:44px}
+ol.r li{font-weight:700;font-size:38px;line-height:1.35;margin-top:24px}
+ol.r li::marker{font-weight:900;color:var(--ortua)}
+.kontak{position:absolute;left:64px;right:64px;bottom:60px;padding-top:22px;border-top:2px solid var(--garis);font-weight:600;font-size:27px;line-height:1.6;color:var(--muted)}
+.kontak b{font-weight:800;color:var(--ink)}
+</style></head>
+<body>
+
+<!-- 1. Sampul -->
+<section class="s" id="s1">
+  <img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care">
+  <h1 style="top:170px;font-size:74px">Gigi dirawat saraf,<br><mark>sebenarnya diapain?</mark></h1>
+  <p class="p" style="top:370px;color:var(--muted)">Perawatan saluran akar (PSA), dijelaskan pelan-pelan.</p>
+  <img class="ilu" src="gigi3d.png" style="left:220px;top:470px;width:640px;height:720px" alt="Ilustrasi penampang gigi dengan alat PSA">
+  <p class="ket" style="left:64px;bottom:72px">Ilustrasi</p>
+  <div class="geser">Geser →</div>
+</section>
+
+<!-- 2. Kapan perlu PSA -->
+<section class="s" id="s2">
+  <img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care"><div class="hal">2/6</div>
+  <h1 style="top:170px;font-size:62px">Kapan gigi perlu PSA?</h1>
+  <p class="p" style="top:268px">Saat lubang atau infeksi sudah <b>sampai ke saraf (pulpa)</b>, bagian paling dalam gigi. Ditambal saja biasanya belum cukup.</p>
+  <img class="ilu" src="gigi-mahkota.png" style="left:220px;top:470px;width:640px;height:422px" alt="Ilustrasi lubang yang sudah sampai ke saraf">
+  <p class="p" style="top:930px;font-size:30px"><b>Tanda yang sering muncul:</b></p>
+  <ul class="t" style="top:972px"><li>Ngilu atau nyeri yang lama hilangnya</li><li>Nyeri berdenyut, sering terasa di malam hari</li><li>Gusi di sekitar gigi bengkak</li></ul>
+  <p class="ket" style="left:64px;bottom:64px">Perlu tidaknya PSA dipastikan lewat pemeriksaan dokter gigi.</p>
+</section>
+
+<!-- 3. Langkah 1-2 -->
+<section class="s" id="s3">
+  <img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care"><div class="hal">3/6</div>
+  <h1 style="top:170px;font-size:62px">Yang dikerjakan dokter</h1>
+  <div class="no" style="top:300px">1</div>
+  <p class="p" style="top:318px;left:170px;width:400px"><b style="font-size:40px;line-height:1.2;display:block">Saraf yang sakit dibersihkan</b><span style="display:block;margin-top:12px">Diambil dari dalam gigi lewat lubangnya.</span></p>
+  <div class="no" style="top:700px">2</div>
+  <p class="p" style="top:718px;left:170px;width:400px"><b style="font-size:40px;line-height:1.2;display:block">Saluran akar dibilas</b><span style="display:block;margin-top:12px">Sampai benar-benar <mark>bersih dan kering</mark>.</span></p>
+  <img class="ilu" src="gigi-akar.png" style="left:600px;top:300px;width:420px;height:684px" alt="Ilustrasi alat membersihkan saluran akar">
+  <p class="ket" style="left:600px;top:1000px;width:420px;text-align:center">Ilustrasi</p>
+  <div class="geser">Geser →</div>
+</section>
+
+<!-- 4. Langkah 3-4 -->
+<section class="s" id="s4">
+  <img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care"><div class="hal">4/6</div>
+  <h1 style="top:170px;font-size:62px">Lalu ditutup rapat</h1>
+  <div class="no" style="top:380px;font-size:170px">3</div>
+  <p class="p" style="top:400px;left:200px;font-size:38px"><b style="font-size:54px;line-height:1.15;display:block">Saluran akar diisi</b><span style="display:block;margin-top:14px">Diisi rapat, supaya kuman tidak masuk lagi.</span></p>
+  <div class="no" style="top:760px;font-size:170px">4</div>
+  <p class="p" style="top:780px;left:200px;font-size:38px"><b style="font-size:54px;line-height:1.15;display:block">Gigi ditutup tambalan</b><span style="display:block;margin-top:14px">Giginya <mark>tetap dipertahankan</mark>, tidak perlu dicabut.</span></p>
+  <div class="geser">Geser →</div>
+</section>
+
+<!-- 5. Berapa kali datang -->
+<section class="s" id="s5">
+  <img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care"><div class="hal">5/6</div>
+  <h1 style="top:170px;font-size:62px">Kenapa ada yang harus<br>bolak-balik?</h1>
+  <p class="p" style="top:400px;font-size:40px">Saluran akar baru bisa ditutup kalau sudah <b>bersih dan kering</b>.</p>
+  <p class="p" style="top:590px;font-size:40px">Kalau belum, gigi diberi obat dan <b>tambalan sementara</b> dulu, lalu dilanjutkan di kunjungan berikutnya.</p>
+  <p class="p" style="top:840px;font-size:40px">Ada juga kasus yang selesai dalam <b>satu kunjungan</b>. Tergantung kondisi giginya.</p>
+  <h1 style="top:1070px;font-size:50px"><mark>Jangan berhenti di tengah jalan</mark>, ya.</h1>
+  <div class="geser" style="bottom:56px">Geser →</div>
+</section>
+
+<!-- 6. Ringkasan + simpan + kontak -->
+<section class="s" id="s6">
+  <img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care"><div class="hal">6/6</div>
+  <h1 style="top:170px;font-size:62px">Ringkasnya</h1>
+  <ol class="r" style="top:290px">
+    <li>Lubang sudah sampai saraf? Tambal saja belum cukup.</li>
+    <li>Saraf dibersihkan, saluran dibilas sampai bersih dan kering.</li>
+    <li>Saluran diisi, lalu gigi ditutup tambalan.</li>
+    <li>Bisa sekali datang, bisa beberapa kali. Selesaikan sampai tuntas.</li>
+  </ol>
+  <p class="p" style="top:900px;font-size:36px"><mark>Simpan</mark> postingan ini, atau kirim ke teman yang lagi bingung soal PSA.</p>
+  <div class="kontak"><b>WhatsApp</b> 0896-7341-5806 &nbsp;·&nbsp; <b>Instagram</b> @upg.dentalcare<br><b>Alamat</b> Jl. Letjen Hertasning No.50, Makassar</div>
+</section>
+
+<script>const n=new URLSearchParams(location.search).get('s')||'1';document.getElementById('s'+n).style.display='block';</script>
+</body></html>
