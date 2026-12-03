@@ -66,7 +66,7 @@ export const LabelKertas: React.FC<{ kecil: string; utama: string; mulai: number
 };
 
 // subtitle S1 untuk latar terang: satu kalimat utuh, diam; kata kunci oranye tua
-export const Subtitle: React.FC<{ teks: string; kunci?: string; mulai: number; selesai: number }> = ({ teks, kunci, mulai, selesai }) => {
+export const Subtitle: React.FC<{ teks: string; kunci?: string; mulai: number; selesai: number; alas?: boolean }> = ({ teks, kunci, mulai, selesai, alas }) => {
   const { p, k } = useMasukKeluar(mulai, selesai);
   const isi = kunci && teks.includes(kunci) ? (
     <>
@@ -76,7 +76,10 @@ export const Subtitle: React.FC<{ teks: string; kunci?: string; mulai: number; s
     </>
   ) : teks;
   return (
-    <div style={{ position: "absolute", left: 90, right: 150, top: 1470, textAlign: "center", font: "900 58px/1.25 Nunito", color: C.ink, opacity: p * (1 - k), transform: `translateY(${interpolate(p, [0, 1], [24, 0])}px)` }}>{isi}</div>
+    <div style={{ position: "absolute", left: 90, right: 150, top: 1470, textAlign: "center", opacity: p * (1 - k), transform: `translateY(${interpolate(p, [0, 1], [24, 0])}px)` }}>
+      {/* alas kertas hanya bila subtitle menumpuk di atas gambar ramai (adegan mulut) */}
+      <span style={{ font: "900 58px/1.25 Nunito", color: C.ink, ...(alas ? { background: C.paper, padding: "6px 18px", borderRadius: 8, boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone", boxShadow: "0 6px 14px rgba(0,0,0,.10)" } : {}) }}>{isi}</span>
+    </div>
   );
 };
 

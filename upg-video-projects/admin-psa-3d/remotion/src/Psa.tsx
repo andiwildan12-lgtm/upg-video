@@ -74,7 +74,7 @@ const Adegan: React.FC<{ id: string; dur: number }> = ({ id, dur }) => {
   let lihat = LIHAT;
   let alat: React.ReactNode = null, ui: React.ReactNode = null, adegan3d: React.ReactNode = null;
   const L = (kecil: string, utama: string) => <LabelKertas kecil={kecil} utama={utama} mulai={4} selesai={akhirF} />;
-  const S = (teks: string, kunci?: string, a = 0.3) => <Subtitle teks={teks} kunci={kunci} mulai={a * fps} selesai={akhirF} />;
+  const S = (teks: string, kunci?: string, a = 0.3) => <Subtitle teks={teks} kunci={kunci} mulai={a * fps} selesai={akhirF} alas={id === "mulut"} />;
   const kanal = (i: number): [number, number, number] => [AKAR_POS[i].x, 0, 0];
   // titik di sumbu saluran akar i, setinggi s dari leher (s negatif = ke arah ujung akar); alat ikut kemiringan akar
   const sumbu = (i: number, s: number): [number, number, number] => [AKAR_POS[i].x - s * Math.sin(AKAR_POS[i].rz), s * Math.cos(AKAR_POS[i].rz), 0];
