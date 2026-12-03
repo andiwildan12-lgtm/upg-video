@@ -5,7 +5,7 @@
       -> salin template + upg.css + aset (logo, Nunito) ke upg-video-projects/<slug>/, buat foto/ dan .gitignore (foto & out tidak di-commit)
   python3 desain.py cek <file.html>
       -> tiap .canvas: ukuran 1080x1440 (story 1080x1920, iklan45 1080x1350), isi tidak keluar bidang, teks >= 24 px,
-         pojok kanan atas (x > 860, y < 200) kosong karena ditutup ikon Instagram, teks tidak tertutup foto/kartu lain, foto ada (tidak rusak)
+         pojok kanan atas (x > 860, y < 200) kosong karena ditutup ikon Instagram, teks tidak tertutup foto/kartu lain dan tidak menimpa foto/kartu lain (mis. nomor halaman di atas foto), foto ada (tidak rusak)
   python3 desain.py ekspor <file.html> [-o out]
       -> PNG per .canvas (nama = data-name)
 Butuh: pip install playwright (Chrome terpasang dipakai otomatis).
@@ -54,6 +54,18 @@ JS = r"""() => {
           // hanya hitung penutup yang benar-benar menutup (foto, kertas, tombol, atau berlatar), bukan kotak teks transparan
           const bg = getComputedStyle(t).backgroundColor; return !!(t.closest('img, .foto, .sobek, .tombol') || (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent')); });
         if (hit) { issues.push(['error', `teks tertutup elemen lain: ${lbl}`]); break; }
+        // teks MENIMPA foto/kartu lain (teks di atas, tanpa latarnya sendiri), mis. nomor halaman di atas foto (trial 2 Des 2026)
+        const blok = t => t.matches('img, .foto, .sobek, .tombol') || (() => { const b = getComputedStyle(t).backgroundColor; return b && b !== 'rgba(0, 0, 0, 0)' && b !== 'transparent'; })();
+        const timpa = pts.some(([fx,fy]) => {
+          const st = document.elementsFromPoint(q.left + q.width*fx, q.top + q.height*fy), k = st.findIndex(t => t === el || el.contains(t));
+          if (k < 0) return false;
+          for (const t of st.slice(k)) {            // dari teks ke bawah: latar pertama yang ditemukan
+            if (t === c || t.closest('[data-decor]')) return false;
+            if (!blok(t)) continue;
+            return !(el.contains(t) || t.contains(el));   // latar milik teks itu sendiri/anaknya (lencana) = aman; foto/kartu lain = menimpa
+          }
+          return false; });
+        if (timpa) { issues.push(['error', `teks menimpa foto/kartu (beri jarak atau pindahkan): ${lbl}`]); break; }
       }
     });
     out.push({name, issues});
