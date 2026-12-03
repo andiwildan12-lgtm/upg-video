@@ -151,7 +151,7 @@ export const VideoJembatan: React.FC = () => {
       {/* adegan 2 */}
       <Tunjuk dari={{ x: pD.x - 120, y: KY + 120 }} ke={pD} teks="Penyangga depan" a={6.4} b={9.0} />
       <Tunjuk dari={{ x: pB.x - 160, y: KY + 120 }} ke={pB} teks="Penyangga belakang" a={8.7} b={10.6} />
-      <Teks isi="Dokter membentuk dua gigi di sebelah ruang kosong sebagai penyangga." kunci={["penyangga."]} a={6.2} b={13.0} />
+      <Teks isi="Dua gigi di sebelah ruang kosong dikikis sedikit agar lebih kecil, menjadi penyangga jembatan permanen." kunci={["dikikis sedikit", "penyangga"]} a={6.2} b={13.0} ukuran={52} />
       {/* adegan 3 */}
       <Teks isi="Ini bentuk jembatannya: tiga gigi menyatu jadi satu." kunci={["satu."]} a={13.3} b={16.4} />
       {L && <Tunjuk dari={{ x: KX + 200, y: KY + KH - 120 }} ke={jb(L.penyangga[0], -1.5)} teks="Mahkota penyangga" a={16.6} b={18.9} />}
