@@ -43,7 +43,7 @@ Gaya baku hasil trial 1-2 Des 2026 (proyek `contoh-desain-feed-upg`, `carousel-c
 | **Kamu tim mana?** | `feed-tim.html` | Dua pilihan A/B relatable (menyentil kebiasaan, bukan orangnya), 2 foto asli, label maks. ±4 kata, ajakan "Komen A atau B" |
 | **Iklan Meta (berbayar)** | `iklan.html` | Feed **4:5** (`iklan45`) + story 9:16. Logo saja, pembuka keluhan, judul + harga terbesar, foto tangan dokter saja, S&K, WA. Wajib `teks-iklan.md`. Detail: bagian "Varian iklan" |
 | **Ucapan hari besar** | `ucapan.html` | Feed 3:4 + story 9:16. **Satu gambar utama** (lembar kalender kertas, atau foto tim/arsip bebas hak cipta + kredit), judul pendek berstabilo, satu kalimat hangat ≤12 kata, "Salam hangat dari UPG Dental Care.". Tanpa promo/clipart |
-| **Katalog WhatsApp admin** | `katalog-wa-hertasning/katalog.html` (contoh) | Persegi **1080x1080** (`.canvas.kotak`). Logo + nama koleksi, foto tangan/gigi berbingkai, nama layanan besar di kertas krem + 1 baris keterangan. **Tanpa harga di gambar** (harga di kolom WA). Data item di `katalog.csv` |
+| **Katalog WhatsApp admin** | `katalog-wa-hertasning/katalog.html` (contoh) | Persegi **1080x1080** (`.canvas.kotak`). Logo + nama koleksi, foto tangan/gigi berbingkai, nama layanan + **harga berstabilo** + 1 baris keterangan di kertas krem (keputusan Dir 3 Des 2026: harga ditulis di gambar; bila harga berubah, gambar diekspor ulang). Foto kurang: ambil dari folder Drive **"Before After"** (`1lvH2TihGOz4mxnTOkLWATrdSzXdqJNvW`), pakai foto *after* yang rapi; tanpa foto rontgen, tanpa luka/jahitan. Data item di `katalog.csv` |
 
 Ritme grid yang disetujui (simulasi `simulasi-grid-ig/v2`): **2 Reels + 1 feed per baris**; Reels (thumbnail gelap) berselang-seling dengan feed putih.
 

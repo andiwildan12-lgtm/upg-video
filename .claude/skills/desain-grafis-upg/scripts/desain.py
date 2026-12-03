@@ -52,6 +52,8 @@ JS = r"""() => {
         const pts = [[.5,.5],[.1,.5],[.9,.5],[.5,.85],[.1,.85],[.9,.85]];
         const hit = pts.some(([fx,fy]) => { const t = document.elementFromPoint(q.left + q.width*fx, q.top + q.height*fy); if (!t || el.contains(t) || t.contains(el) || t.closest('[data-decor]')) return false;
           // hanya hitung penutup yang benar-benar menutup (foto, kertas, tombol, atau berlatar), bukan kotak teks transparan
+          // isi kertas yang sama (mis. stabilo harga di bawah nama pada satu label) bukan penutup
+          const kartu = el.closest('.sobek'); if (kartu && t !== kartu && kartu.contains(t) && !t.closest('img, .foto')) return false;
           const bg = getComputedStyle(t).backgroundColor; return !!(t.closest('img, .foto, .sobek, .tombol') || (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent')); });
         if (hit) { issues.push(['error', `teks tertutup elemen lain: ${lbl}`]); break; }
         // teks MENIMPA foto/kartu lain (teks di atas, tanpa latarnya sendiri), mis. nomor halaman di atas foto (trial 2 Des 2026)

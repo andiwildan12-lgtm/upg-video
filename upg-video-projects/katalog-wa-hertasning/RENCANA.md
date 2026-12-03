@@ -4,7 +4,7 @@ Sumber harga: `Pricelist_Terbaru.pdf` (4 halaman) dari Dir. Data per item: `kata
 
 ## Prinsip
 1. **Ringkas, bukan salinan pricelist.** 22 item utama dalam 8 koleksi. Item tambahan (kontrol, lem ulang bracket, sendok cetak, pasak, dll.) tidak masuk katalog; dijelaskan admin saat chat.
-2. **Satu gaya gambar untuk semua item**: persegi 1080x1080, latar putih, logo kiri atas, foto berbingkai (tangan dokter/gigi saja, tanpa wajah dokter), nama layanan besar di kertas krem. **Harga tidak ditulis di gambar**, cukup di kolom harga WA, supaya gambar tidak perlu dibuat ulang saat harga berubah.
+2. **Satu gaya gambar untuk semua item**: persegi 1080x1080, latar putih, logo kiri atas, foto berbingkai (tangan dokter/gigi saja, tanpa wajah dokter), nama layanan besar di kertas krem. **Harga ditulis di gambar** (keputusan Dir 3 Des 2026) dan juga di kolom harga WA; bila harga berubah, gambar diekspor ulang.
 3. **Harga pasti** diisi di kolom harga. **Harga rentang** (mis. Rp200.000–Rp450.000): kolom harga dikosongkan, rentang ditulis di awal deskripsi, supaya pasien tidak mengira harga terendah sebagai harga pasti.
 4. Setiap deskripsi ditutup "Harga akhir ditentukan setelah pemeriksaan dokter." Before-after hanya dengan izin tertulis pasien.
 
