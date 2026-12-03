@@ -143,16 +143,41 @@ export const Mulut: React.FC<{ redup: number; sorot: number }> = ({ redup, sorot
     <group>
       <mesh geometry={gGusi}><meshStandardMaterial color={C.gum} roughness={0.55} transparent opacity={1 - redup} /></mesh>
       {LENGKUNG.map((g, i) => {
-        const s = { seri: [0.42, 0.85, 0.22], taring: [0.45, 1.0, 0.4], premolar: [0.55, 0.85, 0.55], geraham: [0.78, 0.8, 0.7] }[g.jenis];
+        const s = { seri: [0.42, 0.85, 0.22], taring: [0.45, 0.95, 0.4], premolar: [0.5, 0.82, 0.52], geraham: [0.6, 0.78, 0.6] }[g.jenis] as [number, number, number];
         const target = g === TARGET;
+        const bahan = <meshStandardMaterial color={target ? mix(C.enamel, "#FFE3CC", sorot).getStyle() : C.enamel} roughness={0.3} transparent opacity={target ? 1 : 1 - redup} emissive={target ? C.primary : "#000000"} emissiveIntensity={target ? 0.05 * sorot : 0} />;
         return (
-          <mesh key={i} geometry={gMahkota} position={[g.x, 0, g.z]} rotation={[0, g.ry, 0]} scale={s as [number, number, number]}>
-            <meshStandardMaterial color={target ? mix(C.enamel, "#FFD9B8", sorot).getStyle() : C.enamel} roughness={0.3} transparent opacity={target ? 1 : 1 - redup} emissive={target ? C.primary : "#000000"} emissiveIntensity={target ? 0.12 * sorot : 0} />
-          </mesh>
+          <group key={i} position={[g.x, 0, g.z]} rotation={[0, g.ry, 0]} scale={s}>
+            <MahkotaJenis jenis={g.jenis} geo={gMahkota} bahan={bahan} />
+          </group>
         );
       })}
     </group>
   );
+};
+
+// mahkota sesuai jenis gigi, supaya geraham di lengkung terlihat seperti geraham (bukan silinder)
+const MahkotaJenis: React.FC<{ jenis: GigiLengkung["jenis"]; geo: THREE.BufferGeometry; bahan: React.ReactNode }> = ({ jenis, geo, bahan }) => {
+  if (jenis === "geraham") return (
+    <group scale={[1.3, 1, 1.12]}>
+      <mesh geometry={geo}>{bahan}</mesh>
+      {TONJOL.map(([x, z], i) => <mesh key={i} position={[x, 0.79, z]} scale={[1, 0.6, 1]}><sphereGeometry args={[0.2, 24, 16]} />{bahan}</mesh>)}
+    </group>
+  );
+  if (jenis === "premolar") return (
+    <group>
+      <mesh geometry={geo}>{bahan}</mesh>
+      <mesh position={[0, 0.8, 0.16]} scale={[1.1, 0.75, 0.9]}><sphereGeometry args={[0.26, 24, 16]} />{bahan}</mesh>
+      <mesh position={[0, 0.78, -0.2]} scale={[1, 0.6, 0.8]}><sphereGeometry args={[0.2, 24, 16]} />{bahan}</mesh>
+    </group>
+  );
+  if (jenis === "taring") return (
+    <group>
+      <mesh geometry={geo}>{bahan}</mesh>
+      <mesh position={[0, 0.98, 0]} scale={[1, 1, 0.9]}><coneGeometry args={[0.42, 0.42, 32]} />{bahan}</mesh>
+    </group>
+  );
+  return <mesh geometry={geo}>{bahan}</mesh>;
 };
 
 // ---------- alat ----------
@@ -168,7 +193,7 @@ export const Jarum: React.FC<{ masuk: number }> = ({ masuk }) => (
 );
 
 // handpiece (dipakai untuk bur akses dan endomotor): kepala di atas titik kerja, badan miring ke kanan atas
-export const Handpiece: React.FC<{ at: [number, number, number]; putaran: number; panjangAlat: number; warnaAlat?: string; endo?: boolean }> = ({ at, putaran, panjangAlat, endo }) => {
+export const Handpiece: React.FC<{ at: [number, number, number]; putaran: number; panjangAlat: number; warnaAlat?: string; endo?: boolean; miring?: number }> = ({ at, putaran, panjangAlat, endo, miring = 0 }) => {
   const gUlir = useMemo(() => {
     const c = document.createElement("canvas"); c.width = 16; c.height = 128; const x = c.getContext("2d")!;
     for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? "#8A949E" : "#E3E8EC"; x.fillRect(0, i * 8, 16, 8); }
@@ -176,7 +201,7 @@ export const Handpiece: React.FC<{ at: [number, number, number]; putaran: number
   }, []);
   gUlir.offset.y = putaran;
   return (
-    <group position={at}>
+    <group position={at} rotation={[0, 0, miring]}>
       {/* alat kerja (file berulir / bur) */}
       <mesh position={[0, -panjangAlat / 2, 0]}><cylinderGeometry args={[0.012, endo ? 0.026 : 0.04, panjangAlat, 12]} /><meshStandardMaterial map={gUlir} metalness={0.8} roughness={0.25} /></mesh>
       {/* kepala + leher + badan */}
@@ -190,21 +215,21 @@ export const Handpiece: React.FC<{ at: [number, number, number]; putaran: number
 };
 
 // apex locator: klip bibir di sisi gigi + kabel; titik bercahaya di ujung akar saat tercapai
-export const ApexKlip: React.FC<{ muncul: number; capai: number; at: [number, number, number] }> = ({ muncul, capai, at }) => {
+export const ApexKlip: React.FC<{ muncul: number; capai: number; at: [number, number, number]; ujung: [number, number, number] }> = ({ muncul, capai, at, ujung }) => {
   const gKabel = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(at[0], at[1] + 0.3, 0), new THREE.Vector3(1.2, 1.6, 0.2), new THREE.Vector3(2.4, 1.2, 0.3), new THREE.Vector3(3.2, -0.2, 0.3)]), 64, 0.02, 8, false), [at]);
   return (
     <group>
       <mesh geometry={gKabel}><meshStandardMaterial color="#2A2A2A" transparent opacity={muncul} /></mesh>
       <mesh position={[-1.25, 0.1, 0.2]} rotation={[0, 0, Math.PI / 2]} scale={muncul}><torusGeometry args={[0.16, 0.025, 12, 32, Math.PI * 1.3]} />{logam}</mesh>
-      <mesh position={[at[0], UJUNG_AKAR + 0.06, at[2]]} scale={0.6 + 0.5 * capai}><sphereGeometry args={[0.07, 24, 24]} /><meshBasicMaterial color="#3CC46B" transparent opacity={capai} /></mesh>
+      <mesh position={ujung} scale={0.6 + 0.5 * capai}><sphereGeometry args={[0.07, 24, 24]} /><meshBasicMaterial color="#3CC46B" transparent opacity={capai} /></mesh>
     </group>
   );
 };
 
 // jarum irigasi + butir cairan yang naik keluar dari saluran
-export const Irigasi: React.FC<{ masuk: number; alir: number; at: [number, number, number]; f: number }> = ({ masuk, alir, at, f }) => (
+export const Irigasi: React.FC<{ masuk: number; alir: number; at: [number, number, number]; titik: (s: number) => [number, number, number]; miring: number; f: number }> = ({ masuk, alir, titik, miring, f }) => (
   <group>
-    <group position={[at[0], at[1] + 2.2 - 1.6 * masuk, at[2]]} rotation={[0, 0, 0.12]}>
+    <group position={titik(2.2 - 1.6 * masuk)} rotation={[0, 0, miring]}>
       <mesh position={[0, -0.55, 0]}><cylinderGeometry args={[0.012, 0.012, 1.1, 12]} />{logam}</mesh>
       <mesh position={[0, 0.45, 0]}><cylinderGeometry args={[0.13, 0.13, 0.9, 32]} /><meshStandardMaterial color="#E8EEF3" transparent opacity={0.8} roughness={0.2} /></mesh>
       <mesh position={[0, 0.32, 0]}><cylinderGeometry args={[0.1, 0.1, 0.55, 32]} /><meshStandardMaterial color="#A9DDF3" /></mesh>

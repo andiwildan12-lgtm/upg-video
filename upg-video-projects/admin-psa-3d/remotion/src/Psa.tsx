@@ -5,7 +5,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { theme } from "./theme";
-import { AKAR_POS, ApexKlip, Geraham, GerahamProps, Handpiece, Irigasi, Jarum, Mulut, RubberDam, TARGET } from "./Geraham";
+import { AKAR_POS, UJUNG_AKAR, ApexKlip, Geraham, GerahamProps, Handpiece, Irigasi, Jarum, Mulut, RubberDam, TARGET } from "./Geraham";
 import { Fonts, Grain, Latar, LabelKertas, Logo, Penunjuk, Subtitle, Vignette } from "./Ui";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -72,7 +72,10 @@ const Adegan: React.FC<{ id: string; dur: number }> = ({ id, dur }) => {
   let alat: React.ReactNode = null, ui: React.ReactNode = null, adegan3d: React.ReactNode = null;
   const L = (kecil: string, utama: string) => <LabelKertas kecil={kecil} utama={utama} mulai={4} selesai={akhirF} />;
   const S = (teks: string, kunci?: string, a = 0.3) => <Subtitle teks={teks} kunci={kunci} mulai={a * fps} selesai={akhirF} />;
-  const kanal = (i: number): [number, number, number] => [AKAR_POS[i].x * 0.92, 0, 0];
+  const kanal = (i: number): [number, number, number] => [AKAR_POS[i].x, 0, 0];
+  // titik di sumbu saluran akar i, setinggi s dari leher (s negatif = ke arah ujung akar); alat ikut kemiringan akar
+  const sumbu = (i: number, s: number): [number, number, number] => [AKAR_POS[i].x - s * Math.sin(AKAR_POS[i].rz), s * Math.cos(AKAR_POS[i].rz), 0];
+  const ujung = (i: number) => sumbu(i, UJUNG_AKAR + 0.04);
 
   if (id === "mulut") {
     const m = t(0.6, 4.6);
@@ -124,8 +127,7 @@ const Adegan: React.FC<{ id: string; dur: number }> = ({ id, dur }) => {
     const loc = sat === 0 ? f : f - 3 * fps;
     const masuk = interpolate(loc, [0, 0.9 * fps, 2.3 * fps, 2.9 * fps], [0, 1, 1, 0], { ...clamp, easing: theme.ease.inOut });
     g = { ...g, akses: 1, radang: 1 - t(0, 5), bersih: t(0.4, 5.6) };
-    const k = kanal(sat);
-    alat = <Handpiece at={[k[0], 1.0 + 1.5 * (1 - masuk), 0]} putaran={f * 0.9} panjangAlat={2.6} endo />;
+    alat = <Handpiece at={sumbu(sat, 1.0 + 1.5 * (1 - masuk))} miring={AKAR_POS[sat].rz} putaran={f * 0.9} panjangAlat={2.6} endo />;
     pos = [0, 0.7, 13.4 - 1.0 * t(0, 6)];
     ui = <>{L("LANGKAH 3", "Dibersihkan endomotor")}{S("Setiap saluran dibersihkan dengan alat putar endomotor.", "endomotor.")}</>;
   }
@@ -133,13 +135,12 @@ const Adegan: React.FC<{ id: string; dur: number }> = ({ id, dur }) => {
     const masuk = sp(0.2);
     const capai = t(1.2, 3.6, theme.ease.out);
     g = { ...g, akses: 1, bersih: 1 };
-    const k = kanal(1);
-    alat = <><Handpiece at={[k[0], 1.0 + 1.5 * (1 - masuk), 0]} putaran={0} panjangAlat={2.6} endo /><ApexKlip muncul={sp(0.6)} capai={capai >= 1 ? 1 : capai * 0.3} at={[k[0] + AKAR_POS[1].x * 0.25, 0, 0]} /></>;
+    alat = <><Handpiece at={sumbu(1, 1.0 + 1.5 * (1 - masuk))} miring={AKAR_POS[1].rz} putaran={0} panjangAlat={2.6} endo /><ApexKlip muncul={sp(0.6)} capai={capai >= 1 ? 1 : capai * 0.3} at={sumbu(1, 0)} ujung={ujung(1)} /></>;
     ui = <>{L("LANGKAH 4", "Ukur panjang saluran")}<LayarApex p={sp(0.8)} capai={capai} />{S("Panjang saluran diukur dengan apex locator, sampai ujung akar.", "apex locator,")}</>;
   }
   if (id === "irigasi") {
     g = { ...g, akses: 1, bersih: 1, bilas: t(0.8, 3) };
-    alat = <Irigasi masuk={sp(0.2)} alir={t(0.8, 1.6) * (1 - t(4.2, 5))} at={kanal(0)} f={f} />;
+    alat = <Irigasi masuk={sp(0.2)} alir={t(0.8, 1.6) * (1 - t(4.2, 5))} at={kanal(0)} titik={(s: number) => sumbu(0, s)} miring={AKAR_POS[0].rz} f={f} />;
     ui = <>{L("LANGKAH 5", "Dibilas")}{S("Saluran dibilas dengan cairan pembersih.", "dibilas")}</>;
   }
   if (id === "sementara") {
@@ -194,7 +195,8 @@ const Adegan: React.FC<{ id: string; dur: number }> = ({ id, dur }) => {
           <Kamera pos={pos} lihat={lihat} />
           <Lampu />
           <Geraham {...g} />
-          {alat}
+          {/* alat ikut putaran gigi supaya tetap tepat di saluran */}
+          <group rotation={[0, g.putar, 0]}>{alat}</group>
         </ThreeCanvas>
       )}
       {ui}
