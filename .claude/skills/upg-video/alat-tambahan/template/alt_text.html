@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+@font-face{font-family:Serif;font-style:italic;src:url(instrument-serif-latin-400-italic.woff2)}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+.b{position:absolute;display:none}
+</style></head><body>
+<div class=b id=A style="left:40px;right:120px;top:600px;text-align:center">
+ <div style="font:italic 400 96px/1 Serif;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.35)">drg.</div>
+ <div style="font:900 230px/0.85 Nunito;color:#F8C000;letter-spacing:-6px;text-shadow:0 8px 30px rgba(0,0,0,.25)">FIRDHA</div>
+</div>
+<div class=b id=B style="left:70px;top:520px">
+ <div style="display:inline-block;background:#fff;color:#2A2A2A;font:900 68px/1 Nunito;padding:18px 30px 22px;border-radius:16px;border-left:14px solid #FA7209;box-shadow:0 14px 30px rgba(0,0,0,.3)">drg. Firdha</div>
+</div>
+<div class=b id=C style="left:70px;right:150px;top:300px;text-align:center;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.55)">
+ <div style="font:italic 400 84px/1 Serif;margin-bottom:10px">bersama</div>
+ <div style="font:900 130px/0.92 Nunito;color:#F8C000;letter-spacing:-2px">drg. Firdha</div>
+</div>
+<script>window.show=id=>{document.querySelectorAll('.b').forEach(b=>b.style.display=b.id===id?'block':'none')};document.fonts.ready.then(()=>window.READY=1)</script>
+</body></html>

@@ -1,0 +1,23 @@
+koleksi,nama_item,"harga_rp (kosong = rentang, lihat deskripsi)",deskripsi,gambar
+Scaling & Gusi,Scaling Happy Hour,200000,"Bersihkan karang gigi dengan harga khusus. Berlaku untuk reservasi Senin–Jumat, jam 10.00–14.00 WITA. Wajib booking dulu via WA. S&K berlaku.",scaling-happy-hour.png
+Scaling & Gusi,Scaling Ringan,250000,Pembersihan karang gigi untuk karang tipis. Harga akhir ditentukan setelah pemeriksaan dokter.,scaling-ringan.png
+Scaling & Gusi,Scaling Sedang,300000,Pembersihan karang gigi untuk karang lebih tebal. Harga akhir ditentukan setelah pemeriksaan dokter.,scaling-sedang.png
+Tambal Gigi,Tambal Gigi Belakang,,"Rp200.000–Rp450.000, sesuai besar lubang (kecil, sedang, besar). Harga akhir ditentukan setelah pemeriksaan dokter.",tambal-gigi-belakang.png
+Tambal Gigi,Tambal Gigi Depan,,"Rp350.000–Rp500.000, warna tambalan disesuaikan dengan gigi. Harga akhir ditentukan setelah pemeriksaan dokter.",tambal-gigi-depan.png
+Tambal Gigi,Rapikan Gigi Berjarak (Diastema),750000,Menutup celah di antara gigi depan dengan bahan tambal sewarna gigi. Harga akhir ditentukan setelah pemeriksaan dokter.,rapikan-gigi-berjarak-diastema.png
+Tambal Gigi,Veneer Direct,,Rp600.000–Rp800.000 per gigi. Memperbaiki bentuk dan warna gigi depan langsung di kursi dokter. Harga akhir ditentukan setelah pemeriksaan dokter.,veneer-direct.png
+Cabut Gigi,Cabut Gigi,,"Rp200.000–Rp300.000, sesuai tingkat kesulitan (sederhana, dengan penyulit, kompleks). Harga akhir ditentukan setelah pemeriksaan dokter.",cabut-gigi.png
+Cabut Gigi,Cabut Gigi Bungsu,,"Rp1.500.000–Rp2.500.000, sesuai posisi gigi. Konsultasi dulu untuk pemeriksaan. Harga akhir ditentukan setelah pemeriksaan dokter.",cabut-gigi-bungsu.png
+Perawatan Saluran Akar (PSA),PSA Gigi Depan,1200000,Perawatan saluran akar (rawat saraf) untuk gigi depan. Membantu mempertahankan gigi asli. Belum termasuk tambalan akhir. Harga akhir ditentukan setelah pemeriksaan dokter.,psa-gigi-depan.png
+Perawatan Saluran Akar (PSA),PSA Geraham Kecil,1400000,Perawatan saluran akar untuk gigi geraham kecil. Belum termasuk tambalan akhir. Harga akhir ditentukan setelah pemeriksaan dokter.,psa-geraham-kecil.png
+Perawatan Saluran Akar (PSA),PSA Geraham Besar,1600000,Perawatan saluran akar untuk gigi geraham besar. Belum termasuk tambalan akhir. Harga akhir ditentukan setelah pemeriksaan dokter.,psa-geraham-besar.png
+Perawatan Saluran Akar (PSA),PSA dengan Rubber Dam,,Rp1.800.000 (geraham kecil) dan Rp2.000.000 (geraham besar). Karet rubber dam menjaga ludah dan kuman tidak masuk ke saluran akar. Harga akhir ditentukan setelah pemeriksaan dokter.,psa-dengan-rubber-dam.png
+Bleaching & Estetik,In Office Bleaching,1500000,Memutihkan warna gigi di klinik. Hasil tiap orang berbeda-beda. Harga akhir ditentukan setelah pemeriksaan dokter.,in-office-bleaching.png
+Behel,Behel Metal,6000000,"Rahang atas dan bawah. Bisa dicicil: DP 50%, sisanya dicicil 2 kali. Biaya kontrol dijelaskan admin.",behel-metal.png
+Behel,Behel Ceramic,7000000,"Rahang atas dan bawah, bracket sewarna gigi. Bisa dicicil: DP 50%, sisanya dicicil 2 kali. Biaya kontrol dijelaskan admin.",behel-ceramic.png
+Behel,Behel Self-Ligating,9000000,"Rahang atas dan bawah. Bisa dicicil: DP 50%, sisanya dicicil 2 kali. Biaya kontrol dijelaskan admin.",behel-self-ligating.png
+Behel,Retainer,,Mulai Rp800.000 per rahang (vakum/transparan atau lingual); Hawley/kawat Rp1.500.000 per rahang. Harga akhir ditentukan setelah pemeriksaan dokter.,retainer.png
+Gigi Palsu & Crown,Gigi Palsu Akrilik,,"Lepasan + plat 1 gigi Rp1.200.000, tambah per gigi Rp350.000, gigi tiruan penuh Rp3.500.000 per rahang. Harga akhir ditentukan setelah pemeriksaan dokter.",gigi-palsu-akrilik.png
+Gigi Palsu & Crown,Gigi Palsu Fleksibel (Thermosens),,"Rp1.500.000 (1 gigi) sampai Rp3.100.000 (8–13 gigi). Bahan lentur, nyaman dipakai. Harga akhir ditentukan setelah pemeriksaan dokter.",gigi-palsu-fleksibel-thermosens.png
+Gigi Palsu & Crown,Mahkota Gigi (Crown),,"Rp1.500.000 (komposit) sampai Rp4.000.000 (porselen); ceramage Rp2.000.000, zirconia Rp3.000.000. Harga akhir ditentukan setelah pemeriksaan dokter.",mahkota-gigi-crown.png
+Gigi Anak,Perawatan Gigi Anak,,"Scaling Rp150.000–Rp300.000, tambal Rp150.000–Rp400.000, cabut Rp150.000–Rp400.000, PSA Rp800.000–Rp1.800.000. Harga akhir ditentukan setelah pemeriksaan dokter.",perawatan-gigi-anak.png

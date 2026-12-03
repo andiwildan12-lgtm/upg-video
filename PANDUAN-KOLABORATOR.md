@@ -45,6 +45,6 @@ Untuk **Dir** (pemilik repo). Berlaku untuk dua repo: **`upg-video`** (UPG Denta
 Repo → **Settings → Collaborators** → pilih nama → **Remove**.
 
 ## F. Catatan teknis
-- Kedua repo memuat 108 skill yang sama (skill bersama), dipakai otomatis lewat `peta-skill.md`. Skill identitas: UPG di `upg-video`, Ruma di `ruma-video`.
+- Skill bersama (108 skill, daftar `.claude/skill-bersama.txt`) identik di kedua repo, dipakai otomatis lewat `peta-skill.md`. Total skill: upg-video 125, ruma-video 111 (per 2 Des 2026). Skill identitas: UPG di `upg-video`, Ruma di `ruma-video`.
 - Video final **tidak disimpan di repo** (diarsipkan di Google Drive); isi repo `upg-video` kini ±230 MB. Riwayat lama masih menyimpan video lama, jadi unduhan pertama bisa sedikit lebih lama.
 - Footage mentah tetap di Google Drive; yang masuk repo hanya file kerja dan video final yang sudah disamarkan.

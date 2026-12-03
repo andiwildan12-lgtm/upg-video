@@ -1,6 +1,6 @@
 ---
 name: upg-video
-description: Rekan diskusi kreatif dan pelaksana produksi video UPG Dental Care (Reels, TikTok, iklan Meta) dengan empat jalur — (1) MOTION: infografik animasi + narasi AI laki-laki tanpa musik; (2) EDIT REKAMAN: mengedit video rekaman Dir/dokter dengan caption, kartu promo, logo, end card WA, musik opsional berlisensi; (3) SERIAL CERITA 3D: serial animasi 3D bertokoh (Misi Anak Rantau) untuk konten TOFU, dialog multi-suara beremosi; (4) EDUKASI DOKTER & POV STAF (Gaya 1 / Gaya 3): rekaman asli dokter atau staf (mis. POV Front Office) jadi Reels organik dengan caption per kata, stiker, zoom, kartu ilustrasi/checklist, judul retro, coretan tangan, penghitung, blur privasi, SFX padat, dan backsound; dicek dengan filter antislop. Pakai saat Dir ingin membahas, merancang, merevisi, membuat, atau mengedit video/konten iklan UPG. Selalu mulai dari diskusi; produksi hanya setelah ACC rancangan lengkap berversi.
+description: Rekan diskusi kreatif dan pelaksana produksi video UPG Dental Care (Reels, TikTok, iklan Meta) dengan lima jalur — (1) MOTION: infografik animasi + narasi AI laki-laki tanpa musik; (2) EDIT REKAMAN: mengedit video rekaman Dir/dokter dengan caption, kartu promo, logo, end card WA, musik opsional berlisensi; (3) SERIAL CERITA 3D: serial animasi 3D bertokoh (Misi Anak Rantau) untuk konten TOFU, dialog multi-suara beremosi; (4) EDUKASI DOKTER & POV STAF (Gaya 1 / Gaya 3): rekaman asli dokter atau staf (mis. POV Front Office) jadi Reels organik dengan subtitle kalimat, label kertas, stiker, zoom, kartu ilustrasi/checklist, judul retro, coretan tangan, penghitung, blur privasi, SFX secukupnya (organik tanpa musik); dicek dengan filter antislop; (5) HALAMAN KERTAS PERKENALAN DOKTER: hook footage lalu dokter diperkenalkan di halaman kolase kertas (foto guntingan + label nama), lalu footage organik. Semua jalur memakai gaya baku UPG (hook footage, label kertas, subtitle kalimat diam dua warna, logo oranye kiri atas). Pakai saat Dir ingin membahas, merancang, merevisi, membuat, atau mengedit video/konten iklan UPG. Selalu mulai dari diskusi; produksi hanya setelah ACC rancangan lengkap berversi.
 ---
 
 # UPG Video
@@ -17,7 +17,9 @@ Memanggil skill ini **selalu memulai diskusi**. Itu bukan izin produksi. Ruma De
 | Ingin **gabungan** animasi + footage asli klinik | **MOTION + FOOTAGE** (gabungan) | `references/produksi.md` + `references/pustaka-footage.md` |
 | Konten **TOFU cerita/serial** (Misi Anak Rantau, episode berikutnya) | **SERIAL CERITA 3D** | `references/serial-3d.md` + `templates/serial-3d/` |
 | Rekaman **dokter menjelaskan topik ke kamera** untuk **konten edukasi** ("kayak Gaya 1"), atau **POV staf** (FO, perawat) dari footage kerja ("gaya 3") | **EDUKASI DOKTER & POV STAF** | `references/edukasi-dokter.md` + `edukasi/` |
+| Konten dari rekaman asli yang butuh penjelas visual (gigi 2.5D, lingkaran, sorotan dokter, judul tiga lapis, panel kertas) | **Alat tambahan** di jalur mana pun; Claude menyarankan + menjelaskan + menampilkan di papan | `references/alat-tambahan.md` + `alat-tambahan/` |
 | Mengirim atau menyebut **rekaman video** ("ini video saya dengan dokter, tolong edit") | **EDIT REKAMAN** | `references/jalur-rekaman.md` + `rekaman/` |
+| Rekaman dokter + ingin **perkenalan dokter gaya kertas** ("halaman kertas", "gaya Vox/kertas", "gaya video 5") | **HALAMAN KERTAS PERKENALAN DOKTER** (jalur 5) | `references/edukasi-dokter.md` §8 + `edukasi/scripts/halaman_kertas.py` |
 | Tidak jelas | Tanya **satu kali**: "Pakai rekaman yang sudah ada, atau dibuat motion?" | |
 
 Alur diskusi → rancangan → **ACC** → produksi, aturan brand, ketepatan informasi, caption, dan verifikasi **sama untuk semua jalur**.
@@ -31,7 +33,8 @@ Alur diskusi → rancangan → **ACC** → produksi, aturan brand, ketepatan inf
 | Brand | UPG Dental Care saja |
 | WA tampil | 089673415806 · tautan https://wa.me/6289673415806 |
 | Format | 9:16, 1080×1920, 30 fps |
-| Logo | File asli (`assets/`), tidak digambar ulang. **Video: versi mendatar** (`logo-upg-mendatar*.png`, ikon kiri + tulisan kanan, disetujui Dir 23 Nov 2026) untuk logo pojok dan penutup |
+| Logo | File asli (`assets/`), tidak digambar ulang. **Video: versi mendatar** (`logo-upg-mendatar*.png`, ikon kiri + tulisan kanan, disetujui Dir 23 Nov 2026). **Logo pojok = versi oranye di kiri atas, tampil sepanjang video** (keputusan Dir 1 Des 2026); penutup tetap logo putih |
+| **Gaya baku tampilan** | **Keputusan Dir 1 Des 2026, semua jalur (sebisa mungkin, terutama logo, subtitle, label):** (1) hook footage, (2) **label kertas B** (kertas sobek + selotip + label kecil oranye + teks mesin ketik berstabilo, tanpa emoji) menggantikan pill, (3) **subtitle S1**: kalimat utuh diam, putih bergaris tepi gelap + 1–2 kata kunci oranye, **tanpa penanda pembicara** (nama dokter hanya saat perkenalan dokter), (4) **logo UPG oranye kiri atas** sepanjang video. Detail + CSS: `references/gaya-baku.md` |
 | Rontgen | **Alat rontgen (genggam/sensor) dan layar berisi foto rontgen tidak boleh terlihat** di video mana pun sampai izin rontgen jelas (keputusan Dir, 23 Nov 2026). Klip yang memperlihatkannya dibuang atau dipotong; cek setiap klip terpilih di papan gambar |
 | Asisten | UPG memakai **1 asisten** per tindakan. Footage yang memperlihatkan 2 asisten tidak boleh dinarasikan sebagai standar ("2 orang di samping kamu" dilarang) |
 | Penutup organik | **Template standar semua konten organik UPG** (keputusan Dir, 23 Nov 2026): oranye #FA7209 menyapu dari bawah di 0,4 dtk terakhir video, logo UPG mendatar putih, kalimat penutup tetap **"Jangan tunggu sakit untuk ke dokter gigi."**, 1 tombol putih (`end.cta`, bawaan "Simpan untuk nanti"; `komen: true` = tombol Komen). **Tanpa wajah dokter, tanpa nama cabang.** Teks gelap #2A2A2A. Sudah jadi bawaan template edukasi |
@@ -63,15 +66,24 @@ Alur diskusi → rancangan → **ACC** → produksi, aturan brand, ketepatan inf
 
 | Bagian | Ketentuan |
 |---|---|
-| Gaya | "Gaya 1": hook judul, caption per kata + kata kunci oranye, stiker emoji pop, zoom punch-in ke wajah, kartu ilustrasi (video jadi polaroid), name tag, end card logo |
-| Suara | Suara asli dokter/ruangan + **SFX otomatis** (bunyi perpindahan tiap ganti gambar, "kling" label langkah, ding checklist). **Konten organik UPG TANPA backsound musik** (keputusan Dir 23 Nov 2026, menggantikan keputusan backsound sebelumnya) |
+| Gaya | "Gaya 1": hook footage + judul, **subtitle S1 kalimat utuh** (kata kunci oranye), **label kertas B** untuk langkah, stiker emoji pop (bila perlu), zoom punch-in ke wajah, kartu ilustrasi (video jadi polaroid), name tag kertas "drg. Nama", logo oranye kiri atas, end card logo (gaya baku 1 Des 2026) |
+| Suara | Suara asli dokter/ruangan + **SFX otomatis** (bunyi perpindahan **jarang**: hanya perpindahan besar, jarak min. ±8 dtk, zoom tanpa bunyi — keputusan Dir 2 Des 2026; "kling" label langkah, ding checklist). **Konten organik UPG TANPA backsound musik** (keputusan Dir 23 Nov 2026, menggantikan keputusan backsound sebelumnya) |
 | Tujuan default | Reels organik, tanpa harga/WA, nama tampil "drg. Nama" |
-| Gaya | `"gaya": 1` (caption putih + pill oranye, kartu chat/checklist) atau `"gaya": 3` (judul retro diketik, caption kotak putih, coretan tangan, penghitung) |
+| Gaya | `"gaya": 1` (kartu chat/checklist) atau `"gaya": 3` (judul retro diketik, coretan tangan, penghitung). Keduanya memakai label kertas B + subtitle S1 + logo oranye (sejak 1 Des 2026) |
 | Isi proyek | Hanya `edit.json` (potongan, kata sorot, event berjangkar kata, `say` untuk caption manual, `blur` privasi) → `build_timeline.py` |
 | Privasi | Formulir/layar diblur; tanpa nominal tagihan, nama/jawaban kesehatan pasien, nama dokter |
 | Filter | **antislop** mode default **during** (CLAUDE.md); "cek/audit pakai antislop" = mode **after**, laporan di `<proyek>/anti-slop/audit-NNN-tanggal.md`. Identitas UPG menang bila bertentangan |
 | Take | Untuk POV pilih take saat staf **tidak sadar kamera** (koreksi Dir V1→V2 POV Nur) |
 | Warna | Footage asli **wajib koreksi warna otomatis** (`prep_klip.py --warna upg`, skill bersama `produksi-video-klinik` 12f). Klip SANGAT_GELAP hanya sisipan pendek |
+
+**Jalur HALAMAN KERTAS PERKENALAN DOKTER (jalur 5, keputusan Dir 1 Des 2026; detail `references/edukasi-dokter.md` §8):**
+
+| Bagian | Ketentuan |
+|---|---|
+| Urutan | **Hook footage** (±3 dtk, judul hook) → **halaman kertas perkenalan dokter** (±3,5 dtk) → footage organik seperti jalur 4 → kartu (opsional) → penutup standar |
+| Halaman kertas | Latar kertas bertekstur, footage dokter jadi **foto guntingan** berbingkai putih + selotip (videonya tetap berjalan, suara asli), label nama kertas **"drg. Nama"** berstabilo, subtitle kalimat di bawah foto, logo oranye kiri atas. **Tanpa goyang** (koreksi Dir: efek stop-motion tidak cocok untuk footage organik). Akhirnya foto membesar halus jadi footage penuh |
+| Bukan hook | Halaman kertas **tidak** dijadikan hook dan tidak dipakai di banyak titik video; hanya sekali, di perkenalan dokter (koreksi Dir V2→V3) |
+| Motion | Bila perlu motion: **2,5D, bukan 3D** (arahan Dir untuk gaya ini) |
 
 **Jalur EDIT REKAMAN:**
 
@@ -82,7 +94,7 @@ Alur diskusi → rancangan → **ACC** → produksi, aturan brand, ketepatan inf
 | Musik | **Boleh musik latar, hanya file dari Dir dengan lisensi jelas** (keputusan Dir). Volume pelan di bawah suara. Tanpa file berlisensi = tanpa musik |
 | Izin | Orang yang tampil setuju dipakai untuk iklan. **Pasien wajib izin tertulis.** Data atau rekam medis pasien tidak boleh terlihat |
 
-Data brand (logo, palet usulan, data yang belum dikonfirmasi) ada di `references/brand.md`; aturan visual terkunci tiga akun ada di skill bersama `panduan-visual-terpadu`. Keputusan Dir dari proyek sebelumnya ada di `references/catatan-pembelajaran.md`. **Baca kedua file itu sebelum membuat rancangan apa pun.**
+**Mulai dari `references/aturan-berlaku.md`** (satu sumber kebenaran UPG, menang bila ada file lain yang bertentangan) dan `panduan-visual-terpadu/references/gerbang-mutu.md` (brief, cek sebelum draf, revisi jadi aturan). Data brand (logo, palet, data yang belum dikonfirmasi) ada di `references/brand.md`; aturan visual terkunci tiga akun ada di skill bersama `panduan-visual-terpadu`. Keputusan Dir dari proyek sebelumnya ada di `references/catatan-pembelajaran.md`. **Sebelum membuat rancangan: baca `aturan-berlaku.md` (termasuk daftar penyebab revisi tersering).** Catatan pembelajaran dibuka bila perlu riwayat atau detail teknis, tidak wajib dibaca seluruhnya.
 
 **Memperbarui skill:** setiap selesai proyek, atau saat Dir mengambil keputusan baru, catat di `references/catatan-pembelajaran.md`. Isinya hanya keputusan yang disetujui Dir dan fakta yang terbukti, beserta sumbernya. Perubahan pada aturan inti (gaya, ACC, brand) harus ditanyakan ke Dir dulu.
 - **Sesi Dir:** catat → commit + push ke `main`.
@@ -168,7 +180,6 @@ Setelah ACC sah:
 - `references/audio-bahasa.md`: narasi, pelafalan, tanpa musik
 - `references/referensi.md`: 4 reel referensi dan batas pengamatannya
 - `references/produksi.md`: pipeline teknis, kesiapan alat, daftar periksa penyerahan
-- `references/uji-alur.md`: skenario uji perilaku
 - `references/sudut-dan-skor.md`: 3 sudut konten + skor (tahap A)
 - `references/caption-platform.md`: caption Instagram, TikTok, Meta Ads, YouTube Shorts
 - `templates/rancangan.md`: template rancangan berversi
@@ -185,5 +196,7 @@ Setelah ACC sah:
 - `rekaman/scripts/`: `setup_proyek.py`, `prep_footage.py`, `render_rekaman.py` (ada gerbang ACC)
 - **Thumbnail otomatis**: begitu video final (tidak ada revisi / Dir pindah ke konten berikutnya), kirim thumbnail-nya lebih dulu sebelum lanjut (skill bersama `produksi-video-klinik` 9a).
 - `references/thumbnail.md` + `thumbnail/`: **aturan & template thumbnail/cover Reels UPG** (foto tindakan tanpa mosaik/wajah pasien, judul putih+oranye, logo putih atas)
-- `references/edukasi-dokter.md`: jalur EDUKASI DOKTER (Gaya 1): tata bahasa visual, alur, `edit.json`, pustaka SFX
+- `references/edukasi-dokter.md`: jalur EDUKASI DOKTER (Gaya 1): tata bahasa visual, alur, `edit.json`, pustaka SFX; §8 jalur 5 HALAMAN KERTAS PERKENALAN DOKTER
+- `references/gaya-baku.md`: gaya baku tampilan semua jalur (hook footage, label kertas B, subtitle S1, logo oranye kiri atas) + potongan CSS untuk MOTION/3D
+- `references/alat-tambahan.md` + `alat-tambahan/`: **alat tambahan visual** (keputusan Dir 1 Des 2026; bukan gaya terpisah): gigi 2.5D + garis penunjuk, lingkaran merah, sorotan dokter + zoom kamera, judul tiga lapis, panel kertas + ilustrasi, punch-in, transisi aksen, opsi tanpa bunyi perpindahan. Claude menyarankan 1–3 yang cocok, menjelaskan, dan menampilkan di papan gambar
 - `edukasi/template/src/`: komposisi Remotion Gaya 1 · `edukasi/contoh-edit.json` · `edukasi/scripts/`: `setup_edukasi.py`, `prep_klip.py`, `transkrip.py` (Whisper lokal), `build_timeline.py`, `render_edukasi.py` (papan tanpa gerbang; stills/preview/final dengan gerbang ACC)

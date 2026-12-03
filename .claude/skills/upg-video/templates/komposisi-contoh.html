@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>UPG Motion — Happy Hour Scaling V2</title>
+<title>UPG Motion: Happy Hour Scaling V2</title>
 <style>
 @font-face{font-family:Nunito;font-weight:600;src:url(../assets/nunito-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:800;src:url(../assets/nunito-latin-800-normal.woff2) format("woff2")}
@@ -112,7 +112,7 @@ body{font-family:Nunito,sans-serif;color:var(--ink)}
 </div>
 
 <script>
-/* ===== TIMELINE (detik) — disinkronkan ke audio/narasi.wav (ElevenLabs "Denas", take 1, 42,8 dtk) ===== */
+/* ===== TIMELINE (detik), disinkronkan ke audio/narasi.wav (ElevenLabs "Denas", take 1, 42,8 dtk) ===== */
 const TL = {
   s1:[0,4.35], s2:[4.35,9.0], s3:[9.0,16.55], s4:[16.55,20.73], s5:[20.73,28.87], s6:[28.87,37.65], s7:[37.65,42.9], s8:[42.9,46.0],
   cue:{ s1brush:[0.3,2.0], s1q:2.2, s1t1:0.3, s1t2:2.1,
@@ -137,7 +137,7 @@ const $=id=>document.getElementById(id);
 function show(el,t,a,dur=.5,dy=40){const p=eo(seg(t,a,a+dur));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`;}
 function pop(el,t,a,dur=.45){const p=seg(t,a,a+dur);el.style.opacity=clamp(p*2);el.style.transform=`scale(${p<=0?0.4:back(p)})`;}
 
-/* ===== ilustrasi (SVG) — tanpa mata pada karakter apa pun ===== */
+/* ===== ilustrasi (SVG), tanpa mata pada karakter apa pun ===== */
 function toothSVG(id, opts={}){
   const tartar = opts.tartar ?? 1, brush = opts.brush ?? false;
   return `<svg viewBox="0 0 400 420" width="100%" height="100%" style="overflow:visible">
@@ -232,7 +232,7 @@ $('s6cal').innerHTML = calWhite(); $('s6clk').innerHTML = clkWhite();
 $('s7pat').innerHTML = patientSVG(); $('s7wa').innerHTML = waSVG(); $('s7cal').innerHTML = calSVG();
 $('m1').innerHTML = miniPlaque(1); $('m2').innerHTML = miniPlaque(2); $('m3').innerHTML = miniPlaque(3);
 
-/* ===== render(t) — deterministik, dipanggil per frame oleh renderer ===== */
+/* ===== render(t): deterministik, dipanggil per frame oleh renderer ===== */
 function sceneAlpha(t,[a,b],first,last){
   const fin = first?1:seg(t,a-XF/2,a+XF/2), fout = last?1:1-seg(t,b-XF/2,b+XF/2);
   return Math.min(fin,fout);
@@ -242,34 +242,34 @@ function render(t){
   keys.forEach((k,i)=>{$(k).style.opacity = sceneAlpha(t,TL[k],i===0,i===keys.length-1);});
   const C=TL.cue;
 
-  // S1 — sikat menyapu, kerak tertinggal, tanda tanya
+  // S1: sikat menyapu, kerak tertinggal, tanda tanya
   { const p=eio(seg(t,C.s1brush[0],C.s1brush[1])); $('s1brush').style.transform=`translateX(${-120+p*560}px)`; $('s1brush').style.opacity=1-seg(t,C.s1brush[1],C.s1brush[1]+.4);
     pop($('s1q'),t,C.s1q); show($('s1t1'),t,C.s1t1); show($('s1t2'),t,C.s1t2); }
-  // S2 — zoom ke kerak + lingkaran sorot
+  // S2: zoom ke kerak + lingkaran sorot
   { const p=eo(seg(t,C.s2zoom,C.s2zoom+1.2)); $('s2wrap').style.transformOrigin='300px 470px'; $('s2wrap').style.transform=`scale(${1+p*0.45})`;
     $('s2ell').setAttribute('stroke-dashoffset', 100-100*eo(seg(t,C.s2ring[0],C.s2ring[1])));
     show($('s2t1'),t,C.s2t1); pop($('s2t2'),t,C.s2t2,.5); }
-  // S3 — kartu bernomor muncul berurutan
+  // S3: kartu bernomor muncul berurutan
   { show($('c1'),t,C.s3c1,.55,60); show($('a1'),t,C.s3c2-.3,.3,10); show($('c2'),t,C.s3c2,.55,60);
     show($('a2'),t,C.s3c3-.3,.3,10); show($('c3'),t,C.s3c3,.55,60); }
-  // S4 — sikat bolak-balik 2×, kerak tetap, ✖
+  // S4: sikat bolak-balik 2×, kerak tetap, ✖
   { const [b0,b1]=C.s4brush; const p=seg(t,b0,b1); const x=Math.sin(p*Math.PI*4)*110; $('s4brush').style.transform=`translateX(${x+40}px)`;
     $('s4brush').style.opacity = seg(t,b0-.2,b0+.1)*(1-seg(t,b1+.1,b1+.5)); pop($('s4x'),t,C.s4x,.5); show($('s4t'),t,C.s4t); }
-  // S5 — dokter + kerak hilang (wipe) + kalender
+  // S5: dokter + kerak hilang (wipe) + kalender
   { show($('s5doc'),t,C.s5doc,.6,60); show($('s5tooth'),t,C.s5doc+.2,.6,60);
     const w=eio(seg(t,C.s5wipe[0],C.s5wipe[1])); document.getElementById('t5tar').setAttribute('opacity',1-w);
     pop($('s5spark'),t,C.s5wipe[1]-.1,.5); show($('s5t1'),t,C.s5t1); show($('s5t2'),t,C.s5t2); show($('s5t3'),t,C.s5cal,.5,40); }
-  // S6 — kartu promo
+  // S6: kartu promo
   { const p=eo(seg(t,C.s6card,C.s6card+.8)); $('s6card').style.transform=`translateY(${(1-p)*260}px)`; $('s6card').style.opacity=clamp(p*1.5);
     show($('s6h1'),t,C.s6h1,.5,30); show($('s6h2'),t,C.s6h2,.5,30);
     pop($('s6price'),t,C.s6price,.55);
     const pulse = seg(t,C.s6price+.7,C.s6price+1.5); if(pulse>0&&pulse<1) $('s6price').style.transform=`scale(${1+Math.sin(pulse*Math.PI)*0.05})`;
     show($('s6d1'),t,C.s6d1,.5,30); show($('s6d2'),t,C.s6d2,.5,30); show($('s6sk'),t,C.s6sk,.5,10); }
-  // S7 — booking WA
+  // S7: booking WA
   { show($('s7pat'),t,C.s7pat,.6,60); pop($('s7wa'),t,C.s7wa,.55);
     const b=seg(t,C.s7wa+1.0,C.s7wa+1.8); if(b>0&&b<1) $('s7wa').style.transform=`scale(${1+Math.sin(b*Math.PI)*0.06})`;
     show($('s7cal'),t,C.s7cal,.5,30); show($('s7t1'),t,C.s7t1); show($('s7t2'),t,C.s7t2); }
-  // S8 — end card
+  // S8: end card
   { show($('s8logo'),t,C.s8logo,.7,30); show($('s8wa'),t,C.s8wa,.6,30); }
 }
 window.render = render; window.DURATION = DURATION;

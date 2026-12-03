@@ -9,7 +9,7 @@ Pemakaian:
 Preview & stills tetap butuh ACC (keduanya bagian produksi). Memakai Chromium yang sudah
 terpasang di lingkungan (tanpa unduhan Chrome).
 """
-import glob, json, subprocess, sys
+import glob, json, re, subprocess, sys
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[2]
@@ -21,6 +21,13 @@ gate = subprocess.run(["python3", str(SKILL / "scripts" / "acc_gate.py"), "check
 if gate.returncode:
     sys.exit(1)
 acc = json.loads((P / "acc.json").read_text())
+
+# WA kartu penutup wajib diisi dari skill cabang (audit antislop 002 no 13): tidak ada nilai bawaan.
+tl = (P / "src" / "timeline.js").read_text()
+m_end = re.search(r"export const END_CARD_SEC\s*=\s*([\d.]+)", tl)
+m_wa = re.search(r"export const WA\s*=\s*['\"]([^'\"]*)['\"]", tl)
+if m_end and float(m_end.group(1)) > 0 and not (m_wa and m_wa.group(1).strip()):
+    sys.exit("WA kosong di src/timeline.js. Isi WA cabang dari skill cabang (Hertasning 0896-7341-5806 / Antang 0895-1013-2102), atau set END_CARD_SEC = 0.")
 
 browser = next(iter(sorted(glob.glob("/opt/pw-browsers/chromium_headless_shell-*/*/chrome-headless-shell"))), None)
 bx = [f"--browser-executable={browser}"] if browser else []

@@ -121,36 +121,19 @@
   },
   {
    "kind": "pill",
-   "emoji": "🤕",
-   "text": "karena sakit",
+   "top": "Bukan karena sakit",
+   "text": "tapi karena takut",
    "from": "c1:bukan",
    "to": "c1@end",
-   "y": 330,
-   "strikeAt": "c1:melainkan"
+   "y": 300
   },
   {
    "kind": "pill",
-   "emoji": "😨",
-   "text": "karena TAKUT",
-   "from": "c1:ketakutannya",
-   "to": "c1@end",
-   "y": 450
-  },
-  {
-   "kind": "pill",
-   "emoji": "😌",
-   "text": "rasa TENANG",
+   "top": "Yang paling utama",
+   "text": "rasa tenang dan aman",
    "from": "c5:tenang",
    "to": "c5@end",
-   "y": 330
-  },
-  {
-   "kind": "pill",
-   "emoji": "🛡️",
-   "text": "rasa AMAN",
-   "from": "c5:aman",
-   "to": "c5@end",
-   "y": 450
+   "y": 300
   },
   {
    "kind": "hook",
@@ -162,84 +145,7 @@
    "nocap": true
   }
  ],
- "stickers": [
-  {
-   "emoji": "🦷",
-   "at": "c0:pasien",
-   "x": 860,
-   "y": 640
-  },
-  {
-   "emoji": "💡",
-   "at": "c0:takut",
-   "x": 220,
-   "y": 660,
-   "label": "tips"
-  },
-  {
-   "emoji": "💭",
-   "at": "c4:cerita",
-   "x": 230,
-   "y": 560,
-   "dur": 2.2
-  },
-  {
-   "emoji": "📖",
-   "at": "c4:pengalaman",
-   "x": 850,
-   "y": 540,
-   "dur": 2.2
-  },
-  {
-   "emoji": "💡",
-   "at": "c4:satu",
-   "x": 840,
-   "y": 560,
-   "label": "1 hal penting",
-   "dur": 1.4
-  },
-  {
-   "kind": "burst",
-   "emoji": "✨",
-   "at": "c5:utama",
-   "x": 540,
-   "y": 420,
-   "dur": 1.0
-  },
-  {
-   "emoji": "💬",
-   "at": "c8:komunikatif",
-   "x": 220,
-   "y": 600
-  },
-  {
-   "emoji": "❤️",
-   "at": "c8:emosional",
-   "x": 860,
-   "y": 580
-  },
-  {
-   "emoji": "🤝",
-   "at": "c9:teman",
-   "x": 860,
-   "y": 640,
-   "label": "teman dulu"
-  },
-  {
-   "emoji": "😊",
-   "at": "c9:jangan",
-   "x": 220,
-   "y": 660
-  },
-  {
-   "kind": "burst",
-   "emoji": "✨",
-   "at": "c9:ya",
-   "x": 540,
-   "y": 400,
-   "dur": 1.0
-  }
- ],
+ "stickers": [],
  "zooms": [
   {
    "from": "c0:takut",
@@ -282,18 +188,15 @@
    "bubbles": [
     {
      "at": "c2:trauma",
-     "avatar": "😣",
      "text": "Dulu pernah cabut gigi, rasanya nggak enak, Dok…"
     },
     {
      "at": "c3:kecemasan",
-     "avatar": "😟",
      "text": "Baru masuk ruangan aja udah deg-degan"
     },
     {
      "at": "c3:keringat",
-     "avatar": "😰",
-     "text": "Sampai keringat dingin 💦"
+     "text": "Sampai keringat dingin"
     }
    ],
    "note": "ilustrasi"
@@ -306,22 +209,18 @@
    "items": [
     {
      "at": "c6:mendengarkan",
-     "emoji": "👂",
      "text": "Mendengarkan keluhan"
     },
     {
      "at": "c6:memeriksakan",
-     "emoji": "🔍",
      "text": "Memeriksa kondisi gigi"
     },
     {
      "at": "c7:solusi",
-     "emoji": "💬",
      "text": "Memberi solusi yang sesuai"
     },
     {
      "at": "c7:edukasi",
-     "emoji": "📚",
      "text": "Edukasi selama pencabutan"
     }
    ]
@@ -336,7 +235,7 @@
  "logo": true,
  "end": {
   "sec": 3.0,
-  "line1": "Pernah takut cabut gigi?",
+  "line1": "Jangan tunggu sakit untuk ke dokter gigi.",
   "cta": "Simpan untuk nanti"
  }
 }

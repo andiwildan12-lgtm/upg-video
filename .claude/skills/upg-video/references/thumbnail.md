@@ -1,4 +1,4 @@
-# Aturan thumbnail (cover Reels) UPG — keputusan Dir 25 Nov 2026
+# Aturan thumbnail (cover Reels) UPG, keputusan Dir 25 Nov 2026
 
 Template: `thumbnail/thumbnail.html` + `thumbnail/render_thumbnail.js` (Playwright, 1080×1920). Contoh hasil yang di-ACC: `upg-video-projects/thumbnail-2511/out/`.
 

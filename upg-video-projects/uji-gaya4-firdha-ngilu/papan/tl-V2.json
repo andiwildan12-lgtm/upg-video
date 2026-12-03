@@ -1,0 +1,392 @@
+{
+"dur": 45.48,
+"items": [
+{
+"k": "obj",
+"from": 10.6,
+"to": 15.1,
+"x": 560,
+"y": 290,
+"h": 270,
+"src": "tooth_vital.png",
+"lab": "vital",
+"lx": 40,
+"rot": -4
+},
+{
+"k": "obj",
+"from": 13.4,
+"to": 15.1,
+"x": 770,
+"y": 300,
+"h": 260,
+"src": "tooth_mati.png",
+"lab": "nekrosis",
+"lx": 10,
+"rot": 5
+},
+{
+"k": "lead",
+"from": 10.8,
+"to": 15.1,
+"lines": [
+[
+665,
+660,
+790,
+1170,
+690,
+930
+]
+],
+"dot": [
+790,
+1170
+]
+},
+{
+"k": "lead",
+"from": 13.6,
+"to": 15.1,
+"lines": [
+[
+865,
+660,
+790,
+1170,
+880,
+930
+]
+],
+"dot": [
+790,
+1170
+]
+},
+{
+"k": "panel",
+"from": 29.5,
+"to": 37.2,
+"title": "dicoba diselamatkan dulu",
+"steps": [
+{
+"at": 29.5,
+"img": "tooth_lapisan.png",
+"small": "satu",
+"text": "Dibersihkan, lalu diberi <b>lapisan</b>"
+},
+{
+"at": 30.75,
+"img": "tooth_vital.png",
+"small": "dua",
+"text": "Supaya sel sarafnya <b>beregenerasi</b>"
+},
+{
+"at": 34.18,
+"img": "tooth_ngilu.png",
+"small": "kalau tidak berhasil",
+"text": "<b>Rawat saluran akar</b>"
+}
+]
+},
+{
+"k": "circle",
+"from": 25.8,
+"to": 27.4,
+"d": "M430 690 C 530 610, 790 640, 800 780 C 810 920, 590 960, 470 915 C 350 870, 330 760, 440 705"
+},
+{
+"k": "tag",
+"from": 3.3,
+"to": 7.0,
+"text": "drg. Firdha"
+},
+{
+"k": "tag",
+"from": 3.3,
+"to": 7.0,
+"text": "drg. Firdha"
+},
+{
+"k": "t3",
+"from": 0.05,
+"to": 2.95,
+"y": 1110,
+"a": "gigi",
+"b": "ngilu sekali,",
+"c": "tanda apa?",
+"at": [
+0.1,
+0.4,
+0.85
+]
+},
+{
+"k": "t3",
+"from": 18.6,
+"to": 24.3,
+"y": 1020,
+"a": "hampir semua sarafnya",
+"b": "masih vital",
+"lab": "jadi ngilu sekali",
+"at": [
+18.6,
+20.8,
+23.2
+]
+},
+{
+"k": "t3",
+"from": 41.4,
+"to": 43.4,
+"y": 250,
+"a": "berarti gigi ini harus",
+"b": "rawat saluran akar",
+"bs": 92,
+"at": [
+41.4,
+42.3
+]
+},
+{
+"k": "word",
+"from": 24.35,
+"to": 25.2,
+"y": 840,
+"text": "nah,"
+},
+{
+"k": "particles",
+"from": 24.25,
+"to": 24.95
+},
+{
+"k": "sub",
+"from": 3.6,
+"to": 4.4,
+"text": "Gimana, ada"
+},
+{
+"k": "sub",
+"from": 4.4,
+"to": 5.24,
+"text": "*keluhan* sejauh ini"
+},
+{
+"k": "sub",
+"from": 5.24,
+"to": 6.4,
+"text": "dengan giginya"
+},
+{
+"k": "sub",
+"from": 7.0,
+"to": 8.3,
+"text": "yang sudah dirawat?"
+},
+{
+"k": "sub",
+"from": 8.5,
+"to": 9.82,
+"text": "dengan gigi sebelahnya"
+},
+{
+"k": "sub",
+"from": 9.82,
+"to": 10.66,
+"text": "ada yang masih"
+},
+{
+"k": "sub",
+"from": 10.66,
+"to": 12.6,
+"text": "*aktif* sarafnya,"
+},
+{
+"k": "sub",
+"from": 12.72,
+"to": 13.44,
+"text": "ada yang sudah"
+},
+{
+"k": "sub",
+"from": 13.44,
+"to": 15.0,
+"text": "*nekrosis* atau *mati*."
+},
+{
+"k": "sub",
+"from": 15.18,
+"to": 16.32,
+"text": "Jadi kalau sakitnya"
+},
+{
+"k": "sub",
+"from": 16.32,
+"to": 16.88,
+"text": "ada kita rasa"
+},
+{
+"k": "sub",
+"from": 16.88,
+"to": 18.0,
+"text": "tapi sedikit-sedikit."
+},
+{
+"k": "sub",
+"from": 18.14,
+"to": 18.66,
+"text": "Nah, kalau ini"
+},
+{
+"k": "sub",
+"from": 18.66,
+"to": 19.9,
+"text": "hampir secara"
+},
+{
+"k": "sub",
+"from": 19.9,
+"to": 20.78,
+"text": "keseluruhan masih"
+},
+{
+"k": "sub",
+"from": 20.78,
+"to": 21.64,
+"text": "*vital*"
+},
+{
+"k": "sub",
+"from": 21.64,
+"to": 23.05,
+"text": "kita punya saraf."
+},
+{
+"k": "sub",
+"from": 23.18,
+"to": 24.3,
+"text": "Jadi *ngilu sekali*."
+},
+{
+"k": "sub",
+"from": 24.44,
+"to": 25.06,
+"text": "Nah, kalau ngilu sekali"
+},
+{
+"k": "sub",
+"from": 25.06,
+"to": 25.78,
+"text": "itu tandanya dia"
+},
+{
+"k": "sub",
+"from": 25.78,
+"to": 26.54,
+"text": "mendekati"
+},
+{
+"k": "sub",
+"from": 26.54,
+"to": 27.42,
+"text": "*saluran akar*."
+},
+{
+"k": "sub",
+"from": 27.66,
+"to": 28.48,
+"text": "Cuman itu tetap"
+},
+{
+"k": "sub",
+"from": 28.48,
+"to": 29.28,
+"text": "saya bersihkan"
+},
+{
+"k": "sub",
+"from": 29.28,
+"to": 30.2,
+"text": "dan tetap saya kasih"
+},
+{
+"k": "sub",
+"from": 30.2,
+"to": 30.7,
+"text": "*lapisan*"
+},
+{
+"k": "sub",
+"from": 30.7,
+"to": 31.76,
+"text": "supaya dia *regenerasi*"
+},
+{
+"k": "sub",
+"from": 31.76,
+"to": 32.75,
+"text": "kita punya sel."
+},
+{
+"k": "sub",
+"from": 33.18,
+"to": 34.18,
+"text": "Tapi kalau ternyata"
+},
+{
+"k": "sub",
+"from": 34.18,
+"to": 36.02,
+"text": "regenerasinya"
+},
+{
+"k": "sub",
+"from": 36.02,
+"to": 37.3,
+"text": "tidak berhasil,"
+},
+{
+"k": "sub",
+"from": 38.0,
+"to": 39.1,
+"text": "entah dia *sakit*"
+},
+{
+"k": "sub",
+"from": 39.1,
+"to": 40.52,
+"text": "atau *ngilu sekali*"
+},
+{
+"k": "sub",
+"from": 40.52,
+"to": 41.1,
+"text": "kita rasa."
+},
+{
+"k": "sub",
+"from": 41.28,
+"to": 41.76,
+"text": "Dan itu berarti"
+},
+{
+"k": "sub",
+"from": 41.76,
+"to": 42.38,
+"text": "gigi ini harus"
+},
+{
+"k": "sub",
+"from": 42.38,
+"to": 43.46,
+"text": "dirawat *saluran akar*."
+},
+{
+"k": "end",
+"from": 43.48,
+"to": 45.48,
+"cta": "Tanya lewat DM"
+}
+]
+}
