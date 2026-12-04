@@ -22,7 +22,7 @@ Buka file ini bila perlu riwayat atau alasan sebuah aturan. Isinya keputusan yan
 | Versi iklan Eps 1 | Tidak dibuat dulu ("gak usah versi iklannya, mending lanjut produksi eps 2") | Dir, 15 Nov 2026 |
 | Suara serial TOFU "Misi Anak Rantau" (draf) | **Dinda = Zulsyifah** `QuLloIKxiP3i9uFXzfgD` (dipilih Dir). Bahasa **Indonesia baku/santai**, logat Makassar tidak perlu kental; warna lokal cukup lewat sedikit kata (iye, ji, mi). Ijal = Satria `SCDJ1Fy4al0KS1awS6H9` (usulan), Paman = Macazzart Makassar Natural `hGKBtk3J6UEQtxLtsVRC` (usulan), narator = Denas. Konsep musim belum ACC | Dir, 15 Nov 2026 |
 | Desain karakter | Mulut berupa garis senyum sederhana, hidung berupa garis kecil, **tanpa mata**. Gaya flat. Ilustrasi gigi tanpa wajah | Rancangan V2 (ACC) |
-| Pelafalan "UPG" | **Ditulis dan dibaca "UPG"** apa adanya, bukan "U-Pe-Ge". (V2 awalnya memakai "U-Pe-Ge", lalu dikoreksi Dir.) | Dir, 15 Nov 2026 |
+| Pelafalan "UPG" | **Dibaca "U-Pe-Ge"**: naskah TTS ditulis "U-Pe-Ge", teks layar tetap "UPG". (15 Nov 2026 sempat diputuskan "UPG" apa adanya; 4 Des 2026 Dir koreksi karena terdengar "Upege" menyatu di video veneer.) | Dir, 4 Des 2026 |
 | Palet & font | `#FA7209`, `#F8C000`, `#CF6515`, teks `#2A2A2A`, latar `#FFF7EF` + Nunito. Disetujui untuk proyek 1. **Belum dikonfirmasi sebagai identitas brand resmi** | Rancangan V2 (ACC) |
 | Tempat kerja | Chat biasa: diskusi, rancangan, ACC, narasi. **Render video selalu di Claude Code** | Dir, 15 Nov 2026 |
 | Satu skill dua jalur | Skill digabung jadi **UPG Video**: jalur MOTION dan EDIT REKAMAN | Dir, 15 Nov 2026 |

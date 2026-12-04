@@ -12,7 +12,7 @@
 
 ## Pelafalan
 - Periksa pelafalan "UPG", istilah layanan (scaling, karang gigi, ortodonti, dll.), angka, dan nama brand.
-- **"UPG" ditulis "UPG" apa adanya** di naskah TTS (keputusan Dir, 15 Nov 2026). Jangan diubah jadi "U-Pe-Ge". Kalau hasil suara terdengar salah, laporkan ke Dir dan tunggu arahan, jangan mengganti ejaan sendiri.
+- **"UPG" dibaca "U-Pe-Ge"** (per huruf cara Indonesia; keputusan Dir 4 Des 2026, menggantikan keputusan 15 Nov). Di naskah TTS tulis **"U-Pe-Ge"**; teks layar dan subtitle tetap "UPG". Alasan: suara Denas membaca "UPG" menyatu jadi "Upege".
 - Istilah Inggris ("scaling", "Happy Hour") ditulis biasa untuk suara Denas/eleven_v4. Ejaan fonetis seperti "skeling" hanya dipakai kalau Dir melaporkan pelafalannya salah. Teks layar tetap ejaan resmi.
 
 ## Naskah voiceover bertanda jeda
