@@ -97,6 +97,8 @@ Buka file ini bila perlu riwayat atau alasan sebuah aturan. Isinya keputusan yan
 - **Lisensi ElevenLabs:** sejak 15 Nov 2026 akun Dir **paket Creator (berbayar)**, 131.000 karakter/bulan, lisensi komersial. Narasi yang dibuat sejak itu aman untuk iklan. (Sebelumnya: paket gratis.) Paket gratis setahu Claude tidak memberi lisensi komersial. Ingatkan Dir untuk upgrade minimal ke paket Starter sebelum video promo tayang, dan cek ketentuan resminya.
 - Cek aturan iklan potongan harga untuk fasilitas kesehatan (Kemenkes/PDGI) sebelum tayang.
 
+- **Cek suara sepanjang video, bukan hanya total (4 Des 2026):** Veneer V3 terkirim dengan suara hanya di kalimat pertama (potongan narasi 2–11 senyap akibat `-ss` + `afade` salah urut). `verify_video.py` tetap LULUS karena hanya mengukur loudness total. Wajib: potong per kalimat pakai `atrim=start:end,asetpts=PTS-STARTPTS` lalu `afade`, dan cek `volumedetect` tiap potongan + tiap 5 dtk video final (tidak boleh ada −91 dB di bagian yang ada narasi) sebelum dikirim.
+
 ## Riwayat proyek
 
 | Proyek | Versi ACC | Hasil | Catatan |
