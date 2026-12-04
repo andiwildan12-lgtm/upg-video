@@ -91,7 +91,7 @@ export const Gigi: React.FC<{ aset: Aset } & Keadaan> = ({ aset, komposit, venee
         <group position={[F.x + nx * veneer.jarak + (veneer.geser ?? 0), 0, F.z + nz * veneer.jarak]} rotation={[0, veneer.putar ?? 0, 0]}>
           <mesh geometry={geo["veneer"]} renderOrder={4} position={[-F.x, 0, -F.z]}>
             <meshPhysicalMaterial vertexColors color="#FFFFFF" roughness={0.18} clearcoat={1} clearcoatRoughness={0.08} sheen={0.3} sheenColor="#FFFFFF"
-              transparent opacity={0.96 * veneer.opacity} side={THREE.DoubleSide} />
+              transparent={veneer.opacity < 0.99} opacity={veneer.opacity} depthWrite={veneer.opacity > 0.5} side={THREE.DoubleSide} />
           </mesh>
         </group>
       )}

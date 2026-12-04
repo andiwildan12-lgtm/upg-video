@@ -134,17 +134,23 @@ const batasKulit = (x, y, z) => {
   const ax = rx * (0.8 + 0.2 * smooth(t / 0.42));
   return Math.max(-(lz - (zl - 2 * az * 0.55)), Math.abs(lx) - ax * 0.9);
 };
-// kulit di permukaan bibir: tebal penuh di badan gigi, menipis (tidak sampai nol) ke leher, berakhir rapi di garis gusi
-const kulit = (tebal, akhir) => (x, y, z) => {
-  const th = 0.2 + (tebal - 0.2) * smooth((-y - akhir) / 2.4);
-  let d = utuh(x, y, z) - th;
-  d = smax(d, -(rusak(x, y, z) + 0.01), 0.05);
-  d = smax(d, batasKulit(x, y, z), 0.35);
-  const [lx] = lokF(x, y, z), u = lx / (JENIS.sentral.w / 2);
-  return smax(d, -(-y - (akhir + 1.3 * u * u)), 0.25); // batas leher melengkung mengikuti garis gusi
+// kulit di permukaan bibir. Permukaan depan gigi utuh digeser maju sedikit (bukan seluruh gigi ditebalkan),
+// jadi panjang dan bentuk tepi gigit tetap sama dengan gigi sebelahnya. Ketebalan menipis halus ke sisi samping
+// dan ke leher (tidak ada anak tangga); tepi belakang kulit ada di bidang tengah gigi, tidak terlihat dari depan.
+const kulit = (tebal, akhir, berongga) => (x, y0, z) => {
+  const y = y0 - 0.2; // naik 0,2 mm: tepi gigit sejajar gigi sebelah, tepi leher masuk sedikit ke gusi
+  const [lx, ly, lz] = lokF(x, y, z), j = JENIS.sentral, u = lx / (j.w / 2), t = clamp(-ly / j.h, 0, 1);
+  const th = 0.06 + (tebal - 0.06) * (1 - smooth((Math.abs(u) - 0.55) / 0.4)) * smooth((-ly - akhir) / 2.6) * (1 - 0.5 * smooth((t - 0.85) / 0.15));
+  const maju = gigiLokal("sentral", lx, ly, lz - th);
+  // dimekarkan 0,1 mm supaya permukaannya tidak berimpit dengan gigi asli (bintik hitam z-fighting)
+  let d = Math.min(maju, utuh(x, y, z)) - 0.1;
+  if (berongga) d = smax(d, -(rusak(x, y0, z) + 0.02), 0.04);
+  const rz = j.bl / 2, az = rz * (1 - 0.8 * smooth((t - 0.12) / 0.88)), zc = labial(t, rz) - az;
+  d = smax(d, -(lz - zc), 0.2); // hanya separuh depan
+  return smax(d, -(-ly - (akhir + 1.3 * u * u)), 0.2); // batas leher melengkung mengikuti garis gusi
 };
 // DIRECT — komposit jadi: lapisan 0,4 mm + mengisi sudut yang patah
-const kompositJadi = kulit(0.4, -0.2);
+const kompositJadi = kulit(0.4, -0.2, false);
 // DIRECT — komposit mentah: gumpalan pasta lebih tebal dan belum rata di 2/3 bawah, sedikit berlebih di sudut yang patah
 const kompositMentah = (x, y, z) => {
   const [lx, ly, lz] = lokF(x, y, z);
@@ -156,11 +162,11 @@ const kompositMentah = (x, y, z) => {
   return smin(d, elips(lx + 3.1, ly + 10.7, lz - 0.6, 1.6, 1.0, 1.2), 0.7);
 };
 // INDIRECT — veneer keramik: kulit 0,6 mm menutup permukaan bibir dan membungkus tepi gigit
-const veneer = kulit(0.6, -0.2);
+const veneer = kulit(0.6, -0.2, true);
 const pF = [FOKUS.x, -6, FOKUS.z];
-simpan("komposit-jadi", kompositJadi, pF, 7.5, 150);
+simpan("komposit-jadi", kompositJadi, pF, 7.5, 200);
 simpan("komposit-mentah", kompositMentah, pF, 7.5, 150);
-simpan("veneer", veneer, pF, 7.5, 160);
+simpan("veneer", veneer, pF, 7.5, 240);
 simpan("gigi-fokus-utuh", utuh, pF, 7.5, 120);
 
 // ---------- gusi atas: tepi bergelombang mengikuti leher gigi, papila turun di sela gigi, tonjolan akar halus ----------
