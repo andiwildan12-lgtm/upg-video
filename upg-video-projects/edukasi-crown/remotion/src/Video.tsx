@@ -163,7 +163,7 @@ const keadaan = (d: number): Adegan => {
     const crown = e(t, 3.3, 4.2, theme.ease.out);
     return {
       kam: campur(DEKAT, ATAS, e(t, 2.8, L)), k: { kikis: 1, crown: { angkat: 10, miring: -1.0, putar: (t - 3.3) * 0.15, opacity: crown } },
-      pindai: { sapu: e(t, 0.5, 2.8), jauh: 24 * (1 - datang) + 26 * pergi, cahaya: datang * (1 - pergi) },
+      pindai: { sapu: e(t, 0.5, 2.8), jauh: 24 * (1 - datang) + 26 * pergi, cahaya: datang * (1 - e(t, 2.6, 2.9)) },
     };
   }
   // panel 5: crown dicek kecocokan dan gigitannya (turun, berhenti tepat di atas, dicoba)
