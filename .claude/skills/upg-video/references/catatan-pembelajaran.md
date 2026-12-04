@@ -89,6 +89,7 @@ Buka file ini bila perlu riwayat atau alasan sebuah aturan. Isinya keputusan yan
 - **Bentrok kelas CSS:** `_style.css` sudah punya `.card` (tinggi 270, flex). Pakai nama lain (mis. `.kcard`) untuk kartu baru.
 - **Subtitle dari waktu kata Scribe langsung** (bukan dibagi rata per kalimat): maksimal 4 kata per grup, dipotong di akhir kalimat. Hasilnya lebih pas dengan suara.
 - **Gigi 3D realistis (edukasi jembatan, 3 Des 2026):** koreksi Dir "terlalu kotak-kotak bulat-bulat" → mahkota dibuat dari dinding menggembung di sepertiga leher lalu menyempit ke meja kunyah + permukaan kunyah = medan tinggi dari tonjol **kerucut membulat** (lereng bertemu jadi alur V), punggung tepi, fisura tipis, lekuk lobus pipi, dan gradasi warna email (leher kekuningan, ujung tonjol putih). Tonjol bola elips di atas badan superelips = terlihat seperti mainan. Kode: `upg-video-projects/edukasi-jembatan-geraham/remotion/scripts/bangun-model.mjs` (SDF → marching cubes offline → `public/model/*.bin`, dibangun ulang ±30 dtk, bin tidak di-commit).
+- **Render 3D Remotion di sesi cloud (tanpa GPU, swangle):** 1200 frame ±1 jam 40 menit; tugas latar belakang dihentikan di 30 mnt/2 jam. Render dibagi 3 rentang `--frames=` dalam skrip `setsid nohup`, lalu digabung `ffmpeg -f concat -c copy`.
 - **Bahasa preparasi gigi untuk pasien (keputusan Dir 3 Des 2026):** pakai "gigi **dikikis sedikit** agar lebih kecil", bukan "dibentuk"; sebut jembatan sebagai **permanen**.
 
 ## Risiko dan catatan bisnis
