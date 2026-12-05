@@ -1,10 +1,10 @@
 {
   "status": "ACC_PRODUKSI",
-  "version": "V2",
-  "draft_file": "rancangan-V2.md",
-  "draft_sha256": "377c9be50f449db452dcd1632e65683337cba609e68dd384cddb95903b2032f8",
+  "version": "V3",
+  "draft_file": "rancangan-V3.md",
+  "draft_sha256": "fbb339178813b3f5f1904acd1d889fe6ea96c7cd804abcece8e959933c6a041a",
   "acc_by": "Bayu",
-  "user_message": "di bagian depan mau di ganti jangan muka dokter, terus yang pas harganya jelek videonya, bagus pada saat di kasih liat muka pegawai [konteks: revisi preview tanpa suara; render ulang]",
-  "scope": "Revisi adegan 1 dan 6, tetap tanpa suara",
-  "recorded_at": "2026-12-05T07:03:19+00:00"
+  "user_message": "langsung render pake suara",
+  "scope": "Tambah suara ElevenLabs ke V2, sinkron adegan & subtitle",
+  "recorded_at": "2026-12-05T07:25:57+00:00"
 }
