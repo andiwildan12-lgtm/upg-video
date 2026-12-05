@@ -49,7 +49,7 @@ const Info = ({t}) => {
 	const a = fade(t, INFO.from, INFO.to, 0.35);
 	if (a <= 0) return null;
 	const HL = 'linear-gradient(transparent 30%, rgba(250,114,9,.55) 30%, rgba(250,114,9,.55) 92%, transparent 92%)';
-	return <div style={{position: 'absolute', left: 110, width: 860, top: 380, opacity: a, transform: `translateY(${(1 - a) * 40}px)`, filter: 'drop-shadow(0 14px 24px rgba(0,0,0,.25))'}}>
+	return <div style={{position: 'absolute', left: 110, width: 860, top: INFO.top ?? 380, opacity: a, transform: `translateY(${(1 - a) * 40}px)`, filter: 'drop-shadow(0 14px 24px rgba(0,0,0,.25))'}}>
 		<div style={{background: '#FFFDF7', clipPath: SOBEK, padding: '50px 60px 56px', color: C.ink}}>
 			<div style={{fontWeight: 800, fontSize: 36}}>PSA di UPG Hertasning, mulai</div>
 			{INFO.rows.map(([k, v], i) => {

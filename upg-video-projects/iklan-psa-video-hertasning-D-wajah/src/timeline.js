@@ -13,7 +13,7 @@ export const CAPTIONS = [
 ];
 export const HOOK = null;
 export const PROMO = null;
-export const INFO = {from: 23.2, to: 33.0, rows: [['Gigi depan', 'Rp1,2 jt'], ['Geraham kecil', 'Rp1,4 jt'], ['Geraham besar', 'Rp1,6 jt']]};
+export const INFO = {from: 23.2, to: 33.0, top: 1230, rows: [['Gigi depan', 'Rp1,2 jt'], ['Geraham kecil', 'Rp1,4 jt'], ['Geraham besar', 'Rp1,6 jt']]};
 export const LABELS = [
 	{from: 0.2, to: 3.9, l1: 'Apa itu', l2: 'PSA?'},
 	{from: 4.2, to: 7.9, l1: 'bagian dalam gigi', l2: 'tempat saraf'},

@@ -1,10 +1,10 @@
 {
   "status": "ACC_PRODUKSI",
-  "version": "V1",
-  "draft_file": "rancangan-V1.md",
-  "draft_sha256": "4bfe147a6fc6e2bb3c5d9b8bbde23d5cb40307d1880627cd1afff4669c41e110",
+  "version": "V2",
+  "draft_file": "rancangan-V2.md",
+  "draft_sha256": "377c9be50f449db452dcd1632e65683337cba609e68dd384cddb95903b2032f8",
   "acc_by": "Bayu",
-  "user_message": "buat videonya  [konteks: jawaban Bayu atas papan gambar + pertanyaan Claude \"Kalau papan ini sudah OK, saya render dulu tanpa suara\"]",
-  "scope": "Render tanpa suara rancangan ±37 dtk (papan disetujui)",
-  "recorded_at": "2026-12-05T06:55:26+00:00"
+  "user_message": "di bagian depan mau di ganti jangan muka dokter, terus yang pas harganya jelek videonya, bagus pada saat di kasih liat muka pegawai [konteks: revisi preview tanpa suara; render ulang]",
+  "scope": "Revisi adegan 1 dan 6, tetap tanpa suara",
+  "recorded_at": "2026-12-05T07:03:19+00:00"
 }
