@@ -1,10 +1,10 @@
 {
   "status": "ACC_PRODUKSI",
-  "version": "V1",
-  "draft_file": "rancangan-V1.md",
-  "draft_sha256": "a18b5233c2dca2d668dcb218ce3155718c53155234fe2d48df67932671dffa24",
+  "version": "V2",
+  "draft_file": "rancangan-V2.md",
+  "draft_sha256": "0df28c78bf848e397eaf60bbbd844f6f9f017baf1c7b3dbda79dd4f28e87402d",
   "acc_by": "Bayu",
   "user_message": "ok coba render videonya",
-  "scope": "Render Konsep C 'Biaya transparan' sesuai papan gambar konsep C",
-  "recorded_at": "2026-12-05T04:35:09+00:00"
+  "scope": "Revisi pelafalan UPG saja (Bayu memilih 'U-Pe-Ge (huruf Indonesia)' di kartu keputusan, 5 Des 2026)",
+  "recorded_at": "2026-12-05T04:43:16+00:00"
 }

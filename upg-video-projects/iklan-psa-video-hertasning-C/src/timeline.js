@@ -8,8 +8,8 @@ export const CAPTIONS = [
 	{from: 9.25, to: 13.45, words: w('Saluran akarnya dibersihkan sampai bersih dan kering, lalu ditambal.', ['dibersihkan', 'ditambal.'])},
 	{from: 13.55, to: 17.4, words: w('Biaya dan berapa kali datang, dijelaskan dulu sebelum tindakan.', ['dijelaskan', 'dulu'])},
 	{from: 17.5, to: 19.6, words: w('Setelah itu, kamu yang putuskan.', ['kamu', 'putuskan.'])},
-	{from: 19.7, to: 23.15, words: w('Konsultasi dulu di UPG Dental Care Hertasning.', ['Konsultasi', 'dulu'])},
-	{from: 23.15, to: 24.5, words: w('Klik tombol di bawah, ya.', ['Klik', 'tombol'])},
+	{from: 19.7, to: 23.35, words: w('Konsultasi dulu di UPG Dental Care Hertasning.', ['Konsultasi', 'dulu'])},
+	{from: 23.35, to: 24.5, words: w('Klik tombol di bawah, ya.', ['Klik', 'tombol'])},
 ];
 export const HOOK = null;
 export const PROMO = null;
