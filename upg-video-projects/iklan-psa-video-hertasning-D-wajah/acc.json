@@ -1,0 +1,10 @@
+{
+  "status": "ACC_PRODUKSI",
+  "version": "V1",
+  "draft_file": "rancangan-V1.md",
+  "draft_sha256": "4bfe147a6fc6e2bb3c5d9b8bbde23d5cb40307d1880627cd1afff4669c41e110",
+  "acc_by": "Bayu",
+  "user_message": "buat videonya  [konteks: jawaban Bayu atas papan gambar + pertanyaan Claude \"Kalau papan ini sudah OK, saya render dulu tanpa suara\"]",
+  "scope": "Render tanpa suara rancangan ±37 dtk (papan disetujui)",
+  "recorded_at": "2026-12-05T06:55:26+00:00"
+}
