@@ -35,7 +35,7 @@ Dibaca bersama `panduan-visual-terpadu/references/gerbang-mutu.md` (brief → ce
 ## 4. Orang, privasi, klaim
 | Hal | Aturan berlaku |
 |---|---|
-| Wajah dokter | **Edukasi/organik: boleh** (thumbnail video yang dijelaskan dokter = foto dokter). **Iklan/promo: tanpa wajah dokter**; tangan saat tindakan, alat, dan hasil boleh (kode etik, 2 Des). Untuk **video iklan**, aturan ini dianggap berlaku juga sampai Dir menyatakan lain |
+| Wajah dokter | **Edukasi/organik: boleh** (thumbnail video yang dijelaskan dokter = foto dokter). **Desain iklan/promo (statis): tanpa wajah dokter**; tangan saat tindakan, alat, dan hasil boleh (kode etik, 2 Des). **Video iklan: dokter boleh tampil bermasker** (keputusan Dir 5 Des 2026, diusulkan Bayu; pertama di iklan PSA Hertasning), syarat: dokter yang tampil setuju dipakai untuk iklan, pasien tidak dikenali atau ada izin tertulis |
 | Pasien | Organik: mosaik/samarkan wajah (cek tiap 0,5 dtk). Wajah tampil hanya dengan izin. Before-after: izin tertulis |
 | Rontgen | Alat rontgen dan layar foto rontgen **tidak boleh terlihat** di video mana pun (23 Nov). Video Antang lama yang memuat rontgen **tidak dipakai ulang** tanpa dipotong |
 | Asisten | 1 asisten per tindakan; footage 2 asisten tidak dinarasikan sebagai standar |
@@ -60,5 +60,4 @@ Disusun dari catatan pembelajaran 15 Nov–2 Des 2026. **Cek daftar ini sebelum 
 10. **Video full motion/animasi** saat footage ada. Utamakan footage asli; motion hanya untuk menjelaskan yang tidak terlihat.
 
 ## 7. Menunggu keputusan Dir
-- Wajah dokter di **video** iklan (dianggap dilarang seperti desain promo sampai ada keputusan).
 - Gaya desain grafis UPG Antang.

@@ -1,4 +1,6 @@
-# Usulan dari Bayu, belum disetujui Dir
+# Keputusan Dir 5 Des 2026, diusulkan Bayu
+
+**Hasil:** disetujui Dir ("bayu acc"). Aturan sudah dipindah ke `upg-video/references/aturan-berlaku.md` (baris Wajah dokter).
 
 **Topik:** izin menampilkan wajah dokter (bermasker) di video iklan Meta PSA UPG Hertasning.
 

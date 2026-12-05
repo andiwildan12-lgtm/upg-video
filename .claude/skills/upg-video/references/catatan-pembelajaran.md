@@ -38,6 +38,7 @@ Buka file ini bila perlu riwayat atau alasan sebuah aturan. Isinya keputusan yan
 | Harga berupa kisaran | Tampilkan hanya **harga mulai** dengan bahasa iklan ("mulai Rp250 rb-an") + teks kecil "Harga tergantung kondisi gigi". **Batas atas tidak ditampilkan**, dijelaskan admin | Dir, 15 Nov 2026 |
 | Komposisi konten promo | ±60% edukasi di depan, ±40% promo. Harga muncul setelah penjelasan | Happy Hour Scaling |
 | Promo dengan syarat | Tulis "S&K berlaku" kecil di kartu promo. Admin harus punya jawaban baku untuk S&K | Happy Hour Scaling |
+| Wajah dokter di video iklan | Boleh tampil **bermasker** di video iklan (desain promo statis tetap tanpa wajah dokter). Syarat: dokter setuju dipakai untuk iklan; pasien tidak dikenali atau ada izin tertulis | Keputusan Dir 5 Des 2026, diusulkan Bayu (iklan PSA Hertasning) |
 
 ## Data promo terkonfirmasi (cek ulang sebelum dipakai lagi)
 
