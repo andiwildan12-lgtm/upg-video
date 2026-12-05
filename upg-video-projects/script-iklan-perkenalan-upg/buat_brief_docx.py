@@ -98,8 +98,8 @@ table(['No', 'Scene', 'Isi', 'Detik'], [
 ], [780, 3200, 3836, 1542])
 
 para('Pemeran: pasien (talent), Front Office, Admin Rekam Medis (ARM), dokter gigi, dan staf klinik. Format 9:16 untuk '
-     'Instagram Reels, Story, dan Feed. Tiga hal masih menunggu Dir sebelum video tayang: lokasi syuting beserta kontak di '
-     'penutup, penyebutan camilan, dan wajah dokter (rinciannya di bagian akhir).')
+     'Instagram Reels, Story, dan Feed. Dua hal masih menunggu persetujuan Dir sebelum video tayang: penyebutan camilan dan '
+     'wajah dokter (rinciannya di bagian akhir).')
 
 para('Standar teknis (berlaku untuk seluruh video)', 'Heading 2')
 para('Satu alur, satu rasa: kamera mengikuti pasien dari pintu masuk sampai kursi dokter, hangat dan tidak terburu-buru.')
@@ -129,7 +129,7 @@ lst(['Voice over hangat, ramah, dan profesional. Narasi 99 kata, dibacakan tanpa
 label('Caption')
 lst(['Pendek, satu atau dua kalimat, nada hangat. Baris pertama menggambarkan perjalanan pasien.',
      'Tanpa harga dan promo: iklan ini perkenalan klinik.',
-     'Ajakan berkunjung atau chat WA cabang yang direkam, setelah Dir mengonfirmasi kontaknya.',
+     'Ajakan berkunjung atau chat WA UPG Dental Care 0896-7341-5806.',
      'Cover: judul maksimal 6 kata, wajah staf atau pasien yang sudah memberi izin terlihat jelas.'])
 
 para('Naskah per scene', 'Heading 2')
@@ -167,8 +167,8 @@ SC = [
  ('Scene 7: Closing & CTA', '39–45 detik', 'Menutup dengan pesan utama dan ajakan berkunjung.',
   'Karena bagi kami, ini lebih dari sekadar perawatan gigi. Yuk, kunjungi UPG Dental Care.',
   'YOUR SMILE, OUR PRIORITY. / More than just dental care. / See You at UPG Dental Care!',
-  ['Dokter dan staf tersenyum ke kamera (±2 detik).', 'Logo UPG Dental Care putih, kontak, dan alamat cabang (±3 detik). Dua detik terakhir tanpa narasi.'],
-  'Kontak dan alamat mengikuti cabang lokasi syuting, menunggu konfirmasi Dir.'),
+  ['Dokter dan staf tersenyum ke kamera (±2 detik).', 'Logo UPG Dental Care putih dan WA 0896-7341-5806 (±3 detik). Dua detik terakhir tanpa narasi.'],
+  'Brand UPG Dental Care (bukan nama cabang), jadi kontak memakai WA resmi brand. Wajah dokter di shot ini mengikuti catatan Scene 6.'),
 ]
 for judul, dur, tujuan, vo, teks, arahan, cat in SC:
     para(judul, 'Heading 3')
@@ -191,20 +191,18 @@ para('Catatan kesesuaian aturan brand UPG', 'Heading 2')
 para('Dicocokkan dengan aturan resmi UPG Dental Care. Keputusan Dwi dicatat; butir bertanda **perlu persetujuan Dir** '
      'diselesaikan sebelum video tayang.')
 table(['Butir', 'Catatan'], [
-    ['Cabang dan kontak (Scene 7)',
-     'Untuk brand UPG Dental Care (keterangan Dwi, 5 Des 2026). Lokasi syuting (gedung, lounge lantai dua, mushola) dan kontak di '
-     'penutup mengikuti satu cabang yang direkam, tidak dicampur dengan cabang lain atau Ruma Dental. Data resmi: Hertasning, '
-     'Jl. Letjen Hertasning No. 50, WA 0896-7341-5806; Antang, Lt. 2 Apotek Wahdah Antang, WA 0895-1013-2102. '
-     '**Perlu konfirmasi Dir:** cabang mana yang dipakai.'],
+    ['Brand dan kontak (Scene 7)',
+     'Memakai brand UPG Dental Care, tanpa nama cabang (keputusan Dwi, 5 Des 2026). Kontak di penutup memakai WA resmi brand '
+     'UPG Dental Care: 0896-7341-5806. Tidak dicampur dengan Ruma Dental. Selesai.'],
     ['Camilan (Scene 3)',
-     'Tetap dipakai: menurut Dwi tidak masalah karena ini iklan. Aturan resmi UPG saat ini: camilan tidak disebut di iklan. '
-     '**Perlu persetujuan Dir.**'],
+     'Menurut Dwi boleh disebut karena ini iklan (5 Des 2026). Aturan resmi UPG yang tertulis saat ini: camilan tidak disebut di '
+     'iklan. Karena keputusan Dwi berbeda dari aturan resmi, **perlu persetujuan Dir** sebelum tayang.'],
     ['Tiga dental unit (Scene 5)',
      'Tetap disebut (keterangan Dwi). Kalimat “tidak perlu menunggu terlalu lama” diperhalus menjadi “penanganan bisa berjalan '
      'lebih lancar”, supaya tidak terbaca sebagai janji tanpa antre.'],
     ['Wajah dokter (Scene 6 dan 7)',
-     'Tetap dipakai: menurut Dwi wajah dokter boleh terlihat. Aturan resmi UPG saat ini: iklan tanpa wajah dokter sampai Dir '
-     'menyatakan lain. **Perlu persetujuan Dir.** Cadangan: dokter dari belakang atau samping.'],
+     'Menurut Dwi boleh terlihat karena ini iklan (5 Des 2026). Aturan resmi UPG yang tertulis saat ini: iklan tanpa wajah dokter '
+     'sampai Dir menyatakan lain (kode etik). **Perlu persetujuan Dir.** Cadangan bila tidak disetujui: dokter dari belakang atau samping.'],
     ['Musik', 'Boleh di iklan, dari Dir dan berlisensi jelas.'],
     ['Pasien', 'Wajah pasien tampil hanya dengan izin. Layar komputer dan dokumen rekam medis tidak boleh terbaca.'],
 ], [2600, 6758])
