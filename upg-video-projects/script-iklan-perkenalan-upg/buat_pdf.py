@@ -43,7 +43,7 @@ story += [Paragraph('SCRIPT IKLAN PERKENALAN UPG DENTAL CARE', TITLE), Spacer(1,
           Paragraph('Brand Introduction &amp; Patient Journey', SUBT), Spacer(1, 4 * mm)]
 rule = Table([['']], colWidths=[CW], rowHeights=[2]); rule.setStyle(TableStyle([('LINEABOVE', (0, 0), (-1, -1), 1.4, INK)]))
 story += [rule, Spacer(1, 2 * mm),
-          P('Dokumen brief produksi · Disusun 5 Desember 2026 · Versi 1 (draf untuk tim Marketing)', NOTE)]
+          P('Dokumen brief produksi · Disusun 5 Desember 2026 · Versi 2 (draf untuk tim Marketing)', NOTE)]
 
 # A. Informasi umum
 story += section('A. INFORMASI UMUM')
@@ -96,7 +96,7 @@ S = [
   ['PERSONALIZED PATIENT ASSISTANCE'],
   ['ARM menghampiri pasien.', 'ARM mengarahkan dan mengantar pasien menuju lantai dua.', 'Pasien duduk di sofa ruang tunggu lantai dua.', 'Tampilkan ARM menemani pasien.'], None),
  ('SCENE 7', 'DENTAL FACILITIES', '53–63 detik',
-  '“UPG Dental Care memiliki tiga dental unit untuk mendukung alur pelayanan yang lebih efisien, sehingga pasien tidak perlu menunggu terlalu lama untuk mendapatkan penanganan.”',
+  '“UPG Dental Care memiliki tiga dental unit untuk mendukung alur pelayanan yang lebih efisien, sehingga kamu bisa mendapatkan penanganan dengan lebih lancar.”',
   ['3 DENTAL UNITS', 'Efficient Patient Flow'],
   ['ARM mengantar pasien menuju ruang dental.', 'Wide shot ketiga dental unit.', 'Detail kursi dental dan peralatan medis.'],
   'Catatan: Penyebutan tiga dental unit menjelaskan fasilitas yang mendukung efisiensi alur pelayanan, bukan jaminan bahwa pasien tidak akan mengantre.'),
@@ -154,15 +154,15 @@ story += blok('F. CATATAN PRODUKSI', t)
 
 # G. Catatan kepatuhan brand
 story += section('G. CATATAN KESESUAIAN ATURAN BRAND UPG (perlu dicek sebelum syuting)')
-story.append(P('Naskah di atas tidak diubah. Butir berikut dicocokkan dengan aturan resmi UPG Dental Care dan perlu konfirmasi Dir sebelum produksi.', BODY))
+story.append(P('Butir berikut dicocokkan dengan aturan resmi UPG Dental Care. Keputusan tim Marketing dicatat; butir bertanda “perlu persetujuan/konfirmasi Dir” diselesaikan sebelum video tayang.', BODY))
 story.append(Spacer(1, 3 * mm))
-kp = [('Cabang', 'Satu video = satu cabang. Belum disebut cabang mana; gedung sendiri + lounge lantai dua paling sesuai dengan <b>UPG Hertasning</b> (Jl. Letjen Hertasning No.50, WA 0896-7341-5806). Bila untuk Antang (Lt. 2 Apotek Wahdah Antang, WA 0895-1013-2102), Scene 1 dan 6 perlu disesuaikan.'),
-      ('Scene 4 · Camilan', 'Aturan UPG: camilan/minuman <b>tidak disebut di iklan</b> (boleh di konten organik bila memang terlihat). Perlu keputusan Dir apakah video ini diperlakukan sebagai iklan atau konten organik.'),
-      ('Scene 7 · 3 dental unit', 'Jumlah dental unit dan klaim “tidak perlu menunggu terlalu lama” belum tercatat di data resmi; perlu konfirmasi Dir.'),
-      ('Scene 8–9 · Wajah dokter', 'Aturan UPG: video iklan/promo <b>tanpa wajah dokter</b> (tangan, alat, dan hasil boleh) sampai Dir menyatakan lain. Alternatif: dokter dari belakang/samping, fokus tangan dan interaksi.'),
-      ('Musik', 'Konten organik UPG tanpa musik; iklan boleh memakai musik dari Dir dengan lisensi jelas.'),
-      ('Kontak &amp; alamat', 'Di penutup memakai WA dan alamat cabang yang benar sesuai data resmi; tidak dicampur dengan cabang lain atau Ruma Dental.'),
+kp = [('Cabang', 'Untuk brand <b>UPG Dental Care</b> (keterangan Dwi, 5 Des 2026). Lokasi syuting (gedung, lounge lantai dua, mushola) dan kontak di penutup mengikuti satu lokasi yang direkam; WA dan alamat diambil dari data resmi cabang tersebut, tidak dicampur dengan Ruma Dental. <b>Perlu konfirmasi Dir</b>: lokasi syuting dan kontak yang ditampilkan.'),
+      ('Scene 4 · Camilan', 'Tetap dipakai: video ini iklan, dan menurut Dwi penyebutan camilan tidak masalah. Aturan resmi UPG saat ini: camilan <b>tidak disebut di iklan</b>, jadi <b>perlu persetujuan Dir</b> sebelum tayang.'),
+      ('Scene 7 · 3 dental unit', 'Tiga dental unit tetap disebut (keterangan Dwi, 5 Des 2026). Kalimat “tidak perlu menunggu terlalu lama” diperhalus menjadi “sehingga kamu bisa mendapatkan penanganan dengan lebih lancar”, agar tidak terbaca sebagai janji tanpa antre.'),
+      ('Scene 8–9 · Wajah dokter', 'Tetap dipakai: wajah dokter boleh terlihat (keterangan Dwi). Aturan resmi UPG saat ini: iklan/promo <b>tanpa wajah dokter</b> sampai Dir menyatakan lain, jadi <b>perlu persetujuan Dir</b>. Bila tidak disetujui: dokter dari belakang/samping, fokus tangan dan interaksi.'),
+      ('Musik', 'Iklan boleh memakai musik, tetapi musik dari Dir dan berlisensi jelas.'),
       ('Pasien', 'Wajah pasien tampil hanya dengan izin; layar komputer dan dokumen rekam medis tidak boleh terbaca.')]
+
 t = Table([[P('Butir', TH), P('Catatan', TH)]] + [[P(a, SMALLB), P(b)] for a, b in kp], colWidths=[40 * mm, CW - 40 * mm], repeatRows=1)
 t.setStyle(TableStyle(GRID + [('BACKGROUND', (0, 0), (-1, 0), HEAD)])); story.append(t)
 
