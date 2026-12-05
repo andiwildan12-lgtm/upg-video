@@ -1,0 +1,10 @@
+{
+  "status": "ACC_PRODUKSI",
+  "version": "V1",
+  "draft_file": "rancangan-V1.md",
+  "draft_sha256": "a3a6241bb0ea8c0626af6fffe18be222ce64677054fbf1ef7e5042f65e69334a",
+  "acc_by": "Bayu",
+  "user_message": "untuk video PSA yang tadi, coba buat yang ada mukanya dokter keliatan, buat dulu kartunya, kalo ok baru buat videonya tanpa suara",
+  "scope": "Preview tanpa suara versi wajah dokter, setelah usulan PR 2 di-merge pemilik repo",
+  "recorded_at": "2026-12-05T05:55:22+00:00"
+}
