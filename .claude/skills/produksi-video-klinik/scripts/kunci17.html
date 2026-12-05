@@ -1,0 +1,278 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Outfit;src:url(font2.woff2) format('woff2');font-weight:100 900;}
+html,body{margin:0;background:#F4EFE6;overflow:hidden}
+#wrap{position:relative;width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+canvas{display:block;position:relative}
+#ov{position:absolute;inset:0;font-family:Outfit,sans-serif;pointer-events:none}
+#props{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#sub{position:absolute;left:60px;right:60px;top:1420px;text-align:center;font-weight:700;font-size:62px;line-height:1.2;color:#06332F;text-shadow:0 0 18px #F4EFE6,0 0 8px #F4EFE6,0 0 3px #F4EFE6}
+#sub b{background:#2CCDBD;color:#06332F;padding:0 12px 4px;border-radius:10px;font-weight:700;text-shadow:none}
+.tag{position:absolute;transform:translate(-50%,-100%);display:none;font:600 44px Outfit;color:#0F4F4B;background:rgba(251,248,243,.95);padding:10px 24px;border-radius:40px;border:3px solid #2CCDBD;white-space:nowrap}
+.tag.red{border-color:#C94A4F;color:#8E2C31}
+#lbl{position:absolute;left:56px;top:64px;font:800 40px Outfit;letter-spacing:2px;color:#0F4F4B;background:rgba(251,248,243,.92);border:3px solid #2CCDBD;border-radius:30px;padding:8px 26px}
+#ilu{position:absolute;right:56px;top:70px;display:none;font:600 32px Outfit;color:#5E5240;background:rgba(251,248,243,.85);border-radius:24px;padding:6px 20px}
+#hook{position:absolute;left:60px;right:60px;top:220px;text-align:center;display:none}
+#hook .a{font:800 100px Outfit;color:#06332F;line-height:1.05;letter-spacing:-1px}
+#hook .b{display:inline-block;margin-top:24px;font:700 56px Outfit;color:#FBF8F3;background:#0F4F4B;border-radius:18px;padding:8px 30px 12px}
+#hook .c{display:inline-block;margin-top:18px;font:700 56px Outfit;color:#FBF8F3;background:#C94A4F;border-radius:18px;padding:8px 30px 12px}
+#wk{position:absolute;right:60px;top:190px;display:none;background:#FBF8F3;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.22);overflow:hidden;text-align:center}
+#wk .h{background:#0F4F4B;color:#FBF8F3;font:800 32px Outfit;letter-spacing:3px;padding:10px 24px}
+#wk .n{font:800 56px Outfit;color:#06332F;line-height:1.15;padding:14px 26px 18px}
+#place{position:absolute;left:60px;top:190px;display:none;font:800 50px Outfit;color:#FBF8F3;background:#8A5A3A;border-radius:20px;padding:12px 30px;letter-spacing:1px}
+#place small{display:block;font:600 34px Outfit;letter-spacing:3px;opacity:.85}
+#timer{position:absolute;left:50%;top:250px;transform:translateX(-50%);display:none;font:800 64px Outfit;color:#06332F;background:#FBF8F3;border-radius:28px;padding:14px 40px;box-shadow:0 14px 34px rgba(0,0,0,.18);white-space:nowrap}
+#timer span{color:#C94A4F}
+#grid{position:absolute;left:70px;right:70px;top:360px;display:none;text-align:center}
+#grid .t{font:800 76px Outfit;color:#06332F;line-height:1.1}
+#grid .s{font:700 48px Outfit;color:#3E5A56;margin-top:6px}
+#grid .row{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:22px 26px;padding:0 20px}
+#grid .row svg{width:150px;height:190px}
+.panel{position:absolute;left:70px;right:70px;display:none;background:rgba(251,248,243,.97);border-radius:40px;box-shadow:0 20px 60px rgba(15,79,75,.18);padding:44px 50px}
+#cta{top:330px}
+#cta .k{display:flex;align-items:center;gap:24px;font:700 56px Outfit;color:#0F4F4B}
+#cta .bub{margin-top:30px;font:800 70px Outfit;color:#06332F;background:#E6F7F4;border-radius:36px 36px 36px 8px;padding:30px 40px;line-height:1.15}
+#ask{top:930px;text-align:center;padding:34px 40px}
+#ask .q{font:800 54px Outfit;color:#06332F;line-height:1.15}
+#ask .ch{margin-top:22px;display:flex;gap:22px;justify-content:center}
+#ask .ch span{font:800 46px Outfit;color:#0F4F4B;background:#E6F7F4;border:3px solid #2CCDBD;border-radius:40px;padding:10px 34px}
+#ask .nt{margin-top:20px;font:600 34px Outfit;color:#3E5A56}
+#fol{top:1500px;text-align:center;background:none;box-shadow:none}
+#fol .bt{display:inline-block;font:800 54px Outfit;color:#FBF8F3;background:#0F4F4B;border-radius:60px;padding:18px 56px}
+#card{position:absolute;inset:0;background:#FBF8F3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+#card img{width:560px}
+#card .t{font:500 46px Outfit;color:#3E5A56}
+#fade{position:absolute;inset:0;opacity:0;background:#FBF8F3}
+#ask{top:930px;text-align:center;padding:34px 40px}
+#ask .q{font:800 54px Outfit;color:#06332F;line-height:1.15}
+#ask .ch{margin-top:22px;display:flex;gap:22px;justify-content:center}
+#ask .ch span{font:800 46px Outfit;color:#0F4F4B;background:#E6F7F4;border:3px solid #2CCDBD;border-radius:40px;padding:10px 34px}
+#ask .nt{margin-top:20px;font:600 34px Outfit;color:#3E5A56}
+#fol{top:1500px;text-align:center;background:none;box-shadow:none}
+#cta{top:330px}
+#wk .n{font:800 56px Outfit}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="wrap">
+<svg id="bg" viewBox="0 0 1080 1920">
+ <defs>
+  <linearGradient id="silG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3426"/><stop offset="1" stop-color="#3A281D"/></linearGradient>
+  <linearGradient id="silB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C4232"/><stop offset="1" stop-color="#4D3627"/></linearGradient>
+ </defs>
+ <rect id="bgr" width="1080" height="1920" fill="#F4EFE6"/>
+ <g id="ill"></g>
+</svg>
+<div id="ov">
+<svg id="props" viewBox="0 0 1080 1920">
+ <defs><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CED0"/><stop offset="0.5" stop-color="#8E9599"/><stop offset="1" stop-color="#5F676B"/></linearGradient>
+  <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#7A5236"/><stop offset="0.5" stop-color="#A9764C"/><stop offset="1" stop-color="#6B4730"/></linearGradient></defs>
+ <g id="gum" display="none"><rect id="under" x="0" width="1080" height="1920" fill="#F4EFE6"/><path id="gumB" fill="#EBDDC4" fill-opacity="0.82"/><path id="gumP" fill="#E7A9A2" fill-opacity="0.92"/><path id="tear" d="" stroke="#9C4A48" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path id="crack" d="" stroke="#5A4634" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>
+ <g id="keyFull" display="none"><!-- kunci gigi utuh, tampak samping -->
+  <rect x="250" y="886" width="600" height="30" rx="12" fill="url(#steel)"/>
+  <path d="M250 884 Q232 884 226 900 L226 918 Q232 932 250 932 L290 932 L290 884Z" fill="#7E868A"/>
+  <path d="M244 886 C238 790 150 770 120 830 C112 846 116 862 128 868 L146 860 C140 830 170 812 196 828 C214 840 222 860 222 886Z" fill="url(#steel)" stroke="#555D61" stroke-width="3"/>
+  <rect x="830" y="760" width="74" height="282" rx="34" fill="url(#wood)"/><rect x="822" y="880" width="90" height="42" rx="12" fill="#5F676B"/>
+ </g>
+ <g id="key" display="none"><!-- ujung kunci di atas gigi: tumpuan + cakar -->
+  <path id="claw" d="" fill="url(#steel)" stroke="#4E565A" stroke-width="4" stroke-linejoin="round"/>
+  <circle r="44" fill="url(#steel)" stroke="#4E565A" stroke-width="4"/><circle r="14" fill="#5F676B"/>
+ </g>
+ <g id="rot" display="none" fill="none" stroke="#C94A4F" stroke-width="10" stroke-linecap="round"><path d="M-110 0 A110 110 0 0 1 60 -92"/><path d="M60 -92 l-4 -40 M60 -92 l-38 14"/></g>
+ <g id="forc" display="none"><!-- tang modern -->
+  <path id="fL" d="" fill="#DDE7E6" stroke="#8FA7A4" stroke-width="5" stroke-linejoin="round"/><path id="fR" d="" fill="#C9D6D4" stroke="#8FA7A4" stroke-width="5" stroke-linejoin="round"/></g>
+ <g id="syr" display="none"><rect x="-14" y="-260" width="28" height="200" rx="10" fill="#E8F1F0" stroke="#8FA7A4" stroke-width="5"/><rect x="-6" y="-60" width="12" height="40" fill="#8FA7A4"/><path d="M0 -20 L0 40" stroke="#6F8480" stroke-width="4"/><rect x="-30" y="-284" width="60" height="18" rx="6" fill="#8FA7A4"/><rect x="-10" y="-200" width="20" height="120" fill="#BFE8E1"/></g>
+ <g id="pain" display="none" stroke="#C94A4F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path id="pz1" d="M0 0 l26 -30 l-14 -6 l30 -34"/><path id="pz2" d="M0 0 l-26 -30 l14 -6 l-30 -34"/><path id="pz3" d="M0 0 l30 -14 l-6 -14 l34 -12"/></g>
+ <g id="spark" display="none" fill="#2CCDBD"><path d="M0 -40 L9 -9 L40 0 L9 9 L0 40 L-9 9 L-40 0 L-9 -9Z"/><path transform="translate(70 -50) scale(.55)" d="M0 -40 L9 -9 L40 0 L9 9 L0 40 L-9 9 L-40 0 L-9 -9Z"/></g>
+</svg>
+<div id="hook"><div class="a">ZAMAN DULU,<br>CABUT GIGI<br>DIAPAIN?</div><div class="b" id="hb">Pakai kunci gigi</div><br><div class="c" id="hc">Tonton sampai akhir</div></div>
+<div id="wk"><div class="h">TAHUN</div><div class="n" id="wkn">1700–1800-an</div></div>
+<div id="place">EROPA</div>
+<div class="tag" id="tg1"></div><div class="tag" id="tg2"></div>
+<div class="panel" id="cta"><div class="k"><svg width="80" height="80" viewBox="0 0 50 50"><path d="M5 24 L45 6 L36 44 L24 30 Z" fill="#2CCDBD" stroke="#0F4F4B" stroke-width="3" stroke-linejoin="round"/><path d="M24 30 L45 6" stroke="#0F4F4B" stroke-width="3"/></svg>Kirim ke yang</div>
+ <div class="bub">masih takut<br>cabut gigi</div></div>
+<div class="panel" id="ask"><div class="q">Kalau lahir zaman itu,<br>berani cabut gigi?</div><div class="ch"><span>BERANI</span><span>NGGAK</span></div><div class="nt">Tulis di komentar. Pertanyaanmu bisa jadi video berikutnya.</div></div>
+<div class="panel" id="fol"><div class="bt">+ Follow @dalamgigi</div></div>
+<div id="lbl">SEJARAH GIGI #2</div>
+<div id="ilu">ilustrasi</div>
+<div id="sub"></div>
+<div id="card"><img src="card_logo.png" alt=""><div class="t">Tempat Nyaman untuk Kembali Tersenyum</div></div>
+<div id="fade"></div>
+</div></div>
+<script type="module">
+import * as THREE from 'three';
+import {kineticSub} from './kinetic.js';
+const W=1080,H=1920;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});R.setPixelRatio(1);R.setSize(W,H);R.setClearColor(0x000000,0);
+R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+document.getElementById('bg').after(R.domElement);const cvs=R.domElement;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(30,W/H,0.05,300);
+scene.add(new THREE.HemisphereLight(0xfff6ea,0xd8ccb8,1.4));
+const sun=new THREE.DirectionalLight(0xfff1de,2.1);sun.position.set(-5,12,10);scene.add(sun);
+const rim=new THREE.DirectionalLight(0xdff6f2,0.9);rim.position.set(6,4,-6);scene.add(rim);
+const ease=t=>t<=0?0:t>=1?1:t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const back=t=>{if(t<=0)return 0;if(t>=1)return 1;const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+const cl=(a,b,k)=>a+(b-a)*Math.min(1,Math.max(0,k));
+const P=(T,a,d)=>Math.min(1,Math.max(0,(T-a)/d));
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+// ===== gigi geraham: mahkota + akar menyatu mulus =====
+// satu permukaan lathe-like: mahkota (sculpt) menyempit ke leher, akar mulai di dalam leher dan meruncing
+function sculpt(d,h,w,cusps,neck=0.2){
+  const g=new THREE.SphereGeometry(1,128,96);const p=g.attributes.position;const v=new THREE.Vector3();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);let {x,y,z}=v;
+    const a=Math.atan2(z,x),n=3.0;const se=1/Math.pow(Math.pow(Math.abs(Math.cos(a)),n)+Math.pow(Math.abs(Math.sin(a)),n),1/n);
+    const hr=Math.pow(Math.max(0,1-Math.pow(Math.abs(y),3.2)),1/3.2);
+    let prof=1;if(y<0.25)prof=1-neck*Math.pow((0.25-y)/1.25,1.3);if(y>0.25)prof=1-0.08*Math.pow((y-0.25)/0.75,2);
+    const len=Math.hypot(x,z)||1;let X=x/len*se*hr*prof,Z=z/len*se*hr*prof;
+    let Y=(y+1)/2*h;
+    if(y>0.2){const k=Math.min(1,(y-0.2)/0.6);let bump=0;cusps.forEach(([cx,cz,ch,cr])=>{bump+=ch*Math.exp(-((X-cx)**2+(Z-cz)**2)/cr);});
+      const fis=0.06*Math.exp(-(X*X)/0.012)*(1-Math.exp(-(Z*Z)/0.5))+0.05*Math.exp(-(Z*Z)/0.012)*Math.exp(-(X*X)/0.3);
+      Y+=k*k*(bump-fis*1.2)*h;}
+    p.setXYZ(i,X*d/2,Y,Z*w/2);}
+  g.computeVertexNormals();return g;}
+// akar: dua akar lathe yang mulai di dalam mahkota (menyatu mulus, tanpa pita)
+function rootGeo(len,r0,side){const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push(new THREE.Vector2(r0*Math.pow(1-t,0.55)*(1-0.15*t)+0.002,0.32-t*len));}
+  const g=new THREE.LatheGeometry(pts.reverse(),64);const p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const y=p.getY(i),t=Math.min(1,Math.max(0,(0.32-y)/len));p.setX(i,p.getX(i)*0.8+side*0.16*Math.pow(t,1.3)-0.05*t*t);p.setZ(i,p.getZ(i)*1.5);}
+  g.computeVertexNormals();return g;}
+const toothM=new THREE.MeshPhysicalMaterial({color:'#F8F4EA',roughness:0.28,clearcoat:0.7,clearcoatRoughness:0.2,sheen:0.3,sheenColor:new THREE.Color('#FFFFFF')});
+const rootM=new THREE.MeshPhysicalMaterial({color:'#F1E6CC',roughness:0.42,clearcoat:0.35});
+const tooth=new THREE.Group();scene.add(tooth);const tInner=new THREE.Group();tooth.add(tInner);
+// ===== gigi: mahkota & akar di grup terpisah (supaya bisa patah) =====
+const crownGeo=sculpt(1.16,1.0,1.02,[[-0.44,-0.4,0.27,0.13],[0.44,-0.4,0.25,0.13],[-0.44,0.42,0.25,0.13],[0.44,0.42,0.23,0.13],[0.05,0.75,0.12,0.05]],0.3);
+const PL=V(-0.95,0.25,0);   // titik tumpu (gusi sisi kiri), koordinat gigi
+function mkPart(isCrown){const pv=new THREE.Group(),t=new THREE.Group(),inn=new THREE.Group();pv.add(t);t.add(inn);inn.scale.setScalar(1.2);t.position.copy(PL).negate();
+  if(isCrown)inn.add(new THREE.Mesh(crownGeo,toothM));else [[-0.2,-1,1.2],[0.2,1,1.1]].forEach(([x,sd,L])=>{const m=new THREE.Mesh(rootGeo(L,0.3,sd),rootM);m.position.x=x;inn.add(m);});
+  scene.add(pv);return {pv,t};}
+const PC=mkPart(true),PR=mkPart(false);
+const BASE=V(0.15,-0.6,0);
+function pose(part,a,lift,ry,s=1){part.pv.position.copy(BASE).add(PL.clone().multiplyScalar(s));part.pv.position.y+=lift;part.pv.rotation.set(0,0,a);part.pv.scale.setScalar(s);part.t.rotation.set(0,ry,0);}
+cam.position.set(0,2.6,11.2);cam.lookAt(0,0.1,0);cam.updateMatrixWorld(true);
+// ================= OVERLAY =================
+const $=id=>document.getElementById(id);
+const sub=$('sub'),card=$('card'),fade=$('fade'),hook=$('hook'),wk=$('wk'),cta=$('cta'),fol=$('fol');
+const tg=[$('tg1'),$('tg2')];
+let K={},SUBS=[],WORDS=[];window.setup=o=>{K=o.K;SUBS=o.subs;WORDS=o.words||[];};
+const scr=v=>{const p=v.clone().project(cam);return [(p.x+1)/2*W,(1-p.y)/2*H];};
+function tagS(i,html,x,y,T,t0,t1,red=false){const el=tg[i];if(T<t0||T>=t1){el.style.display='none';return;}el.style.display='block';el.innerHTML=html;el.className='tag'+(red?' red':'');el.style.left=x+'px';el.style.top=y+'px';
+  const k=back(P(T,t0,0.35));el.style.transform=`translate(-50%,-100%) scale(${0.7+0.3*k})`;el.style.opacity=Math.min(P(T,t0,0.2),1-P(T,t1-0.25,0.25));}
+const pop=(el,T,t0)=>{const k=back(P(T,t0,0.4));el.style.opacity=P(T,t0,0.15);el.style.transform=`scale(${0.7+0.3*k})`;};
+const show=(id,on)=>$(id).setAttribute('display',on?'inline':'none');
+
+// ================= SILUET ORANG =================
+// tubuh dari sendi: anggota badan meruncing (bukan garis seragam), satu warna = siluet bersih
+const taper=(a,b,wa,wb,c)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+  return `<path d="M${a[0]+nx*wa/2} ${a[1]+ny*wa/2} L${b[0]+nx*wb/2} ${b[1]+ny*wb/2} L${b[0]-nx*wb/2} ${b[1]-ny*wb/2} L${a[0]-nx*wa/2} ${a[1]-ny*wa/2}Z" fill="${c}"/><circle cx="${a[0]}" cy="${a[1]}" r="${wa/2}" fill="${c}"/><circle cx="${b[0]}" cy="${b[1]}" r="${wb/2}" fill="${c}"/>`;};
+const HEADP='M381 815 C395 818 404 824 407 834 C414 832 424 828 431 829 C437 831 436 838 432 843 L428 852 C436 856 438 862 432 866 C438 870 440 878 434 882 C440 890 438 902 426 906 C416 910 410 912 405 918 C408 935 415 950 425 970 L295 968 A 95 85 0 1 1 381 815 Z';
+function headS(x,y,s,c,o={}){const f=o.flip?-1:1;let hair='';
+  if(o.hair==='bun')hair=`<circle cx="262" cy="812" r="40" fill="${c}"/>`;
+  if(o.hair==='long')hair=`<path d="M300 800 C240 820 226 900 250 980 L300 1010 C290 960 292 900 320 860Z" fill="${c}"/>`;
+  if(o.hair==='wrap')hair=`<path d="M250 830 C250 760 330 735 390 770 C405 780 410 800 404 812 C360 790 300 800 270 850Z" fill="${c}"/>`;
+  return `<g transform="translate(${x} ${y}) rotate(${o.rot||0}) scale(${f*s} ${s}) translate(-360 -962)"><path d="${HEADP}" fill="${c}"/>${hair}</g>`;}
+// pose: {head:[x,y], s, flip, neck, sh, hip, aF:[el,hd], aB:[el,hd], lF:[kn,ft], lB:[kn,ft]}
+function fig(p){const c=p.c||'url(#silG)',cb=p.cb||'url(#silB)',s=p.s||1,w=v=>v*s;let o='';
+  // anggota belakang (lebih terang = kedalaman)
+  if(p.lB)o+=taper(p.hip,p.lB[0],w(50),w(36),cb)+taper(p.lB[0],p.lB[1],w(36),w(22),cb)+(p.lB[2]?taper(p.lB[1],p.lB[2],w(18),w(12),cb):'');
+  if(p.aB)o+=taper(p.sh,p.aB[0],w(30),w(22),cb)+taper(p.aB[0],p.aB[1],w(22),w(16),cb)+`<ellipse cx="${p.aB[1][0]}" cy="${p.aB[1][1]}" rx="${w(12)}" ry="${w(10)}" fill="${cb}"/>`;
+  // badan
+  const sh=p.sh,hp=p.hip;o+=taper(sh,hp,w(78),w(68),c);
+  o+=taper(p.neck,sh,w(26),w(40),c);
+  if(p.robe)o+=`<path d="${p.robe}" fill="${c}"/>`;
+  if(p.lF)o+=taper(p.hip,p.lF[0],w(54),w(38),c)+taper(p.lF[0],p.lF[1],w(38),w(22),c)+(p.lF[2]?taper(p.lF[1],p.lF[2],w(18),w(12),c):'');
+  o+=headS(p.neck[0],p.neck[1],s*0.42,c,{flip:p.flip,hair:p.hair,rot:p.hr});
+  if(p.aF)o+=taper(sh,p.aF[0],w(32),w(24),c)+taper(p.aF[0],p.aF[1],w(24),w(17),c)+`<ellipse cx="${p.aF[1][0]}" cy="${p.aF[1][1]}" rx="${w(13)}" ry="${w(11)}" fill="${c}"/>`;
+  return `<g>${o}</g>`;}
+// ===== ilustrasi 1700-an: pasien di kursi, pencabut berdiri =====
+function buildIll(){
+ const I1=`<g id="i1"><rect width="1080" height="1920" fill="#EADCC3"/><rect y="1160" width="1080" height="760" fill="#B99A73"/>
+  <g fill="#D9C7A6"><rect x="80" y="360" width="250" height="330" rx="6"/></g><g stroke="#B99E78" stroke-width="10"><path d="M205 360 V690 M80 525 H330"/></g>
+  <rect x="380" y="820" width="40" height="420" fill="#6E4B32"/><rect x="380" y="1000" width="260" height="34" fill="#6E4B32"/><rect x="600" y="1030" width="30" height="210" fill="#6E4B32"/><rect x="390" y="1030" width="30" height="210" fill="#6E4B32"/>
+  ${fig({s:1.1,neck:[470,812],sh:[455,842],hip:[430,1010],lF:[[600,1000],[630,1180],[668,1186]],lB:[[585,1020],[600,1190],[636,1196]],aF:[[500,930],[590,960]],aB:[[480,920],[560,980]],hair:'bun',hr:-38,c:'url(#silB)',cb:'#6A4C38'})}
+  ${fig({s:1.2,flip:1,neck:[700,690],sh:[708,724],hip:[730,960],lF:[[720,1100],[730,1240],[690,1246]],lB:[[760,1100],[770,1240],[730,1246]],aF:[[640,790],[560,770]],aB:[[650,830],[575,800]],hair:'wrap'})}
+  <g transform="translate(530 774) rotate(-12)"><rect x="0" y="-8" width="80" height="14" rx="5" fill="#8E9599"/><rect x="74" y="-34" width="22" height="64" rx="10" fill="#7A5236"/></g></g>`;
+ document.getElementById('ill').innerHTML=I1;}
+buildIll();
+const wkn=$('wkn');
+window.render=function(T){
+  const sc=T<K.eropa?'hook':T<K.cakar?'era':T<K.putar?'pasang':T<K.masalah?'putar':T<K.patah?'tanya':T<K.tang?'patah':T<K.now?'tang':T<K.cta?'kini':'end';
+  $('i1').setAttribute('display',sc==='era'?'inline':'none');
+  if(sc==='era'){const z=1+0.06*P(T,K.eropa,5);$('i1').setAttribute('transform',`translate(540 800) scale(${z}) translate(-540 -800)`);}
+  $('ilu').style.display=sc==='era'?'block':'none';
+  $('bgr').setAttribute('fill',sc==='kini'||sc==='end'?'#EEF7F5':sc==='tang'?'#F2F0EA':'#F4EFE6');
+  ['gum','keyFull','key','rot','forc','syr','pain','spark'].forEach(id=>show(id,false));tg.forEach(e=>e.style.display='none');
+  wk.style.display='none';$('place').style.display='none';
+  // ---- pose gigi ----
+  const TOOTH=sc!=='era'&&sc!=='hook';
+  let a=0,lift=0,ry=-0.3,aR=0,liftR=0,s=1;
+  if(sc==='putar'){a=0.5*ease(P(T,K.putar+0.6,2.2))+0.04*Math.sin(T*18)*P(T,K.putar+0.6,0.3)*(T<K.bius?1:0);}
+  if(sc==='tanya'){a=0.5+0.02*Math.sin(T*3);}
+  if(sc==='patah'){const k=ease(P(T,K.patah,0.9));a=cl(0.5,0.8,k);lift=0.45*k;aR=cl(0.5,0.16,ease(P(T,K.patah,0.4)));}
+  const BRK=sc==='patah';
+  if(sc==='tang'||sc==='kini'){const t0=sc==='tang'?K.tang:K.now;const k=ease(P(T,sc==='tang'?K.tinggal:K.now+2.2,1.6));lift=1.0*k;ry=-0.3+0.2*Math.sin(T*0.5);}
+  if(sc==='end'){lift=1.0;}
+  PC.pv.visible=TOOTH||sc==='end';PR.pv.visible=PC.pv.visible;
+  pose(PC,a,lift,ry,s);if(BRK)pose(PR,aR,liftR,ry,s);else pose(PR,a,lift,ry,s);
+  scene.updateMatrixWorld(true);
+  const pvS=scr(BASE.clone().add(PL));
+  const g=(x,y)=>scr(V(x,y,0).applyMatrix4(PC.t.matrixWorld));
+  // ---- gusi & tulang (di atas kanvas, agak tembus) ----
+  if(TOOTH){show('gum',true);const gy=pvS[1]+6;
+    $('gumP').setAttribute('d',`M0 ${gy-8} Q200 ${gy-30} ${pvS[0]-30} ${gy-12} L${pvS[0]+330} ${gy-12} Q880 ${gy-30} 1080 ${gy-8} V${gy+70} H0Z`);
+    $('gumB').setAttribute('d',`M0 ${gy+60} H1080 V${gy+420} H0Z`);$('under').setAttribute('y',gy+420);$('under').setAttribute('fill',$('bgr').getAttribute('fill'));
+    const op=sc==='patah'?0.55:0.82;$('gumB').setAttribute('fill-opacity',op);$('gumP').setAttribute('fill-opacity',sc==='patah'?0.75:0.92);
+    $('tear').setAttribute('d',sc==='patah'&&T>=K.gusi?`M${pvS[0]+20} ${gy-8} l18 26 l-12 14 l20 24`:'');
+    $('crack').setAttribute('d',sc==='patah'&&T>=K.rahang?`M${pvS[0]-120} ${gy+330} l60 -40 l30 30 l50 -50 l40 34 l60 -46 l40 30`:'');
+    if(sc==='patah'&&T>=K.rahang){$('crack').style.opacity=P(T,K.rahang+0.1,0.3);}}
+  // ---- kunci: tumpuan di gusi kiri + cakar melengkung ke sisi kanan mahkota ----
+  if(['pasang','putar','tanya','patah'].includes(sc)){show('key',true);
+    const on=sc==='pasang'?ease(P(T,K.kait,0.6)):1;
+    // geometri cakar dalam koordinat pose diam (relatif titik tumpu)
+    const R0=[ [0,0] ];const rw=W*0.0;
+    const cr=K._cr;const ct=K._ct;
+    $('claw').setAttribute('d',`M-26 -20 C-40 ${ct-140} ${cr+60} ${ct-150} ${cr+34} ${ct+40} L${cr+20} ${-34} L${cr-6} ${-46} L${cr} ${ct+60} C${cr+20} ${ct-100} -10 ${ct-100} 18 -30Z`);
+    const kp=scr(PC.pv.position);$('key').setAttribute('transform',`translate(${kp[0]} ${kp[1]-(1-on)*500}) rotate(${-a*180/Math.PI})`);$('key').style.opacity=on;
+    tagS(0,'cakar',pvS[0]+K._cr+120,pvS[1]+K._ct-30,T,K.cakar+0.2,K.tumpu);tagS(1,'tumpuan di gusi',pvS[0]-40,pvS[1]+150,T,K.tumpu+0.2,K.putar);}
+  if(sc==='putar'){show('rot',true);$('rot').setAttribute('transform',`translate(${pvS[0]} ${pvS[1]}) rotate(${-40*ease(P(T,K.putar+0.2,1)) })`);$('rot').style.opacity=1-P(T,K.cungkil+0.6,0.4);
+    tagS(0,'diputar seperti kunci pintu',540,560,T,K.putar+0.3,K.bius);tagS(1,'tanpa bius',540,560,T,K.bius,K.masalah-0.1,true);}
+  if(sc==='putar'&&T>=K.cungkil||sc==='tanya'){show('pain',true);const ctr=g(0,0.8);['pz1','pz2','pz3'].forEach((id,i)=>{const e=$(id);const pos=[[ctr[0]+260,ctr[1]-80],[ctr[0]-260,ctr[1]-120],[ctr[0]+300,ctr[1]+80]][i];const ph=(T*2.2+i*0.33)%1;e.setAttribute('transform',`translate(${pos[0]} ${pos[1]}) scale(${1.4+0.5*ph})`);e.style.opacity=ph<0.6?1:0;});}
+  if(sc==='tanya')tagS(0,T<K.jadi?'tidak selalu keluar utuh':'apa yang terjadi?',540,560,T,K.masalah+0.2,K.patah-0.1,T>=K.jadi);
+  if(sc==='patah'){tagS(0,T<K.gusi?'akar tertinggal':T<K.rahang?'gusi robek':'rahang bisa patah',720,1330,T,K.patah+0.9,K.tang-0.1,true);}
+  // ---- tang 1840-an & sekarang ----
+  if(sc==='tang'||sc==='kini'){show('forc',true);const L=g(-0.62,0.5),Rr=g(0.62,0.5),Tp=g(0,1.6);const on=ease(P(T,sc==='tang'?K.tang+1.2:K.now+1.6,0.6));const up=(1-on)*400;
+    $('fL').setAttribute('d',`M${L[0]-8} ${L[1]-up} C${L[0]-40} ${L[1]-140-up} ${Tp[0]-60} ${Tp[1]-120-up} ${Tp[0]-34} ${Tp[1]-460-up} L${Tp[0]-6} ${Tp[1]-460-up} C${Tp[0]-30} ${Tp[1]-140-up} ${L[0]+4} ${L[1]-120-up} ${L[0]+14} ${L[1]+6-up}Z`);
+    $('fR').setAttribute('d',`M${Rr[0]+8} ${Rr[1]-up} C${Rr[0]+40} ${Rr[1]-140-up} ${Tp[0]+60} ${Tp[1]-120-up} ${Tp[0]+34} ${Tp[1]-460-up} L${Tp[0]+6} ${Tp[1]-460-up} C${Tp[0]+30} ${Tp[1]-140-up} ${Rr[0]-4} ${Rr[1]-120-up} ${Rr[0]-14} ${Rr[1]+6-up}Z`);
+    $('forc').style.opacity=on;}
+  if(sc==='tang'){wk.style.display='block';wkn.textContent='1840-an';pop(wk,T,K.tang+0.3);tagS(0,'tang mengikuti bentuk gigi',540,1330,T,K.tang+1.6,K.now-0.1);}
+  if(sc==='kini'){show('syr',true);const gy=pvS[1];const k=ease(P(T,at('dibius')-0.4,0.5))*(1-ease(P(T,K.now+2.0,0.4)));$('syr').setAttribute('transform',`translate(${pvS[0]+60} ${gy-30-(1-k)*300}) rotate(-20)`);$('syr').style.opacity=k;
+    tagS(0,'bius lokal',540,560,T,at('dibius'),K.now+2.2);tagS(1,'dicabut pelan',540,560,T,K.now+2.2,K.cta-0.1);}
+  // ---- pembuka & era ----
+  if(sc==='hook'){show('keyFull',true);const k=back(P(T,0.3,0.6));$('keyFull').setAttribute('transform',`translate(540 1150) rotate(${-8+4*Math.sin(T*1.2)}) scale(${0.3+0.7*k}) translate(-510 -900)`);$('keyFull').style.opacity=P(T,0.3,0.2);}
+  if(sc==='era'){$('place').style.display='block';pop($('place'),T,K.eropa+0.3);wk.style.display='block';wkn.textContent='1700–1800-an';pop(wk,T,K.eropa+0.8);}
+  hook.style.display=T<K.fol?'block':'none';if(T<K.fol){const ah=hook.querySelector('.a');ah.style.transform=`scale(${0.85+0.15*back(P(T,0,0.4))})`;pop($('hb'),T,K.nama);pop($('hc'),T,K.ngilu+0.4);}
+  // ---- penutup ----
+  let blur=0;cta.style.display='none';fol.style.display='none';$('ask').style.display='none';
+  if(T>=K.cta&&T<K.card){const o=Math.min(P(T,K.cta,0.35),1-P(T,K.card-0.3,0.3));blur=10*o;cta.style.display='block';cta.style.opacity=o;cta.style.transform=`translateY(${(1-ease(P(T,K.cta,0.5)))*40}px)`;
+    const bb=cta.querySelector('.bub');const k=back(P(T,K.cta+0.6,0.45));bb.style.transform=`scale(${0.6+0.4*k})`;bb.style.opacity=P(T,K.cta+0.6,0.15);
+    const ak=$('ask');ak.style.display='block';ak.style.opacity=o*P(T,K.cta+0.9,0.25);ak.style.transform=`scale(${0.85+0.15*back(P(T,K.cta+0.9,0.4))})`;
+    [...ak.querySelectorAll('.ch span')].forEach((e,i)=>e.style.transform=`scale(${1+0.06*Math.max(0,Math.sin(T*4-i*1.6))})`);
+    fol.style.display='block';fol.style.opacity=o*P(T,K.cta+1.2,0.3);fol.querySelector('.bt').style.transform=`scale(${0.6+0.4*back(P(T,K.cta+1.2,0.4))})`;}
+  cvs.style.filter=blur>0.05?`blur(${blur}px)`:'none';$('bg').style.filter=cvs.style.filter;$('props').style.filter=cvs.style.filter;
+  if(T<K.fol||T>=K.cta)sub.style.opacity=0;else kineticSub(sub,T,SUBS,WORDS);
+  card.style.display=T>=K.card?'flex':'none';card.style.opacity=P(T,K.card,0.5);
+  let fo=0;for(const c of [K.eropa,K.cakar,K.tang,K.now]){if(T>=c-0.2&&T<c+0.4)fo=Math.max(fo,T<c?ease(P(T,c-0.2,0.2)):1-ease(P(T,c,0.4)));}
+  fade.style.opacity=Math.max(0.004,fo*0.9);document.getElementById('wrap').style.outline=(Math.round(T*30)%2?'0px solid transparent':'0px solid rgba(0,0,0,0)');
+  R.render(scene,cam);
+};
+// geometri cakar dari pose diam: tepi kanan mahkota & puncak, relatif titik tumpu (piksel)
+{pose(PC,0,0,-0.3);pose(PR,0,0,-0.3);scene.updateMatrixWorld(true);const p0=scr(BASE.clone().add(PL));const r=scr(V(0.66,0.45,0).applyMatrix4(PC.t.matrixWorld));const t=scr(V(0,1.35,0).applyMatrix4(PC.t.matrixWorld));
+ window.__geo=[r[0]-p0[0],t[1]-p0[1]];}
+const _setup=window.setup;window.setup=o=>{_setup(o);K._cr=window.__geo[0];K._ct=window.__geo[1];};
+function at(w){const x=WORDS.find(v=>v[2].toLowerCase().startsWith(w));return x?x[0]:1e9;}
+await document.fonts.load('800 96px Outfit');await document.fonts.load('700 62px Outfit');await document.fonts.load('600 44px Outfit');
+window.ready=true;
+</script></body></html>
