@@ -1,10 +1,10 @@
 {
   "status": "ACC_PRODUKSI",
-  "version": "V2",
-  "draft_file": "rancangan-V2.md",
-  "draft_sha256": "fc57311afafae106c113ab44061c739ef9c459a841f19490bffd7d91d4bfe4a1",
+  "version": "V3",
+  "draft_file": "rancangan-V3.md",
+  "draft_sha256": "0eaf0a8c4933dd0ab416070f32ac1eb0dde761d97bd61f5e22312905cff5fc2e",
   "acc_by": "Bayu",
-  "user_message": "ubah videonya pada saat dokter menggunakan sarung tangan, itu di ganti dengan footage lain, terus yang terkahir pada saat ada biaya 1,2 jt jangan tampilkan muka dokter ganti dengan footage yang lain (revisi = izin render sebatas yang diminta; kalimat awal: kalo ok baru buat videonya tanpa suara)",
-  "scope": "Revisi preview tanpa suara: ganti adegan 5 dan 6",
-  "recorded_at": "2026-12-05T06:25:21+00:00"
+  "user_message": "ok buatkan suaranya",
+  "scope": "Tambah suara (pakai ulang narasi konsep C V2) ke preview V2",
+  "recorded_at": "2026-12-05T06:30:22+00:00"
 }
