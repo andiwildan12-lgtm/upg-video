@@ -1,4 +1,4 @@
-# Rancangan V{n} — belum ACC produksi
+# Rancangan V{n}: belum ACC produksi
 
 **Judul kerja:** …
 **Jenis:** edukasi / pengenalan klinik / info layanan / promo / pengumuman

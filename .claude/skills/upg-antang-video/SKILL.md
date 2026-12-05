@@ -35,7 +35,7 @@ Versi 0.1 (18 Nov 2026). Status: [USULAN] kecuali ditandai lain.
 ## 1a. Logo & warna [DISEPAKATI 18 Nov 2026]
 - **Logo UPG Antang = sama dengan Hertasning** (gigi garis + "UPG Dental Care"). File: `assets/logo_upg_putih.png` (putih transparan, untuk latar gelap), `assets/logo_upg_oranye.png`. Diekstrak dari Behel_Story Hertasning (resolusi sedang; minta file vektor bila perlu cetak besar).
 - **Pembeda cabang di video**: label **ANTANG** di bawah logo + WA & alamat Antang. Jangan pakai frame story Hertasning (ada alamat Jl. Letjen Hertasning No.50).
-- Warna UPG: oranye `#E8771E`, gelap `#262626`, krem `#F7EEE3`, putih.
+- Warna UPG: ikut palet resmi (oranye **#FA7209**, gelap #2A2A2A, krem #FFF7EF, putih; `upg-video/references/aturan-berlaku.md`). Kode lama #E8771E/#262626/#F7EEE3 tidak dipakai lagi (dirapikan 2 Des 2026).
 
 ## 1b. Suara narator Antang [DISEPAKATI 18 Nov 2026]
 - **Tio – Persuasive & Convincing** (voice_id `5U7QzveIXT8fIoBXaoUC`), model eleven_v4. Ciri khas Antang: lugas, energik, meyakinkan (beda dari Ricky/Ruma yang lembut).
@@ -95,9 +95,9 @@ Belum ada: tangga lt. 2.
 | 3707 | Dokter bermasker menjelaskan di meja konsultasi ("dicek dulu") |
 | 3693 / 3696 / 3697 / 3700 / 3701 / 3704 / 3706 | Variasi sudut scaling, pasien jilbab krem |
 
-## 4b. Produksi behel v1 (18 Nov 2026) — status: **ACC Pak Dir** (pelafalan OK, klip rontgen dibiarkan, siap tayang)
+## 4b. Produksi behel v1 (18 Nov 2026) — status: **ACC Pak Dir** (pelafalan OK, siap tayang 18 Nov). **Catatan 2 Des 2026:** video ini dibuat sebelum larangan rontgen 23 Nov; klip rontgennya tidak boleh dipakai ulang di konten baru
 - Skrip render di `scripts/`: `upg.html` (3D senyum berjejal, sela+karang, rapi + overlay teks UPG + kartu), `jobs.py` (timeline per adegan dari jeda suara), `render.js` (Playwright, port 8766), `compose.py` (crossfade 5 frame, potongan cepat tanpa crossfade), `mix.py` (narasi -16 LUFS + ambience + SFX), `cover.html/js`.
-- Narasi dipakai: versi B (jeda paling rapi), `scripts/narasi-behel-antang-v1.mp3`.
+- Narasi dipakai: versi B (jeda paling rapi); file mp3 dihapus dari repo 2 Des 2026 (riwayat git).
 - Pelajaran audit: adegan sela pakai zoom ke senyum yang sama (bukan gigi kapsul besar); klip konsultasi 4740 diambil setelah foto rontgen diturunkan; teks "Self‑ligating" pakai tanda hubung tak-putus; 3517 di-crop agar papan Pepsodent tidak tampil; blur nama pasien di 3726 (kotak 500x620 @ 410,1000).
 - Kredit ElevenLabs: tes suara ±1.250 + narasi 2 versi ±1.850 + transkrip ±310 = ±3.400.
 
@@ -108,6 +108,6 @@ Belum ada: tangga lt. 2.
 - Tanpa "alat steril", tanpa hook pertanyaan, tanpa rontgen/biaya kontrol.
 
 ## 5. Naskah
-- Scaling Antang: `references/naskah-scaling-antang-01.md` (v2 fokus konversi), papan gambar `references/papan-gambar-scaling-antang-v1.png`, render 3D `scripts/sc.html`
-- Behel Antang: `references/naskah-behel-antang-01.md`, papan gambar `references/papan-gambar-behel-antang-v1.png`
+- Scaling Antang: `references/naskah-scaling-antang-01.md` (v2 fokus konversi), render 3D `scripts/sc.html`
+- Behel Antang: `references/naskah-behel-antang-01.md`
 - Pengucapan dipilih: **Versi A "U-Pe-Ge Dental Care"** (menyambung).

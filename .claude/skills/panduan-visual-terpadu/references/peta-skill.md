@@ -1,0 +1,88 @@
+# Peta Skill Otomatis (Dir & staf; keputusan Dir 29 Nov 2026)
+
+Tujuan: pengguna cukup bilang **apa yang mau dibuat**. Claude sendiri memuat skill yang cocok dari tabel ini (tanpa disebut pengguna, tanpa dilaporkan). Urutan selalu: **skill brand/cabang dulu** (identitas, data resmi) → skill tugas → filter akhir (`antislop` + `verification-before-completion`).
+
+## Langkah pertama untuk konten apa pun (keputusan Dir 2 Des 2026)
+Baca **`gerbang-mutu.md`** (brief 9 hal → cek Brand/Bukan-AI/Data sebelum draf pertama → revisi jadi aturan) dan **file aturan berlaku brand**: UPG `upg-video/references/aturan-berlaku.md`, Ruma `ruma-dental-video/references/aturan-berlaku.md`. File aturan berlaku menang bila ada yang bertentangan.
+
+## Selalu dimuat untuk konten apa pun
+| Brand | Skill identitas (wajib) |
+|---|---|
+| UPG (umum) | `upg-video` + `panduan-visual-terpadu` |
+| UPG Antang / Hertasning | + `upg-antang-video` / `upg-hertasning-video` |
+| UPG (grafis statis: feed, carousel, before-after, promo, story, ucapan, iklan Meta) | `desain-grafis-upg` (gaya baku Hertasning; Antang tanya Dir) + `hallmark` (lantai selera desain) |
+| Ruma (video) | `ruma-dental-video` + `panduan-visual-terpadu` |
+| Ruma (grafis statis) | `desain-grafis-ruma` |
+| @dalamgigi | `dalamgigi` (format 3D sendiri) |
+| GrowWith | `panduan-visual-terpadu` §11 |
+Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywriting` teks) dan `verification-before-completion`. Disiplin kerja selalu: `karpathy-guidelines` (revisi = bedah, sederhana dulu, asumsi disebut, selesai = sudah dicek).
+
+## Peta tugas → skill
+| Permintaan pengguna (contoh) | Skill yang dimuat otomatis |
+|---|---|
+| "Ini footage, bisa jadi konten apa?" | `analisis-footage-konten`, `idea-generation-and-ideation`, `content-pillars`, `alur-kerja-konten.md` (tawarkan paket aset) |
+| "Bikin Reels IG" | `reels-script`, `hook-writer`, `short-form-video-script`, `educational-content-and-how-to`, `produksi-video-klinik`, `instagram-reels-publishing` |
+| "Bikin TikTok" | `tiktok-script`, `hook-writer`, `short-form-video-script`, `tiktok-growth`, `produksi-video-klinik`, `tiktok-video-publishing` |
+| "Versi IG dan TikTok dari footage yang sama" | `cross-platform-repurposing`, `experimentation-and-ab-testing`, + dua baris di atas |
+| Dokter menjelaskan ke kamera / konsultasi | `talking-head-and-piece-to-camera`, `storytelling-and-narrative` |
+| Testimoni pasien | `social-proof-and-testimonials`, `storytelling-and-narrative` (izin tertulis) |
+| Before-after | `before-after-and-transformation`, `social-proof-and-testimonials` (izin tertulis, tanpa klaim berlebihan) |
+| POV staf / suasana klinik / di balik layar | `behind-the-scenes-and-founder`, `storytelling-and-narrative` |
+| Alat tambahan visual UPG (judul tiga lapis, gigi 2.5D + garis penunjuk, lingkaran merah, sorotan dokter) / tipografi kinetik / transisi | `remotion-motion-graphics`, `apple-motion`, `video-shotcraft`, `motion-klinik-gigi`, `produksi-video-klinik` |
+| Motion / animasi / 3D gigi | `motion-klinik-gigi`, `produksi-video-klinik` (pustaka 3D), `scripting-and-storyboarding` |
+| Papan gambar / storyboard | `scripting-and-storyboarding`, `writing-plans` |
+| Thumbnail / sampul Reels | `thumbnail-design`, `design-critique`, `image-enhancer` (bila foto di-zoom) |
+| Carousel IG | **UPG: `desain-grafis-upg` · Ruma: `desain-grafis-ruma` (wajib, dulu)**, lalu `carousel-writer`, `educational-content-and-how-to`, `infographic-and-data-viz`, `accessibility-review` |
+| Poster / flyer / feed statis | **UPG: `desain-grafis-upg` · Ruma: `desain-grafis-ruma` (wajib, dulu)**, lalu `canvas-design`, `design-and-templates`, `quote-cards-and-text-graphics`, `design-critique`, `accessibility-review` |
+| Infografis / kartu ringkasan | `infographic-and-data-viz`, `accessibility-review` |
+| Caption & hashtag | `caption-writer`, `hashtag-strategy`, `instagram-seo` / `social-seo` |
+| Hook / judul | `hook-writer`, `content-research-writer` |
+| Iklan Meta/TikTok berbayar | `ad-creative`, `marketing-psychology`, `offers` (promo hanya dari data resmi) |
+| Promo / program ajak teman | `offers`, `referrals`, `marketing-psychology` |
+| Rencana konten mingguan/bulanan | `content-calendar`, `batch-content-plan`, `content-pillars`, `seasonal-and-moment-marketing` |
+| Ide konten / kehabisan ide | `idea-generation-and-ideation`, `brainstorming`, `trend-jacking` |
+| Strategi akun / akun tidak tumbuh | `instagram-growth` / `tiktok-growth`, `profile-optimization`, `content-strategy` |
+| Bio / profil akun | `profile-optimization` |
+| Siapa penonton kita / riset pasien / ulasan Google | `audience-research`, `customer-research` |
+| Bedah konten/iklan kompetitor atau yang viral | `viral-reverse-engineering`, `competitive-ads-extractor` |
+| Laporan angka 7 hari / evaluasi konten | `analytics-and-reporting`, `experimentation-and-ab-testing` (angka asli saja) |
+| Balas komentar / DM | `reply-and-comment-writer`, `community-management` |
+| Komentar negatif / krisis | `crisis-and-moderation` (manusia yang memutuskan) |
+| Gambar AI / edit foto | `image-prompt` (+ `nano-banana`/`ideogram`/`flux`), `ai-image-editing` |
+| Kolaborasi influencer / UGC | `ugc-and-influencer` |
+| Render error / hasil aneh | `systematic-debugging` |
+| Gaya tulisan terasa "AI" / rapikan bahasa caption & naskah | `writing-style-and-tone`, `voice-builder`, `antislop-copywriting` |
+| Strategi akun & target angka | `social-strategy`, `goals-and-kpis`, `content-audit` |
+| Bedah akun kompetitor | `competitor-analysis`, `viral-reverse-engineering` |
+| Konten lama mau dipakai ulang | `content-recycling`, `cross-platform-repurposing` |
+| Polling / kuis / Story interaktif | `interactive-content`, `story-writer` |
+| Opini dokter / luruskan mitos | `contrarian-and-opinion`, `educational-content-and-how-to` |
+| Daftar "5 tanda…" / "3 kebiasaan…" | `listicle-and-roundup`, `carousel-writer` |
+| TikTok foto geser (photo mode) | `tiktok-photo-mode` |
+| Narasi AI / musik / SFX berlisensi | `ai-voiceover`, `ai-music-and-sound`, `ai-video` |
+| Rencana edit di CapCut (tim) | `capcut` |
+| Cek spesifikasi sebelum unggah manual | `platform-specs-and-validation` |
+| Pekerjaan banyak langkah / beberapa video sekaligus | `writing-plans`, `executing-plans`, `dispatching-parallel-agents`, `subagent-driven-development` |
+| Membuat/memperbaiki skill (sesi Dir; staf = usulan) | `skill-creator`, `writing-skills` |
+| Gerak teks/label/overlay di video, urutan muncul, timing animasi (repo UPG) | `animate`, `choreograph`, `animation-vocabulary`, `review-animations` |
+| Template HTML desain baru / perbaikan template | `frontend-design`, `antislop-ui`, `antislop-layoutmobile`; repo UPG: + `social-post-design`, `antislop-gesso`, `hallmark` |
+| Banner / iklan statis (repo UPG) | `uupm-banner-design`, `uupm-brand`, `ui-ux-pro-max`, `uupm-design`, `uupm-design-system` (pengetahuan teknik saja; palet, huruf, logo dari brand; logo AI dilarang) |
+| Desain dikerjakan di Canva / serah terima ke desainer / sistem desain | `canva`, `design-handoff`, `design-system`, `brand-profile` (profil diisi dari skill identitas brand) |
+| Teks pendek di desain (rubrik, label, tombol) | `ux-copy`, `antislop-copywriting` |
+| Tata letak di layar HP (feed, carousel, story, teks terpotong) | `antislop-layoutmobile`, `accessibility-review` |
+| Pola latar / ilustrasi buatan tangan atau kode (jarang) | `paint`, `algorithmic-art` (tetap palet brand) |
+| YouTube Shorts | `youtube-shorts`, `platform-specs-and-validation` |
+| Potong video panjang jadi klip / subtitle dari rekaman panjang | `captions-and-clipping` |
+| Angka/riset untuk isi konten (survei, data klinik sendiri) | `data-and-original-research` (angka asli saja, sumber dicatat) |
+| Pin Pinterest (bila akun Pinterest dipakai) | `pinterest-pin-design` |
+| Teks terasa buatan AI / rapikan naskah, caption, teks layar (Dir 2 Des 2026) | `humanizer` (pola AI-tell diterapkan ke bahasa Indonesia; isi dan fakta tidak berubah), `antislop-copywriting` |
+| Teks halaman/iklan, judul, janji utama, pesan pembuka | `copywriting` (klaim harus bisa dibuktikan; data hanya dari skill brand), `ad-creative` |
+| Konten organik media sosial (apa yang diposting, format, kalender, skrip pendek) | `social`, `content-strategy` (tanpa unggah otomatis; gaya per akun dari `alur-kerja-konten.md`) |
+| Kode Remotion: membuat/mengubah komposisi, caption, render, Studio | `remotion-best-practices` (router resmi Remotion), `remotion-motion-graphics`; gaya baku brand tetap menang |
+| Koreksi yang berulang mau dijadikan aturan | `gerbang-mutu.md` §5, `learn-taste` (repo UPG) |
+
+## Aturan pakai
+- Skill teknik umum tidak boleh mengalahkan identitas brand, data resmi, gerbang ACC, privasi pasien, atau larangan unggah otomatis.
+- Tidak perlu menyebut skill yang dipakai di laporan. Pengguna tidak perlu menyebut nama skill.
+- Kalau permintaan tidak ada di tabel, pilih skill terdekat dari daftar di CLAUDE.md.
+- Skill teknik desain (mis. `ui-ux-pro-max`, `uupm-*`, `theme-factory`, `canvas-design`) **tidak boleh** memberi palet, huruf, atau logo. Pembuatan logo dengan AI dilarang.

@@ -1,0 +1,154 @@
+{
+ "judul": "Lubangnya dalam, harus rawat saraf? (drg. Adhila, UPG Hertasning)",
+ "cuts": [
+  {
+   "clip": "d170640",
+   "in": 12.0,
+   "out": 15.0,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 0.0,
+   "caption": false
+  },
+  {
+   "clip": "d170640",
+   "in": 36.66,
+   "out": 42.8,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 1.0
+  },
+  {
+   "clip": "d170640",
+   "in": 43.2,
+   "out": 49.8,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 1.0
+  },
+  {
+   "clip": "d170820",
+   "in": 22.6,
+   "out": 31.64,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 1.0
+  },
+  {
+   "clip": "d170820",
+   "in": 37.72,
+   "out": 48.34,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 1.0
+  },
+  {
+   "clip": "d170820",
+   "in": 66.0,
+   "out": 73.76,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 1.0
+  },
+  {
+   "clip": "d170842",
+   "in": 2.22,
+   "out": 8.44,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 1.0
+  },
+  {
+   "clip": "d175800",
+   "in": 1.0,
+   "out": 5.0,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 0.25,
+   "caption": false
+  },
+  {
+   "clip": "d175710",
+   "in": 5.0,
+   "out": 6.9,
+   "flash": false,
+   "scale": 1.0,
+   "vol": 0.25,
+   "caption": false
+  }
+ ],
+ "replace": {},
+ "hl": [
+  "dalam",
+  "saluran",
+  "akar",
+  "pelapis",
+  "coba",
+  "minggu",
+  "risikonya",
+  "infeksinya",
+  "bengkak",
+  "sarafnya"
+ ],
+ "titles": [
+  {
+   "kind": "hook",
+   "text": "Lubangnya dalam,\nharus rawat saraf?",
+   "from": 0.05,
+   "to": "c0@end",
+   "y": 300,
+   "size": 90
+  },
+  {
+   "kind": "pill",
+   "emoji": "🔍",
+   "text": "Lubangnya sudah dalam",
+   "from": "c1@0",
+   "to": "c2@end",
+   "y": 300
+  },
+  {
+   "kind": "pill",
+   "emoji": "💡",
+   "text": "Ada pilihan",
+   "from": "c3@0",
+   "to": "c4@end",
+   "y": 300
+  },
+  {
+   "kind": "pill",
+   "emoji": "⚠️",
+   "text": "Risikonya dijelaskan",
+   "from": "c5@0",
+   "to": "c6@end",
+   "y": 300
+  },
+  {
+   "kind": "pill",
+   "emoji": "🦷",
+   "text": "Dicoba satu gigi dulu",
+   "from": "c7@0",
+   "to": "c8@end",
+   "y": 300
+  }
+ ],
+ "stickers": [],
+ "zooms": [],
+ "cards": [],
+ "nametag": {
+  "name": "drg. Adhila",
+  "from": "c1@0.3",
+  "to": "c1@end"
+ },
+ "music": null,
+ "logo": false,
+ "end": {
+  "sec": 3.0,
+  "cta": "Tanya lewat DM"
+ },
+ "keep_case": [
+  "drg.",
+  "Adhila"
+ ],
+ "sfx": []
+}

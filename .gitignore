@@ -7,3 +7,25 @@ upg-video-projects/*/out/preview/
 aset-drive/
 upg-video-projects/*/out/*-drive.mp4
 dist/skills/
+upg-video-projects/naya-psa-videoC/out/naya-psa-videoC-V1.mp4
+upg-video-projects/naya-psa-videoC/out/*.mp4
+upg-video-projects/izza-scaling-A/out/*.mp4
+upg-video-projects/izza-tambalan-B/out/*.mp4
+
+# Proyek testimoni berisi wajah/nama pasien: tidak disimpan di repo (data pribadi)
+upg-video-projects/testimoni-*/
+upg-video-projects/thumbnail-*/**/*testimoni*
+upg-video-projects/thumbnail-naya/**/*videoC*
+upg-video-projects/thumbnail-naya/work/bg_naya-C.jpg
+
+# klip tanpa mosaik / hasil mosaik antara (wajah pasien) tidak pernah masuk repo
+**/work/clips-tanpa-mosaik/
+**/work/*.mp4
+
+# Video final tidak disimpan di repo (arsip di Google Drive; keputusan Dir 29 Nov 2026)
+upg-video-projects/*/out/*.mp4
+
+# Paket iklan berisi foto pasien (dimosaik): tidak disimpan di repo (keputusan Dir, foto pasien tidak masuk repo)
+dist/paket-iklan-*.zip
+
+dist/katalog-wa-*.zip

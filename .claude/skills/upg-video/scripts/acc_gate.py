@@ -2,9 +2,9 @@
 """Pencatat ACC dan gerbang produksi UPG Motion.
 
 Pemakaian:
-  record <dir_proyek> --version V3 --message "<kutipan persis pesan Dir>" [--scope "..."]
-      Mencatat ACC produksi untuk rancangan-V3.md (hash file ikut disimpan).
-      HANYA dijalankan setelah Dir benar-benar mengirim pesan ACC produksi.
+  record <dir_proyek> --version V3 --by "<Dir / nama staf>" --message "<kutipan persis pesan pemberi ACC>" [--scope "..."]
+      Mencatat ACC produksi untuk rancangan-V3.md (hash file + nama pemberi ACC ikut disimpan).
+      HANYA dijalankan setelah pembuat konten (Dir, atau staf untuk konten staf) benar-benar mengirim pesan ACC produksi.
   check <dir_proyek>
       Exit 0 jika ACC sah dan rancangan tidak berubah sejak ACC; selain itu exit 1.
   status <dir_proyek>
@@ -38,18 +38,22 @@ def cmd_record(a):
             fail(f"rancangan {ver} belum lengkap (bagian '{section}' tidak ditemukan)")
     msg = a.message.strip()
     if not msg or not PRODUCTION_WORDS.search(msg):
-        fail("pesan ACC kosong atau tidak berisi persetujuan; salin kutipan persis pesan Dir")
+        fail("pesan ACC kosong atau tidak berisi persetujuan; salin kutipan persis pesan pemberi ACC")
+    by = (a.by or "").strip()
+    if not by:
+        fail("isi --by dengan nama pemberi ACC (\"Dir\" atau nama staf)")
     rec = {
         "status": "ACC_PRODUKSI",
         "version": ver,
         "draft_file": draft.name,
         "draft_sha256": sha256(draft),
+        "acc_by": by,
         "user_message": msg,
         "scope": a.scope or f"Produksi video sesuai rancangan {ver} (tidak termasuk unggah media sosial)",
         "recorded_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
     }
     (d / "acc.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"ACC tercatat: {d.name} {ver}")
+    print(f"ACC tercatat: {d.name} {ver} (ACC dari {by})")
 
 
 def load(d: pathlib.Path):
@@ -60,7 +64,7 @@ def load(d: pathlib.Path):
     if rec.get("status") != "ACC_PRODUKSI":
         fail(f"status '{rec.get('status')}' bukan ACC produksi")
     if not rec.get("user_message", "").strip():
-        fail("catatan ACC tidak memuat pesan Dir")
+        fail("catatan ACC tidak memuat pesan pemberi ACC")
     draft = d / rec.get("draft_file", "")
     if not draft.is_file():
         fail(f"file rancangan {rec.get('draft_file')} hilang")
@@ -71,7 +75,7 @@ def load(d: pathlib.Path):
 
 def cmd_check(a):
     rec = load(pathlib.Path(a.project))
-    print(f"OK: produksi {rec['version']} diizinkan. Lingkup: {rec['scope']}")
+    print(f"OK: produksi {rec['version']} diizinkan (ACC dari {rec.get('acc_by', 'Dir')}). Lingkup: {rec['scope']}")
 
 
 def cmd_status(a):
@@ -91,7 +95,7 @@ def cmd_status(a):
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 sp = p.add_subparsers(dest="cmd", required=True)
 r = sp.add_parser("record"); r.add_argument("project"); r.add_argument("--version", required=True)
-r.add_argument("--message", required=True); r.add_argument("--scope")
+r.add_argument("--message", required=True); r.add_argument("--by", required=True); r.add_argument("--scope")
 r.set_defaults(fn=cmd_record)
 for name, fn in (("check", cmd_check), ("status", cmd_status)):
     s = sp.add_parser(name); s.add_argument("project"); s.set_defaults(fn=fn)

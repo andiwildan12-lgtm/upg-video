@@ -25,6 +25,8 @@ for f in TPL.iterdir():
 for f in [*ASSETS.glob("nunito-latin-*-normal.woff2"), *ASSETS.glob("*-latin-*-normal.woff2")]:
     shutil.copy2(f, P / "public" / "fonts" / f.name)
 shutil.copy2(ASSETS / "logo-upg-resmi.png", P / "public" / "logo-upg-resmi.png")
+for _l in ("logo-upg-mendatar.png", "logo-upg-mendatar-putih.png"):  # logo pojok + penutup standar organik (versi mendatar resmi, Dir 23 Nov 2026)
+    shutil.copy2(ASSETS / _l, P / "public" / _l)
 # pustaka SFX bersama (dibuat sekali, dipakai ulang semua proyek edukasi)
 for f in (ASSETS / "sfx").glob("*.mp3") if (ASSETS / "sfx").exists() else []:
     shutil.copy2(f, P / "public" / "sfx" / f.name)
@@ -32,7 +34,7 @@ if not (P / "edit.json").exists():
     shutil.copy2(SKILL / "edukasi" / "contoh-edit.json", P / "edit.json")
 gi = P / ".gitignore"
 if not gi.exists():
-    gi.write_text("node_modules/\nsumber/\npublic/clips/\nout/preview/\nwork/*.wav\n")
+    gi.write_text("node_modules/\nsumber/\npublic/clips/\nout/preview/\nwork/*.wav\nwork/*.mp4\nwork/clips-tanpa-mosaik/\nout/*.mp4\n")
 pkg = P / "package.json"
 if not pkg.exists():
     pkg.write_text(json.dumps({"name": P.name.lower(), "private": True, "type": "module"}, indent=2))

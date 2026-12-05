@@ -1,0 +1,37 @@
+# Pengumuman untuk tim marketing (repo UPG)
+
+Aturan tampil: lihat CLAUDE.md, "Pengumuman aktif". Pengumuman berstatus **AKTIF** ditampilkan Claude ke staf satu kali per sesi, tepat sebelum mengerjakan permintaan konten pertama. Dir mengubah status jadi **SELESAI** bila tidak perlu ditampilkan lagi.
+
+---
+
+## [AKTIF] Gaya video UPG terbaru, berlaku mulai 1 Des 2026 (keputusan Dir)
+
+**Semua video UPG sekarang otomatis memakai gaya ini** (tidak perlu diminta, tidak boleh diganti tanpa izin Dir):
+1. **Pembuka pakai footage asli**: footage klinik penuh layar + judul pertanyaan.
+2. **Label langkah gaya kertas**: kertas sobek berselotip, tulisan mesin ketik berstabilo oranye, tanpa emoji (contoh: *LANGKAH 1 · Ditanya dulu*).
+3. **Subtitle kalimat utuh**: tampil diam, putih, 1–2 kata kunci oranye. Tanpa tulisan "dokter/pasien" saat orang bicara; nama dokter hanya saat perkenalan dokter.
+4. **Logo UPG oranye di kiri atas** sepanjang video.
+
+**Gaya video ke-5: Halaman Kertas Perkenalan Dokter** → hook footage → dokter diperkenalkan di halaman kolase kertas (foto dokter + label "drg. Nama") → footage organik → penutup.
+Cara minta: *"Pakai gaya video 5 (halaman kertas perkenalan dokter) untuk footage drg. [nama], UPG [cabang]…"*
+
+**Alat tambahan visual** (baru): gigi 2.5D + garis penunjuk, lingkaran merah, sorotan dokter + zoom kamera, judul tiga lapis, panel kertas penjelas. Bukan gaya terpisah: Claude akan **menyarankan** alat yang cocok untuk footage-mu, menjelaskan, dan menampilkannya di **papan gambar** sebelum kamu ACC.
+
+Contoh hasil gaya 5: proyek `upg-video-projects/trial-kertas-arham-full` (drg. Arham, "Habis scaling kok gigi terasa bercelah?").
+Berlaku untuk UPG saja; Ruma Dental belum berubah. Usulan perubahan gaya → sampaikan ke Claude sebagai **usulan** untuk Dir.
+
+---
+
+## [AKTIF] Desain feed Instagram UPG, berlaku mulai 2 Des 2026 (keputusan Dir)
+
+Semua **feed, carousel, before-after, dan promo** UPG sekarang dibuat Claude dengan gaya baku (tidak perlu diminta):
+- **Latar putih**, ukuran **3:4 (1080×1440)**, judul besar maks. ±6 kata dengan stabilo oranye, kertas sobek + selotip, foto asli berbingkai, logo kiri atas.
+- **Before-after cukup feed** (story hanya kalau diminta), tanpa nama dokter, tanpa tulisan "sudah izin", selalu ada "Hasil tiap orang berbeda-beda." Lingkaran penanda hanya untuk kasus cabut gigi. **Izin tertulis pasien tetap wajib** (sampaikan ke Claude bahwa sudah ada izin).
+- **Promo** hanya memakai data resmi (harga, jadwal, WA).
+- **Isi edukasi** (carousel, fakta gigi) diambil dari ucapan dokter UPG yang dicocokkan dengan jurnal/buku, atau langsung dari jurnal/riset; sumbernya ditulis di slide terakhir.
+- Pola posting yang disarankan: **2 Reels + 1 feed** per baris grid.
+
+Jenis yang tersedia (gambar contoh: `.claude/skills/desain-grafis-upg/galeri-template.jpg`): Promo, Fakta gigi, Tebak 3 clue, Kamu tim mana?, Carousel, Before-after. **Semua desain wajib tetap di gaya baku ini** (putih, kertas krem, stabilo oranye, Nunito, logo kiri atas), termasuk nanti story info jam layanan dan ucapan hari besar. Tidak pakai warna, huruf, atau ornamen tema lain. **Postingan iklan/promo: wajah dokter tidak boleh tampak** (kode etik); cukup tangan dokter saat tindakan, alat, atau hasil.
+
+Cara minta: *"Bikin feed promo scaling"*, *"Bikin feed tebak 3 clue tentang benang gigi"*, *"Bikin carousel: gigi sensitif habis bleaching"*, *"Bikin before-after dari 2 foto ini (sudah izin pasien), perawatannya tambal gigi depan"*.
+

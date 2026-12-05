@@ -1,0 +1,67 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Feed UPG 3:4 (trial v2)</title><style>
+/* TRIAL v2 feed UPG ukuran 3:4 (1080x1440), latar putih (pilihan Dir 1 Des 2026), judul besar <= 6 kata.
+   Brand terkunci: oranye/oranye tua/krem/teks gelap, Nunito, logo asli. Teks di atas oranye = gelap. */
+@font-face{font-family:Nunito;font-weight:600;src:url(nunito-latin-600-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
+:root{--or:#FA7209;--or2:#CF6515;--ink:#2A2A2A;--kertas:#FFF7EF;--muted:#5d4f43}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#ddd;font-family:Nunito;color:var(--ink);-webkit-font-smoothing:antialiased}
+.canvas{position:relative;overflow:hidden;background:#fff;width:1080px;height:1440px;margin-bottom:40px}
+.logo{position:absolute;left:64px;top:60px;width:230px}
+.rubrik{position:absolute;right:64px;top:70px;font-weight:900;font-size:26px;letter-spacing:2px;color:var(--or2)}
+.sobek{background:var(--kertas);clip-path:polygon(0% 6%,7% 1%,15% 5%,24% 0%,33% 4%,42% 1%,52% 5%,61% 0%,70% 4%,79% 1%,88% 5%,96% 1%,100% 5%,99.5% 50%,100% 95%,92% 100%,83% 96%,74% 100%,65% 95%,56% 99%,47% 96%,38% 100%,29% 95%,20% 99%,11% 96%,3% 100%,0% 95%,0.5% 50%)}
+.bayang{filter:drop-shadow(0 10px 14px rgba(60,30,0,.16))}
+.stabilo{background:linear-gradient(transparent 40%,rgba(250,114,9,.5) 40%,rgba(250,114,9,.5) 90%,transparent 90%);padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h1{position:absolute;left:64px;right:64px;font-weight:900;letter-spacing:-2px;line-height:1.02;text-wrap:balance}
+.kicker{position:absolute;left:64px;padding:8px 24px 12px;transform:rotate(-2deg);font-weight:900;font-size:32px;color:var(--or2)}
+.foto{position:absolute;background:#fff;padding:14px;box-shadow:0 16px 26px rgba(60,30,0,.16)}
+.foto .isi{position:relative;width:100%;height:100%;overflow:hidden} .foto img{display:block;width:100%;height:100%;object-fit:cover}
+.selotip{position:absolute;width:150px;height:42px;background:rgba(233,219,186,.85)}
+.tag{position:absolute;left:-10px;top:-28px;padding:10px 28px 14px;font-weight:900;font-size:36px;letter-spacing:2px;transform:rotate(-3deg)}
+.tag.sesudah{background:var(--or);color:var(--ink)}
+.hasil{position:absolute;left:64px;bottom:60px;font-weight:800;font-size:28px}
+</style></head><body>
+
+<!-- 1. Promo -->
+<section class="canvas" data-name="v2-promo">
+  <img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care"><div class="rubrik">PROMO</div>
+  <div class="kicker sobek bayang" style="top:170px">Program Happy Hour</div>
+  <h1 style="top:250px;font-size:118px">Scaling <span class="stabilo">Rp200.000</span></h1>
+  <div style="position:absolute;left:64px;top:520px;font-weight:900;font-size:44px">Senin–Jumat · <span style="color:var(--or2)">10.00–14.00 WITA</span></div>
+  <div class="foto" style="left:64px;right:64px;top:620px;height:520px;transform:rotate(-1deg)"><div class="isi"><img src="../../feed-promo-scaling/foto/tindakan-c.jpg" alt="Dokter gigi UPG melakukan scaling" style="object-position:50% 45%"></div><div class="selotip" style="left:440px;top:-18px;transform:rotate(-3deg)"></div></div>
+  <div style="position:absolute;left:64px;right:64px;top:1185px;font-weight:800;font-size:30px;line-height:1.35">Ruang tunggu nyaman, snack, minuman, dan es krim gratis. <span style="color:var(--muted);font-weight:600">S&amp;K berlaku.</span></div>
+  <div style="position:absolute;left:64px;right:64px;bottom:56px;display:flex;align-items:center;justify-content:space-between">
+    <div style="font-weight:900;font-size:34px">Wajib booking dulu</div>
+    <div style="background:var(--ink);color:#fff;border-radius:999px;padding:16px 34px;font-weight:900;font-size:34px">WA 0896-7341-5806</div></div>
+</section>
+
+<!-- 2. Sampul carousel -->
+<section class="canvas" data-name="v2-carousel">
+  <img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care"><div class="rubrik">TANYA DOKTER</div>
+  <h1 style="top:180px;font-size:120px">Sakit gigi, boleh <span class="stabilo">langsung dicabut?</span></h1>
+  <div class="foto" style="left:300px;right:64px;top:720px;height:560px;transform:rotate(2deg)"><div class="isi"><img src="../../carousel-cabut-saat-sakit/foto/konsul-c.jpg" alt="Dokter gigi UPG memeriksa pasien" style="object-position:50% 35%"></div><div class="selotip" style="left:260px;top:-18px;transform:rotate(-4deg)"></div></div>
+  <div class="sobek bayang" style="position:absolute;left:64px;top:820px;width:330px;padding:30px 32px 36px;transform:rotate(-2deg);font-weight:900;font-size:40px;line-height:1.2">Jawabannya: <span class="stabilo">tergantung.</span></div>
+  <div style="position:absolute;right:64px;bottom:56px;font-weight:900;font-size:32px">Geser →</div>
+</section>
+
+<!-- 3. Before-after gigi tiruan -->
+<section class="canvas" data-name="v2-ba-gigi-tiruan">
+  <img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care"><div class="rubrik">SEBELUM &amp; SESUDAH</div>
+  <div class="kicker sobek bayang" style="top:165px">Gigi tiruan depan</div>
+  <h1 style="top:240px;font-size:96px">Gigi depan hilang, <span class="stabilo">kini terisi.</span></h1>
+  <div class="foto" style="left:64px;right:64px;top:510px;height:400px;transform:rotate(-1deg)"><div class="isi"><img src="../../beforeafter-gigi-tiruan-depan/foto/sebelum.jpg" alt="Sebelum: gigi depan atas hilang" style="object-position:50% 30%"></div><div class="tag sobek bayang">SEBELUM</div></div>
+  <div class="foto" style="left:64px;right:64px;top:950px;height:400px;transform:rotate(0.8deg)"><div class="isi"><img src="../../beforeafter-gigi-tiruan-depan/foto/sesudah.jpg" alt="Sesudah: diganti gigi tiruan" style="object-position:50% 40%"></div><div class="tag sesudah">SESUDAH</div></div>
+  <div class="hasil" style="bottom:36px"><span class="stabilo">Hasil tiap orang berbeda-beda.</span></div>
+</section>
+
+<!-- 4. Before-after bleaching -->
+<section class="canvas" data-name="v2-ba-bleaching">
+  <img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care"><div class="rubrik">SEBELUM &amp; SESUDAH</div>
+  <div class="kicker sobek bayang" style="top:165px">Bleaching gigi</div>
+  <h1 style="top:240px;font-size:96px">Gigi kuning, <span class="stabilo">kini lebih cerah.</span></h1>
+  <div class="foto" style="left:64px;right:64px;top:510px;height:400px;transform:rotate(-1deg)"><div class="isi"><img src="../../beforeafter-bleaching/foto/sebelum.jpg" alt="Sebelum bleaching" style="object-position:50% 40%"></div><div class="tag sobek bayang">SEBELUM</div></div>
+  <div class="foto" style="left:64px;right:64px;top:950px;height:400px;transform:rotate(0.8deg)"><div class="isi"><img src="../../beforeafter-bleaching/foto/sesudah.jpg" alt="Sesudah bleaching" style="object-position:50% 40%"></div><div class="tag sesudah">SESUDAH</div></div>
+  <div class="hasil" style="bottom:36px"><span class="stabilo">Hasil tiap orang berbeda-beda.</span></div>
+</section>
+</body></html>

@@ -1,8 +1,8 @@
-# Naskah Iklan Behel — UPG Dental Care Antang (v2, 18 Nov 2026)
+# Naskah Iklan Behel: UPG Dental Care Antang (v2, 18 Nov 2026)
 
 Status: **draf lengkap, menunggu OK Pak Dir.**
 Format: 9:16, ±52 dtk (narasi ±49 dtk + kartu penutup 3 dtk). MOFU/BOFU. Rumus 8 ketukan.
-Gaya: **Opsi 2 — motion 3D (±30%) untuk masalah/edukasi + footage asli Antang (±70%) untuk bukti/ajakan.** Tempo lebih cepat dari Ruma; potongan footage 1,5–3 dtk.
+Gaya: **Opsi 2: motion 3D (±30%) untuk masalah/edukasi + footage asli Antang (±70%) untuk bukti/ajakan.** Tempo lebih cepat dari Ruma; potongan footage 1,5–3 dtk.
 Audio: narator AI (ElevenLabs eleven_v4, satu generasi mengalir), tanpa musik, SFX tiap gerakan, suara latar ruangan pelan.
 Warna kartu/teks: hitam + oranye UPG (asumsi dari jas staf, menunggu file logo resmi).
 
@@ -36,7 +36,7 @@ Lokasinya di lantai dua Apotek Wahdah Antang. Buka setiap hari, jam sepuluh pagi
 | 6 | 30–39 | Alasan percaya | Sudah termasuk konsultasi, cetak gigi, dan skeling. Dicek dulu, dikerjakan dokter gigi. Pilihannya ada tiga jenis behel. | 🎥 potongan cepat: 4740 dokter menjelaskan (30–32) → 4743 cetakan gigi (32–33,5) → 3726 baki alat, **nama pasien di model diblur** (33,5–35) → 3737/3739 dokter + asisten memasang (35–37,5) → 3745 senyum bracket sekilas ≤1 dtk (37,5–39). | Centang muncul satu per satu: ✅ Konsultasi ✅ Cetak gigi ✅ Scaling · lalu **Dikerjakan dokter gigi** · lalu chip: *Metal · Keramik · Self-ligating* | pop tiap centang; whoosh kecil tiap potongan |
 | 7 | 39–43 | Hasil | Tujuannya, gigi lebih rapi dan lebih gampang dirawat. | 🎥 3744: pasien tersenyum melihat behel barunya di cermin. Warna hangat. | **Rapi & gampang dirawat** | tanpa SFX (biarkan momen) |
 | 8 | 43–49 | Ajakan + lokasi | Lokasinya di lantai dua Apotek Wahdah Antang. Buka setiap hari, jam sepuluh pagi sampai sepuluh malam. Chat admin, konsultasi dulu, ya. | 🎥 3517: pintu "OPEN" → resepsionis menyapa & tersenyum (43–46) → 3525 ruang perawatan luas (46–49). | 📍 **Lt. 2 Apotek Wahdah Antang** · ⏰ Setiap hari 10.00–22.00 · 💬 **Chat admin, konsultasi dulu** | pintu geser (opsional); pop |
-| 9 | 49–52 | Kartu penutup | — | 🎨 Kartu hitam-oranye: logo UPG Dental Care, "Antang", WA, alamat, harga ringkas. | **UPG Dental Care Antang** · Behel mulai Rp3 jt/rahang, cicil · 💬 0895-1013-2102 · Lt. 2 Apotek Wahdah Antang | pop logo; suara latar memudar |
+| 9 | 49–52 | Kartu penutup | - | 🎨 Kartu hitam-oranye: logo UPG Dental Care, "Antang", WA, alamat, harga ringkas. | **UPG Dental Care Antang** · Behel mulai Rp3 jt/rahang, cicil · 💬 0895-1013-2102 · Lt. 2 Apotek Wahdah Antang | pop logo; suara latar memudar |
 
 ---
 
@@ -58,4 +58,4 @@ Lokasinya di lantai dua Apotek Wahdah Antang. Buka setiap hari, jam sepuluh pagi
 ## D. Perlu validasi Pak Dir
 1. **Logo UPG** (file PNG/JPG) dan warna resmi. Sementara: hitam + oranye.
 2. **Izin wajah pasien** behel (klip 3744, 3745, 3737) untuk iklan berbayar.
-3. **Pelafalan**: "skeling", "Apotek Wahdah" — dicek saat dengar suara.
+3. **Pelafalan**: "skeling", "Apotek Wahdah", dicek saat dengar suara.

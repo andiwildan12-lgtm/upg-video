@@ -1,13 +1,14 @@
-// Komposisi EDUKASI DOKTER (Gaya 1) — UPG Video.
-// Talking-head dokter + caption per kata + stiker pop + zoom punch-in + kartu ilustrasi (video jadi polaroid)
-// + lapisan SFX + backsound. Kanvas 1080x1920 @30fps.
+// Komposisi EDUKASI DOKTER (Gaya 1 dan Gaya 3), UPG Video.
+// Talking-head dokter + subtitle S1 + label kertas + zoom punch-in + kartu ilustrasi (video jadi polaroid) + SFX secukupnya.
+// Tanpa emoji bawaan (audit antislop 002 no 7): emoji/stiker hanya tampil bila diisi di edit.json, dan hanya bila Dir minta. Kanvas 1080x1920 @30fps.
 // Isi proyek TIDAK diketik di sini: src/timeline.js dibuat oleh scripts/build_timeline.py dari edit.json.
 import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {CAPTIONS, CARDS, COUNTER, CUTS, DOTS, END, GAYA, LOGO, MUSIC, NAMETAG, NOTES, SFX, STICKERS, TITLES, ZOOMS, cutsEnd} from './timeline.js';
-// GAYA 1 = default (caption putih + pill oranye). GAYA 3 = retro: judul slab diketik, caption kotak putih, pill cokelat, coretan tangan, penghitung.
+// Sejak 1 Des 2026 semua gaya memakai label kertas B, subtitle S1 dan logo oranye kiri atas. GAYA 1 = default. GAYA 3 = retro: judul slab diketik, caption kotak putih, pill cokelat, coretan tangan, penghitung.
 const G3 = GAYA === 3;
 // BR = cokelat-oranye tua turunan #CF6515 UPG (antislop audit 001 #10: identitas UPG, bukan cokelat template). Putih di atasnya ±7:1.
 const BR = '#7A3608', CRM = '#FFF1D0';
+// Alfa Slab One (judul retro) dan Caveat (catatan tangan) HANYA untuk Gaya 3 (pengecualian huruf di aturan-berlaku.md §1, keputusan Dir 2 Des 2026).
 const SLAB = '"Alfa Slab One", "Noto Color Emoji", serif', HAND = 'Caveat, "Noto Color Emoji", cursive', MONO = '"Courier Prime", monospace';
 
 const W = 1080, H = 1920, FPS = 30;
@@ -66,19 +67,23 @@ const VideoLayer = ({t}) => {
 				{CUTS.map((c, i) => {
 					const from = Math.round(acc * FPS);
 					acc += c.dur;
+					// durasi dari batas kumulatif yang dibulatkan: tidak ada celah 1 frame hitam di antara potongan (audit 25 Nov 2026)
+					const nf = Math.round(acc * FPS) - from;
 					const local = t - c.start;
 					if (local < -0.1 || local > c.dur + 0.1) return null;
 					// tiap potongan masuk dengan "settle" kecil (1.06 -> 1) supaya pergantian take terasa hidup
-					const settle = i === 0 ? 1 : lerp(1.06, 1, prog(local, 0, 0.3));
+					// tidak dipakai bila adegan sama dengan potongan sebelumnya (klip sama): terlihat berkedip (keputusan Dir 25 Nov 2026)
+					const sama = i > 0 && CUTS[i - 1].clip === c.clip;
+					const settle = (i === 0 || sama || c.settle === false) ? 1 : lerp(1.06, 1, prog(local, 0, 0.3));
 					const s = c.scale * zoomAt(t) * settle;
 					// geser wajah (fx,fy) ke titik target (tx,ty), dibatasi agar tepi video tidak pernah terlihat
 					const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 					const dx = cl((c.tx ?? 540) - c.fx, (W - c.fx) * (1 - s), c.fx * (s - 1));
 					const dy = cl((c.ty ?? 780) - c.fy, (H - c.fy) * (1 - s), c.fy * (s - 1));
 					return (
-						<Sequence key={i} from={from} durationInFrames={Math.round(c.dur * FPS)}>
+						<Sequence key={i} from={from} durationInFrames={nf}>
 							<div style={{position: 'absolute', inset: 0, transform: `translate(${dx}px, ${dy}px) scale(${s})`, transformOrigin: `${c.fx}px ${c.fy}px`}}>
-								<OffthreadVideo src={staticFile(`clips/${c.clip}.mp4`)} startFrom={Math.round(c.in * FPS)} style={{width: W, height: H}} />
+								<OffthreadVideo src={staticFile(`clips/${c.clip}.mp4`)} startFrom={Math.round(c.in * FPS)} volume={(f) => (c.vol ?? 1) * Math.min(1, (f + 1) / 3, (nf - f) / 3)} style={{width: W, height: H}} />
 								{/* blur area privasi (formulir/layar/data pasien), koordinat rekaman 1080x1920, ikut zoom */}
 								{(c.blur || []).map(([bx, by, bw, bh], j) => (
 									<div key={j} style={{position: 'absolute', left: bx, top: by, width: bw, height: bh, borderRadius: 24,
@@ -123,13 +128,13 @@ const ChatCard = ({c, t}) => (
 				const me = b.side === 'kanan';
 				return (
 					<div key={i} style={{display: 'flex', justifyContent: me ? 'flex-end' : 'flex-start', alignItems: 'flex-end', gap: 16}}>
-						{!me && <div style={{fontFamily: EMO, fontSize: 64}}>{b.avatar || '😟'}</div>}
+						{!me && b.avatar && <div style={{fontFamily: EMO, fontSize: 64}}>{b.avatar}</div>}
 						<div style={{maxWidth: 660, background: me ? C.or : '#fff', color: me ? '#fff' : C.ink, fontWeight: 800, fontSize: 44, lineHeight: 1.2,
 							padding: '20px 30px', borderRadius: 36, borderBottomLeftRadius: me ? 36 : 8, borderBottomRightRadius: me ? 8 : 36,
 							boxShadow: '0 10px 28px rgba(80,40,0,.14)', transform: `scale(${typing ? 1 : 0.85 + 0.15 * a})`, transformOrigin: me ? '100% 100%' : '0 100%'}}>
 							{typing ? <span style={{letterSpacing: 8, color: C.mute}}>{'•'.repeat(1 + (Math.floor(t * 6) % 3))}</span> : b.text}
 						</div>
-						{me && <div style={{fontFamily: EMO, fontSize: 64}}>{b.avatar || '👩‍⚕️'}</div>}
+						{me && b.avatar && <div style={{fontFamily: EMO, fontSize: 64}}>{b.avatar}</div>}
 					</div>
 				);
 			})}
@@ -159,7 +164,7 @@ const ChecklistCard = ({c, t}) => (
 					<div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, background: '#fff', borderRadius: 32, padding: G3 ? '12px 24px' : '20px 26px',
 						boxShadow: G3 ? 'none' : '0 10px 28px rgba(80,40,0,.12)', border: G3 ? '2px solid rgba(122,54,8,.15)' : 'none', opacity: a, transform: `translateX(${(1 - a) * -80}px)`,
 						outline: ck > 0 && ck < 1 ? `4px solid ${C.yl}` : 'none'}}>
-						<div style={{fontFamily: EMO, fontSize: 60, width: 76, textAlign: 'center'}}>{it.emoji}</div>
+						{it.emoji && <div style={{fontFamily: EMO, fontSize: 60, width: 76, textAlign: 'center'}}>{it.emoji}</div>}
 						<div style={{flex: 1, fontWeight: 900, fontSize: 48, color: C.ink, lineHeight: 1.15}}>{it.text}</div>
 						<Check p={ck} />
 					</div>
@@ -220,6 +225,34 @@ const Titles = ({t}) => TITLES.map((k, i) => {
 			</div>
 		);
 	}
+	if (k.kind === 'jam') {
+		// jam rekam asli (konten "1 jam dipadatkan"): badge gelap kecil kanan atas, di dalam area aman (atas 250, kanan 120)
+		return (
+			<div key={i} style={{position: 'absolute', right: 140, top: k.y ?? 270, display: 'flex', alignItems: 'center', gap: 14, background: 'rgba(42,42,42,.88)',
+				color: '#fff', borderRadius: 999, padding: '12px 30px 12px 20px', fontWeight: 900, fontSize: 52, opacity: v, fontVariantNumeric: 'tabular-nums'}}>
+				<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke={C.or} strokeWidth="5" />
+					<line x1="22" y1="22" x2="22" y2="11" stroke={C.or} strokeWidth="5" strokeLinecap="round" />
+					<line x1="22" y1="22" x2="30" y2="22" stroke={C.or} strokeWidth="5" strokeLinecap="round" /></svg>
+				{k.text}
+			</div>
+		);
+	}
+	if (k.kind === 'teks') {
+		// teks penjelasan tanpa suara: kalimat UTUH sekaligus (bukan per kata), 1-2 baris kotak putih, *kata* = sorot oranye
+		const r = prog(t, k.from, k.from + 0.3);
+		return (
+			<div key={i} style={{position: 'absolute', left: 70, right: 70, top: y, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10,
+				opacity: v, transform: `translateY(${(1 - r) * 24}px)`}}>
+				{k.text.split('\n').map((ln, j) => (
+					<div key={j} style={{background: '#fff', borderRadius: 18, padding: '10px 26px', fontWeight: 900, fontSize: k.size || 54, lineHeight: 1.15,
+						color: C.ink, textAlign: 'center'}}>
+						{ln.split(/(\*[^*]+\*)/).map((w, q) => w.startsWith('*')
+							? <span key={q} style={{background: C.or, borderRadius: 10, padding: '0 10px'}}>{w.slice(1, -1)}</span> : w)}
+					</div>
+				))}
+			</div>
+		);
+	}
 	if (k.kind === 'hook') {
 		return (
 			<div key={i} style={{position: 'absolute', left: 60, right: 60, top: y, textAlign: 'center', opacity: v, transform: `scale(${s})`}}>
@@ -230,21 +263,26 @@ const Titles = ({t}) => TITLES.map((k, i) => {
 			</div>
 		);
 	}
-	const strike = k.strikeAt != null ? prog(t, k.strikeAt, k.strikeAt + 0.25) : 0;
+	// Label kertas sobek (gaya baku semua jalur, keputusan Dir 1 Des 2026): kertas tepi sobek + selotip + label kecil oranye + teks mesin ketik berstabilo
+	const jag = (() => { let r = 7 + i * 13; const rnd = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
+		const pts = []; for (let x = 0; x <= 100; x += 3) pts.push(`${x}% ${rnd() * 5}%`); for (let y = 0; y <= 100; y += 8) pts.push(`${100 - rnd() * 1.2}% ${y}%`);
+		for (let x = 100; x >= 0; x -= 3) pts.push(`${x}% ${100 - rnd() * 5}%`); for (let y = 100; y >= 0; y -= 8) pts.push(`${rnd() * 1.2}% ${y}%`);
+		return `polygon(${pts.join(',')})`; })();
 	return (
-		<div key={i} style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', opacity: v, transform: `scale(${s})`}}>
-			<div style={{position: 'relative', background: '#fff', color: C.ink, fontWeight: 900, fontSize: k.size || 56, padding: '14px 34px', borderRadius: 999,
-				boxShadow: '0 12px 30px rgba(0,0,0,.28)', display: 'flex', alignItems: 'center', gap: 14}}>
-				{k.emoji && <span style={{fontFamily: EMO}}>{k.emoji}</span>}
-				<span style={{opacity: 1 - 0.45 * strike}}>{k.text}</span>
-				{strike > 0 && <div style={{position: 'absolute', left: 20, top: '50%', height: 10, width: `calc(${strike * 100}% - 40px)`, background: C.red,
-					borderRadius: 6, transform: 'rotate(-6deg)'}} />}
+		<div key={i} style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', opacity: v, transform: `translateY(${(1 - v) * -30}px)`}}>
+			<div style={{position: 'relative', transform: 'rotate(-2deg)', filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.28))'}}>
+				<div style={{background: '#FFFDF7', clipPath: jag, padding: '18px 44px 22px 44px'}}>
+					<div style={{fontWeight: 900, fontSize: 36, color: C.or, letterSpacing: 1}}>{k.top || ''}</div>
+					<div style={{fontFamily: MONO, fontWeight: 700, fontSize: k.size || 64, color: C.ink, whiteSpace: 'nowrap', lineHeight: 1.1}}>
+						<span style={{background: 'linear-gradient(transparent 38%, rgba(250,114,9,.47) 38%, rgba(250,114,9,.47) 92%, transparent 92%)', padding: '0 6px'}}>{k.text}</span></div>
+				</div>
+				<div style={{position: 'absolute', right: -16, top: -14, width: 140, height: 40, background: 'rgba(236,224,196,.85)', transform: 'rotate(-8deg)'}} />
 			</div>
 		</div>
 	);
 });
 
-// ---------- stiker emoji pop ----------
+// ---------- stiker (hanya bila diisi; tanpa emoji bawaan) ----------
 const Stickers = ({t}) => STICKERS.map((k, i) => {
 	const end = k.at + (k.dur ?? 1.6);
 	if (t < k.at || t > end) return null;
@@ -253,10 +291,16 @@ const Stickers = ({t}) => STICKERS.map((k, i) => {
 		return [...Array(8)].map((_, j) => {
 			const ang = (j / 8) * Math.PI * 2 + 0.3;
 			const r = 40 + 220 * p;
+			if (!k.emoji) { // tanpa emoji: titik oranye sederhana
+				const d = j % 2 ? 16 : 24;
+				return <div key={`${i}-${j}`} style={{position: 'absolute', left: k.x + Math.cos(ang) * r - d / 2, top: k.y + Math.sin(ang) * r - d / 2,
+					width: d, height: d, borderRadius: d / 2, background: C.or, opacity: 1 - p}} />;
+			}
 			return <div key={`${i}-${j}`} style={{position: 'absolute', left: k.x + Math.cos(ang) * r - 30, top: k.y + Math.sin(ang) * r - 30,
-				fontFamily: EMO, fontSize: j % 2 ? 44 : 60, opacity: 1 - p, transform: `rotate(${p * 90}deg)`}}>{k.emoji || '✨'}</div>;
+				fontFamily: EMO, fontSize: j % 2 ? 44 : 60, opacity: 1 - p, transform: `rotate(${p * 90}deg)`}}>{k.emoji}</div>;
 		});
 	}
+	if (!k.emoji && !k.label) return null;
 	const s = pop(t, k.at) * (1 - prog(t, end - 0.2, end));
 	const fl = Math.sin((t - k.at) * 3.2 + i) * 8;
 	const size = k.size || 130;
@@ -270,19 +314,12 @@ const Stickers = ({t}) => STICKERS.map((k, i) => {
 	);
 });
 
-// ---------- caption per kata ----------
-const Word = ({w, t, dark}) => {
-	const p = prog(t, w.at, w.at + 0.14);
-	const base = {display: 'inline-block', margin: '0 7px', fontSize: 66, fontWeight: 900, lineHeight: 1.25, opacity: p,
-		transform: `translateY(${(1 - p) * 14}px) scale(${w.hl ? pop(t, w.at, 0.3) : 1})`};
-	if (G3) return w.hl
-		? <span style={{...base, fontSize: 58, margin: '0 4px', color: '#fff', background: BR, borderRadius: 14, padding: '0 16px'}}>{w.text}</span>
-		: <span style={{...base, fontSize: 58, margin: '0 4px', color: C.ink}}>{w.text}</span>;
-	return w.hl
-		? <span style={{...base, color: '#fff', background: C.or, borderRadius: 18, padding: '0 18px', boxShadow: '0 8px 20px rgba(0,0,0,.25)'}}>{w.text}</span>
-		: dark
-			? <span style={{...base, color: C.ink}}>{w.text}</span> // mode kartu: latar krem -> teks gelap (putih tidak terbaca)
-			: <span style={{...base, color: '#fff', textShadow: '0 3px 10px rgba(0,0,0,.8), 0 0 3px rgba(0,0,0,.95)'}}>{w.text}</span>;
+// ---------- subtitle S1 (kalimat utuh) ----------
+const Word = ({w, t, dark}) => { // Subtitle S1 (keputusan Dir 1 Des 2026): kalimat tampil utuh & diam, putih bergaris tepi gelap + kata kunci oranye
+	const base = {display: 'inline-block', margin: '0 7px', fontSize: 66, fontWeight: 900, lineHeight: 1.25};
+	const outline = '0 0 2px #141414, 3px 3px 0 #141414, -3px -3px 0 #141414, 3px -3px 0 #141414, -3px 3px 0 #141414, 0 4px 0 #141414, 0 -4px 0 #141414, 4px 0 0 #141414, -4px 0 0 #141414, 0 6px 14px rgba(0,0,0,.45)';
+	if (dark) return <span style={{...base, color: w.hl ? C.or : C.ink}}>{w.text}</span>;
+	return <span style={{...base, color: w.hl ? C.or : '#fff', textShadow: outline}}>{w.text}</span>;
 };
 const Captions = ({t}) => {
 	const g = CAPTIONS.find((c) => t >= c.from && t < c.to);
@@ -290,10 +327,9 @@ const Captions = ({t}) => {
 	if (TITLES.some((k) => k.nocap && t >= k.from && t < k.to)) return null; // judul sudah memuat kalimat yang sama
 	const p = cardState(t);
 	const st = p > 0.5 ? {left: PIP.x + PIP.w + 40, right: 120, top: 1250} : {left: 90, right: 150, top: 1240};
-	if (G3) return (
-		<div style={{position: 'absolute', ...st, display: 'flex', justifyContent: 'center'}}>
-			<div style={{background: 'rgba(255,255,255,.96)', borderRadius: 22, padding: '8px 18px', boxShadow: '0 2px 6px rgba(0,0,0,.18)', textAlign: 'center'}}>
-				{g.words.map((w, i) => <Word key={i} w={w} t={t} />)}</div></div>);
+	// Gaya 3 juga memakai subtitle S1 (keputusan Dir 1 Des 2026: berlaku untuk semua gaya)
+
+	// Tanpa penanda pembicara (keputusan Dir 1 Des 2026); nama dokter cukup di name tag / halaman kertas perkenalan dokter
 	return <div style={{position: 'absolute', ...st, textAlign: 'center'}}>{g.words.map((w, i) => <Word key={i} w={w} t={t} dark={p > 0.5} />)}</div>;
 };
 
@@ -333,7 +369,7 @@ const Counter = ({t}) => {
 				boxShadow: `0 7px 0 ${BR}`, transform: `scale(${0.9 + 0.1 * s}) rotate(-2deg)`}}>
 				<span style={{fontFamily: MONO, fontWeight: 700, fontSize: 38, color: BR}}>{COUNTER.label}</span>
 				<span style={{fontFamily: SLAB, fontSize: 64, color: C.or, transform: `scale(${s})`, display: 'inline-block', minWidth: 60, textAlign: 'center'}}>{n}</span>
-				<span style={{fontFamily: EMO, fontSize: 50, transform: `scale(${s})`, display: 'inline-block'}}>{COUNTER.emoji || '❤️'}</span>
+				{COUNTER.emoji && <span style={{fontFamily: EMO, fontSize: 50, transform: `scale(${s})`, display: 'inline-block'}}>{COUNTER.emoji}</span>}
 			</div>
 		</div>
 	);
@@ -344,35 +380,40 @@ const NameTag = ({t}) => {
 	const v = vis(t, NAMETAG.from, NAMETAG.to, 0.3);
 	if (v <= 0) return null;
 	return (
-		<div style={{position: 'absolute', left: 70, top: 1080, opacity: v, transform: `translateX(${(1 - v) * -60}px)`}}>
-			<div style={{background: G3 ? CRM : '#fff', borderRadius: 26, padding: '12px 28px', boxShadow: G3 ? `0 6px 0 ${BR}` : '0 10px 26px rgba(0,0,0,.25)', borderLeft: `12px solid ${G3 ? BR : C.or}`}}>
-				<div style={{fontWeight: 900, fontSize: 46, color: C.ink}}>{NAMETAG.name}</div>
-				{NAMETAG.sub && <div style={{fontWeight: 700, fontSize: 30, color: C.or2}}>{NAMETAG.sub}</div>}
+		// Name tag = label kertas sobek + nama mesin ketik berstabilo (keputusan Dir 1 Des 2026; nama hanya di perkenalan dokter)
+		<div style={{position: 'absolute', left: 60, top: 1060, opacity: v, transform: `translateX(${(1 - v) * -60}px) rotate(-3deg)`, filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.28))'}}>
+			<div style={{background: '#FFFDF7', padding: '14px 30px 16px 30px',
+				clipPath: 'polygon(0% 6%, 8% 1%, 17% 5%, 27% 0%, 38% 4%, 49% 1%, 60% 5%, 71% 0%, 82% 4%, 92% 1%, 100% 5%, 99% 50%, 100% 95%, 90% 100%, 79% 96%, 68% 100%, 57% 95%, 46% 99%, 35% 95%, 24% 100%, 13% 96%, 3% 100%, 0% 94%, 1% 50%)'}}>
+				<div style={{fontFamily: MONO, fontWeight: 700, fontSize: 60, color: C.ink, whiteSpace: 'nowrap'}}>
+					<span style={{background: 'linear-gradient(transparent 38%, rgba(250,114,9,.47) 38%, rgba(250,114,9,.47) 92%, transparent 92%)', padding: '0 6px'}}>{NAMETAG.name}</span></div>
+				{NAMETAG.sub && <div style={{fontWeight: 800, fontSize: 30, color: C.ink}}>{NAMETAG.sub}</div>}
 			</div>
 		</div>
 	);
 };
 
-// Logo kecil kiri atas; memudar saat judul/kartu tampil supaya tidak bertabrakan
-const Logo = ({t}) => {
+const Logo = ({t}) => { // Logo oranye kiri atas tampil sepanjang video sebagai cap UPG (keputusan Dir 1 Des 2026); "logo": false hanya bila Dir minta
 	if (!LOGO) return null;
-	const busy = [...TITLES, ...NOTES].some((k) => t > k.from - 0.3 && t < k.to + 0.3) ? 1 : 0;
-	const a = (1 - cardState(t)) * (busy ? 0 : 1);
-	return <Img src={staticFile('logo-upg-resmi.png')} style={{position: 'absolute', left: 60, top: 210, width: 130, opacity: a * 0.95,
-		filter: 'drop-shadow(0 2px 6px rgba(255,255,255,.9))'}} />;
+	return <Img src={staticFile('logo-upg-mendatar.png')} style={{position: 'absolute', left: 60, top: 160, width: 270,
+		filter: 'drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 2px 8px rgba(0,0,0,.25))'}} />;
 };
 
+// Penutup standar konten organik UPG (keputusan Dir 23 Nov 2026): oranye penuh menyapu dari bawah, logo mendatar putih,
+// 1 kalimat penutup per konten (END.line1), 1 tombol putih (END.cta). Tanpa wajah dokter,
+// tanpa nama cabang. Beda dari Ruma (mint, diam). Teks di atas oranye selalu gelap #2A2A2A.
 const EndCard = ({t}) => {
-	const a = prog(t, cutsEnd, cutsEnd + 0.5);
+	const w = prog(t, cutsEnd - 0.4, cutsEnd); // menyapu di atas 0,4 dtk terakhir video
+	const cta = END.komen ? 'Komen' : (END.cta || 'Simpan untuk nanti');
 	return (
-		<AbsoluteFill style={{background: C.cream, opacity: a, alignItems: 'center'}}>
-			{DOTS && <AbsoluteFill style={{backgroundImage: 'radial-gradient(rgba(207,101,21,.18) 2.2px, transparent 2.6px)', backgroundSize: '44px 44px'}} />}
-			<Img src={staticFile('logo-upg-resmi.png')} style={{marginTop: 470, width: 560, transform: `scale(${pop(t, cutsEnd + 0.1, 0.5)})`}} />
-			<div style={{marginTop: 70, fontWeight: 900, fontSize: 62, color: C.ink, textAlign: 'center', padding: '0 90px', opacity: prog(t, cutsEnd + 0.5, cutsEnd + 0.9)}}>{END.line1}</div>
-			{END.line2 && <div style={{marginTop: 20, fontWeight: 800, fontSize: 44, color: C.or2, opacity: prog(t, cutsEnd + 0.8, cutsEnd + 1.2)}}>{END.line2}</div>}
-			{END.komen && <div style={{marginTop: 40, display: 'flex', alignItems: 'center', gap: 16, background: '#fff', borderRadius: 26, padding: '18px 44px',
-				boxShadow: `0 8px 0 ${G3 ? BR : C.or2}`, fontWeight: 900, fontSize: 52, color: C.ink, transform: `scale(${pop(t, cutsEnd + 1.0, 0.4)})`}}>
-				<span style={{fontFamily: EMO}}>💬</span>Komen</div>}
+		<AbsoluteFill style={{alignItems: 'center'}}>
+			<AbsoluteFill style={{background: C.or, transform: `translateY(${(1 - w) * 100}%)`}} />
+			<Img src={staticFile('logo-upg-mendatar-putih.png')} style={{position: 'absolute', top: 560, width: 640, transform: `scale(${pop(t, cutsEnd + 0.3, 0.45)})`}} />
+			{END.line1 && <div style={{position: 'absolute', top: 840, left: 90, right: 90, fontWeight: 900, fontSize: 60, lineHeight: 1.18, color: C.ink, textAlign: 'center', whiteSpace: 'pre-line',
+				opacity: prog(t, cutsEnd + 0.7, cutsEnd + 1.0)}}>{END.line1}</div>}
+			{END.line2 && <div style={{position: 'absolute', top: 1010, left: 90, right: 90, fontWeight: 800, fontSize: 42, color: C.ink, textAlign: 'center', opacity: prog(t, cutsEnd + 0.8, cutsEnd + 1.1)}}>{END.line2}</div>}
+			<div style={{position: 'absolute', top: 1110, display: 'flex', alignItems: 'center', gap: 14, background: '#fff', borderRadius: 48, padding: '20px 56px',
+				fontWeight: 900, fontSize: 50, color: C.ink, transform: `scale(${pop(t, cutsEnd + 1.0, 0.4)})`}}>
+				{cta}</div>
 		</AbsoluteFill>
 	);
 };
@@ -401,7 +442,7 @@ export const Main = () => {
 			{main && <Notes t={t} />}
 			{main && <Counter t={t} />}
 			{main && <Captions t={t} />}
-			{!main && <EndCard t={t} />}
+			{t >= cutsEnd - 0.4 && <EndCard t={t} />}
 			{SFX.map((s, i) => (
 				<Sequence key={i} from={Math.max(0, Math.round(s.at * FPS))} durationInFrames={Math.round((s.len || 3) * FPS)}>
 					<Audio src={staticFile(`sfx/${s.file}`)} volume={s.vol ?? 0.5} />

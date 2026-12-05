@@ -30,6 +30,10 @@ if [ "$MODE" = zip ]; then
 fi
 
 S="$(cari_sib)"; [ -z "$S" ] && { echo "Repo $SIB tidak terjangkau (tambahkan ke sesi)."; exit 1; }
+if [ "$MODE" = kirim ] && git -C "$S" rev-parse >/dev/null 2>&1; then
+  BA="$(git -C "$ROOT" branch --show-current)"; BB="$(git -C "$S" branch --show-current)"
+  if [ "$BA" != "$BB" ]; then echo "DITOLAK: cabang $NAMA ($BA) beda dengan $SIB ($BB). Pindahkan $SIB ke cabang yang sama dulu (sesi staf: usulan/...)."; exit 1; fi
+fi
 BEDA=0
 for k in $SKILLS; do
   a="$ROOT/.claude/skills/$k"; b="$S/.claude/skills/$k"
