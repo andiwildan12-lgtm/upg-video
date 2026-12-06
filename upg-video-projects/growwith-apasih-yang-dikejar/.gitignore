@@ -1,0 +1,5 @@
+kerja/car/
+kerja/*.mp4
+kerja/*.wav
+output/*.mp4
+__pycache__/
