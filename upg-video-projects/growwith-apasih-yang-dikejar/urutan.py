@@ -30,3 +30,10 @@ X916 = {}
 _u = [x[0] for x in URUTAN]
 _u[0], _u[4] = 'IMG_7538', 'IMG_0367'
 CAROUSEL = _u[:-1] + ['IMG_7538', _u[-1]]
+
+# detik papan sudah menghadap kamera (akhir adegan membalik), dari lembar 0,5 dtk; None = file berakhir sebelum papan dibalik
+HADAP = {'IMG_0366': 10.0, 'IMG_0343': 7.5, 'IMG_0336': 4.5, 'IMG_0333': 12.0, 'IMG_7537': 3.5, 'IMG_0284': 5.5,
+         'IMG_7526': 12.0, 'IMG_1818': None, 'IMG_0345': 5.5, 'IMG_7520': 5.5, 'IMG_0364': 10.0, 'IMG_1835': 3.5,
+         'IMG_7523': 19.5, 'IMG_0287': 5.5, 'IMG_1820': None, 'IMG_1816': None}
+# akhir bagian menulis untuk video tanpa adegan membalik (sebelum orangnya berdiri/berhenti)
+AKHIR_TULIS = {'IMG_1818': 6.8, 'IMG_1820': 13.5, 'IMG_1816': 7.2}
