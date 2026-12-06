@@ -24,3 +24,9 @@ FLIP = {'IMG_0366': 8.5, 'IMG_0343': 6.0, 'IMG_0336': 3.5, 'IMG_0333': 10.5, 'IM
         'IMG_7523': 18.0, 'IMG_0287': 4.5, 'IMG_1820': None, 'IMG_1816': None}
 # posisi potong 9:16 dari foto 3:4 (0 = kiri, 0.5 = tengah, 1 = kanan), supaya papan utuh
 X916 = {}
+
+# Urutan carousel (revisi Dwi 6 Des 2026): cover = foto Jibri; foto Jibri muncul lagi di slide sebelum terakhir.
+# Adilah (IMG_0367) pindah ke posisi Jibri semula (slide 5). Video tetap memakai URUTAN.
+_u = [x[0] for x in URUTAN]
+_u[0], _u[4] = 'IMG_7538', 'IMG_0367'
+CAROUSEL = _u[:-1] + ['IMG_7538', _u[-1]]
