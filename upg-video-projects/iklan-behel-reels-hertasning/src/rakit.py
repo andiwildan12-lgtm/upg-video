@@ -5,7 +5,7 @@ Timeline adegan = naskah-suara.md. Klip adegan dari src/potong.sh; a3/a6 versi m
 import subprocess, sys
 
 KLIP = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8']  # tanpa mosaik: pasien sudah izin wajah tampil (Dir, 7 Des 2026)
-DUR = [5.62, 3.72, 4.84, 4.75, 2.8, 2.8, 6.29, 10.16]  # = panjang suara per baris + jeda (V2, suara Piper)
+DUR = [5.46, 3.6, 4.34, 4.64, 2.22, 2.52, 5.12, 9.58]  # batas kalimat narasi Denas (stempel waktu per kata ElevenLabs) + crossfade
 XF = 0.3  # crossfade antar-adegan (detik)
 
 
@@ -36,7 +36,11 @@ def main():
         n0 = 2 * len(KLIP)
         for i, m in enumerate(mulai):
             f.append(f'[{n0 + i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={int(m * 1000)}|{int(m * 1000)}[n{i}]')
-        f.append(''.join(f'[n{i}]' for i in range(len(KLIP))) + f'amix=inputs={len(KLIP)}:normalize=0,apad,atrim=0:{t:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[aud]')
+        f.append(''.join(f'[n{i}]' for i in range(len(KLIP))) + f'amix=inputs={len(KLIP)}:normalize=0,apad,atrim=0:{t:.3f},loudnorm=I=-13.5:TP=-1.5:LRA=11[aud]')
+        amap = ['-map', '[aud]', '-c:a', 'aac', '-b:a', '192k']
+    elif suara:
+        cmd += ['-i', suara]
+        f.append(f'[{2 * len(KLIP)}:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{t:.3f},loudnorm=I=-13.5:TP=-1.5:LRA=11[aud]')
         amap = ['-map', '[aud]', '-c:a', 'aac', '-b:a', '192k']
     else:
         cmd += ['-f', 'lavfi', '-t', f'{t:.3f}', '-i', 'anullsrc=r=48000:cl=stereo']
