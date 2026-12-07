@@ -5,7 +5,7 @@ Timeline adegan = naskah-suara.md. Klip adegan dari src/potong.sh; a3/a6 versi m
 import subprocess, sys
 
 KLIP = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8']  # tanpa mosaik: pasien sudah izin wajah tampil (Dir, 7 Des 2026)
-DUR = [5.46, 3.6, 4.34, 4.64, 2.22, 2.52, 5.12, 9.58]  # batas kalimat narasi Denas (stempel waktu per kata ElevenLabs) + crossfade
+DUR = [5.62, 3.68, 4.66, 4.86, 2.54, 2.51, 5.79, 10.38]  # batas kalimat narasi Denas (stempel waktu per kata ElevenLabs) + crossfade
 XF = 0.3  # crossfade antar-adegan (detik)
 
 
