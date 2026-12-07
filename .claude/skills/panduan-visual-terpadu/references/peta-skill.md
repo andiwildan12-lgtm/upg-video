@@ -79,6 +79,9 @@ Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywri
 | Teks halaman/iklan, judul, janji utama, pesan pembuka | `copywriting` (klaim harus bisa dibuktikan; data hanya dari skill brand), `ad-creative` |
 | Konten organik media sosial (apa yang diposting, format, kalender, skrip pendek) | `social`, `content-strategy` (tanpa unggah otomatis; gaya per akun dari `alur-kerja-konten.md`) |
 | Kode Remotion: membuat/mengubah komposisi, caption, render, Studio | `remotion-best-practices` (router resmi Remotion), `remotion-motion-graphics`; gaya baku brand tetap menang |
+| Edit video dengan FFmpeg (potong, gabung, reframe, kecepatan, loudness, HDR ke SDR, ekspor per platform) | `ffmpeg-skill` |
+| Rekaman dokter/staf bicara ke kamera: hapus jeda, buang salah ucap, edit jadi Reels/iklan pendek | `herk-edit-kit` (cut-silences, cut-mistakes, short-form-edit) + skill brand |
+| Grafik bergerak: pembuka, bumper, promo, tipografi kinetik di browser | `bang-motion`, `remotion-motion-graphics` (gaya tetap dari brand) |
 | Koreksi yang berulang mau dijadikan aturan | `gerbang-mutu.md` §5, `learn-taste` (repo UPG) |
 
 ## Aturan pakai

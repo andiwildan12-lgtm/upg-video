@@ -116,3 +116,6 @@ humanizer
 copywriting
 social
 remotion-best-practices
+ffmpeg-skill
+bang-motion
+herk-edit-kit
