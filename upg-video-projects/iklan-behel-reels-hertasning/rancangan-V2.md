@@ -34,4 +34,3 @@ Subtitle S1 = kalimat narasi di atas. Audio: narasi + suara alat asli pelan; tan
 
 ## Riwayat
 - V2 (7 Des 2026): foto sebelum/sesudah hanya di akhir (frame 8), tidak di frame 2 (arahan Dir).
-- 7 Des 2026: Dir menyatakan wajah pasien boleh tampil (pasien sudah izin); mosaik dilepas.

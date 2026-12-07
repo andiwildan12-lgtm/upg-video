@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Rakit video iklan Reels behel V2 (tanpa suara): adegan + overlay (fade-in) + crossfade antar-adegan.
-Pakai: python3 src/rakit.py <keluar.mp4> [--suara narasi.wav]  (jalankan dari folder proyek; cek gerbang ACC dulu)
+Pakai: python3 src/rakit.py <keluar.mp4> [--baris <folder berisi 01.wav..08.wav>]  (jalankan dari folder proyek; cek gerbang ACC dulu)
 Timeline adegan = naskah-suara.md. Klip adegan dari src/potong.sh; a3/a6 versi mosaik mata (a3m/a6m)."""
 import subprocess, sys
 
 KLIP = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8']  # tanpa mosaik: pasien sudah izin wajah tampil (Dir, 7 Des 2026)
-DUR = [4.5, 3.5, 4.5, 5.0, 3.0, 3.0, 6.5, 9.0]
+DUR = [5.62, 3.72, 4.84, 4.75, 2.8, 2.8, 6.29, 10.16]  # = panjang suara per baris + jeda (V2, suara Piper)
 XF = 0.3  # crossfade antar-adegan (detik)
 
 
@@ -26,9 +26,18 @@ def main():
         f.append(f'[{cur}][s{i}]xfade=transition=fade:duration={XF}:offset={t - XF:.3f}[{nxt}]')
         cur, t = nxt, t + DUR[i] - XF
     cmd = ['ffmpeg', '-nostdin', '-v', 'error', '-y'] + inp
-    if suara:
-        cmd += ['-i', suara]
-        amap = ['-map', f'{2 * len(KLIP)}:a', '-c:a', 'aac', '-b:a', '192k']
+    baris = sys.argv[sys.argv.index('--baris') + 1] if '--baris' in sys.argv else None
+    if baris:
+        mulai, acc = [], 0.0
+        for i, d in enumerate(DUR):
+            mulai.append(acc + 0.25); acc += d - XF
+        for i in range(len(KLIP)):
+            cmd += ['-i', f'{baris}/0{i + 1}.wav']
+        n0 = 2 * len(KLIP)
+        for i, m in enumerate(mulai):
+            f.append(f'[{n0 + i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={int(m * 1000)}|{int(m * 1000)}[n{i}]')
+        f.append(''.join(f'[n{i}]' for i in range(len(KLIP))) + f'amix=inputs={len(KLIP)}:normalize=0,apad,atrim=0:{t:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[aud]')
+        amap = ['-map', '[aud]', '-c:a', 'aac', '-b:a', '192k']
     else:
         cmd += ['-f', 'lavfi', '-t', f'{t:.3f}', '-i', 'anullsrc=r=48000:cl=stereo']
         amap = ['-map', f'{2 * len(KLIP)}:a', '-c:a', 'aac', '-b:a', '128k']
