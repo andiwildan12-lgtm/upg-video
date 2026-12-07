@@ -5,7 +5,7 @@ Timeline adegan = naskah-suara.md. Klip adegan dari src/potong.sh; a3/a6 versi m
 import subprocess, sys
 
 KLIP = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8']  # tanpa mosaik: pasien sudah izin wajah tampil (Dir, 7 Des 2026)
-DUR = [5.62, 3.68, 4.66, 4.86, 2.54, 2.51, 5.79, 10.38]  # batas kalimat narasi Denas (stempel waktu per kata ElevenLabs) + crossfade
+DUR = [5.78, 3.76, 4.68, 4.86, 2.38, 2.62, 5.9, 10.22]  # batas kalimat narasi Denas (stempel waktu per kata ElevenLabs) + crossfade
 XF = 0.3  # crossfade antar-adegan (detik)
 
 
@@ -46,7 +46,7 @@ def main():
         cmd += ['-f', 'lavfi', '-t', f'{t:.3f}', '-i', 'anullsrc=r=48000:cl=stereo']
         amap = ['-map', f'{2 * len(KLIP)}:a', '-c:a', 'aac', '-b:a', '128k']
     cmd += ['-filter_complex', ';'.join(f), '-map', f'[{cur}]'] + amap + [
-        '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', '30', '-shortest', '-movflags', '+faststart', out]
+        '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-r', '30', '-shortest', '-movflags', '+faststart', out]
     subprocess.run(cmd, check=True)
     print(out, f'{t:.2f} dtk')
 

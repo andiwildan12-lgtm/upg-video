@@ -23,6 +23,7 @@ Dibaca bersama `panduan-visual-terpadu/references/gerbang-mutu.md` (brief → ce
 | Ilustrasi | **2,5D** (gigi 2,5D + garis penunjuk, `alat-tambahan.md`). 3D realistis ditolak; pustaka 3D lama hanya untuk jalur MOTION/SERIAL 3D |
 | Penutup organik | Template standar: oranye menyapu, logo putih, **"Jangan tunggu sakit untuk ke dokter gigi."** + 1 tombol ("Simpan untuk nanti" / "Komen"). **Tanpa WA, tanpa wajah dokter, tanpa nama cabang** |
 | Penutup iklan | Kartu promo + WA cabang yang benar (template rancangan: WA **hanya untuk iklan**) |
+| Footage iPhone HDR | **Wajib diubah ke warna standar (SDR, bt709) sebelum ditempel logo/teks** dan file final ditandai bt709. Cek: `ffprobe ... color_transfer` harus `bt709`, bukan `arib-std-b67`/`smpte2084`. Kalau tidak, oranye UPG tampil kemerahan di HP (temuan Dir 7 Des 2026). Contoh skrip: `upg-video-projects/iklan-behel-reels-hertasning/src/potong.sh` |
 | Area aman | 1080×1920; teks penting y 250–1520, kanan 120 px kosong. Story desain: bawah 340 px (`desain-grafis-upg`) |
 | Durasi | TikTok min. 40 dtk; IG sesuai isi. Gaya hook per akun: `alur-kerja-konten.md` |
 
@@ -40,7 +41,7 @@ Dibaca bersama `panduan-visual-terpadu/references/gerbang-mutu.md` (brief → ce
 | Rontgen | Alat rontgen dan layar foto rontgen **tidak boleh terlihat** di video mana pun (23 Nov). Video Antang lama yang memuat rontgen **tidak dipakai ulang** tanpa dipotong |
 | Asisten | 1 asisten per tindakan; footage 2 asisten tidak dinarasikan sebagai standar |
 | Camilan/es krim | **Tidak disebut di iklan**; di konten organik boleh bila memang terlihat di footage |
-| Pelafalan | **Semua narasi AI UPG: tulis fonetik "U-Pe-Ge"** di naskah TTS (keputusan Dir 7 Des 2026, menggantikan aturan "UPG apa adanya"); teks layar tetap "UPG" |
+| Pelafalan | **Semua narasi AI UPG: tulis fonetik "U-pege"** di naskah TTS (keputusan Dir 7 Des 2026, menggantikan aturan "UPG apa adanya"); teks layar tetap "UPG" |
 | Data | WA: **Hertasning 0896-7341-5806 · Antang 0895-1013-2102**. Harga, promo, alamat hanya dari skill cabang; yang tidak tertulis → "perlu konfirmasi Dir" |
 
 ## 5. ACC
