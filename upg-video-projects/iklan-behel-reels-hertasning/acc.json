@@ -1,10 +1,10 @@
 {
   "status": "ACC_PRODUKSI",
-  "version": "V2",
-  "draft_file": "rancangan-V2.md",
-  "draft_sha256": "7ec01cf15156373bd3825d66422853f0494ad34bfa57d9004fb7a06dce65621b",
+  "version": "V3",
+  "draft_file": "rancangan-V3.md",
+  "draft_sha256": "1d84e3a16fe7cf2f5ac304a7a86dab5f33779fd22b7101474ea8d7a210d7117a",
   "acc_by": "Dir",
-  "user_message": "gas render coba.",
-  "scope": "Produksi video sesuai rancangan V2 (tidak termasuk unggah media sosial)",
-  "recorded_at": "2026-12-07T13:45:09+00:00"
+  "user_message": "acc",
+  "scope": "Produksi video sesuai rancangan V3 (tidak termasuk unggah media sosial)",
+  "recorded_at": "2026-12-07T23:06:12+00:00"
 }

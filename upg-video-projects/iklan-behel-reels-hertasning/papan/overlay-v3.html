@@ -1,0 +1,129 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Overlay bergerak iklan behel V3</title>
+<!-- Overlay V3 (ACC Dir 7 Des 2026): label kertas bergerak (ditempel → selotip → sapuan stabilo), adegan 8 = 4 kasus pasien, adegan 9 = ajakan WA.
+     Pakai: overlay-v3.html?s=01 … ?s=09 ; window.OPENER.tl di-seek frame demi frame oleh src/render_overlay.py (latar transparan). -->
+<style>
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
+@font-face{font-family:"Courier Prime";font-weight:700;src:url(courier-prime-latin-700-normal.woff2)}
+html,body{margin:0;background:transparent}
+.f{display:none;position:relative;width:1080px;height:1920px;overflow:hidden}
+.f.aktif{display:block}
+.gelap{position:absolute;inset:0;background:rgba(0,0,0,.12)}
+.upg-logo{position:absolute;left:60px;top:160px;width:270px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 2px 8px rgba(0,0,0,.25))}
+.label-kertas{position:absolute;left:0;right:0;display:flex;justify-content:center}
+.gerak{position:relative;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28))}
+.label-kertas .kertas{background:#FFFDF7;padding:18px 44px 22px;clip-path:polygon(0% 6%,8% 1%,17% 5%,27% 0%,38% 4%,49% 1%,60% 5%,71% 0%,82% 4%,92% 1%,100% 5%,99% 50%,100% 95%,90% 100%,79% 96%,68% 100%,57% 95%,46% 99%,35% 95%,24% 100%,13% 96%,3% 100%,0% 94%,1% 50%)}
+.label-kertas .kecil{font:900 36px Nunito;color:#FA7209;letter-spacing:1px}
+.label-kertas .utama{font:700 64px "Courier Prime";color:#2A2A2A;white-space:nowrap}
+.stb{background:linear-gradient(rgba(250,114,9,.47),rgba(250,114,9,.47)) no-repeat 0 62%/0% 54%;padding:0 6px}
+.label-kertas .selotip{position:absolute;right:-16px;top:-14px;width:140px;height:40px;background:rgba(236,224,196,.85);transform:rotate(-8deg);transform-origin:left center}
+.sub-s1{position:absolute;left:90px;right:150px;top:1240px;text-align:center;font:900 66px/1.25 Nunito;color:#fff;opacity:0;
+  text-shadow:0 0 2px #141414,3px 3px 0 #141414,-3px -3px 0 #141414,3px -3px 0 #141414,-3px 3px 0 #141414,0 4px 0 #141414,0 -4px 0 #141414,4px 0 0 #141414,-4px 0 0 #141414,0 6px 14px rgba(0,0,0,.45)}
+.sub-s1 b{color:#FA7209}
+.kartu{position:absolute;left:90px;right:90px;background:#FFFDF7;padding:56px 60px 60px;box-shadow:0 18px 30px rgba(0,0,0,.35)}
+.kartu .kecil{font:900 40px Nunito;color:#FA7209}
+.kartu .harga{font:900 130px/1 Nunito;color:#2A2A2A;margin:14px 0 10px}
+.kartu .det{font:800 46px/1.3 Nunito;color:#2A2A2A}
+.kartu .besar{font:900 84px/1.05 Nunito;color:#2A2A2A;margin-top:10px}
+.kartu .stb{background-position:0 78%;background-size:0% 45%}
+.papan{position:absolute;left:150px;top:330px;width:720px}
+.papan .isi{background:#FFFDF7;padding:30px 40px 36px;box-shadow:0 18px 30px rgba(0,0,0,.35);
+  clip-path:polygon(0 1%,8% 0,20% 1%,34% 0,50% 1%,66% 0,80% 1%,94% 0,100% 1%,99.5% 50%,100% 99%,86% 100%,70% 99%,52% 100%,36% 99%,18% 100%,0 99%,.5% 50%)}
+.papan .kecil{font:900 36px Nunito;color:#FA7209;letter-spacing:1px}
+.foto{position:relative;width:640px;height:360px;margin-top:18px}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:-8px;bottom:14px;background:#FFFDF7;padding:6px 18px;font:700 34px "Courier Prime";color:#2A2A2A}
+.papan .selotip{position:absolute;top:-22px;left:370px;width:150px;height:42px;background:rgba(236,224,196,.9);transform:rotate(-7deg);transform-origin:left center;z-index:2}
+.wa{position:absolute;left:0;right:0;display:flex;justify-content:center}
+.wa div{background:#2A2A2A;color:#fff;border-radius:999px;padding:24px 52px;font:900 50px Nunito;white-space:nowrap}
+.kecilcat{position:absolute;left:0;right:0;text-align:center;font:900 40px Nunito;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+</style></head><body>
+
+<section class="f" id="s01"><div class="gelap"></div><img class="upg-logo" src="logo-upg-mendatar.png">
+  <div class="label-kertas" style="top:330px"><div class="gerak" style="transform:rotate(-2deg)"><div class="kertas"><div class="kecil">BEHEL BISA DICICIL</div><div class="utama"><span class="stb">Mau gigi lebih rapi?</span></div></div><div class="selotip"></div></div></div>
+  <div class="sub-s1 a">Pasang behel di <b>UPG Dental Care,</b> sekarang bisa dicicil!</div></section>
+
+<section class="f" id="s02"><div class="gelap"></div><img class="upg-logo" src="logo-upg-mendatar.png">
+  <div class="sub-s1 a">Behel membantu merapikan <b>susunan gigi</b> dan gigitan.</div></section>
+
+<section class="f" id="s03"><div class="gelap" style="background:rgba(0,0,0,.1)"></div><img class="upg-logo" src="logo-upg-mendatar.png">
+  <div class="label-kertas" style="top:330px"><div class="gerak"><div class="kertas"><div class="kecil">LANGKAH 1</div><div class="utama"><span class="stb">Periksa dulu</span></div></div><div class="selotip"></div></div></div>
+  <div class="sub-s1 a">Semua dimulai dari <b>pemeriksaan,</b> supaya rencananya pas untuk gigimu.</div></section>
+
+<section class="f" id="s04"><div class="gelap"></div><img class="upg-logo" src="logo-upg-mendatar.png">
+  <div class="label-kertas" style="top:330px"><div class="gerak"><div class="kertas"><div class="kecil">LANGKAH 2</div><div class="utama"><span class="stb">Bracket &amp; kawat</span></div></div><div class="selotip"></div></div></div>
+  <div class="sub-s1 a">Bracket dipasang satu per satu, lalu kawatnya. <b>Rapi dan teliti!</b></div></section>
+
+<section class="f" id="s05"><div class="gelap" style="background:rgba(0,0,0,.1)"></div><img class="upg-logo" src="logo-upg-mendatar.png">
+  <div class="sub-s1 a">Dikerjakan langsung oleh <b>dokter gigi.</b></div></section>
+
+<section class="f" id="s06"><img class="upg-logo" src="logo-upg-mendatar.png">
+  <div class="sub-s1 a">Dan ini dia, <b>behel barunya!</b></div></section>
+
+<section class="f" id="s07"><div class="gelap" style="background:rgba(0,0,0,.25)"></div><img class="upg-logo" src="logo-upg-mendatar.png">
+  <div class="kartu gerak" style="top:470px"><div class="kecil">Behel metal, mulai</div><div class="harga"><span class="stb">Rp3 jt</span></div><div class="det">per rahang<br><b>DP 50%,</b> sisanya dicicil 2 kali.</div></div>
+  <div class="sub-s1 a">Mulai <b>tiga juta rupiah</b> per rahang, sisanya dicicil dua kali!</div></section>
+
+<section class="f" id="s08"><div class="gelap" style="background:rgba(0,0,0,.35)"></div><img class="upg-logo" src="logo-upg-mendatar.png">
+  <div class="papan p1"><div class="selotip"></div><div class="isi"><div class="kecil">PROGRES PASIEN 1</div>
+    <div class="foto"><img src="img/ba1-seb.jpg"><div class="tag">SEBELUM</div></div>
+    <div class="foto dua"><img src="img/ba1-pro.jpg"><div class="tag"><span class="stb">PROGRES</span></div></div></div></div>
+  <div class="papan p2"><div class="selotip"></div><div class="isi"><div class="kecil">PROGRES PASIEN 2</div>
+    <div class="foto"><img src="img/ba2-seb.jpg"><div class="tag">SEBELUM</div></div>
+    <div class="foto dua"><img src="img/ba2-pro.jpg"><div class="tag"><span class="stb">PROGRES</span></div></div></div></div>
+  <div class="papan p3"><div class="selotip"></div><div class="isi"><div class="kecil">PROGRES PASIEN 3</div>
+    <div class="foto"><img src="img/ba3-seb.jpg"><div class="tag">SEBELUM</div></div>
+    <div class="foto dua"><img src="img/ba3-pro.jpg"><div class="tag"><span class="stb">PROGRES</span></div></div></div></div>
+  <div class="papan p4"><div class="selotip"></div><div class="isi"><div class="kecil">GIGITAN TERBUKA</div>
+    <div class="foto"><img src="img/ba-sebelum.jpg"><div class="tag">SEBELUM</div></div>
+    <div class="foto dua"><img src="img/ba-sesudah.jpg"><div class="tag"><span class="stb">SESUDAH</span></div></div></div></div>
+  <div class="sub-s1 a" style="top:1290px">Ini <b>progres pasien behel</b> kami di UPG.</div>
+  <div class="sub-s1 b" style="top:1290px">Gigitan terbuka pun kini <b>lebih rapi!</b></div></section>
+
+<section class="f" id="s09"><div class="gelap" style="background:rgba(0,0,0,.35)"></div><img class="upg-logo" src="logo-upg-mendatar.png">
+  <div class="kartu gerak" style="left:150px;right:150px;top:520px;padding:50px 56px 56px"><div class="kecil">BEHEL UPG HERTASNING</div><div class="besar">Konsultasi <span class="stb">dulu</span></div></div>
+  <div class="wa" style="top:900px"><div>WA 0896-7341-5806</div></div>
+  <div class="kecilcat" style="top:1040px">Hasil tiap orang berbeda-beda.</div>
+  <div class="sub-s1 a" style="top:1290px">Hasil tiap orang memang <b>berbeda-beda.</b></div>
+  <div class="sub-s1 b" style="top:1290px">Yuk, konsultasi dulu, chat <b>WhatsApp UPG</b> sekarang!</div></section>
+
+<script src="gsap.min.js"></script>
+<script>
+const s = new URLSearchParams(location.search).get('s') || '01';
+const S = document.getElementById('s' + s); S.classList.add('aktif');
+const q = x => S.querySelector(x), qa = x => S.querySelectorAll(x);
+const tl = gsap.timeline({paused: true});
+// ditempel: masuk dari kiri, miring, mendarat; selotip; sapuan stabilo
+function tempel(el, at, rot) {
+  tl.fromTo(el, {x: -1000, y: 50, rotation: -14}, {x: 0, y: 0, rotation: rot, duration: .55, ease: 'back.out(1.5)'}, at);
+  const sel = el.querySelector('.selotip'); if (sel) tl.from(sel, {scaleX: 0, duration: .18, ease: 'power2.out'}, at + .5);
+  el.querySelectorAll('.stb').forEach(b => tl.to(b, {backgroundSize: b.closest('.kartu') ? '100% 45%' : '100% 54%', duration: .35, ease: 'power3.inOut'}, at + .7));
+}
+function sub(el, from, to) {
+  tl.to(el, {opacity: 1, duration: .2}, from);
+  if (to != null) tl.to(el, {opacity: 0, duration: .12}, to);
+}
+const SUB_SAJA = {'02': 1, '05': 1, '06': 1};
+if (SUB_SAJA[s]) sub(q('.a'), .1);
+if (['01', '03', '04'].includes(s)) { tempel(q('.gerak'), .1, -2); sub(q('.a'), .1); }
+if (s === '07') { tempel(q('.kartu'), .1, -1.5); sub(q('.a'), .1); }
+if (s === '08') {
+  const masuk = [.05, 2.0, 3.9, 5.8], P = [...qa('.papan')];
+  P.forEach((p, i) => {
+    gsap.set(p, {autoAlpha: 0});
+    tl.set(p, {autoAlpha: 1}, masuk[i]);
+    // foto progres/sesudah tampil 0,4 dtk setelah foto sebelum
+    tl.from(p.querySelector('.foto.dua'), {y: 40, opacity: 0, duration: .3, ease: 'power2.out'}, masuk[i] + .45);
+    tempel(p, masuk[i], [-1.5, 1.2, -1, 1.5][i]);
+    if (i < 3) tl.to(p, {x: 1100, rotation: 12, duration: .35, ease: 'power2.in'}, masuk[i + 1] - .1);
+  });
+  sub(q('.a'), .1, 2.58); sub(q('.b'), 5.96);
+}
+if (s === '09') {
+  tempel(q('.kartu'), .05, -1.5);
+  tl.from(q('.wa div'), {scale: .6, opacity: 0, duration: .4, ease: 'back.out(2)'}, .55);
+  tl.from(q('.kecilcat'), {opacity: 0, duration: .3}, .8);
+  sub(q('.a'), .1, 2.17); sub(q('.b'), 2.19);
+}
+window.OPENER = {tl, ready: true};
+</script></body></html>
