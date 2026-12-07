@@ -41,7 +41,7 @@ Dibaca bersama `panduan-visual-terpadu/references/gerbang-mutu.md` (brief → ce
 | Rontgen | Alat rontgen dan layar foto rontgen **tidak boleh terlihat** di video mana pun (23 Nov). Video Antang lama yang memuat rontgen **tidak dipakai ulang** tanpa dipotong |
 | Asisten | 1 asisten per tindakan; footage 2 asisten tidak dinarasikan sebagai standar |
 | Camilan/es krim | **Tidak disebut di iklan**; di konten organik boleh bila memang terlihat di footage |
-| Pelafalan | **Semua narasi AI UPG: tulis fonetik "U-pege"** di naskah TTS (keputusan Dir 7 Des 2026, menggantikan aturan "UPG apa adanya"); teks layar tetap "UPG" |
+| Pelafalan | **Semua narasi AI UPG: tulis fonetik "Uu-pe-ge"** di naskah TTS (keputusan Dir 7 Des 2026 setelah uji 5 ejaan dengan suara Rocky: "Nomor 3 bagus"; menggantikan "U-pege" dan "UPG apa adanya"; contoh suara `upg-video-projects/iklan-behel-reels-hertasning/audio/uji-klinik-gigi-3-Uu-pe-ge.mp3`); teks layar tetap "UPG" |
 | Data | WA: **Hertasning 0896-7341-5806 · Antang 0895-1013-2102**. Harga, promo, alamat hanya dari skill cabang; yang tidak tertulis → "perlu konfirmasi Dir" |
 
 ## 5. ACC
