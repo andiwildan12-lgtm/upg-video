@@ -36,7 +36,7 @@ Dibaca bersama `panduan-visual-terpadu/references/gerbang-mutu.md` (brief → ce
 ## 4. Orang, privasi, klaim
 | Hal | Aturan berlaku |
 |---|---|
-| Wajah dokter | **Edukasi/organik: boleh** (thumbnail video yang dijelaskan dokter = foto dokter). **Desain iklan/promo (statis): tanpa wajah dokter**; tangan saat tindakan, alat, dan hasil boleh (kode etik, 2 Des). **Video iklan: dokter boleh tampil bermasker** (keputusan Dir 5 Des 2026, diusulkan Bayu; pertama di iklan PSA Hertasning), syarat: dokter yang tampil setuju dipakai untuk iklan, pasien tidak dikenali atau ada izin tertulis |
+| Wajah dokter | **Edukasi/organik: boleh** (thumbnail video yang dijelaskan dokter = foto dokter). **Desain iklan/promo (statis): tanpa wajah dokter**; tangan saat tindakan, alat, dan hasil boleh (kode etik, 2 Des). **Video iklan: dokter boleh tampil bermasker** (keputusan Dir 5 Des 2026, diusulkan Bayu; pertama di iklan PSA Hertasning); **wajah dokter jangan terlihat dari depan, dari belakang atau tangan saja boleh** (keputusan Dir 7 Des 2026, iklan Reels behel V4), syarat: dokter yang tampil setuju dipakai untuk iklan, pasien tidak dikenali atau ada izin tertulis |
 | Pasien | Organik: mosaik/samarkan wajah (cek tiap 0,5 dtk). Wajah tampil hanya dengan izin. Before-after: izin tertulis |
 | Rontgen | Alat rontgen dan layar foto rontgen **tidak boleh terlihat** di video mana pun (23 Nov). Video Antang lama yang memuat rontgen **tidak dipakai ulang** tanpa dipotong |
 | Asisten | 1 asisten per tindakan; footage 2 asisten tidak dinarasikan sebagai standar |
