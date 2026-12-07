@@ -6,7 +6,7 @@ import sys, pathlib
 from playwright.sync_api import sync_playwright
 
 FPS = 30
-FRAMES = {'01': 40, '02': 15, '03': 40, '04': 40, '05': 15, '06': 15, '07': 40, '08': 258, '09': 75}
+FRAMES = {'01': 40, '02': 15, '03': 40, '04': 40, '05': 15, '06': 15, '07': 40, '08': 255, '09': 75}
 html = pathlib.Path('papan/overlay-v3.html').resolve()
 pilih = sys.argv[1:] or list(FRAMES)
 with sync_playwright() as pw:

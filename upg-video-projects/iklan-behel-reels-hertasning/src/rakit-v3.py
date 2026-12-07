@@ -5,9 +5,9 @@ lalu "Gigitan terbuka pun kini lebih rapi!" jatuh tepat saat kartu gigitan terbu
 Pakai (dari folder proyek): python3 src/rakit-v3.py out/iklan-behel-reels-hertasning-V3.mp4"""
 import subprocess, sys
 
-DUR = [5.72, 3.73, 4.67, 5.18, 2.29, 2.63, 5.86, 8.57, 5.95]  # batas kalimat narasi + crossfade
+DUR = [5.72, 3.73, 4.79, 5.02, 2.35, 2.62, 5.86, 8.49, 5.95]  # V4 (narasi Uu-pe-ge)  # batas kalimat narasi + crossfade
 XF = 0.3
-SUARA, POTONG, JEDA = 'audio/narasi-rocky-v3.mp3', 30.58, 3.2
+SUARA, POTONG, JEDA = 'audio/narasi-rocky-v4-uupege.mp3', 30.51, 3.2  # V3: narasi-rocky-v3.mp3, 30.58
 
 
 def main():

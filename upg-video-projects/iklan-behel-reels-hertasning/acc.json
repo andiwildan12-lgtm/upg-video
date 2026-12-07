@@ -1,10 +1,10 @@
 {
   "status": "ACC_PRODUKSI",
-  "version": "V3",
-  "draft_file": "rancangan-V3.md",
-  "draft_sha256": "1d84e3a16fe7cf2f5ac304a7a86dab5f33779fd22b7101474ea8d7a210d7117a",
+  "version": "V4",
+  "draft_file": "rancangan-V4.md",
+  "draft_sha256": "88827093c41d31780a5bf0f6b081f140b23068ac5509eabc3f40cdf5829d372a",
   "acc_by": "Dir",
-  "user_message": "acc",
-  "scope": "Produksi video sesuai rancangan V3 (tidak termasuk unggah media sosial)",
-  "recorded_at": "2026-12-07T23:06:12+00:00"
+  "user_message": "Coba render dulu, bisa cek.",
+  "scope": "Produksi video sesuai rancangan V4 (tidak termasuk unggah media sosial)",
+  "recorded_at": "2026-12-07T23:49:59+00:00"
 }

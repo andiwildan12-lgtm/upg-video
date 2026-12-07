@@ -108,7 +108,7 @@ if (SUB_SAJA[s]) sub(q('.a'), .1);
 if (['01', '03', '04'].includes(s)) { tempel(q('.gerak'), .1, -2); sub(q('.a'), .1); }
 if (s === '07') { tempel(q('.kartu'), .1, -1.5); sub(q('.a'), .1); }
 if (s === '08') {
-  const masuk = [.05, 2.0, 3.9, 5.8], P = [...qa('.papan')];
+  const masuk = [.05, 2.0, 3.8, 5.6], P = [...qa('.papan')];
   P.forEach((p, i) => {
     gsap.set(p, {autoAlpha: 0});
     tl.set(p, {autoAlpha: 1}, masuk[i]);
@@ -117,13 +117,13 @@ if (s === '08') {
     tempel(p, masuk[i], [-1.5, 1.2, -1, 1.5][i]);
     if (i < 3) tl.to(p, {x: 1100, rotation: 12, duration: .35, ease: 'power2.in'}, masuk[i + 1] - .1);
   });
-  sub(q('.a'), .1, 2.58); sub(q('.b'), 5.96);
+  sub(q('.a'), .1, 2.5); sub(q('.b'), 5.77);
 }
 if (s === '09') {
   tempel(q('.kartu'), .05, -1.5);
   tl.from(q('.wa div'), {scale: .6, opacity: 0, duration: .4, ease: 'back.out(2)'}, .55);
   tl.from(q('.kecilcat'), {opacity: 0, duration: .3}, .8);
-  sub(q('.a'), .1, 2.17); sub(q('.b'), 2.19);
+  sub(q('.a'), .1, 2.07); sub(q('.b'), 2.11);
 }
 window.OPENER = {tl, ready: true};
 </script></body></html>
