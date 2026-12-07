@@ -1,0 +1,61 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Papan gambar V3 akhir iklan behel</title>
+<!-- Papan gambar V3 (7 Des 2026, sesi Dir, belum ACC): adegan 8 = progres 3 pasien (foto Dir "A-progres-jelas"), adegan 9 = ajakan WA.
+     Gaya baku video UPG; foto sebelum/progres ukuran sedang di kartu kertas (bukan layar penuh, aturan iklan Meta/TikTok). -->
+<style>
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
+@font-face{font-family:"Courier Prime";font-weight:700;src:url(courier-prime-latin-700-normal.woff2)}
+body{margin:0;background:#333}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden;margin:0}
+.f>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gelap{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.upg-logo{position:absolute;left:60px;top:160px;width:270px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 2px 8px rgba(0,0,0,.25))}
+.sub-s1{position:absolute;left:90px;right:150px;top:1290px;text-align:center;font:900 66px/1.25 Nunito;color:#fff;
+  text-shadow:0 0 2px #141414,3px 3px 0 #141414,-3px -3px 0 #141414,3px -3px 0 #141414,-3px 3px 0 #141414,0 4px 0 #141414,0 -4px 0 #141414,4px 0 0 #141414,-4px 0 0 #141414,0 6px 14px rgba(0,0,0,.45)}
+.sub-s1 b{color:#FA7209}
+.papan{position:absolute;left:150px;top:330px;width:720px;background:#FFFDF7;padding:30px 40px 36px;transform:rotate(-1.5deg);box-shadow:0 18px 30px rgba(0,0,0,.35);
+  clip-path:polygon(0 1%,8% 0,20% 1%,34% 0,50% 1%,66% 0,80% 1%,94% 0,100% 1%,99.5% 50%,100% 99%,86% 100%,70% 99%,52% 100%,36% 99%,18% 100%,0 99%,.5% 50%)}
+.papan .kecil{font:900 36px Nunito;color:#FA7209;letter-spacing:1px}
+.foto{position:relative;width:640px;height:360px;margin-top:18px}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:-8px;bottom:14px;background:#FFFDF7;padding:6px 18px;font:700 34px "Courier Prime";color:#2A2A2A}
+.tag.pro span{background:linear-gradient(transparent 40%,rgba(250,114,9,.5) 40%,rgba(250,114,9,.5) 92%,transparent 92%);padding:0 4px}
+.selotip{position:absolute;top:300px;left:520px;width:150px;height:42px;background:rgba(236,224,196,.9);transform:rotate(-7deg);z-index:2}
+.wa{position:absolute;left:50%;transform:translateX(-50%);background:#2A2A2A;color:#fff;border-radius:999px;padding:24px 52px;font:900 50px Nunito;white-space:nowrap}
+.kecilcat{position:absolute;left:0;right:0;text-align:center;font:900 40px Nunito;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.kartu{position:absolute;left:150px;right:150px;background:#FFFDF7;padding:50px 56px 56px;transform:rotate(-1.5deg);box-shadow:0 18px 30px rgba(0,0,0,.35)}
+.kartu .kecil{font:900 40px Nunito;color:#FA7209}
+.kartu .besar{font:900 84px/1.05 Nunito;color:#2A2A2A;margin-top:10px}
+.kartu .besar span{background:linear-gradient(transparent 50%,rgba(250,114,9,.55) 50%,rgba(250,114,9,.55) 92%,transparent 92%)}
+</style></head><body>
+
+<!-- 8a/8b/8c PROGRES PASIEN: kartu kertas ditempel, foto sebelum lalu progres muncul dari bawah, ganti pasien dengan geser kertas -->
+<section class="f" data-name="08a"><img class="bg" src="img/3487b.jpg"><div class="gelap"></div>
+  <img class="upg-logo" src="logo-upg-mendatar.png"><div class="selotip"></div>
+  <div class="papan"><div class="kecil">PROGRES PASIEN 1</div>
+    <div class="foto"><img src="img/ba1-seb.jpg"><div class="tag">SEBELUM</div></div>
+    <div class="foto"><img src="img/ba1-pro.jpg"><div class="tag pro"><span>PROGRES</span></div></div></div>
+  <div class="sub-s1">Ini <b>progres pasien behel</b> kami di UPG.</div></section>
+
+<section class="f" data-name="08b"><img class="bg" src="img/3487b.jpg"><div class="gelap"></div>
+  <img class="upg-logo" src="logo-upg-mendatar.png"><div class="selotip"></div>
+  <div class="papan"><div class="kecil">PROGRES PASIEN 2</div>
+    <div class="foto"><img src="img/ba2-seb.jpg"><div class="tag">SEBELUM</div></div>
+    <div class="foto"><img src="img/ba2-pro.jpg"><div class="tag pro"><span>PROGRES</span></div></div></div>
+  <div class="sub-s1">Ini <b>progres pasien behel</b> kami di UPG.</div></section>
+
+<section class="f" data-name="08c"><img class="bg" src="img/3487b.jpg"><div class="gelap"></div>
+  <img class="upg-logo" src="logo-upg-mendatar.png"><div class="selotip"></div>
+  <div class="papan"><div class="kecil">PROGRES PASIEN 3</div>
+    <div class="foto"><img src="img/ba3-seb.jpg"><div class="tag">SEBELUM</div></div>
+    <div class="foto"><img src="img/ba3-pro.jpg"><div class="tag pro"><span>PROGRES</span></div></div></div>
+  <div class="sub-s1">Hasil tiap orang memang <b>berbeda-beda.</b></div></section>
+
+<!-- 9 AJAKAN -->
+<section class="f" data-name="09"><img class="bg" src="img/3487b.jpg"><div class="gelap"></div>
+  <img class="upg-logo" src="logo-upg-mendatar.png">
+  <div class="kartu" style="top:520px"><div class="kecil">BEHEL UPG HERTASNING</div><div class="besar">Konsultasi <span>dulu</span></div></div>
+  <div class="wa" style="top:900px">WA 0896-7341-5806</div>
+  <div class="kecilcat" style="top:1040px">Hasil tiap orang berbeda-beda.</div>
+  <div class="sub-s1">Yuk, konsultasi dulu, chat <b>WhatsApp UPG</b> sekarang!</div></section>
+</body></html>
