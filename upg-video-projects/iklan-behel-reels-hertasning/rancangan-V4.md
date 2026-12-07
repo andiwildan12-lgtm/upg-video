@@ -14,14 +14,14 @@ kertas masuk dari samping lalu "ditempel" (miring → mendarat, 0,5 dtk) → sel
 | 2 | 4–7 | 3490 close-up behel | - |
 | 3 | 7–11 | **3487 close-up pemeriksaan behel dengan kaca mulut (tanpa wajah dokter)** | Label bergerak: LANGKAH 1 / "Periksa dulu" |
 | 4 | 11–16 | 3493 tangan memasang bracket | Label bergerak: LANGKAH 2 / "Bracket & kawat" |
-| 5 | 16–19 | **3495 close-up tangan dokter bekerja (tanpa wajah dokter)** | - |
+| 5 | 16–19 | **3498 dokter bekerja, dibingkai dari bahu ke bawah: baju dokter, sarung tangan, alat terlihat; wajah tidak masuk bingkai** | - |
 | 6 | 19–22 | 3496 pasien melihat behel di cermin | - |
 | 7 | 22–28 | 3487 diburamkan + kartu harga bergerak | "Behel metal, mulai Rp3 jt per rahang. DP 50%, sisanya dicicil 2 kali." |
 | 8a | 28–30 | 3487 diburamkan + kartu kertas: foto SEBELUM atas, PROGRES bawah (Pasien 1, P10) | "Ini progres pasien behel kami di U-pege." |
 | 8b | 30–33 | idem, Pasien 2 (P11) | (lanjutan kalimat) |
 | 8c | 33–35 | idem, Pasien 3 (P12) | (lanjutan kalimat) |
 | 8d | 35–39 | idem, kasus **gigitan terbuka** (foto feed before-after 6 Des), label SEBELUM / **SESUDAH** (behel sudah dilepas); penutup bukti, pilihan Dir | "Gigitan terbuka pun kini lebih rapi!" |
-| 9 | 39–46 | kartu "KLINIK GIGI UPG DENTAL CARE / Konsultasi dulu" + tombol WA 0896-7341-5806 + catatan kecil "Hasil tiap orang berbeda-beda." | "Hasil tiap orang memang berbeda-beda. Yuk, konsultasi dulu, chat WhatsApp U-pege sekarang!" |
+| 9 | 39–46 | kartu "KLINIK GIGI UPG DENTAL / Konsultasi dulu" + tombol WA 0896-7341-5806 + catatan kecil "Hasil tiap orang berbeda-beda." | "Hasil tiap orang memang berbeda-beda. Yuk, konsultasi dulu, chat WhatsApp U-pege sekarang!" |
 
 Ganti pasien: kertas lama digeser keluar, kertas baru ditempel (gerak yang sama dengan label). Foto PROGRES muncul 0,4 dtk setelah foto SEBELUM.
 
@@ -51,5 +51,5 @@ Ganti pasien: kertas lama digeser keluar, kertas baru ditempel (gerak yang sama 
 - Durasi total ±46 dtk (memenuhi TikTok min. 40 dtk).
 
 ## Riwayat
-- V4 (7 Des 2026, arahan Dir setelah melihat render V3): wajah dokter tidak tampil dari depan (dari belakang boleh), jadi adegan 3 (3485) dan 5 (3498) diganti footage close-up tangan/alat; label kecil kartu adegan 9 "BEHEL UPG HERTASNING" diganti "KLINIK GIGI UPG DENTAL CARE". Narasi, waktu, dan adegan lain tidak berubah.
+- V4 (7 Des 2026, arahan Dir setelah melihat render V3): wajah dokter tidak tampil dari depan (dari belakang boleh), jadi adegan 3 (3485) dan 5 (3498) diganti footage close-up tangan/alat; label kecil kartu adegan 9 "BEHEL UPG HERTASNING" diganti "KLINIK GIGI UPG DENTAL" (Dir: "hilangkan saja care-nya"). Adegan 5: penonton tetap tahu dikerjakan dokter gigi, tapi wajah dokter tidak bisa dikenali (bingkai dari bahu ke bawah). Narasi, waktu, dan adegan lain tidak berubah.
 - V3 (7 Des 2026): label bergerak, progres 3 pasien di akhir, ajakan WA dipisah (arahan Dir). Revisi sebelum ACC: + kasus gigitan terbuka (4 kasus).
