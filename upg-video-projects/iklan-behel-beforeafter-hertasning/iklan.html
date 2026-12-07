@@ -9,38 +9,56 @@
 .tanya{position:absolute;left:64px;font-weight:900;font-size:44px}
 .ba{position:absolute;left:64px;width:620px;display:flex;gap:24px}
 .ba .tag{font-size:26px;padding:6px 18px 9px;top:-22px}
+.panel{position:absolute}
+.poin{position:absolute;list-style:none}
+.poin li{display:flex;gap:18px;align-items:center;font-weight:800;font-size:32px;padding:9px 0}
+.poin .tanda{width:44px;height:44px;font-size:26px}
 .ba-ket{position:absolute;font-weight:800;font-size:26px;color:var(--ink)}
 .ba .foto{position:relative;flex:1}
 </style></head><body>
-<!-- Iklan behel + sebelum/sesudah, UPG Hertasning. Draf V2, 7 Des 2026, sesi Dir, belum ACC. V2: foto sebelum/sesudah dikecilkan (arahan Dir: aturan Meta/TikTok soal before-after).
+<!-- Iklan behel + sebelum/sesudah, UPG Hertasning. Draf V3, 7 Des 2026, sesi Dir, belum ACC. V3: latar putih diberi panel kertas krem sobek + selotip, foto behel kecil di samping judul, 3 poin manfaat (arahan Dir "latar putih kasih menarik"). V2: foto sebelum/sesudah dikecilkan (arahan Dir: aturan Meta/TikTok soal before-after).
      Arah dari Dir: "kek gini" (iklan pesaing: harga besar + foto dari gini/jadi gini + cicilan + tombol WA), tetap gaya baku UPG.
      Data resmi (upg-hertasning-video §2): mulai Rp3 jt per rahang (metal), DP 50%, sisanya dicicil 2 kali. WA 0896-7341-5806.
      Foto sebelum/sesudah = proyek beforeafter-behel (gigitan terbuka, koreksi Dir 6 Des). Izin tertulis pasien: lihat beforeafter-behel/IZIN.md.
      Risiko: kebijakan Meta membatasi foto sebelum/sesudah untuk iklan kesehatan & penampilan; siapkan versi cadangan tanpa foto sebelum/sesudah (iklan-behel-hertasning). -->
 <section class="canvas iklan45" data-name="iklan-behel-ba-4x5">
   <div class="kepala" style="top:60px"><img src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"></div>
-  <div class="tanya" style="top:180px">Gigi tidak rapi bisa dirawat.</div>
-  <h1 style="top:250px;font-size:120px">Behel mulai <span class="stabilo">Rp3 jt.</span></h1>
+  <div class="tanya" style="top:175px;font-size:44px">Gigi tidak rapi bisa dirawat.</div>
+  <h1 style="top:240px;font-size:120px">Behel mulai <span class="stabilo">Rp3 jt.</span></h1>
+  <div class="foto" style="left:786px;top:250px;width:230px;height:270px;transform:rotate(4deg)"><div class="isi"><img src="foto/behel.jpg" alt="Behel terpasang di gigi pasien UPG" style="object-position:50% 50%"></div><div class="selotip" style="left:40px;top:-18px;transform:rotate(-6deg)"></div></div>
   <div class="jadwal" style="top:540px">Per rahang, <b>DP 50%,</b> sisanya dicicil 2 kali.</div>
-  <div class="ba" style="top:700px;height:200px">
+  <div class="panel sobek bayang" style="left:40px;right:40px;top:640px;height:560px;transform:rotate(-0.8deg)">
+  <div class="ba" style="top:80px;left:56px;height:200px">
     <div class="foto" style="transform:rotate(-1.5deg)"><div class="isi"><img src="foto/sebelum.jpg" alt="Sebelum perawatan behel, gigitan terbuka" style="object-position:50% 55%"></div><div class="tag sobek bayang">SEBELUM</div></div>
     <div class="foto" style="transform:rotate(1.2deg)"><div class="isi"><img src="foto/sesudah.jpg" alt="Sesudah perawatan behel, gigi lebih rapi" style="object-position:50% 50%"></div><div class="tag sesudah">SESUDAH</div></div>
   </div>
-  <div class="ba-ket" style="left:720px;top:740px;width:300px">Contoh hasil perawatan pasien UPG. <span class="stabilo">Hasil tiap orang berbeda-beda.</span></div>
-  <div class="manfaat" style="top:980px;font-size:30px">Dikerjakan dokter gigi. <span>S&amp;K berlaku.</span></div>
-  <div class="bawah"><div class="ajak" style="font-size:32px">Konsultasi dulu</div><div class="tombol">WA 0896-7341-5806</div></div>
+  <div class="ba-ket" style="left:700px;top:105px;width:270px">Contoh hasil pasien UPG. <span class="stabilo" style="white-space:nowrap">Hasil tiap orang</span> <span class="stabilo">berbeda-beda.</span></div>
+  <ul class="poin" style="left:56px;right:56px;top:325px">
+    <li><span class="tanda ok">✓</span>Pilihan metal, keramik, self-ligating</li>
+    <li><span class="tanda ok">✓</span>Dikerjakan dokter gigi</li>
+    <li><span class="tanda ok">✓</span>Konsultasi dulu sebelum mulai</li></ul>
+  </div>
+  <div class="selotip" style="left:110px;top:622px;transform:rotate(-8deg)"></div><div class="selotip" style="right:110px;top:626px;transform:rotate(6deg)"></div>
+  <div class="bawah"><div class="ajak" style="font-size:30px">S&amp;K berlaku.</div><div class="tombol">WA 0896-7341-5806</div></div>
 </section>
 <section class="canvas story" data-name="iklan-behel-ba-story-9x16">
-  <div class="kepala" style="top:260px"><img src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"></div>
-  <div class="tanya" style="top:400px;font-size:52px">Gigi tidak rapi bisa dirawat.</div>
-  <h1 style="top:480px;font-size:140px">Behel mulai <span class="stabilo">Rp3 jt.</span></h1>
-  <div class="jadwal" style="top:820px;font-size:44px">Per rahang, <b>DP 50%,</b> sisanya dicicil 2 kali.</div>
-  <div class="ba" style="top:990px;height:200px">
+  <div class="kepala" style="top:290px"><img src="aset/logo-upg-mendatar.png" alt="UPG Dental Care"></div>
+  <div class="tanya" style="top:405px;font-size:50px">Gigi tidak rapi bisa dirawat.</div>
+  <h1 style="top:470px;font-size:128px">Behel mulai <span class="stabilo">Rp3 jt.</span></h1>
+  <div class="foto" style="left:806px;top:552px;width:210px;height:180px;transform:rotate(4deg)"><div class="isi"><img src="foto/behel.jpg" alt="Behel terpasang di gigi pasien UPG" style="object-position:50% 50%"></div><div class="selotip" style="left:40px;top:-18px;transform:rotate(-6deg)"></div></div>
+  <div class="jadwal" style="top:770px">Per rahang, <b>DP 50%,</b> sisanya dicicil 2 kali.</div>
+  <div class="panel sobek bayang" style="left:40px;right:40px;top:870px;height:560px;transform:rotate(-0.8deg)">
+  <div class="ba" style="top:80px;left:56px;height:200px">
     <div class="foto" style="transform:rotate(-1.5deg)"><div class="isi"><img src="foto/sebelum.jpg" alt="Sebelum perawatan behel, gigitan terbuka" style="object-position:50% 55%"></div><div class="tag sobek bayang">SEBELUM</div></div>
     <div class="foto" style="transform:rotate(1.2deg)"><div class="isi"><img src="foto/sesudah.jpg" alt="Sesudah perawatan behel, gigi lebih rapi" style="object-position:50% 50%"></div><div class="tag sesudah">SESUDAH</div></div>
   </div>
-  <div class="ba-ket" style="left:720px;top:1020px;width:300px">Contoh hasil perawatan pasien UPG. <span class="stabilo">Hasil tiap orang berbeda-beda.</span></div>
-  <div class="manfaat" style="top:1290px;font-size:32px">Dikerjakan dokter gigi. <span>S&amp;K berlaku.</span></div>
-  <div class="bawah" style="bottom:340px"><div class="ajak" style="font-size:32px">Konsultasi dulu</div><div class="tombol">WA 0896-7341-5806</div></div>
+  <div class="ba-ket" style="left:700px;top:105px;width:270px">Contoh hasil pasien UPG. <span class="stabilo" style="white-space:nowrap">Hasil tiap orang</span> <span class="stabilo">berbeda-beda.</span></div>
+  <ul class="poin" style="left:56px;right:56px;top:325px">
+    <li><span class="tanda ok">✓</span>Pilihan metal, keramik, self-ligating</li>
+    <li><span class="tanda ok">✓</span>Dikerjakan dokter gigi</li>
+    <li><span class="tanda ok">✓</span>Konsultasi dulu sebelum mulai</li></ul>
+  </div>
+  <div class="selotip" style="left:110px;top:852px;transform:rotate(-8deg)"></div><div class="selotip" style="right:110px;top:856px;transform:rotate(6deg)"></div>
+  <div class="bawah" style="bottom:340px"><div class="ajak" style="font-size:30px">S&amp;K berlaku.</div><div class="tombol">WA 0896-7341-5806</div></div>
 </section>
 </body></html>
