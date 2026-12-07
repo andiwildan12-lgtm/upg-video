@@ -6,9 +6,9 @@ Catatan Meta: foto sebelum/sesudah bisa ditolak/dibatasi untuk iklan kesehatan &
 ## Teks utama (≤125 karakter)
 | Sudut | Teks | Karakter |
 |---|---|---|
-| A. Hasil | Gigi tidak rapi bisa dirawat dengan behel. Hasil tiap orang berbeda, rencana perawatan dibuat setelah pemeriksaan. | 113 |
-| B. Harga & cicilan | Behel mulai Rp3 jt per rahang. Cukup DP 50%, sisanya dicicil 2 kali. Konsultasi dulu lewat WhatsApp. | 104 |
-| C. Pilihan | Pilihan behel metal, keramik, dan self-ligating di UPG Hertasning. Mulai Rp3 jt per rahang, bisa dicicil. | 106 |
+| A. Hasil | Gigi tidak rapi bisa dirawat dengan behel. Hasil tiap orang berbeda, rencana perawatan dibuat setelah pemeriksaan. | 114 |
+| B. Harga & cicilan | Behel mulai Rp3 jt per rahang. Cukup DP 50%, sisanya dicicil 2 kali. Konsultasi dulu lewat WhatsApp. | 100 |
+| C. Pilihan | Pilihan behel metal, keramik, dan self-ligating di UPG Hertasning. Mulai Rp3 jt per rahang, bisa dicicil. | 105 |
 
 ## Judul (≤40)
 - Behel Mulai Rp3 Jt per Rahang (29)
