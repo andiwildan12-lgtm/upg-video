@@ -58,6 +58,7 @@ Ritme grid yang disetujui (simulasi `simulasi-grid-ig/v2`): **2 Reels + 1 feed p
 | Carousel tanya jawab (isi klinis belum bersumber: **perlu dicek dokter sebelum dipakai ulang**; tiru tata letaknya saja, bukan isinya) | `carousel-cabut-saat-sakit` |
 | Feed promo | `feed-promo-scaling` |
 | Iklan Meta (scaling, behel, PSA mulai Rp1,2 jutaan) | `iklan-scaling-hertasning`, `iklan-behel-hertasning`, `iklan-psa-hertasning` |
+| Iklan Meta + foto sebelum/sesudah kecil + panel kertas krem (ACC Dir 7 Des 2026) | `iklan-behel-beforeafter-hertasning` |
 | Ucapan hari besar | `ucapan-tahun-baru`, `ucapan-sumpah-pemuda` |
 | Before-after (cabut = pakai lingkaran; bleaching & gigi tiruan = tanpa) | `beforeafter-cabut-geraham`, `beforeafter-bleaching`, `beforeafter-gigi-tiruan-depan` |
 Foto tiap proyek tidak ada di repo; sumbernya di `FOTO.md` proyek itu.

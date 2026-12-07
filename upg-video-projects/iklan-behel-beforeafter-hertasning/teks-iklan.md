@@ -1,4 +1,4 @@
-# Teks iklan Meta: behel + sebelum/sesudah, UPG Hertasning (DRAF V1, 7 Des 2026, belum ACC)
+# Teks iklan Meta: behel + sebelum/sesudah, UPG Hertasning (V3 ACC Dir 7 Des 2026)
 Gambar: `iklan.html` (feed 4:5 + story 9:16). Tombol: **Kirim Pesan WhatsApp**.
 Data resmi: mulai Rp3 jt per rahang (metal), keramik Rp3,5 jt, self-ligating Rp4,5 jt; DP 50%, sisanya dicicil 2 kali; WA 0896-7341-5806; Jl. Letjen Hertasning No.50.
 Catatan Meta: foto sebelum/sesudah bisa ditolak/dibatasi untuk iklan kesehatan & penampilan. Bila ditolak, pakai `iklan-behel-hertasning` (tanpa foto sebelum/sesudah) dengan teks yang sama.
