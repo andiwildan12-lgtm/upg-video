@@ -1,10 +1,10 @@
 {
   "status": "ACC_PRODUKSI",
-  "version": "V4",
-  "draft_file": "rancangan-V4.md",
-  "draft_sha256": "88827093c41d31780a5bf0f6b081f140b23068ac5509eabc3f40cdf5829d372a",
+  "version": "V5",
+  "draft_file": "rancangan-V5.md",
+  "draft_sha256": "c9d06333d699a36403841ed2c02fdaf958fa2bdef4e3dd874ed9f97c8ce7de67",
   "acc_by": "Dir",
-  "user_message": "Coba render dulu, bisa cek.",
-  "scope": "Produksi video sesuai rancangan V4 (tidak termasuk unggah media sosial)",
-  "recorded_at": "2026-12-07T23:49:59+00:00"
+  "user_message": "Gas",
+  "scope": "Produksi video sesuai rancangan V5 (tidak termasuk unggah media sosial)",
+  "recorded_at": "2026-12-08T00:07:27+00:00"
 }
