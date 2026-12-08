@@ -12,7 +12,7 @@
 
 ## Pelafalan
 - Periksa pelafalan "UPG", istilah layanan (scaling, karang gigi, ortodonti, dll.), angka, dan nama brand.
-- **"UPG" ditulis fonetik "Uu-pe-ge"** di naskah TTS (keputusan Dir 7 Des 2026, menggantikan "U-pege" dan aturan 15 Nov "UPG apa adanya"). Teks layar tetap "UPG".
+- **"UPG" ditulis fonetik "Uupe-ge"** di naskah TTS (keputusan Dir 8 Des 2026, menggantikan "Uu-pe-ge" 7 Des, "U-pege", dan aturan 15 Nov "UPG apa adanya"). Teks layar tetap "UPG".
 - Istilah Inggris ("scaling", "Happy Hour") ditulis biasa untuk suara Denas/eleven_v4. Ejaan fonetis seperti "skeling" hanya dipakai kalau Dir melaporkan pelafalannya salah. Teks layar tetap ejaan resmi.
 
 ## Naskah voiceover bertanda jeda
@@ -20,7 +20,7 @@ Di rancangan, selain naskah narasi biasa, tulis **versi voiceover** untuk dibaca
 - Satu baris = satu tarikan napas. Kalimat 5–12 kata.
 - `/` = jeda pendek (±0,3 dtk), `//` = jeda panjang (±0,6 dtk).
 - **KAPITAL** = kata yang ditekan, maksimal 1 per kalimat.
-- Angka dan singkatan ditulis seperti diucapkan ("dua ratus ribu"). Nama brand ditulis **"Uu-pe-ge"** (keputusan Dir 7 Des 2026).
+- Angka dan singkatan ditulis seperti diucapkan ("dua ratus ribu"). Nama brand ditulis **"Uupe-ge"** (keputusan Dir 8 Des 2026).
 - Penanda bagian: `[HOOK]`, `[PENJELASAN]`, `[SOLUSI]`, `[PROMO]`, `[CTA]`.
 - Di akhir: `Jumlah kata: N · Perkiraan durasi: ~X dtk (2,6 kata/dtk, suara Denas)`.
 

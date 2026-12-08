@@ -39,7 +39,7 @@ Versi 0.1 (18 Nov 2026). Status: [USULAN] kecuali ditandai lain.
 
 ## 1b. Suara narator Antang [DISEPAKATI 18 Nov 2026]
 - **Tio – Persuasive & Convincing** (voice_id `5U7QzveIXT8fIoBXaoUC`), model eleven_v4. Ciri khas Antang: lugas, energik, meyakinkan (beda dari Ricky/Ruma yang lembut).
-- Pengucapan UPG: **ikuti `upg-video/references/aturan-berlaku.md`** (sejak 7 Des 2026 tulis fonetik `Uu-pe-ge`, jangan "UPG"). Catatan lama "U-Pe-Ge" di bawah sudah diganti.
+- Pengucapan UPG: **ikuti `upg-video/references/aturan-berlaku.md`** (sejak 8 Des 2026 tulis fonetik `Uupe-ge`, jangan "UPG"). Catatan lama "U-Pe-Ge" di bawah sudah diganti.
 - Kandidat ditolak: Macazzart (logat Makassar), Zulsyifah (wanita).
 - Catatan: cek supaya tidak sama dengan suara iklan Hertasning.
 
