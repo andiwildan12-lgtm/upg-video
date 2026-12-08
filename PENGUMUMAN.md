@@ -4,10 +4,10 @@ Aturan tampil: lihat CLAUDE.md, "Pengumuman aktif". Pengumuman berstatus **AKTIF
 
 ---
 
-## [AKTIF] Pembaruan 8 Des 2026: pelafalan UPG, wajah dokter di video iklan, alat edit baru (keputusan Dir)
+## [AKTIF] Pembaruan 8 Des 2026: pelafalan UPG, wajah dokter di iklan behel, alat edit baru (keputusan Dir)
 
 1. **Narasi AI menyebut UPG "Uupe-ge".** Di naskah suara (ElevenLabs) tulis **Uupe-ge**, bukan "UPG"/"U-pege"/"Uu-pe-ge". Teks di layar tetap **UPG**. Contoh suara: `upg-video-projects/iklan-behel-reels-hertasning/audio/uji-klinik-gigi-7-Uupe-ge.mp3`. Claude menerapkannya otomatis.
-2. **Wajah dokter di video iklan:** tidak boleh terlihat dari depan, dari samping yang masih bisa dikenali juga tidak. Dari belakang, bahu ke bawah, tangan saat tindakan, dan alat boleh. **Jangan pakai blur**; pilih bingkai/footage lain.
+2. **Wajah dokter, khusus iklan behel:** tidak boleh terlihat dari depan, dari samping yang masih bisa dikenali juga tidak. Dari belakang, bahu ke bawah, tangan saat tindakan, dan alat boleh. **Jangan pakai blur**; pilih bingkai/footage lain. Video iklan lain tetap seperti aturan 5 Des (dokter boleh tampil bermasker).
 3. **Alat edit baru** (dipakai otomatis oleh Claude): `ffmpeg-skill` (potong, warna HDR iPhone, volume, cek ukuran per platform), `herk-edit-kit` (buang jeda & salah ucap di rekaman dokter/staf bicara ke kamera), `bang-motion` (grafik bergerak).
 4. **Contoh acuan iklan Reels:** `upg-video-projects/iklan-behel-reels-hertasning` versi **V5** (label kertas bergerak, 4 kasus pasien di akhir, ajakan WA). Videonya tidak ada di repo (file besar); minta Claude merender ulang dari proyek itu bila perlu.
 5. **Tugas tim untuk iklan behel V5** (daftar lengkap di `catatan-produksi.md` proyek itu): pastikan izin tertulis 4 pasien sebelum tayang, buat sampul Reels/TikTok, teks iklan Meta 2–3 versi, caption + hashtag IG & TikTok. ACC oleh staf pembuatnya; tidak diunggah oleh Claude.
