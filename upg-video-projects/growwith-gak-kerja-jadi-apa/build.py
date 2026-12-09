@@ -12,7 +12,8 @@ VF = 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30
 ENC = ['-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30']
 NF = round(FOTO_DUR * 30)
 def run(*a): subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], check=True)
-segs, auds, subs, jobs, t = [], [], [], [], 0.0
+XF = 0.4  # transisi antar-orang (geser ke kiri + suara silang), revisi Dwi
+subs, jobs, clips, durs = [], [], [], []
 for i, o in enumerate(URUTAN):
     src = f"{SRC}/{o['f']}"; na = round((o['cut'] - o['a']) * 30); nb = round((o['b'] - o['cut']) * 30)
     run('-ss', f"{o['a']:.3f}", '-i', src, '-vf', VF, '-frames:v', str(na), *ENC, '-an', f'{K}/{i}a.mp4')
@@ -23,16 +24,18 @@ for i, o in enumerate(URUTAN):
     run('-ss', f"{o['a']:.3f}", '-t', f'{na/30:.4f}', '-i', src, '-vn', '-ac', '2', '-ar', '48000', f'{K}/{i}a.wav')
     run('-i', SFX, '-af', f'volume=-6dB,apad,atrim=0:{NF/30:.4f}', '-ac', '2', '-ar', '48000', f'{K}/{i}p.wav')
     run('-ss', f"{o['cut']:.3f}", '-t', f'{nb/30:.4f}', '-i', src, '-vn', '-ac', '2', '-ar', '48000', f'{K}/{i}b.wav')
-    ta, tp, tb = t, t + na / 30, t + na / 30 + NF / 30
+    ta, tp, tb = 0.0, na / 30, na / 30 + NF / 30
     ch = o['sub'] + [(o['b'], None)]
     for (s, txt), (e, _) in zip(ch, ch[1:]):
+        if not txt: continue
         for lo, hi, off in [(o['a'], o['cut'], ta - o['a']), (o['cut'], o['b'], tb - o['cut'])]:
             s2, e2 = max(s, lo), min(e, hi)
-            if e2 - s2 > 0.05: subs.append((round(s2 + off, 3), round(e2 + off, 3), txt))
-    jobs.append((round(tp, 3), round(tb, 3), o['job']))
-    segs += [f'{i}a.mp4', f'{i}p.mp4', f'{i}b.mp4']; auds += [f'{i}a.wav', f'{i}p.wav', f'{i}b.wav']; t = tb + nb / 30
+            dur = (na + NF + nb) / 30; s3, e3 = max(s2 + off, XF if i else 0), min(e2 + off, dur - XF)  # teks tidak ikut transisi
+            if e3 - s3 > 0.25: subs.append((i, round(s3, 3), round(e3, 3), txt))
+    jobs.append((i, round(tp, 3), round(tb, 3), o['job']))
+    durs.append((na + NF + nb) / 30); clips.append(i)
 TT = 2.5
-json.dump({'subs': [s[2] for s in subs], 'jobs': [j[2] for j in jobs]}, open(f'{K}/teks.json', 'w'))
+json.dump({'subs': [s[3] for s in subs], 'jobs': [j[3] for j in jobs]}, open(f'{K}/teks.json', 'w'))
 js = """const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();
 const p=await b.newPage({viewport:{width:1080,height:1920}});const D=process.cwd()+'/kerja/b/';await p.goto('file://'+D+'layar.html');
 await p.evaluate(()=>document.fonts.ready);await p.addStyleTag({content:'#logo{display:none}'});
@@ -43,17 +46,32 @@ await p.evaluate(()=>window.go('tutup',{},0));await p.screenshot({path:D+'tutup.
 await p.addStyleTag({content:'#logo{display:block!important}'});await p.evaluate(()=>window.go('kosong',{},0));await p.screenshot({path:D+'logo.png',omitBackground:true});
 await b.close()})();"""
 open(f'{K}/shot.js', 'w').write(js); subprocess.run(['node', f'{K}/shot.js'], check=True)
-run('-loop', '1', '-t', str(TT), '-i', f'{K}/tutup.png', '-vf', 'fps=30,format=yuv420p', *ENC, f'{K}/tutup.mp4')
-open(f'{K}/v.txt', 'w').write(''.join(f"file '{s}'\n" for s in segs + ['tutup.mp4']))
-run('-f', 'concat', '-safe', '0', '-i', f'{K}/v.txt', '-c', 'copy', f'{K}/gabung.mp4')
-open(f'{K}/a.txt', 'w').write(''.join(f"file '{s}'\n" for s in auds))
-run('-f', 'concat', '-safe', '0', '-i', f'{K}/a.txt', '-af', f'apad=pad_dur={TT}', f'{K}/suara.wav')
-ins, flt, last, k = ['-i', f'{K}/gabung.mp4', '-i', f'{K}/logo.png'], '', '0:v', 2
-flt += f"[{last}][1:v]overlay=0:0:enable='lt(t,{t:.3f})'[v0];"; last = 'v0'
-for nm, lst in [('sub', subs), ('job', jobs)]:
-    for j, (s, e, _) in enumerate(lst):
-        ins += ['-i', f'{K}/{nm}{j}.png']; flt += f"[{last}][{k}:v]overlay=0:0:enable='between(t,{s:.3f},{e-0.001:.3f})'[x{k}];"; last = f'x{k}'; k += 1
-open(f'{K}/flt.txt', 'w').write(flt.rstrip(';'))
-run(*ins, '-filter_complex_script', f'{K}/flt.txt', '-map', f'[{last}]', *ENC, '-an', f'{K}/gambar.mp4')
-json.dump({'durasi_isi': round(t, 3), 'durasi': round(t + TT, 3), 'foto': jobs, 'subs': subs}, open(f'{K}/timeline.json', 'w'), indent=1)
-print('durasi', round(t + TT, 2))
+run('-loop', '1', '-t', str(TT + XF), '-i', f'{K}/tutup.png', '-f', 'lavfi', '-t', str(TT + XF), '-i', 'anullsrc=r=48000:cl=stereo',
+    '-vf', 'fps=30,format=yuv420p', *ENC, '-c:a', 'pcm_s16le', '-shortest', f'{K}/tutup.mov')
+# klip per orang: video a+foto+b, teks di atasnya (waktu lokal), suara asli + cekrek
+for i in clips:
+    open(f'{K}/v{i}.txt', 'w').write(''.join(f"file '{i}{x}.mp4'\n" for x in 'apb'))
+    open(f'{K}/a{i}.txt', 'w').write(''.join(f"file '{i}{x}.wav'\n" for x in 'apb'))
+    ins, flt, last, k = ['-f', 'concat', '-safe', '0', '-i', f'{K}/v{i}.txt', '-f', 'concat', '-safe', '0', '-i', f'{K}/a{i}.txt'], '', '0:v', 2
+    for nm, lst in [('sub', subs), ('job', jobs)]:
+        for j, (p, s, e, _) in enumerate(lst):
+            if p != i: continue
+            ins += ['-i', f'{K}/{nm}{j}.png']; flt += f"[{last}][{k}:v]overlay=0:0:enable='between(t,{s:.3f},{e-0.001:.3f})'[x{k}];"; last = f'x{k}'; k += 1
+    open(f'{K}/f{i}.txt', 'w').write(flt.rstrip(';') or 'null')
+    run(*ins, '-filter_complex_script', f'{K}/f{i}.txt', '-map', f'[{last}]', '-map', '1:a', *ENC, '-c:a', 'pcm_s16le', f'{K}/p{i}.mov')
+# sambung dengan transisi: geser halus antar-orang, pudar ke kartu penutup
+parts = [f'{K}/p{i}.mov' for i in clips] + [f'{K}/tutup.mov']
+ld = durs + [TT + XF]
+ins = sum([['-i', p] for p in parts], []); flt = ''; lv, la, acc, starts = '0:v', '0:a', ld[0], [0.0]
+for n in range(1, len(parts)):
+    tr = 'fade' if n == len(parts) - 1 else 'slideleft'
+    off = acc - XF; starts.append(off)
+    flt += f"[{lv}][{n}:v]xfade=transition={tr}:duration={XF}:offset={off:.3f}[v{n}];[{la}][{n}:a]acrossfade=d={XF}:c1=tri:c2=tri[a{n}];"
+    lv, la, acc = f'v{n}', f'a{n}', off + ld[n]
+end_isi = starts[-1]
+run(*ins, '-i', f'{K}/logo.png', '-filter_complex', flt + f"[{lv}][{len(parts)}:v]overlay=0:0:enable='lt(t,{end_isi + XF/2:.3f})'[vo]",
+    '-map', '[vo]', '-map', f'[{la}]', *ENC, '-c:a', 'pcm_s16le', f'{K}/gabung.mov')
+run('-i', f'{K}/gabung.mov', '-c:v', 'copy', '-an', f'{K}/gambar.mp4')
+run('-i', f'{K}/gabung.mov', '-vn', f'{K}/suara.wav')
+json.dump({'durasi': round(acc, 3), 'mulai_orang': [round(x, 3) for x in starts], 'foto': jobs, 'subs': subs}, open(f'{K}/timeline.json', 'w'), indent=1)
+print('durasi', round(acc, 2))
