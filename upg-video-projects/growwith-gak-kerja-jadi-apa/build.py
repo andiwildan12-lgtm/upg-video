@@ -18,7 +18,7 @@ for i, o in enumerate(URUTAN):
     src = f"{SRC}/{o['f']}"; na = round((o['cut'] - o['a']) * 30); nb = round((o['b'] - o['cut']) * 30)
     run('-ss', f"{o['a']:.3f}", '-i', src, '-vf', VF, '-frames:v', str(na), *ENC, '-an', f'{K}/{i}a.mp4')
     run('-loop', '1', '-i', f"kerja/foto/{o['n']}.jpg", '-vf',
-        f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,zoompan=z='1+0.03*on/{NF}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={NF}:s=1080x1920:fps=30,setsar=1",
+        f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,zoompan=z='1+{o.get('zoom',0.03)}*on/{NF}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={NF}:s=1080x1920:fps=30,setsar=1",
         '-frames:v', str(NF), *ENC, f'{K}/{i}p.mp4')
     run('-ss', f"{o['cut']:.3f}", '-i', src, '-vf', VF, '-frames:v', str(nb), *ENC, '-an', f'{K}/{i}b.mp4')
     run('-ss', f"{o['a']:.3f}", '-t', f'{na/30:.4f}', '-i', src, '-vn', '-ac', '2', '-ar', '48000', f'{K}/{i}a.wav')
