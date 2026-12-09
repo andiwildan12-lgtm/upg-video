@@ -82,6 +82,11 @@ Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywri
 | Edit video dengan FFmpeg (potong, gabung, reframe, kecepatan, loudness, HDR ke SDR, ekspor per platform) | `ffmpeg-skill` |
 | Rekaman dokter/staf bicara ke kamera: hapus jeda, buang salah ucap, edit jadi Reels/iklan pendek | `herk-edit-kit` (cut-silences, cut-mistakes, short-form-edit) + skill brand |
 | Grafik bergerak: pembuka, bumper, promo, tipografi kinetik di browser | `bang-motion`, `remotion-motion-graphics` (gaya tetap dari brand) |
+| Instagram: Reels dari ide mentah (26 rumus hook + skor hook, naskah, teks layar, beat sheet) | `ig-reel` (+ `hook-writer`, `reels-script`; gaya hook per akun dari `alur-kerja-konten.md`) |
+| Instagram: caption + cek caption, carousel 1080x1350, urutan story, rencana minggu | `ig-caption`, `ig-carousel`, `ig-story`, `ig-plan` (desain tetap gaya baku brand: UPG `desain-grafis-upg` 3:4 1080x1440; Ruma `desain-grafis-ruma`) |
+| Instagram: riset reels yang sedang ramai di niche, evaluasi postingan lama, skor profil/bio | `ig-viral` (pengguna menempelkan link/data; tanpa scraping otomatis), `ig-audit`, `ig-profile` |
+| Instagram: balas komentar, komentar di akun lain, DM, ubah video panjang jadi reels | `ig-reply`, `ig-comment`, `ig-dm` (semua dikirim manual oleh staf, tanpa otomatis), `ig-repurpose` |
+| Teks Instagram masih terasa buatan AI | `ig-human` (+ `humanizer`, `antislop-copywriting`) |
 | Koreksi yang berulang mau dijadikan aturan | `gerbang-mutu.md` §5, `learn-taste` (repo UPG) |
 
 ## Aturan pakai

@@ -119,3 +119,16 @@ remotion-best-practices
 ffmpeg-skill
 bang-motion
 herk-edit-kit
+ig-audit
+ig-caption
+ig-carousel
+ig-comment
+ig-dm
+ig-human
+ig-plan
+ig-profile
+ig-reel
+ig-reply
+ig-repurpose
+ig-story
+ig-viral

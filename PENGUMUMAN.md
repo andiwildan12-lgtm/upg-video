@@ -4,6 +4,18 @@ Aturan tampil: lihat CLAUDE.md, "Pengumuman aktif". Pengumuman berstatus **AKTIF
 
 ---
 
+## [AKTIF] Skill Instagram baru, 9 Des 2026 (keputusan Dir)
+
+Claude sekarang punya 13 skill khusus Instagram, dipakai otomatis (tidak perlu sebut namanya). Contoh cara minta:
+- *"Bikin Reels dari ide: gigi sensitif habis minum es"*: dapat beberapa pilihan hook + skor, naskah, teks layar, urutan detik.
+- *"Bikinkan caption untuk video ini"*, *"Susun story hari ini untuk promo scaling"*, *"Rencanakan posting minggu depan"*.
+- *"Ini 10 postingan terakhir + angkanya, mana yang berhasil?"* (tempel data insight), *"Nilai profil IG kita"*.
+- *"Balas komentar-komentar ini"*, *"Tulis DM untuk follow up pasien yang tanya harga behel"*.
+
+Aturan tetap: desain ikut gaya baku brand (UPG 3:4 1080x1440), data harga/WA hanya dari data resmi, **komentar/DM/posting dikirim sendiri oleh staf** (tidak ada yang otomatis).
+
+---
+
 ## [AKTIF] Pembaruan 8 Des 2026: pelafalan UPG, wajah dokter di iklan behel, alat edit baru (keputusan Dir)
 
 1. **Narasi AI menyebut UPG "Uupe-ge".** Di naskah suara (ElevenLabs) tulis **Uupe-ge**, bukan "UPG"/"U-pege"/"Uu-pe-ge". Teks di layar tetap **UPG**. Contoh suara: `upg-video-projects/iklan-behel-reels-hertasning/audio/uji-klinik-gigi-7-Uupe-ge.mp3`. Claude menerapkannya otomatis.
