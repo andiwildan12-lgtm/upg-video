@@ -1,0 +1,46 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Layar GrowWith</title><style>
+/* Lapisan layar video GrowWith "Gak kerja di klinik, jadi apa?" (rancangan V1).
+   window.go(mode, data, t): klip = foto/klip + subtitle per potongan kata; freeze = reveal jawaban
+   (latar hitam-putih lembut, orang = stiker berwarna bergaris putih, blok jawaban orange); tutup = ajakan follow. */
+@font-face{font-family:M;src:url(montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(montserrat-latin-600-normal.woff2);font-weight:600}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;background:transparent;font-family:M,sans-serif;color:#020202}
+.full{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#logo{position:absolute;left:425px;top:110px;width:230px;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+#sub{position:absolute;left:110px;right:200px;top:1330px;display:flex;justify-content:center}
+#sub span{font:700 60px/1.15 M;text-transform:uppercase;background:#fff;padding:10px 24px 14px;border-radius:12px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+#jw{position:absolute;left:0;right:120px;top:300px;display:flex;flex-direction:column;align-items:center;gap:12px;transform-origin:50% 50%}
+#jw .k{font:600 40px/1.1 M;background:#01AB7A;padding:10px 24px 14px;border-radius:12px}
+#jw .b{font:700 96px/1.05 M;text-transform:uppercase;background:#F28621;padding:14px 34px 22px;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+#st{transform-origin:50% 80%}
+#tutup{position:absolute;inset:0;background:#F3F4F7;display:none}
+#tutup .lg{position:absolute;left:50%;top:430px;width:420px;transform:translateX(-50%)}
+.blk{position:absolute;left:0;right:0;top:720px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.blk span{font:700 66px/1.1 M;background:#01AB7A;padding:12px 30px 18px;border-radius:14px}
+.blk span.o{background:#F28621}
+.ket{position:absolute;left:110px;right:110px;top:1010px;text-align:center;font:600 46px/1.35 M;text-wrap:balance}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<img id=bg class=full alt=""><img id=st class=full alt="">
+<div id=jw style="display:none"><span class=k id=jk>kalau nggak di sini</span><span class=b id=jb></span></div>
+<div id=sub><span id=sw></span></div>
+<div id=tutup><img class=lg src="logo-growwith-utama.png" alt="GrowWith">
+<div class=blk><span>Kalau kamu,</span><span class=o>nggak kerja di sini jadi apa?</span></div>
+<div class=ket>Follow @growwithupgruma buat kenalan sama orang-orangnya.</div></div>
+<img id=logo src="logo-growwith-utama.png" alt="GrowWith">
+<div id=flash></div>
+<script>
+const $=i=>document.getElementById(i), C=x=>Math.min(Math.max(x,0),1);
+const back=x=>{const c=1.7;x=C(x);return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+window.go=(mode,d,t)=>{
+ $('tutup').style.display=mode=='tutup'?'block':'none';
+ $('bg').style.display=$('st').style.display='none';$('jw').style.display='none';$('sub').style.display='none';$('flash').style.opacity=0;
+ if(mode=='klip'){ if(d.bg){$('bg').src=d.bg;$('bg').style.display='block'}
+   if(d.sub){$('sub').style.display='flex';$('sw').textContent=d.sub;$('sw').style.transform=`scale(${0.85+0.15*back(t/0.12)})`} }
+ if(mode=='freeze'){ $('bg').src=d.bg;$('st').src=d.st;$('bg').style.display=$('st').style.display='block';
+   $('st').style.transform=`scale(${1+0.06*(1-back(t/0.25))+0.02*C(t/1.0)})`;
+   $('jw').style.display='flex';$('jb').textContent=d.job;$('jw').style.transform=`scale(${back((t-0.08)/0.22)})`;
+   $('flash').style.opacity=Math.max(0,0.9-t/0.12); }
+};
+</script></body></html>
