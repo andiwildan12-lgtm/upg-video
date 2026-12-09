@@ -11,5 +11,5 @@ for _ in range(4):
     if abs(i + 14) < 0.4: break
     g += -14 - i
 out = f'output/growwith-gak-kerja-jadi-apa-v{V}.mp4'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{K}/gambar.mp4', '-i', f'{K}/suara-n.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{K}/gambar.mp4', '-i', f'{K}/suara-n.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-tag:v', 'hvc1', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
 print(out)
