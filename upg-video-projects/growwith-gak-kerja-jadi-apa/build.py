@@ -17,7 +17,7 @@ for i, o in enumerate(URUTAN):
     ai = f"kerja/ai/{o['n']}.mp4"
     if not os.path.exists(ai): ai_src, ss = src, o['cut']; print('BELUM ADA AI:', o['n'])   # pengganti sementara
     else: ai_src, ss = ai, 0
-    run('-ss', f'{ss:.3f}', '-t', f'{db:.3f}', '-i', ai_src, '-vf', VF, '-frames:v', str(round(db * 30)), *ENC, '-an', f'{K}/{i}b.mp4')
+    run('-ss', f'{ss:.3f}', '-t', f'{db:.3f}', '-i', ai_src, '-vf', VF + (',unsharp=5:5:0.5' if ss == 0 else ''), '-frames:v', str(round(db * 30)), *ENC, '-an', f'{K}/{i}b.mp4')
     run('-ss', f"{o['a']:.3f}", '-t', f"{round(da*30)/30 + round(db*30)/30:.4f}", '-i', src, '-vn', '-ac', '2', '-ar', '48000', f'{K}/{i}.wav')
     dur = round(da * 30) / 30 + round(db * 30) / 30
     ch = o['sub'] + [(o['b'], None)]
