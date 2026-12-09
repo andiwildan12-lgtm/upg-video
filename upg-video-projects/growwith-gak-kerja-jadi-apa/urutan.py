@@ -9,6 +9,6 @@ URUTAN = [
  dict(n='4-businesswoman', f='IMG_0612.MOV', a=4.65, cut=6.04, b=9.05, job='Businesswoman', sub=[(4.65,'jadi businesswoman'),(6.15,'Kenapa?'),(7.0,'biar banyak money-nya'),(8.2,'')]),
  dict(n='5-pengacara', f='IMG_0571.MOV', a=4.15, cut=5.40, b=9.60, job='Pengacara', sub=[(4.15,'jadi pengacara'),(5.45,''),(6.4,'kan pengangguran'),(7.6,'banyak acara'),(8.45,'')]),
  dict(n='6-dokter-gigi', f='IMG_0575.mov', a=3.35, cut=4.88, b=9.02, job='Dokter Gigi', sub=[(3.35,'jadi dokter gigi.'),(5.0,'Kenapa?'),(5.65,'karena cita-cita saya'),(6.7,'jadi dokter gigi.'),(8.85,'')]),
- dict(n='7-pns', f='IMG_0608.MOV', a=3.85, cut=5.00, b=8.95, job='PNS', zoom=0, sub=[(3.85,'jadi PNS'),(5.05,'Kenapa?'),(6.0,'biar jadi mantu idaman'),(7.2,'mama kamu'),(8.2,'')]),
+ dict(n='7-pns', f='IMG_0608.MOV', a=3.85, cut=5.00, b=8.95, job='PNS', sub=[(3.85,'jadi PNS'),(5.05,'Kenapa?'),(6.0,'biar jadi mantu idaman'),(7.2,'mama kamu'),(8.2,'')]),
  dict(n='8-istri', f='IMG_0624.MOV', a=4.50, cut=5.58, b=9.95, job='Istri', sub=[(4.5,'jadi istri'),(5.6,'Kenapa?'),(6.35,'karena saya kebelet nikah,'),(7.75,'tapi ditinggal nikah'),(9.0,'')]),
 ]
