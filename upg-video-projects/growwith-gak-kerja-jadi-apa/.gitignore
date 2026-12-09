@@ -2,3 +2,4 @@ kerja/
 output/*.mp4
 __pycache__/
 untuk-elevenlabs/
+__pycache__/
