@@ -1,9 +1,9 @@
 # Rancangan V3 · GrowWith: "Kalau nggak kerja di sini, jadi apa?" (transformasi pakai FOTO)
 
-Riwayat: V3 (revisi Dwi setelah lihat v1, 9 Des 2026): hasil video AI (v1) jauh dari harapan. Bagian ganti skin diganti **foto**: setelah kata profesi diucapkan → hard cut ke **foto orang itu dalam kostum profesinya** (±1,3 dtk) → saat ditanya "Kenapa?" **kembali ke video asli**. Bagian lain (urutan 8 orang, subtitle, logo, penutup, suara asli) sama dengan V2.
+Riwayat: V3 (revisi Dwi setelah lihat v1, 9 Des 2026): hasil video AI (v1) jauh dari harapan. Bagian ganti skin diganti **foto**: setelah kata profesi diucapkan → hard cut ke **foto orang itu dalam kostum profesinya** (±1,3 dtk) → saat ditanya "Kenapa?" **kembali ke video asli**. Revisi Dwi saat ACC: **video pertama diganti video princess** (IMG_0594, pertanyaan utuh jadi hook); dokter gigi (IMG_0575) pindah ke urutan 6 dan langsung mulai dari jawaban. Tampilan tetap gaya GrowWith (palet hijau #01AB7A / orange #F28621 / #F3F4F7, Montserrat, logo GrowWith di atas, teks hitam di blok). Bagian lain ( subtitle, logo, penutup, suara asli) sama dengan V2.
 
 ## Naskah narasi
-Tidak ada narasi; suara asli. Subtitle dan urutan sama dengan V2 (8 orang: dokter gigi, bank, dosen, businesswoman, pengacara, princess, PNS, istri).
+Tidak ada narasi; suara asli. Subtitle sama dengan V2. Urutan: 1 princess (pertanyaan utuh) · 2 bank · 3 dosen · 4 businesswoman · 5 pengacara · 6 dokter gigi · 7 PNS · 8 istri.
 
 ## Storyboard
 Per orang:
