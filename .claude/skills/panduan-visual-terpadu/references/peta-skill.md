@@ -94,3 +94,6 @@ Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywri
 - Tidak perlu menyebut skill yang dipakai di laporan. Pengguna tidak perlu menyebut nama skill.
 - Kalau permintaan tidak ada di tabel, pilih skill terdekat dari daftar di CLAUDE.md.
 - Skill teknik desain (mis. `ui-ux-pro-max`, `uupm-*`, `theme-factory`, `canvas-design`) **tidak boleh** memberi palet, huruf, atau logo. Pembuatan logo dengan AI dilarang.
+| Setelah render video apa pun (cek teks di area aman) | `panduan-visual-terpadu/scripts/cek_area_aman.py video.mp4` (wajib, lembar dilihat sebelum kirim); edit manual CapCut/Canva: pasang `panduan-visual-terpadu/aset/bingkai-area-aman-1080x1920.png` sebagai lapisan teratas |
+| Efek video (glass type, pull-back reveal, zoom-through cut, paper cut, doodle boil, checklist, cover story) | UPG `upg-video/references/alat-tambahan.md` §efek I–O · Ruma `ruma-dental-video` (sama, warna Ruma) + `produksi-video-klinik`; Claude menyarankan 1–3 efek per konten |
+| Edit rekaman berisi pasien / memotong ucapan | `produksi-video-klinik` §audit titik potong + aturan privasi pasien di file aturan berlaku brand |

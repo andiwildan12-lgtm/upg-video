@@ -39,3 +39,5 @@ Name tag (perkenalan dokter di jalur 4): label kertas sobek berisi **"drg. Nama"
 
 ## Yang tidak berubah
 Penutup standar organik (oranye menyapu, logo putih, "Jangan tunggu sakit untuk ke dokter gigi." + CTA), tanpa musik untuk organik, privasi/mosaik, gerbang ACC, kartu checklist/chat (kartu ilustrasi tetap).
+
+- **Subtitle dipatok dari bawah (perbaikan Dental Spa V8, 11 Des 2026):** `.sub-s1{top:auto;bottom:400px}` sehingga subtitle 3–4 baris tumbuh ke atas dan ujung bawahnya tetap di y 1520 (batas area aman). Jangan memakai `top` tetap untuk subtitle.

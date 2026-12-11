@@ -1,6 +1,6 @@
 ---
 name: panduan-visual-terpadu
-description: Aturan visual TERKUNCI untuk tiga akun (UPG Dental Care, Ruma Dental, GrowWith) dari deck Canva "Panduan Visual Terpadu": palet, font, kontras, logo, urutan flyer, gaya bahasa, funnel + CTA, area aman video, struktur video, editing per brand, foto, larangan antar-akun, checklist unggah. Baca sebelum membuat grafis, cover, caption, atau video untuk akun mana pun, bersama skill identitas brand-nya.
+description: Aturan visual TERKUNCI untuk tiga akun (UPG Dental Care, Ruma Dental, GrowWith) dari deck Canva "Panduan Visual Terpadu": palet, font, kontras, logo, urutan flyer, gaya bahasa, funnel + CTA, area aman video, struktur video, editing per brand, foto, larangan antar-akun, checklist unggah. Baca sebelum membuat grafis, cover, caption, atau video untuk akun mana pun, bersama skill identitas brand-nya. Setelah render video apa pun, jalankan scripts/cek_area_aman.py (lembar area aman); edit manual CapCut/Canva pakai aset/bingkai-area-aman-1080x1920.png.
 ---
 
 # Panduan Visual Terpadu (UPG · Ruma · GrowWith): DIKUNCI
@@ -95,6 +95,7 @@ Before-after dan testimoni **wajib izin tertulis pasien**, tanpa klaim berlebiha
 
 - 1080 × 1920; UPG 30 fps, −14 LUFS (sesuai `upg-video/references/produksi.md`).
 - **Area aman:** kosongkan ±250 px atas, **±400 px bawah**, ±120 px kanan (teks di y 250–1520).
+  - **Alat cek (wajib setelah render, semua brand):** `python3 .claude/skills/panduan-visual-terpadu/scripts/cek_area_aman.py video.mp4` → `video-area-aman.jpg`: semua potongan video dalam satu lembar, area terlarang diarsir merah. Teks/subtitle yang menyentuh merah digeser sebelum dikirim; logo pojok kiri atas pengecualian. Bingkai pemandu untuk CapCut/Canva: `aset/bingkai-area-aman-1080x1920.png` (sembunyikan sebelum ekspor).
 - **Struktur 15–60 dtk:** 0–3 dtk HOOK (pertanyaan/masalah pasien, teks besar di sepertiga atas) → isi 1 poin per adegan, potongan 2–4 dtk → **5 dtk terakhir: logo + 1 ajakan sesuai funnel** (TOFU follow/simpan · MOFU tanya di DM · BOFU reservasi WhatsApp).
 - **Subtitle selalu ada**, maksimal 2 baris, 5–7 kata per baris. UPG Gaya 1/3 memakai caption per kata (1–3 kata per kemunculan); aturan 2 baris tetap jadi batas atas.
 - **Cover/thumbnail:** judul maksimal 6 kata, wajah atau objek jelas, warna brand.
@@ -146,7 +147,7 @@ Cek mutu sebelum draf pertama (brief, Brand/Bukan-AI/Data, penyebab revisi): **`
 - [ ] Warna dan font sesuai panduan
 - [ ] Teks terbaca di HP (kontras dan ukuran)
 - [ ] Logo asli, ruang kosong cukup
-- [ ] Video: hook 3 dtk, subtitle, teks di area aman
+- [ ] Video: hook 3 dtk, subtitle, teks di area aman (lembar `cek_area_aman.py` sudah dilihat)
 - [ ] Funnel sesuai (TOFU/MOFU/BOFU) dan CTA sesuai funnel
 - [ ] Konten klinis sudah direview dokter
 - [ ] Data pasien tidak terlihat; angka dan klaim sesuai fakta

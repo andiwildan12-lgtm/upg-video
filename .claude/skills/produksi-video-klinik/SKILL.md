@@ -213,7 +213,7 @@ Suara latar fade-in 0,6 dtk dan fade-out hanya **0,5 dtk terakhir**. Mix SFX: `m
 
 ## 7. Prinsip Visual Umum
 
-- Satu fokus per layar. Teks dua tingkat (label kecil + poin utama), singkat, di area aman (hindari ±15% atas dan ±35% bawah).
+- Satu fokus per layar. Teks dua tingkat (label kecil + poin utama), singkat, di area aman (kosongkan 250 px atas, 400 px bawah, 120 px kanan pada 1080×1920; cek dengan `panduan-visual-terpadu/scripts/cek_area_aman.py`). Subtitle/teks bawah **dipatok dari bawah** (`bottom:400px`, bukan `top` tetap) supaya teks panjang tumbuh ke atas dan tidak keluar area aman.
 - Gerakan kamera pelan dan berlanjut antar-adegan. Angka berjalan untuk hook.
 - Ilustrasi gigi: **senyum** (bibir + deretan gigi, tanpa wajah/mata), lalu zoom ke satu gigi untuk proses.
 - **Potongan gigi wajib bergaya buku pelajaran** (`scripts/molar.js`): geraham dengan mahkota bertonjol + dua akar, dipotong tegak dari depan, lapisan email putih / dentin krem / saraf merah muda, boleh berlabel. Jangan bentuk kapsul atau balok (v1 iklan tambal ditolak Pak Dir karena tidak dikenali).
@@ -370,3 +370,10 @@ Nama konektor ElevenLabs bisa berubah setelah masuk ulang (mis. `ElevenLabs-5689
 - **Footage iPhone (HLG HDR 4K60)**: cukup `scale` biasa (hasil natural, sesuai grading Ruma clean-soft); jangan tonemap hable (terlalu hangat) atau zscale langsung (highlight terbakar). Pola iklan full footage + narasi Ricky: `scripts/iklan-footage-narasi/` (Iklan Scaling Ruma v1, 21 Nov 2026).
 
 - **Bug mix audio (konten 3 drg. Ainun, 23 Nov 2026):** bila tidak ada lapisan yang mulai tepat di detik 0, keluaran `amix` mulai dari pts lapisan pertama → file audio lebih pendek (24,5 vs 27,8 dtk) dan semua suara maju 3,3 dtk. Wajib `amix=...,aresample=48000:async=1:first_pts=0,apad=whole_dur=T` (sudah dipasang di `mix_k1/k2/k3.py`). Selalu cek durasi WAV = durasi video sebelum digabung.
+
+### Audit titik potong suara (pelajaran 11 Des 2026, proyek veneer drg. Meuthia)
+- Stempel waktu per kata dari Whisper bisa meleset ±0,5 dtk. Setelah memotong, **transkrip ulang potongan jadi dengan 2 model** (mis. `medium` + `large-v3-turbo`) dan dengarkan 1 dtk di sekitar setiap titik potong. Kasus nyata: kata yang dikira selesai di 77,5 dtk ternyata masih terdengar di awal potongan berikutnya (78,45); potongan digeser ke 78,70.
+- Kalimat yang dilarang (mis. "tidak sakit") dan kata yang sengaja dibuang harus dicek **di MP4 jadi**, bukan hanya di naskah.
+- Halusinasi Whisper di bagian sunyi ("Terima kasih telah menonton") bukan isi video; abaikan setelah dicek levelnya sunyi.
+### Subtitle: kata bertanda hubung tidak dipotong
+Bungkus kata ulang/bertanda hubung dengan `white-space:nowrap` (mis. `<span style="white-space:nowrap">pelan-pelan</span>`) supaya tidak terbelah jadi "pelan-" / "pelan".

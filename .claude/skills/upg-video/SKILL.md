@@ -17,7 +17,7 @@ Memanggil skill ini **selalu memulai diskusi**. Itu bukan izin produksi. Ruma De
 | Ingin **gabungan** animasi + footage asli klinik | **MOTION + FOOTAGE** (gabungan) | `references/produksi.md` + `references/pustaka-footage.md` |
 | Konten **TOFU cerita/serial** (Misi Anak Rantau, episode berikutnya) | **SERIAL CERITA 3D** | `references/serial-3d.md` + `templates/serial-3d/` |
 | Rekaman **dokter menjelaskan topik ke kamera** untuk **konten edukasi** ("kayak Gaya 1"), atau **POV staf** (FO, perawat) dari footage kerja ("gaya 3") | **EDUKASI DOKTER & POV STAF** | `references/edukasi-dokter.md` + `edukasi/` |
-| Konten dari rekaman asli yang butuh penjelas visual (gigi 2.5D, lingkaran, sorotan dokter, judul tiga lapis, panel kertas) | **Alat tambahan** di jalur mana pun; Claude menyarankan + menjelaskan + menampilkan di papan | `references/alat-tambahan.md` + `alat-tambahan/` |
+| Konten dari rekaman asli yang butuh penjelas visual (gigi 2.5D, lingkaran, sorotan dokter, judul tiga lapis, panel kertas) atau **efek video** (glass type, pull-back reveal, zoom-through cut, paper cut, doodle boil, checklist, cover story) | **Alat tambahan** di jalur mana pun; Claude menyarankan + menjelaskan + menampilkan di papan | `references/alat-tambahan.md` + `alat-tambahan/` |
 | Mengirim atau menyebut **rekaman video** ("ini video saya dengan dokter, tolong edit") | **EDIT REKAMAN** | `references/jalur-rekaman.md` + `rekaman/` |
 | Rekaman dokter + ingin **perkenalan dokter gaya kertas** ("halaman kertas", "gaya Vox/kertas", "gaya video 5") | **HALAMAN KERTAS PERKENALAN DOKTER** (jalur 5) | `references/edukasi-dokter.md` §8 + `edukasi/scripts/halaman_kertas.py` |
 | Tidak jelas | Tanya **satu kali**: "Pakai rekaman yang sudah ada, atau dibuat motion?" | |
@@ -130,7 +130,7 @@ Kalau skill ini kebetulan dipakai di chat Claude biasa: diskusi, rancangan, dan 
 
 **E. ACC produksi.** Lihat aturan di bawah.
 
-**F. Produksi dan peninjauan.** MOTION: ikuti `references/produksi.md`. EDIT REKAMAN: ikuti `references/jalur-rekaman.md`. SERIAL 3D: ikuti `references/serial-3d.md` (papan gambar 3D 12 frame sebelum "gas render"). Keduanya ditutup dengan `scripts/verify_video.py` dan daftar periksa sebelum penyerahan.
+**F. Produksi dan peninjauan.** MOTION: ikuti `references/produksi.md`. EDIT REKAMAN: ikuti `references/jalur-rekaman.md`. SERIAL 3D: ikuti `references/serial-3d.md` (papan gambar 3D 12 frame sebelum "gas render"). Keduanya ditutup dengan `scripts/verify_video.py`, **`panduan-visual-terpadu/scripts/cek_area_aman.py`** (lembar area aman dilihat), dan daftar periksa sebelum penyerahan.
 
 Selama tahap A–D boleh membaca sumber, menulis, menghitung estimasi, dan memeriksa alat secara read-only. Untuk EDIT REKAMAN, menyiapkan proyek, `prep_footage.py`, contact sheet, dan transkrip juga boleh, karena itu analisis, bukan produksi. **Tidak boleh** membuat audio, aset ilustrasi final, animasi, kode komposisi video, atau render.
 
@@ -198,5 +198,5 @@ Setelah ACC sah:
 - `references/thumbnail.md` + `thumbnail/`: **aturan & template thumbnail/cover Reels UPG** (foto tindakan tanpa mosaik/wajah pasien, judul putih+oranye, logo putih atas)
 - `references/edukasi-dokter.md`: jalur EDUKASI DOKTER (Gaya 1): tata bahasa visual, alur, `edit.json`, pustaka SFX; §8 jalur 5 HALAMAN KERTAS PERKENALAN DOKTER
 - `references/gaya-baku.md`: gaya baku tampilan semua jalur (hook footage, label kertas B, subtitle S1, logo oranye kiri atas) + potongan CSS untuk MOTION/3D
-- `references/alat-tambahan.md` + `alat-tambahan/`: **alat tambahan visual** (keputusan Dir 1 Des 2026; bukan gaya terpisah): gigi 2.5D + garis penunjuk, lingkaran merah, sorotan dokter + zoom kamera, judul tiga lapis, panel kertas + ilustrasi, punch-in, transisi aksen, opsi tanpa bunyi perpindahan. Claude menyarankan 1–3 yang cocok, menjelaskan, dan menampilkan di papan gambar
+- `references/alat-tambahan.md` + `alat-tambahan/`: **alat tambahan visual** (keputusan Dir 1 Des 2026; bukan gaya terpisah): gigi 2.5D + garis penunjuk, lingkaran merah, sorotan dokter + zoom kamera, judul tiga lapis, panel kertas + ilustrasi, punch-in, transisi aksen, opsi tanpa bunyi perpindahan, + **7 efek I–O** (11 Des 2026, `alat-tambahan/efek_contoh.py`). Claude menyarankan 1–3 yang cocok, menjelaskan, dan menampilkan di papan gambar
 - `edukasi/template/src/`: komposisi Remotion Gaya 1 · `edukasi/contoh-edit.json` · `edukasi/scripts/`: `setup_edukasi.py`, `prep_klip.py`, `transkrip.py` (Whisper lokal), `build_timeline.py`, `render_edukasi.py` (papan tanpa gerbang; stills/preview/final dengan gerbang ACC)
