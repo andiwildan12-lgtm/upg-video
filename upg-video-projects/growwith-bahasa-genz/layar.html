@@ -31,7 +31,9 @@ const $=i=>document.getElementById(i);
 window.go=d=>{
  $('bg').style.display=d.bg?'block':'none'; if(d.bg)$('bg').src=d.bg;
  $('q').style.display=d.q?'flex':'none'; if(d.q)$('qk').textContent=d.q;
- $('lb').style.display=d.label?'block':'none'; if(d.label)$('lb').innerHTML=d.label;
+ $('lb').style.display=d.label?'block':'none';
+ if(d.label){const l=$('lb');l.innerHTML=d.label;const w=l.offsetWidth;const cx=d.cx||540;
+  l.style.left=Math.max(60,Math.min(960-w,cx-w/2))+'px';}
  $('sub').style.display=d.sub?'flex':'none'; if(d.sub)$('sw').textContent=d.sub;
  $('tutup').style.display=d.tutup?'block':'none';
 };
