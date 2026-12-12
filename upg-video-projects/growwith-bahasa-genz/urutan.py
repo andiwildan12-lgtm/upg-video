@@ -1,3 +1,4 @@
+# V4: revisi Dwi 12 Des 2026 (setelah V3): transisi gelap + SFX kentut antar-video, kepala besar host di #1, gambar beku + SFX di #2-#4.
 # V3: revisi Dwi 12 Des 2026 (setelah V2).
 # a = mulai klip tepat saat host mulai bicara (tanpa jeda awal); k = saat host mengucapkan kata kunci (blok orange muncul);
 # s1-e1 = jawaban dokter: slow motion (SLOW x) + zoom pelan ke wajah dokter (fx, fy); e1-end = tawa sampai akhir klip, kecepatan normal.
@@ -13,4 +14,17 @@ URUTAN = [
  dict(f='IMG_0716.MOV', a=0.50, k=1.70, s1=3.15, e1=4.05, end=9.05, fx=660, fy=990,  cx=780, q='"gak punya duit"?', label='<b>drg. Meuthia</b> · UPG Dental Care', sub='"In this economy?"'),
 ]
 TUTUP = 2.0
-def dur(o): return (o['s1'] - o['a']) + (o['e1'] - o['s1']) / SLOW + (o['end'] - o['e1'])
+XF = 0.4          # transisi gelap (fade ke hitam) antar-video
+SFX = 'aset/sfx/' # efek suara buatan ElevenLabs (mirip pustaka CapCut yang disebut Dwi)
+SFX_TRANSISI = 'kentut.mp3'   # "farting into a microphone (with delay effector A)"
+# Efek per klip, mulai tepat saat jawaban (slow + zoom) selesai:
+#  fz = lama gambar beku (puncak zoom) dalam detik; sfx = efek suara; bighead = titik wajah host (detik sejak tawa mulai, x, y) di frame 1080x1920
+EFEK = {
+ 0: dict(fz=0, sfx='seram.mp3', bighead=[(0.0, 770, 1120), (0.3, 790, 1130), (0.6, 870, 1170), (1.2, 880, 1180), (1.8, 860, 1180), (2.1, 850, 1190), (2.4, 820, 1190), (2.7, 810, 1190)]),
+ 1: dict(fz=1.0, sfx='pukul.mp3'),   # "damage hitting punch"
+ 2: dict(fz=1.0, sfx='wow.mp3'),     # "wow (enchanted)"
+ 3: dict(fz=1.0, sfx='rock.mp3'),    # "Rock and roll opening jingle"
+}
+def dur(o, i=None):
+    fz = EFEK.get(i, {}).get('fz', 0) if i is not None else 0
+    return (o['s1'] - o['a']) + (o['e1'] - o['s1']) / SLOW + fz + (o['end'] - o['e1'])
