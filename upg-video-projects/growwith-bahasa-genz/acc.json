@@ -1,10 +1,10 @@
 {
   "status": "ACC_PRODUKSI",
-  "version": "V3",
-  "draft_file": "rancangan-V3.md",
-  "draft_sha256": "1d7ea9da93c70f1961de056102f063d3f03d9d6878ad2f1d84bae9d0b17956b1",
+  "version": "V4",
+  "draft_file": "rancangan-V4.md",
+  "draft_sha256": "6c9a89c88df7df150805ae2aed3e13f06c51a50369f38858cf226599f90bc20c",
   "acc_by": "Dwi",
   "user_message": "acc",
-  "scope": "rancangan-V3.md + papan-gambar-V3.jpg (balasan 'acc' atas pertanyaan ACC produksi papan V3)",
-  "recorded_at": "2026-12-12T07:03:28+00:00"
+  "scope": "rancangan-V4.md + papan-gambar-V4.jpg + 5 SFX aset/sfx (balasan 'acc' atas pertanyaan ACC produksi papan V4)",
+  "recorded_at": "2026-12-12T08:05:08+00:00"
 }
