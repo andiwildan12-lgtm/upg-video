@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><title>Layar GrowWith bahasa Gen Z</title><style>
 /* Lapisan teks video GrowWith "Dok, apa bahasa Gen Z-nya?" (rancangan V1).
-   window.go(d): d.q = kata kunci pertanyaan, d.label = label nama, d.sub = subtitle jawaban, d.tutup = kartu penutup.
+   window.go(d): d.t = baris hijau saja, d.q = kata kunci (muncul saat host mengucapkannya), d.label = label nama, d.sub = subtitle jawaban, d.tutup = kartu penutup.
    Area aman: atas 250 px, bawah 400 px, kanan 120 px. */
 @font-face{font-family:M;src:url(montserrat-latin-700-normal.woff2);font-weight:700}
 @font-face{font-family:M;src:url(montserrat-latin-600-normal.woff2);font-weight:600}
@@ -30,7 +30,7 @@ body{width:1080px;height:1920px;position:relative;overflow:hidden;background:tra
 const $=i=>document.getElementById(i);
 window.go=d=>{
  $('bg').style.display=d.bg?'block':'none'; if(d.bg)$('bg').src=d.bg;
- $('q').style.display=d.q?'flex':'none'; if(d.q)$('qk').textContent=d.q;
+ $('q').style.display=(d.t||d.q)?'flex':'none'; $('qk').style.display=d.q?'block':'none'; if(d.q)$('qk').textContent=d.q;
  $('lb').style.display=d.label?'block':'none';
  if(d.label){const l=$('lb');l.innerHTML=d.label;const w=l.offsetWidth;const cx=d.cx||540;
   l.style.left=Math.max(60,Math.min(960-w,cx-w/2))+'px';}
