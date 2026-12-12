@@ -9,7 +9,15 @@ Revisi dari V1 (permintaan Dwi, 12 Des 2026). Bagian lain sama dengan `rancangan
 4. Nama ditulis drg. Adhila. Host tidak diberi label.
 5. Layar biru di klip #5 aman dipakai (konfirmasi Dwi).
 
-## Urutan (total ±37,8 dtk)
+## Spesifikasi (sama dengan V1)
+- GrowWith, Instagram Reels · TOFU · ajakan follow/komen · 9:16 · ±37,8 dtk
+- Suara asli host + dokter, −14 LUFS, tanpa musik, efek "pop" kecil saat label nama muncul
+- Cut langsung tanpa transisi, warna asli iPhone (HDR), logo hanya di penutup, font Montserrat
+
+## Naskah narasi
+Tidak ada narasi. Tiap klip diputar utuh dari host bertanya sampai jawaban dokter.
+
+## Storyboard (total ±37,8 dtk)
 | # | Waktu | Klip | Pertanyaan | Jawaban | Label |
 |---|---|---|---|---|---|
 | 1 | 0,0–6,3 | IMG_0720 | "bisa diem gak"? | "Aku bius ya." | drg. Firdha · UPG Dental Care (kiri) |
@@ -20,4 +28,10 @@ Revisi dari V1 (permintaan Dwi, 12 Des 2026). Bagian lain sama dengan `rancangan
 | 6 | 26,7–35,8 | IMG_0716 | "gak punya duit"? | "In this economy?" | drg. Meuthia · UPG Dental Care (kanan) |
 | – | 35,8–37,8 | Penutup | Follow @growwithupgruma buat kenalan sama orang-orangnya | | |
 
-Papan: `papan-gambar-V2.jpg`. Belum ada ACC produksi.
+Papan: `papan-gambar-V2.jpg`.
+
+## Caption IG
+drg. UPG dan Ruma kami tes bahasa Gen Z. Jawaban terakhir paling relate.
+Kamu tahu bahasa Gen Z-nya apa lagi? Tulis di komen 👇
+
+#growwith #genz #makassar
