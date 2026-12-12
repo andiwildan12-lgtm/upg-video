@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<!-- V7: gaya contoh "Our Services" dari Tika (latar foto klinik pudar + panel putih berisi daftar bergaris + kontak), isi PSA.
+     Antislop: font tetap Nunito (tanpa campuran serif/kapital), tanpa ikon bulat per baris, kontak teks biasa (bukan kapsul ber-ikon).
+     Latar = foto ruang tindakan UPG Hertasning (footage drg. Ainun), tanpa pasien. -->
+<style>
+@font-face{font-family:Nunito;font-weight:600;src:url(nunito-latin-600-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
+:root{--or:#FA7209;--ortua:#CF6515;--ink:#2A2A2A;--muted:#5E5046}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:#FFF7EF;font-family:Nunito,sans-serif;color:var(--ink)}
+.foto{position:absolute;inset:-20px;background:url(bg-klinik.jpg) center 30%/cover;filter:blur(3px)}
+.lapis{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,247,239,.62),rgba(255,247,239,.58) 45%,rgba(255,247,239,.74))}
+.logo{position:absolute;left:50%;top:46px;transform:translateX(-50%);height:68px}
+.judul{position:absolute;left:0;right:0;top:146px;text-align:center}
+.judul .a{font-weight:900;font-size:58px;line-height:1.1}
+.judul .b{display:inline-block;margin-top:10px;background:var(--or);color:var(--ink);font-weight:900;font-size:54px;line-height:1.1;border-radius:12px;padding:4px 22px}
+.panel{position:absolute;left:96px;right:96px;top:346px;background:rgba(255,255,255,.93);border-radius:6px;padding:10px 48px}
+.baris{display:flex;gap:26px;align-items:baseline;padding:26px 0}
+.baris+.baris{border-top:2px solid #E9DCCD}
+.baris .n{flex:none;width:30px;font-weight:900;font-size:36px;color:var(--ortua)}
+.baris h3{font-weight:900;font-size:33px;line-height:1.2}
+.baris p{margin-top:6px;font-weight:600;font-size:24px;line-height:1.38;color:var(--muted)}
+.bawah{position:absolute;left:96px;right:96px;top:982px;background:rgba(255,255,255,.86);border-radius:6px;padding:22px 40px;text-align:center;font-weight:600;font-size:24px;line-height:1.42}
+.bawah b{font-weight:900}
+.kontak{position:absolute;left:0;right:0;bottom:0;padding:22px 0 26px;background:rgba(255,255,255,.9);text-align:center;font-weight:600;font-size:22px;line-height:1.55;color:var(--muted)}
+.kontak b{font-weight:800;color:var(--ink)}
+</style></head>
+<body>
+<div class="foto"></div><div class="lapis"></div>
+<img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care">
+<div class="judul"><div class="a">Perawatan saluran akar (PSA),</div><div class="b">sebenarnya diapain?</div></div>
+
+<div class="panel">
+  <div class="baris"><span class="n">1</span><div><h3>Saraf yang sakit dibersihkan</h3><p>Lubang sudah sampai ke saraf, jadi bagian yang terinfeksi diambil dari dalam gigi.</p></div></div>
+  <div class="baris"><span class="n">2</span><div><h3>Saluran akar dibilas</h3><p>Sampai benar-benar bersih dan kering.</p></div></div>
+  <div class="baris"><span class="n">3</span><div><h3>Saluran akar diisi rapat</h3><p>Supaya kuman tidak masuk lagi.</p></div></div>
+  <div class="baris"><span class="n">4</span><div><h3>Gigi ditutup tambalan</h3><p>Giginya tetap dipertahankan, tidak perlu dicabut.</p></div></div>
+</div>
+
+<p class="bawah"><b>Bisa sekali datang, bisa beberapa kali.</b> Perlu tidaknya PSA dipastikan lewat pemeriksaan dokter gigi. Jangan berhenti di tengah jalan, ya.</p>
+
+<div class="kontak"><b>WhatsApp</b> 0896-7341-5806 &nbsp;·&nbsp; <b>Instagram</b> @upg.dentalcare<br><b>Alamat</b> Jl. Letjen Hertasning No.50, Makassar</div>
+</body></html>

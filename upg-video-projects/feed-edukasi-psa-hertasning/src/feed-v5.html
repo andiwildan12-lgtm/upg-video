@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<!-- V5: visual utama = render 3D penampang geraham (dibuat dengan generator gambar ElevenLabs, gpt-image-2.5, atas permintaan Tika "visualnya dibikin bagus").
+     Label menunjuk langsung ke bagian gigi (edukatif), satu aksen oranye (stabilo judul), tanpa kapsul/kotak/ikon. -->
+<style>
+@font-face{font-family:Nunito;font-weight:600;src:url(nunito-latin-600-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
+:root{--krem:#FEF8F1;--ink:#2A2A2A;--muted:#5E5046;--garis:#E6D4C0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:var(--krem);font-family:Nunito,sans-serif;color:var(--ink)}
+.logo{position:absolute;left:64px;top:52px;height:60px}
+h1{position:absolute;left:64px;right:64px;top:146px;font-weight:900;font-size:54px;line-height:1.16}
+h1 mark{background:linear-gradient(transparent 58%,rgba(250,114,9,.55) 58%,rgba(250,114,9,.55) 92%,transparent 92%);color:inherit;padding:0 4px}
+.gigi{position:absolute;left:500px;top:300px;width:533px;height:600px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 4%,#000 86%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 4%,#000 86%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
+svg.garis{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.lab{position:absolute;left:64px;width:400px}
+.lab b{display:block;font-weight:900;font-size:28px;line-height:1.2}
+.lab span{display:block;margin-top:4px;font-weight:600;font-size:23px;line-height:1.35;color:var(--muted)}
+.isi{position:absolute;left:64px;right:64px;top:926px}
+.isi p{font-weight:600;font-size:26px;line-height:1.45}
+.isi p b{font-weight:800}
+.isi ol{margin-top:8px;padding-left:32px}
+.isi li{font-weight:600;font-size:26px;line-height:1.42}
+.isi li::marker{font-weight:900}
+.kontak{position:absolute;left:64px;right:64px;bottom:44px;padding-top:16px;border-top:2px solid var(--garis);font-weight:600;font-size:22px;line-height:1.5;color:var(--muted)}
+.kontak b{font-weight:800;color:var(--ink)}
+</style></head>
+<body>
+<img class="logo" src="logo-upg-mendatar.png" alt="UPG Dental Care">
+<h1>Lubangnya sudah <mark>sampai ke saraf</mark>.<br>Kenapa tidak ditambal saja?</h1>
+
+<img class="gigi" src="gigi3d.png" alt="Penampang gigi geraham: lubang sampai ke saraf, alat PSA di saluran akar">
+<svg class="garis" viewBox="0 0 1080 1350" fill="none" stroke="#2A2A2A" stroke-width="2.5">
+  <path d="M420,372 H690 L762,400"/><circle cx="762" cy="400" r="6" fill="#2A2A2A" stroke="none"/>
+  <path d="M420,520 H690 L742,496"/><circle cx="742" cy="496" r="6" fill="#2A2A2A" stroke="none"/>
+  <path d="M420,690 H702"/><circle cx="706" cy="690" r="6" fill="#2A2A2A" stroke="none"/>
+</svg>
+<div class="lab" style="top:352px"><b>Lubang tembus ke saraf</b><span>Kuman sudah masuk ke ruang saraf di dalam gigi.</span></div>
+<div class="lab" style="top:500px"><b>Saraf meradang</b><span>Ini yang bikin ngilu atau nyeri berdenyut.</span></div>
+<div class="lab" style="top:670px"><b>Saluran akar dibersihkan</b><span>Pakai alat kecil, sampai ke ujung akar.</span></div>
+
+<div class="isi">
+  <p><b>Ditambal saja belum cukup</b>, karena sarafnya yang sakit masih tertinggal di dalam. Lewat perawatan saluran akar (PSA), giginya tetap bisa dipertahankan:</p>
+  <ol>
+    <li>Saraf yang sakit dibersihkan, saluran akar dibilas sampai bersih dan kering.</li>
+    <li>Salurannya diisi, lalu gigi ditutup tambalan.</li>
+  </ol>
+  <p style="margin-top:8px;color:var(--muted);font-size:24px">Bisa sekali datang, bisa beberapa kali. Yang penting, jangan berhenti di tengah jalan.</p>
+</div>
+
+<div class="kontak"><b>WhatsApp</b> 0896-7341-5806 &nbsp;·&nbsp; <b>Instagram</b> @upg.dentalcare<br><b>Alamat</b> Jl. Letjen Hertasning No.50, Makassar</div>
+</body></html>
