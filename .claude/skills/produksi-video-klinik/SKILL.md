@@ -349,6 +349,21 @@ Wajib untuk semua footage asli (UPG & Ruma) sebelum dipakai: tiap klip **diukur*
 ### 12h. Mosaik MATA saja (gigi terlihat): `scripts/privasi/samarkan_mata.py` [TERBUKTI 24 Nov 2026]
 Permintaan Dir: samarkan hanya mata pasien supaya penonton bisa melihat gigi. MediaPipe FaceLandmarker (`face_landmarker.task` di folder ini; `pip install mediapipe` + `apt-get install -y libegl1 libgles2`), dicari di area pasien (`cari.json` = format samarkan.py) yang diperbesar dengan rotasi 0/90/180/270 (pasien rebahan). Pita mata berputar menutup mata + alis; celah deteksi diinterpolasi ≤1 dtk, selebihnya kotak area penuh (aman). Terbukti 18–50 deteksi per klip scaling. **Wajib cek visual tiap 0,5 dtk**: wajah menyamping (bercermin) bisa meleset → tambah kotak manual berjendela waktu (`samarkan.py`, kunci `dari`/`sampai`). Wajah tertutup dokter / di tepi gambar → tetap kotak.
 
+### 12i. Lima efek siap pakai: `scripts/efek/efek_lima.py` [TERBUKTI 12 Des 2026, uji 10 klip UPG + Ruma]
+Satu klip efek per panggilan (1080×1920, 30 fps, suara asli klip ikut, file ditandai bt709; footage iPhone HDR otomatis diubah ke SDR). Warna, huruf, dan logo pojok diambil dari skill brand (`--brand upg` = Nunito/Courier/Alfa Slab + oranye; `--brand ruma` = Montserrat + Deep Teal/turquoise). Teks `*kata*` = kata kunci. Semua teks di area aman y 250–1520.
+```bash
+E=".claude/skills/produksi-video-klinik/scripts/efek/efek_lima.py"
+python3 -I $E zoom      --brand upg  -i klip.mp4 -o out/zoom.mp4 --dari 12.4 --durasi 3.5 --ketuk 1.5 --titik 560,700 --kalimat "Kapan terakhir kamu *scaling?*"
+python3 -I $E checklist --brand ruma -i klip.mp4 -o out/cek.mp4 --judul "Tanda kamu perlu scaling" --langkah "Gusi mudah berdarah|Bau mulut terus muncul|Ada karang di gigi"
+python3 -I $E ponsel    --brand upg  -i klip.mp4 -o out/hp.mp4 --teks "Intip *ruang perawatan*"
+python3 -I $E sampul    --brand upg  -i klip.mp4 -o out/sampul.mp4 --kicker "edisi takut dibius" --judul "Digigit semut, bukan harimau" --nama "drg. Nama" --edisi "EDISI DES 2026"
+python3 -I $E mundur    --brand ruma -i klip.mp4 -o out/mundur.mp4 --titik 450,560 --teks "Tim dokter kami *siap bantu*"
+python3 -I $E sampul ... --pratinjau 0.5,2.5     # PNG untuk papan gambar, tanpa render video
+```
+- Klip efek lalu digabung ke video utama seperti potongan lain; logo pojok sudah ada (`--tanpa-logo` bila logo dipasang di tahap komposisi). Loudness klip masih mentah: loudnorm tetap di tahap akhir, lalu `qc.sh` dan `cek_area_aman.py`.
+- `zoom`/`mundur` membaca sumber pada resolusi asli; rekaman 1080p yang di-zoom >1,5× tampak lembut (skrip memberi peringatan). Untuk `mundur`, pakai rekaman 4K atau `--zoom-awal` lebih kecil.
+- Pilihan per efek: `python3 -I $E --help`. Kapan dipakai: UPG `upg-video/references/alat-tambahan.md` (efek J, N, O, P, Q), Ruma `ruma-dental-video/references/efek-tambahan.md`.
+
 ### 12d. Poster/desain statis
 Pakai skill `desain-grafis-ruma`. Font resmi Ruma sejak 20 Nov 2026 untuk grafis **dan** video: Neue Montreal + Montserrat (render lokal: Montserrat sampai file Neue Montreal berlisensi tersedia).
 

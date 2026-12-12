@@ -237,3 +237,7 @@ Buka file ini bila perlu riwayat atau alasan sebuah aturan. Isinya keputusan yan
 - Privasi: nama pasien terucap boleh terdengar; samarkan wajah hanya bila wajah jelas terlihat (keputusan Dir).
 - Audit titik potong suara dengan 2 model Whisper (kata tersisa di awal potongan baru ketahuan di model kedua). Kata bertanda hubung di subtitle diberi `white-space:nowrap`.
 - 7 efek baru (glass type, pull-back reveal, zoom-through cut, paper cut, doodle boil, checklist, cover story) disetujui Dir: "semua efek", Claude menyarankan per konten.
+
+## 12 Des 2026 (video contoh 5 efek)
+- Dir melihat video contoh 5 efek (digital zoom, checklist, phone mockup, cover story, pull-back reveal) dan minta dimasukkan ke repo: "sudah bagus, update di repo". Ditambahkan efek **P digital zoom** dan **Q phone mockup** (phone mockup sebelumnya tercatat "tidak dipakai"; kini boleh, tanpa WA/harga/ikon palsu di layar HP), plus skrip siap pakai `produksi-video-klinik/scripts/efek/efek_lima.py` untuk P, N, Q, O, J (`--brand upg/ruma`). Masuk lewat pull request, berlaku setelah digabung Dir.
+- Teknis: skrip membaca sumber pada resolusi asli untuk zoom (1080p yang di-zoom >1,5× tampak lembut, ada peringatan), footage HDR iPhone diubah ke SDR bt709 otomatis, loudness klip efek masih mentah (loudnorm di tahap akhir).
