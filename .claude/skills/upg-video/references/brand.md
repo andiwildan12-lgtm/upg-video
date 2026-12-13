@@ -43,5 +43,5 @@ Catatan:
 - Alamat singkat → sembunyikan sampai dikonfirmasi
 - Font resmi → usulkan font sans membulat yang mirip nuansa logo (mis. Nunito/Quicksand, lisensi OFL) dengan label [usulan]
 - Kode warna resmi → pakai palet usulan di atas
-- ~~Pelafalan "UPG"~~ → **sudah diputuskan Dir:** ditulis dan dibaca **"UPG"** apa adanya (lihat `catatan-pembelajaran.md`)
+- ~~Pelafalan "UPG"~~ → **keputusan Dir 4 Des 2026:** dibaca **"U-Pe-Ge"** (naskah TTS ditulis "U-Pe-Ge", teks layar tetap "UPG"; lihat `audio-bahasa.md`)
 - Harga/promo aktif → minta setiap kali ada konten promo

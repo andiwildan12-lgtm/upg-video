@@ -1,0 +1,10 @@
+{
+  "status": "ACC_PRODUKSI",
+  "version": "V1",
+  "draft_file": "rancangan-V1.md",
+  "draft_sha256": "402de0a4b949b3473c25f2be679a22254581bdb390b44a2558535309b4ed8676",
+  "acc_by": "Dir",
+  "user_message": "acc",
+  "scope": "Produksi video sesuai rancangan V1 (tidak termasuk unggah media sosial)",
+  "recorded_at": "2026-12-04T06:55:02+00:00"
+}

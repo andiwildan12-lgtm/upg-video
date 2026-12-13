@@ -1,0 +1,10 @@
+{
+  "status": "ACC_PRODUKSI",
+  "version": "V5",
+  "draft_file": "rancangan-V5.md",
+  "draft_sha256": "e5eb7e552d71e3d765178f7621477f6d53217544dc83cc4a753fdd575d9c038d",
+  "acc_by": "Dir",
+  "user_message": "acc",
+  "scope": "render final + narasi Denas + thumbnail",
+  "recorded_at": "2026-12-03T14:40:42+00:00"
+}

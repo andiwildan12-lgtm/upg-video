@@ -1,0 +1,184 @@
+// Komposisi utama: penjelasan PSA 3D untuk admin WA. Durasi adegan = perkiraan (diganti dari audio nyata setelah ACC).
+import React, { useEffect } from "react";
+import { AbsoluteFill, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import * as THREE from "three";
+import { theme } from "./theme";
+import { AlatFile, Gigi, GigiProps, Jarum, RubberDam } from "./Gigi";
+import { Fonts, Grain, Latar, LabelKertas, Logo, Penunjuk, Subtitle, Vignette } from "./Ui";
+
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const W = 1080, H = 1920;
+
+export const ADEGAN = [
+  { id: "hook", d: 4.0 },
+  { id: "anatomi", d: 7.0 },
+  { id: "radang", d: 5.0 },
+  { id: "langkah1", d: 5.0 },
+  { id: "langkah2", d: 6.0 },
+  { id: "sementara", d: 6.0 },
+  { id: "dam", d: 6.0 },
+  { id: "isi", d: 5.0 },
+  { id: "jadwal", d: 8.0 },
+  { id: "tutup", d: 4.0 },
+] as const;
+export const totalDetik = ADEGAN.reduce((a, s) => a + s.d, 0);
+
+// kamera: dekat-jauh dan sudut per adegan, gerak pelan (dolly) supaya tidak diam
+const Kamera: React.FC<{ pos: [number, number, number]; lihat: [number, number, number] }> = ({ pos, lihat }) => {
+  const { camera, gl } = useThree();
+  useEffect(() => { gl.localClippingEnabled = true; }, [gl]);
+  camera.position.set(...pos);
+  camera.lookAt(...lihat);
+  return null;
+};
+
+const Lampu: React.FC = () => (
+  <>
+    <hemisphereLight args={["#ffffff", "#F3D9C4", 0.9]} />
+    <directionalLight position={[2.5, 4, 3.5]} intensity={1.1} />
+    <directionalLight position={[-3, 1, -2]} intensity={0.5} color="#FFE2C8" />
+  </>
+);
+
+// proyeksi titik 3D ke layar untuk penunjuk
+const proyeksi = (p: [number, number, number], pos: [number, number, number], lihat: [number, number, number], putar = 0) => {
+  const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 50);
+  cam.position.set(...pos); cam.lookAt(...lihat); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  const v = new THREE.Vector3(...p).applyAxisAngle(new THREE.Vector3(0, 1, 0), putar).project(cam);
+  return { x: ((v.x + 1) / 2) * W, y: ((1 - v.y) / 2) * H };
+};
+
+const DASAR: GigiProps = { tembus: 1, lubang: 0, radang: 0, bersih: 0, obat: 0, isi: 0, sementara: 0, akhir: 0, putar: 0 };
+
+const Adegan: React.FC<{ id: string; dur: number }> = ({ id, dur }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = (a: number, b: number, e = theme.ease.inOut) => interpolate(f, [a * fps, b * fps], [0, 1], { ...clamp, easing: e });
+  const sp = (d: number) => spring({ frame: f - d * fps, fps, config: theme.spring.smooth });
+  const akhirF = dur * fps;
+  const napas = Math.sin(f / 30) * 0.12; // putar pelan (idle breathing)
+  let g: GigiProps = { ...DASAR, putar: -0.35 + napas };
+  let pos: [number, number, number] = [0, 0.6, 12.5];
+  const lihat: [number, number, number] = [0, -0.3, 0];
+  let alat: React.ReactNode = null;
+  let ui: React.ReactNode = null;
+  const L = (kecil: string, utama: string) => <LabelKertas kecil={kecil} utama={utama} mulai={4} selesai={akhirF} />;
+  const S = (teks: string, kunci?: string, a = 0.4) => <Subtitle teks={teks} kunci={kunci} mulai={a * fps} selesai={akhirF} />;
+
+  if (id === "hook") {
+    g = { ...g, tembus: 0, lubang: 0.9, putar: -0.9 + 0.7 * t(0, 3.5, theme.ease.out) };
+    pos = [0, 0.6, 12.5 - 1.0 * t(0, 4)];
+    ui = <>{L("SALURAN AKAR", "Ini prosesnya")}{S("Gigimu disarankan perawatan saluran akar?", "perawatan saluran akar?", 0.2)}</>;
+  }
+  if (id === "anatomi") {
+    g = { ...g, tembus: t(0.2, 1.6, theme.ease.out) };
+    const pt = proyeksi([0.1, 0.1, 0], pos, lihat, g.putar);
+    ui = <>{L("DI DALAM GIGI", "Ada saraf")}<Penunjuk x={pt.x} y={pt.y} dx={-150} dy={70} teks="Saraf" mulai={2 * fps} selesai={akhirF} />{S("Di dalam gigi ada saluran kecil berisi saraf.", "saluran kecil")}</>;
+  }
+  if (id === "radang") {
+    g = { ...g, lubang: 0.3 + 0.7 * t(0, 1.5, theme.ease.out), radang: t(1.2, 2.6) };
+    const pt = proyeksi([0.25, 0.82, 0.3], pos, lihat, g.putar);
+    ui = <>{L("LUBANG DALAM", "Saraf meradang")}<Penunjuk x={pt.x} y={pt.y} dx={200} dy={40} teks="Lubang" mulai={0.8 * fps} selesai={akhirF} />{S("Lubang dalam bisa membuat saraf meradang dan sakit.", "meradang")}</>;
+  }
+  if (id === "langkah1") {
+    g = { ...g, lubang: 1, radang: 1 };
+    alat = <Jarum masuk={sp(0.6)} />;
+    ui = <>{L("LANGKAH 1", "Periksa & bius")}{S("Dokter memeriksa, dan bila perlu memberi bius lokal.", "bius lokal.")}</>;
+  }
+  if (id === "langkah2") {
+    const masuk = sp(0.3);
+    g = { ...g, lubang: 1 - t(0.2, 1), radang: 1 - t(1, 3), bersih: t(1, 4.5) };
+    alat = <AlatFile masuk={masuk * (1 - t(5, 5.8, theme.ease.in))} goyang={Math.sin(f / 3) * 0.04 * masuk} />;
+    pos = [0, 0.6, 12.5 - 1.2 * t(0, 6)];
+    ui = <>{L("LANGKAH 2", "Dibersihkan")}{S("Saluran akar dibersihkan dan dibilas.", "dibersihkan")}</>;
+  }
+  if (id === "sementara") {
+    g = { ...g, bersih: 1, obat: t(0.4, 2), sementara: sp(2.4) };
+    ui = <>{L("BELUM KERING?", "Obat & tambalan sementara")}{S("Gigi diberi obat, lalu lanjut di kunjungan berikutnya.", "kunjungan berikutnya.")}</>;
+  }
+  if (id === "dam") {
+    g = { ...g, tembus: 0, putar: -0.35 + napas };
+    pos = [0, 5.6 - 1.0 * t(0, 6), 11.8];
+    alat = <RubberDam muncul={sp(0.5)} />;
+    ui = <>{L("PENGAMAN", "Rubber dam")}{S("Karet pengaman menjaga ludah dan kuman tidak masuk.", "tidak masuk.")}</>;
+  }
+  if (id === "isi") {
+    g = { ...g, bersih: 1, isi: t(0.3, 3, theme.ease.inOut), akhir: sp(3.2) };
+    ui = <>{L("LANGKAH 3", "Diisi & ditambal")}{S("Saluran diisi, lalu ditutup tambalan akhir.", "tambalan akhir.")}</>;
+  }
+  if (id === "jadwal") {
+    const kiri: GigiProps = { ...DASAR, bersih: 1, obat: 1, sementara: 1, putar: napas };
+    const kanan: GigiProps = { ...DASAR, bersih: 1, isi: 1, akhir: 1, putar: -napas };
+    const pa = sp(0.2), pb = sp(0.5);
+    return (
+      <AbsoluteFill>
+        <ThreeCanvas width={W} height={H} camera={{ fov: 30, position: [0, 0.6, 13.8] }} gl={{ preserveDrawingBuffer: true }}>
+          <Kamera pos={[0, 0.6, 13.8]} lihat={lihat} />
+          <Lampu />
+          <Gigi {...kiri} posisi={[-0.95, -0.4 * (1 - pa), 0]} skala={0.75 * pa} />
+          <Gigi {...kanan} posisi={[0.95, -0.4 * (1 - pb), 0]} skala={0.75 * pb} />
+        </ThreeCanvas>
+        {L("JANGAN BERHENTI", "Sampai tambalan akhir")}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 1300, display: "flex", gap: 120, justifyContent: "center" }}>
+          {["Sementara", "Akhir"].map((x, i) => {
+            const p = sp(0.9 + i * 0.15);
+            return <div key={x} style={{ background: theme.colors.paper, padding: "14px 30px 18px", font: "900 44px Nunito", color: theme.colors.ink, boxShadow: "0 8px 16px rgba(0,0,0,.12)", opacity: p, transform: `translateY(${interpolate(p, [0, 1], [30, 0])}px) rotate(${i ? 1.5 : -1.5}deg)` }}>{x}</div>;
+          })}
+        </div>
+        {S("Jumlah kunjungan tergantung kondisi gigi. Datang sesuai jadwal sampai selesai.", "sampai selesai.")}
+      </AbsoluteFill>
+    );
+  }
+  if (id === "tutup") {
+    const sapu = interpolate(f, [0, 0.5 * fps], [1920, 0], { ...clamp, easing: theme.ease.out });
+    const p = sp(0.4), q = sp(0.7), r = sp(1.0);
+    return (
+      <AbsoluteFill>
+        <AbsoluteFill style={{ background: theme.colors.primary, transform: `translateY(${sapu}px)` }} />
+        <LogoPutihTengah p={p} />
+        <div style={{ position: "absolute", left: 100, right: 100, top: 880, textAlign: "center", font: "900 66px/1.2 Nunito", color: theme.colors.ink, opacity: q, transform: `translateY(${interpolate(q, [0, 1], [30, 0])}px)` }}>Ada yang ingin ditanyakan?</div>
+        <div style={{ position: "absolute", left: "50%", top: 1120, background: "#fff", color: theme.colors.ink, font: "900 44px Nunito", padding: "22px 48px", borderRadius: 999, whiteSpace: "nowrap", opacity: r, transform: `translateX(-50%) scale(${interpolate(r, [0, 1], [0.85, 1])})` }}>Balas chat ini</div>
+      </AbsoluteFill>
+    );
+  }
+  return (
+    <AbsoluteFill>
+      <ThreeCanvas width={W} height={H} camera={{ fov: 30, position: pos }} gl={{ preserveDrawingBuffer: true }}>
+        <Kamera pos={pos} lihat={lihat} />
+        <Lampu />
+        <Gigi {...g} />
+        {alat}
+      </ThreeCanvas>
+      {ui}
+    </AbsoluteFill>
+  );
+};
+
+const LogoPutihTengah: React.FC<{ p: number }> = ({ p }) => (
+  <Img src={staticFile("aset/logo-upg-mendatar-putih.png")} style={{ position: "absolute", left: "50%", top: 640, width: 420, opacity: p, transform: `translateX(-50%) translateY(${interpolate(p, [0, 1], [30, 0])}px)` }} />
+);
+
+export const Psa: React.FC = () => {
+  const { fps } = useVideoConfig();
+  let mulai = 0;
+  return (
+    <AbsoluteFill>
+      <Fonts />
+      <Latar />
+      {ADEGAN.map((s) => {
+        const from = Math.round(mulai * fps), dur = Math.round(s.d * fps);
+        mulai += s.d;
+        return (
+          <Sequence key={s.id} from={from} durationInFrames={dur} name={s.id}>
+            <Adegan id={s.id} dur={s.d} />
+            {s.id !== "tutup" && <Logo />}
+          </Sequence>
+        );
+      })}
+      <Grain />
+      <Vignette />
+    </AbsoluteFill>
+  );
+};
