@@ -2,7 +2,7 @@
 """ID card karyawan: isi karyawan.csv (nama, jabatan, foto) lalu jalankan
     python3 buat.py            (atau: python3 buat.py daftar-lain.csv)
 Hasil di folder hasil/: <nama>-depan.png, <nama>-depan.pdf, belakang.png, belakang.pdf.
-Usulan dari Tika, belum disetujui Dir. Detail di USULAN.md.
+Keputusan Dir 13 Des 2026, diusulkan Tika. Detail di README.md.
 """
 import csv, html, json, os, re, subprocess, sys, unicodedata, urllib.request
 from pathlib import Path
