@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- ID card UPG Dental Care, depan (1712x1080 = kartu 85,6 x 54 mm). Usulan dari Tika, belum disetujui Dir.
+     Gaya baku UPG (desain-grafis-upg): putih, kertas krem sobek, selotip, stabilo oranye, Nunito, logo kiri atas, pojok kanan atas kosong, teks #2A2A2A.
+     Yang diisi otomatis oleh buat.py: NAMA, JABATAN, FOTO (foto asli tegak, tidak diolah). -->
+<html lang="id"><head><meta charset="utf-8"><title>ID card UPG depan</title>
+<style>
+@font-face{font-family:Nunito;font-weight:800;src:url(aset/nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(aset/nunito-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1712px;height:1080px;overflow:hidden}
+.kartu{position:relative;width:1712px;height:1080px;overflow:hidden;background:#FFFFFF;font-family:Nunito,sans-serif;color:#2A2A2A}
+.logo{position:absolute;left:80px;top:72px;width:300px}
+.nama{position:absolute;left:80px;width:900px;bottom:440px;font-size:112px;font-weight:900;line-height:1.12;letter-spacing:-2px}
+.stabilo{background:linear-gradient(transparent 40%,rgba(250,114,9,.5) 40%,rgba(250,114,9,.5) 90%,transparent 90%);padding:0 10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.label{position:absolute;left:80px;top:712px;transform:rotate(-2deg);filter:drop-shadow(0 10px 14px rgba(60,30,0,.16))}
+.sobek{background:#FFF7EF;padding:22px 40px 28px;font-size:40px;font-weight:900;letter-spacing:2px;white-space:nowrap;
+  clip-path:polygon(0% 6%,7% 1%,15% 5%,24% 0%,33% 4%,42% 1%,52% 5%,61% 0%,70% 4%,79% 1%,88% 5%,96% 1%,100% 5%,99.5% 50%,100% 95%,92% 100%,83% 96%,74% 100%,65% 95%,56% 99%,47% 96%,38% 100%,29% 95%,20% 99%,11% 96%,3% 100%,0% 95%,0.5% 50%)}
+.foto{position:absolute;left:1070px;top:184px;width:572px;height:852px;padding:16px;background:#FFFFFF;box-shadow:0 16px 26px rgba(60,30,0,.16);transform:rotate(2deg)}
+.foto img{display:block;width:540px;height:820px;object-fit:cover;object-position:50% 15%}
+.selotip{position:absolute;left:211px;top:-20px;width:150px;height:42px;background:rgba(233,219,186,.85);transform:rotate(-4deg)}
+</style></head><body>
+<div class="kartu">
+  <img class="logo" src="aset/logo-upg-mendatar.png" alt="UPG Dental Care">
+  <h1 class="nama" id="nama"><span class="stabilo">{{NAMA}}</span></h1>
+  <div class="label"><div class="sobek">{{JABATAN}}</div></div>
+  <div class="foto"><img src="{{FOTO}}" alt="Foto {{NAMA}}"><div class="selotip" aria-hidden="true"></div></div>
+</div>
+<script>
+// nama panjang: huruf dikecilkan supaya muat 2 baris (paling kecil 80 px); nama yang sangat panjang boleh 3 baris
+const n=document.getElementById('nama');let s=112;
+while(n.offsetHeight>s*1.12*2+4&&s>80){s-=4;n.style.fontSize=s+'px'}
+</script>
+</body></html>
