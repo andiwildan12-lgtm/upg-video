@@ -14,8 +14,8 @@ Untuk **Dir** (pemilik repo). Berlaku untuk dua repo: **`upg-video`** (UPG Denta
 4. Staf membuka email undangan dari GitHub → **Accept invitation**.
 5. Staf menghubungkan GitHub di akun Claude-nya: buka **claude.ai/code** → sambungkan GitHub → izinkan akses ke repo yang diundang.
 
-> Hak "Write" (bawaan collaborator) dibutuhkan agar staf bisa menyimpan hasil kerja dan usulan ke cabangnya sendiri. Aturan di repo mencegah Claude staf mengubah `main`.
-> **Disarankan (sekali, oleh Dir):** di tiap repo, **Settings → Branches → Add branch ruleset** untuk `main`: centang *Restrict deletions*, *Block force pushes*, dan *Require a pull request before merging* dengan pengecualian (bypass) untuk akun Dir. Dengan ini `main` terlindungi walau ada yang salah langkah.
+> Hak "Write" (bawaan collaborator) dibutuhkan agar staf bisa menyimpan hasil kerja ke `main` dan usulan ke cabangnya sendiri. Sejak 13 Des 2026 (keputusan Dir) file proyek staf langsung masuk `main`; aturan di repo mencegah Claude staf mengubah skill, aturan, dan data resmi.
+> **Disarankan (sekali, oleh Dir):** di tiap repo, **Settings → Branches → Add branch ruleset** untuk `main`: centang *Restrict deletions* dan *Block force pushes* saja. **Jangan** centang *Require a pull request before merging*: sejak 13 Des 2026 hasil kerja staf langsung masuk `main` (keputusan Dir). Dengan ini `main` tetap terlindungi dari penghapusan dan penimpaan paksa.
 
 ## B. Cara staf memakai (alur harian)
 

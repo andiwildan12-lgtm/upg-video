@@ -35,3 +35,6 @@ Harga, promo, nomor WA, alamat, klaim klinis; warna/font/logo/gaya brand; aturan
 - Sebut **brand dan cabang** dengan jelas; UPG dan Ruma, Antang dan Hertasning tidak boleh tertukar.
 - Wajah/data pasien hanya dengan izin; Claude menyamarkan otomatis.
 - Claude tidak mengunggah apa pun ke media sosial.
+
+## Hasil kerja langsung tersimpan untuk tim (13 Des 2026)
+Rancangan, caption, thumbnail, dan desain yang Anda buat langsung disimpan Claude ke `main`, jadi teman satu tim dan Dir bisa melihat dan melanjutkannya. Tidak perlu membuat cabang atau pull request untuk hasil kerja. Yang tetap lewat usulan ke Dir hanya perubahan aturan, data resmi, dan skill. Video final tetap disimpan di Google Drive.

@@ -23,3 +23,11 @@ Tidak terasa buatan AI · sedikit revisi · sesuai brief & style guide. Caranya 
 | `dist/` | Paket unduh skill (`bash .claude/scripts/skill-bersama.sh zip`) |
 
 Repo dipisah: UPG + GrowWith di sini; Ruma + @dalamgigi di `ruma-video`. Skill bersama (daftar `.claude/skill-bersama.txt`) identik di kedua repo, disamakan dengan `bash .claude/scripts/skill-bersama.sh kirim`.
+
+## Folder proyek
+| Folder | Isi |
+|---|---|
+| `upg-video-projects/<slug>/` | Semua proyek UPG (Antang, Hertasning) dan GrowWith: rancangan, papan, acc.json, caption, thumbnail |
+| `kalender-konten/` | Kalender & rencana posting |
+
+**Simpan hasil kerja (13 Des 2026):** hasil kerja Dir dan staf langsung disimpan ke `main` supaya seluruh tim bisa melihatnya; perubahan aturan, data resmi, dan skill tetap lewat usulan ke Dir. Video final (.mp4) disimpan di Google Drive, bukan di repo.

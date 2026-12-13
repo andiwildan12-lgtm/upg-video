@@ -4,6 +4,14 @@ Aturan tampil: lihat CLAUDE.md, "Pengumuman aktif". Pengumuman berstatus **AKTIF
 
 ---
 
+## [AKTIF] Repo dirapikan & hasil kerja langsung tersimpan, 13 Des 2026 (keputusan Dir)
+
+1. **Hasil kerja kalian sekarang langsung masuk `main`** (rancangan, papan, caption, thumbnail, desain). Tidak perlu cabang atau pull request lagi, dan teman satu tim bisa langsung melihat dan melanjutkan. Claude menyimpannya otomatis setiap selesai satu tahap.
+2. Yang **tetap lewat usulan ke Dir**: perubahan aturan brand, data resmi (harga, promo, WA, alamat, klaim klinis), dan skill.
+3. Hasil kerja lama yang tercecer di cabang (GrowWith, veneer, crown, jembatan 3D, behel cicilan, happy hour scaling, tambal keluarga, dll.) sudah dipindah ke `main`.
+
+---
+
 ## [AKTIF] Alat edit video baru: HyperFrames + ghost-editor, 13 Des 2026 (keputusan Dir)
 
 Claude sekarang bisa mengedit rekaman bicara ke kamera dengan lebih lengkap: memilih take terbaik, memotong jeda, menaruh subtitle dan kartu nama, zoom ke wajah saat orangnya menjawab, emoji animasi, transisi kilat, sampai render MP4. Contoh cara minta:
