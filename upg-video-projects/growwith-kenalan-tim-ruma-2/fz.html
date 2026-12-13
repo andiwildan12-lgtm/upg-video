@@ -1,0 +1,25 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Freeze GrowWith Kenalan Tim</title><style>
+/* GrowWith kenalan tim Ruma v2 (konten Dwi, 30 Nov 2026): frame freeze. Palet GrowWith (#01AB7A hijau, #F28621 orange, #020202 teks, #F3F4F7).
+   Tanpa logo (keputusan Dir 27 Nov). Latar foto hitam-putih lembut, orang = stiker berwarna bergaris putih,
+   kartu hijau miring (nama, peran) + julukan orange, penanda n/12. */
+@font-face{font-family:M;src:url(montserrat-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:M;src:url(montserrat-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:M,sans-serif;color:#020202;background:#ddd}
+.f{position:absolute;inset:0;width:1080px;height:1920px}
+.st{transform-origin:50% 60%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.28))}
+.card{position:absolute;left:70px;top:330px;max-width:800px;background:#01AB7A;border-radius:10px;padding:24px 34px 28px;transform:rotate(-6deg);transform-origin:left top;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.card .n{font:700 68px/1.08 M}
+.card .r{font:600 40px/1.2 M;margin-top:6px}
+.card .j{display:inline-block;font:700 36px/1.2 M;background:#F28621;padding:8px 16px;border-radius:8px;margin-top:14px}
+.ct{position:absolute;right:70px;top:272px;font:700 32px/1 M;background:#fff;padding:10px 18px;border-radius:10px}
+</style></head><body>
+<img class=f id=bg><img class="f st" id=st>
+<div class=card id=card><p class=n id=n></p><p class=r id=r></p><span class=j id=j></span></div>
+<div class=ct id=ct></div>
+<script>
+const q=new URLSearchParams(location.search);
+bg.src=q.get('bg');st.src=q.get('st');n.textContent=q.get('n');r.textContent=q.get('r');
+j.textContent='('+(q.get('s')||'')+')';ct.textContent=q.get('ct')||'';
+st.style.transform=`scale(${q.get('sc')||1.0})`;
+</script></body></html>
