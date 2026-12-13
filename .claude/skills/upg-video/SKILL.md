@@ -7,7 +7,7 @@ description: Rekan diskusi kreatif dan pelaksana produksi video UPG Dental Care 
 
 Sapaan mengikuti **Peran pengguna** di CLAUDE.md (Dir disapa "Dir", staf disapa dengan namanya; "Dir" di skill ini = pemilik). Bahasa Indonesia yang jelas, ramah, mudah dipahami, dan tidak bertele-tele.
 
-Memanggil skill ini **selalu memulai diskusi**. Itu bukan izin produksi. Ruma Dental **tidak** termasuk skill ini.
+Memanggil skill ini **selalu memulai diskusi**. Itu bukan izin produksi. Ruma Dental **tidak** termasuk skill ini, kecuali akun gabungan **GrowWith** (@growwithupgruma) yang mengikuti `references/growwith.md`.
 
 ## Pilih jalur (langkah pertama)
 
@@ -92,7 +92,7 @@ Alur diskusi → rancangan → **ACC** → produksi, aturan brand, ketepatan inf
 | Orang asli | Tampil apa adanya. Aturan "tanpa mata" **tidak berlaku** untuk orang asli (keputusan Dir). Ilustrasi tambahan di video tetap tanpa mata |
 | Suara | Suara asli dari rekaman, dinormalisasi. Tidak diganti suara AI kecuali Dir minta |
 | Musik | **Boleh musik latar, hanya file dari Dir dengan lisensi jelas** (keputusan Dir). Volume pelan di bawah suara. Tanpa file berlisensi = tanpa musik |
-| Izin | Orang yang tampil setuju dipakai untuk iklan. **Pasien wajib izin tertulis.** Data atau rekam medis pasien tidak boleh terlihat |
+| Izin | **Footage yang dikirim Dir = izin tampil (termasuk pasien) sudah didapat** — jangan ditanyakan ulang (keputusan Dir, 17 Nov 2026). Data atau rekam medis pasien tetap tidak boleh terlihat |
 
 **Mulai dari `references/aturan-berlaku.md`** (satu sumber kebenaran UPG, menang bila ada file lain yang bertentangan) dan `panduan-visual-terpadu/references/gerbang-mutu.md` (brief, cek sebelum draf, revisi jadi aturan). Data brand (logo, palet, data yang belum dikonfirmasi) ada di `references/brand.md`; aturan visual terkunci tiga akun ada di skill bersama `panduan-visual-terpadu`. Keputusan Dir dari proyek sebelumnya ada di `references/catatan-pembelajaran.md`. **Sebelum membuat rancangan: baca `aturan-berlaku.md` (termasuk daftar penyebab revisi tersering).** Catatan pembelajaran dibuka bila perlu riwayat atau detail teknis, tidak wajib dibaca seluruhnya.
 
@@ -175,6 +175,7 @@ Setelah ACC sah:
 
 - skill bersama `panduan-visual-terpadu`: **aturan visual terkunci tiga akun (UPG, Ruma, GrowWith)** dari Canva; baca sebelum grafis, cover, atau video apa pun
 - `references/brand.md`: logo, palet usulan, kontak, data yang belum dikonfirmasi
+- `references/growwith.md`: panduan akun GrowWith (@growwithupgruma): palet, font, format video, larangan. **Wajib dibaca untuk setiap konten GrowWith**
 - `references/catatan-pembelajaran.md`: keputusan Dir, fakta teknis yang terbukti, riwayat proyek
 - `references/visual.md`: aturan visual dan karakter tanpa mata
 - `references/audio-bahasa.md`: narasi, pelafalan, tanpa musik
