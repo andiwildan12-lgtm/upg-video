@@ -1,0 +1,313 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Outfit;src:url(font2.woff2) format('woff2');font-weight:100 900;}
+html,body{margin:0;background:#F4EFE6;overflow:hidden}
+#wrap{position:relative;width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+canvas{display:block;position:relative}
+#ov{position:absolute;inset:0;font-family:Outfit,sans-serif;pointer-events:none}
+#props{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#sub{position:absolute;left:60px;right:60px;top:1420px;text-align:center;font-weight:700;font-size:62px;line-height:1.2;color:#06332F;text-shadow:0 0 18px #F4EFE6,0 0 8px #F4EFE6,0 0 3px #F4EFE6}
+#sub b{background:#2CCDBD;color:#06332F;padding:0 12px 4px;border-radius:10px;font-weight:700;text-shadow:none}
+.tag{position:absolute;transform:translate(-50%,-100%);display:none;font:600 44px Outfit;color:#0F4F4B;background:rgba(251,248,243,.95);padding:10px 24px;border-radius:40px;border:3px solid #2CCDBD;white-space:nowrap}
+.tag.red{border-color:#C94A4F;color:#8E2C31}
+#lbl{position:absolute;left:56px;top:64px;font:800 40px Outfit;letter-spacing:2px;color:#0F4F4B;background:rgba(251,248,243,.92);border:3px solid #2CCDBD;border-radius:30px;padding:8px 26px}
+#ilu{position:absolute;right:56px;top:70px;display:none;font:600 32px Outfit;color:#5E5240;background:rgba(251,248,243,.85);border-radius:24px;padding:6px 20px}
+#hook{position:absolute;left:60px;right:60px;top:220px;text-align:center;display:none}
+#hook .a{font:800 100px Outfit;color:#06332F;line-height:1.05;letter-spacing:-1px}
+#hook .b{display:inline-block;margin-top:24px;font:700 56px Outfit;color:#FBF8F3;background:#0F4F4B;border-radius:18px;padding:8px 30px 12px}
+#hook .c{display:inline-block;margin-top:18px;font:700 56px Outfit;color:#FBF8F3;background:#C94A4F;border-radius:18px;padding:8px 30px 12px}
+#wk{position:absolute;right:60px;top:190px;display:none;background:#FBF8F3;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.22);overflow:hidden;text-align:center}
+#wk .h{background:#0F4F4B;color:#FBF8F3;font:800 32px Outfit;letter-spacing:3px;padding:10px 24px}
+#wk .n{font:800 56px Outfit;color:#06332F;line-height:1.15;padding:14px 26px 18px}
+#place{position:absolute;left:60px;top:190px;display:none;font:800 50px Outfit;color:#FBF8F3;background:#8A5A3A;border-radius:20px;padding:12px 30px;letter-spacing:1px}
+#place small{display:block;font:600 34px Outfit;letter-spacing:3px;opacity:.85}
+#timer{position:absolute;left:50%;top:250px;transform:translateX(-50%);display:none;font:800 64px Outfit;color:#06332F;background:#FBF8F3;border-radius:28px;padding:14px 40px;box-shadow:0 14px 34px rgba(0,0,0,.18);white-space:nowrap}
+#timer span{color:#C94A4F}
+#grid{position:absolute;left:70px;right:70px;top:360px;display:none;text-align:center}
+#grid .t{font:800 76px Outfit;color:#06332F;line-height:1.1}
+#grid .s{font:700 48px Outfit;color:#3E5A56;margin-top:6px}
+#grid .row{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:22px 26px;padding:0 20px}
+#grid .row svg{width:150px;height:190px}
+.panel{position:absolute;left:70px;right:70px;display:none;background:rgba(251,248,243,.97);border-radius:40px;box-shadow:0 20px 60px rgba(15,79,75,.18);padding:44px 50px}
+#cta{top:330px}
+#cta .k{display:flex;align-items:center;gap:24px;font:700 56px Outfit;color:#0F4F4B}
+#cta .bub{margin-top:30px;font:800 70px Outfit;color:#06332F;background:#E6F7F4;border-radius:36px 36px 36px 8px;padding:30px 40px;line-height:1.15}
+#ask{top:930px;text-align:center;padding:34px 40px}
+#ask .q{font:800 54px Outfit;color:#06332F;line-height:1.15}
+#ask .ch{margin-top:22px;display:flex;gap:22px;justify-content:center}
+#ask .ch span{font:800 46px Outfit;color:#0F4F4B;background:#E6F7F4;border:3px solid #2CCDBD;border-radius:40px;padding:10px 34px}
+#ask .nt{margin-top:20px;font:600 34px Outfit;color:#3E5A56}
+#fol{top:1500px;text-align:center;background:none;box-shadow:none}
+#fol .bt{display:inline-block;font:800 54px Outfit;color:#FBF8F3;background:#0F4F4B;border-radius:60px;padding:18px 56px}
+#card{position:absolute;inset:0;background:#FBF8F3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+#card img{width:560px}
+#card .t{font:500 46px Outfit;color:#3E5A56}
+#fade{position:absolute;inset:0;opacity:0;background:#FBF8F3}
+#ask{top:930px;text-align:center;padding:34px 40px}
+#ask .q{font:800 54px Outfit;color:#06332F;line-height:1.15}
+#ask .ch{margin-top:22px;display:flex;gap:22px;justify-content:center}
+#ask .ch span{font:800 46px Outfit;color:#0F4F4B;background:#E6F7F4;border:3px solid #2CCDBD;border-radius:40px;padding:10px 34px}
+#ask .nt{margin-top:20px;font:600 34px Outfit;color:#3E5A56}
+#fol{top:1500px;text-align:center;background:none;box-shadow:none}
+#cta{top:330px}
+#wk .n{font:800 56px Outfit}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<style>
+#mon{position:absolute;display:none;background:#06332F;border-radius:30px;box-shadow:0 18px 50px rgba(6,51,47,.35);overflow:hidden}
+#mon .lb{position:absolute;left:28px;top:16px;font:600 34px Outfit;color:#9FE6DD;letter-spacing:1px}
+#mon .st{position:absolute;right:28px;top:16px;font:800 34px Outfit;color:#2CCDBD;letter-spacing:2px}
+#mon svg{position:absolute;left:0;top:0;width:100%;height:100%}
+#stamp{position:absolute;left:50%;top:560px;display:none;font:800 120px Outfit;color:#C94A4F;border:12px solid #C94A4F;border-radius:30px;padding:6px 40px;letter-spacing:6px;background:rgba(251,248,243,.6)}
+#hook .c{background:#C94A4F}
+</style>
+</head><body><div id="wrap">
+<svg id="bg" viewBox="0 0 1080 1920"><defs><linearGradient id="skG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B48E"/><stop offset="1" stop-color="#C99470"/></linearGradient></defs><rect id="bgr" width="1080" height="1920" fill="#F4EFE6"/><g id="ill"></g>
+ <g id="pain" display="none" stroke="#C94A4F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M0 0 l26 -30 l-14 -6 l30 -34"/><path d="M40 90 l34 -12 l-6 -14 l34 -12"/></g>
+ <g id="zzz" display="none" font-family="Outfit" font-weight="800" fill="#0F4F4B"><text id="z1" font-size="90">Z</text><text id="z2" font-size="70">Z</text><text id="z3" font-size="54">z</text></g></svg>
+<div id="ov">
+<svg id="props" viewBox="0 0 1080 1920">
+ <defs><radialGradient id="glw"><stop offset="0" stop-color="#2CCDBD" stop-opacity=".55"/><stop offset="1" stop-color="#2CCDBD" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#DDEFEC" stop-opacity=".9"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#CFE5E1" stop-opacity=".9"/></linearGradient></defs>
+ <g id="ring" display="none"><circle r="230" fill="url(#glw)"/><circle id="ringc" r="200" fill="none" stroke="#2CCDBD" stroke-width="8" stroke-dasharray="26 18"/></g>
+ <linearGradient id="gumg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3A49B"/><stop offset=".55" stop-color="#E3A49B"/><stop offset="1" stop-color="#E3A49B" stop-opacity="0"/></linearGradient><path id="gum" display="none" fill="url(#gumg)"/>
+ <g id="dab" display="none"><ellipse rx="70" ry="22" fill="#7FE0D3" opacity=".85"/><ellipse rx="40" ry="10" cy="-6" fill="#C9F4EE"/></g>
+ <!-- orang (siluet tanpa wajah) + tangan pemegang -->
+ <g id="per" display="none"><ellipse cx="0" cy="-170" rx="120" ry="150" fill="#C9B391"/><path d="M-60 -40 L-70 40 Q-300 60 -360 190 L-380 420 L380 420 L360 190 Q300 60 70 40 L60 -40Z" fill="#C9B391"/>
+  <g id="arms" fill="#8A6A4A" stroke="#6E5238" stroke-width="6"><g id="a1"><rect x="-700" y="40" width="420" height="90" rx="45"/><circle cx="-285" cy="85" r="58"/></g><g id="a2"><rect x="280" y="120" width="420" height="90" rx="45"/><circle cx="285" cy="165" r="58"/></g><g id="a3"><rect x="-45" y="-760" width="90" height="420" rx="45"/><circle cx="0" cy="-345" r="58"/></g></g></g>
+ <g id="btl" display="none"><path d="M-22 -190 h44 v60 q60 30 60 90 v210 q0 30 -30 30 h-104 q-30 0 -30 -30 v-210 q0 -60 60 -90Z" fill="#7A4A26" stroke="#4E2E16" stroke-width="6"/><rect x="-26" y="-215" width="52" height="30" rx="8" fill="#B88A55"/><rect x="-55" y="20" width="110" height="80" rx="10" fill="#E9DCC0"/></g>
+ <g id="bowl" display="none"><path d="M-130 0 Q-120 110 0 120 Q120 110 130 0Z" fill="#8A5A3A" stroke="#5E3A22" stroke-width="6"/><ellipse rx="130" ry="26" fill="#5E7A3A"/><g id="leaf" fill="#6F9A45"><path d="M-40 -10 q20 -60 60 -50 q-10 50 -60 50Z"/><path d="M30 -8 q30 -50 70 -30 q-30 40 -70 30Z"/></g></g>
+ <g id="bag" display="none"><path d="M-150 -120 Q-190 60 -110 150 Q0 220 110 150 Q190 60 150 -120 Q0 -170 -150 -120Z" fill="#E6DCC8" stroke="#A89878" stroke-width="7"/><path d="M110 150 Q220 260 320 250" stroke="#7A6A50" stroke-width="22" fill="none" stroke-linecap="round"/><rect x="300" y="215" width="80" height="70" rx="18" fill="#9A8A70"/>
+  <g id="bub" fill="#2CCDBD" opacity=".7"></g></g>
+ <g id="flask" display="none"><path d="M-40 -200 h80 v120 l130 230 q15 40 -30 40 h-280 q-45 0 -30 -40 l130 -230Z" fill="url(#gl)" stroke="#7FA9A3" stroke-width="7"/><path d="M-118 120 l60 -100 h116 l60 100 q8 28 -22 28 h-192 q-30 0 -22 -28Z" fill="#D9EFA8" opacity=".75"/><rect x="-55" y="-230" width="110" height="40" rx="10" fill="#B5A58A"/><text y="100" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="54" fill="#4C6A2A">ETER</text>
+</g>
+ <g id="vial" display="none"><rect x="-70" y="-160" width="140" height="300" rx="34" fill="url(#gl)" stroke="#7FA9A3" stroke-width="7"/><rect x="-62" y="-40" width="124" height="172" rx="28" fill="#F4F1EA"/><rect x="-80" y="-205" width="160" height="56" rx="14" fill="#5F676B"/><text y="60" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="30" fill="#5E5240">KOKAIN</text>
+  <g id="vx" display="none" stroke="#C94A4F" stroke-width="30" stroke-linecap="round"><path d="M-150 -170 L150 150 M150 -170 L-150 150"/></g></g>
+ <g id="syr" display="none"><g id="syrb"><rect x="-300" y="-46" width="440" height="92" rx="20" fill="url(#gl)" stroke="#7FA9A3" stroke-width="7"/><rect id="liq" x="-180" y="-34" width="310" height="68" rx="12" fill="#9FE6DD"/>
+  <rect x="-380" y="-20" width="90" height="40" rx="10" fill="#5F676B"/><rect x="-420" y="-70" width="40" height="140" rx="12" fill="#5F676B"/><rect x="140" y="-30" width="40" height="60" rx="8" fill="#5F676B"/><path d="M180 -6 L360 -1 L360 1 L180 6Z" fill="#8A9396"/>
+  <g stroke="#7FA9A3" stroke-width="5"><path d="M-200 -46 v24 M-140 -46 v24 M-80 -46 v24 M-20 -46 v24 M40 -46 v24 M100 -46 v24"/></g></g>
+  <text id="syrt" y="120" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="54" fill="#0F4F4B"></text></g>
+ <g id="tube" display="none"><path d="M-150 -50 h230 l60 20 v60 l-60 20 h-230 q-20 0 -20 -20 v-60 q0 -20 20 -20Z" fill="#FBF8F3" stroke="#2CCDBD" stroke-width="7"/><rect x="140" y="-22" width="60" height="44" rx="8" fill="#2CCDBD"/><text x="-40" y="14" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="42" fill="#0F4F4B">GEL BIUS</text></g>
+ <g id="spark" display="none" fill="#2CCDBD"><path d="M0 -40 L9 -9 L40 0 L9 9 L0 40 L-9 9 L-40 0 L-9 -9Z"/><path transform="translate(70 -50) scale(.55)" d="M0 -40 L9 -9 L40 0 L9 9 L0 40 L-9 9 L-40 0 L-9 -9Z"/></g>
+</svg>
+<div id="hook"><div class="a">CABUT GIGI?<br>TINGGAL DISUNTIK<br>BIUS, KAN?</div><div class="c" id="hc">Dulu, nggak segampang itu</div></div>
+<div id="wk"><div class="h" id="wkh">TAHUN</div><div class="n" id="wkn"></div></div>
+<div id="place"></div>
+<div id="stamp">GAGAL</div>
+<div id="mon"><div class="lb">rasa pasien</div><div class="st" id="mst"></div><svg id="msv" preserveAspectRatio="none"><polyline id="tr" fill="none" stroke="#2CCDBD" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle id="dot" r="11" fill="#2CCDBD"/></svg></div>
+<div class="tag" id="tg1"></div><div class="tag" id="tg2"></div>
+<div class="panel" id="cta"><div class="k"><svg width="80" height="80" viewBox="0 0 50 50"><path d="M5 24 L45 6 L36 44 L24 30 Z" fill="#2CCDBD" stroke="#0F4F4B" stroke-width="3" stroke-linejoin="round"/><path d="M24 30 L45 6" stroke="#0F4F4B" stroke-width="3"/></svg>Kirim ke temanmu yang</div>
+ <div class="bub">paling takut ke<br>dokter gigi</div></div>
+<div class="panel" id="ask"><div class="q">Kamu takut disuntik<br>bius gigi?</div><div class="ch"><span>TAKUT</span><span>BIASA AJA</span></div><div class="nt">Tulis di komentar. Pertanyaanmu bisa jadi video berikutnya.</div></div>
+<div class="panel" id="fol"><div class="bt">+ Follow @dalamgigi</div></div>
+<div id="lbl">SEJARAH GIGI</div>
+<div id="ilu">ilustrasi</div>
+<div id="sub"></div>
+<div id="card"><img src="card_logo.png" alt=""><div class="t">Tempat Nyaman untuk Kembali Tersenyum</div></div>
+<div id="fade"></div>
+</div></div>
+<script type="module">
+import * as THREE from 'three';
+import {kineticSub} from './kinetic.js';
+const W=1080,H=1920;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});R.setPixelRatio(1);R.setSize(W,H);R.setClearColor(0x000000,0);
+R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+document.getElementById('bg').after(R.domElement);const cvs=R.domElement;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(30,W/H,0.05,300);
+scene.add(new THREE.HemisphereLight(0xfff6ea,0xd8ccb8,1.4));
+const sun=new THREE.DirectionalLight(0xfff1de,2.1);sun.position.set(-5,12,10);scene.add(sun);
+const rim=new THREE.DirectionalLight(0xdff6f2,0.9);rim.position.set(6,4,-6);scene.add(rim);
+const ease=t=>t<=0?0:t>=1?1:t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const back=t=>{if(t<=0)return 0;if(t>=1)return 1;const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+const cl=(a,b,k)=>a+(b-a)*Math.min(1,Math.max(0,k));
+const P=(T,a,d)=>Math.min(1,Math.max(0,(T-a)/d));
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+// ===== gigi geraham: mahkota + akar menyatu mulus =====
+// satu permukaan lathe-like: mahkota (sculpt) menyempit ke leher, akar mulai di dalam leher dan meruncing
+function sculpt(d,h,w,cusps,neck=0.2){
+  const g=new THREE.SphereGeometry(1,128,96);const p=g.attributes.position;const v=new THREE.Vector3();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);let {x,y,z}=v;
+    const a=Math.atan2(z,x),n=3.0;const se=1/Math.pow(Math.pow(Math.abs(Math.cos(a)),n)+Math.pow(Math.abs(Math.sin(a)),n),1/n);
+    const hr=Math.pow(Math.max(0,1-Math.pow(Math.abs(y),3.2)),1/3.2);
+    let prof=1;if(y<0.25)prof=1-neck*Math.pow((0.25-y)/1.25,1.3);if(y>0.25)prof=1-0.08*Math.pow((y-0.25)/0.75,2);
+    const len=Math.hypot(x,z)||1;let X=x/len*se*hr*prof,Z=z/len*se*hr*prof;
+    let Y=(y+1)/2*h;
+    if(y>0.2){const k=Math.min(1,(y-0.2)/0.6);let bump=0;cusps.forEach(([cx,cz,ch,cr])=>{bump+=ch*Math.exp(-((X-cx)**2+(Z-cz)**2)/cr);});
+      const fis=0.06*Math.exp(-(X*X)/0.012)*(1-Math.exp(-(Z*Z)/0.5))+0.05*Math.exp(-(Z*Z)/0.012)*Math.exp(-(X*X)/0.3);
+      Y+=k*k*(bump-fis*1.2)*h;}
+    p.setXYZ(i,X*d/2,Y,Z*w/2);}
+  g.computeVertexNormals();return g;}
+// akar: dua akar lathe yang mulai di dalam mahkota (menyatu mulus, tanpa pita)
+function rootGeo(len,r0,side){const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push(new THREE.Vector2(r0*Math.pow(1-t,0.55)*(1-0.15*t)+0.002,0.32-t*len));}
+  const g=new THREE.LatheGeometry(pts.reverse(),64);const p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const y=p.getY(i),t=Math.min(1,Math.max(0,(0.32-y)/len));p.setX(i,p.getX(i)*0.8+side*0.16*Math.pow(t,1.3)-0.05*t*t);p.setZ(i,p.getZ(i)*1.5);}
+  g.computeVertexNormals();return g;}
+const toothM=new THREE.MeshPhysicalMaterial({color:'#F8F4EA',roughness:0.28,clearcoat:0.7,clearcoatRoughness:0.2,sheen:0.3,sheenColor:new THREE.Color('#FFFFFF'),transparent:true});
+const rootM=new THREE.MeshPhysicalMaterial({color:'#F1E6CC',roughness:0.42,clearcoat:0.35,transparent:true});
+
+const crownGeo=sculpt(1.16,1.0,1.02,[[-0.44,-0.4,0.27,0.13],[0.44,-0.4,0.25,0.13],[-0.44,0.42,0.25,0.13],[0.44,0.42,0.23,0.13],[0.05,0.75,0.12,0.05]],0.3);
+const tooth=new THREE.Group();const tin=new THREE.Group();tooth.add(tin);tin.scale.setScalar(1.2);tin.position.y=-0.35;
+tin.add(new THREE.Mesh(crownGeo,toothM));[[-0.2,-1,1.2],[0.2,1,1.1]].forEach(([x,sd,L])=>{const m=new THREE.Mesh(rootGeo(L,0.3,sd),rootM);m.position.x=x;tin.add(m);});
+scene.add(tooth);
+cam.position.set(0,1.2,11.2);cam.lookAt(0,0.2,0);cam.updateMatrixWorld(true);
+const $=id=>document.getElementById(id);
+const sub=$('sub'),card=$('card'),fade=$('fade'),hook=$('hook'),wk=$('wk'),cta=$('cta'),fol=$('fol'),wkn=$('wkn'),wkh=$('wkh'),place=$('place'),mon=$('mon'),ask=$('ask');
+const tg=[$('tg1'),$('tg2')];
+let K={},SUBS=[],WORDS=[];window.setup=o=>{K=o.K;SUBS=o.subs;WORDS=o.words||[];};
+const scr=v=>{const p=v.clone().project(cam);return [(p.x+1)/2*W,(1-p.y)/2*H];};
+function tagS(i,html,x,y,T,t0,t1,red=false){const el=tg[i];if(T<t0||T>=t1){el.style.display='none';return;}el.style.display='block';el.innerHTML=html;el.className='tag'+(red?' red':'');el.style.left=x+'px';el.style.top=y+'px';
+  const k=back(P(T,t0,0.35));el.style.transform=`translate(-50%,-100%) scale(${0.7+0.3*k})`;el.style.opacity=Math.min(P(T,t0,0.2),1-P(T,t1-0.25,0.25));}
+const pop=(el,T,t0)=>{const k=back(P(T,t0,0.4));el.style.opacity=P(T,t0,0.15);el.style.transform=`scale(${0.7+0.3*k})`;};
+const show=(id,on)=>$(id).setAttribute('display',on?'inline':'none');
+const tr=(id,x,y,s=1,r=0)=>$(id).setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(${s})`);
+const rc=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3();
+function place3(px,py){rc.setFromCamera(new THREE.Vector2(px/W*2-1,1-py/H*2),cam);rc.ray.intersectPlane(pl,hit);return hit.clone();}
+{let b='';for(let i=0;i<7;i++)b+=`<circle class="bb" r="${10+i%3*6}"/>`;$('bub').innerHTML=b;}
+// ---- monitor rasa ----
+function stat(t){if(t<K.dulu)return ['MATI RASA','#2CCDBD',0.15];if(t<K.wells)return ['SAKIT','#E86A70',1];
+ if(t<K.morton){if(t<K.tidak)return ['SAKIT','#E86A70',0.9];if(t<K.umum)return ['TENANG','#2CCDBD',0.25];return ['SAKIT','#E86A70',1];}
+ if(t<K.lokal)return t<K.tidur?['SAKIT','#E86A70',0.8]:['TIDAK SADAR','#9FB8B4',0.12];
+ return ['MATI RASA','#2CCDBD',0.18];}
+const rate=t=>stat(t)[2]>0.6?1.8:1.0;
+function beat(t){const ph=(t*rate(t))%1;if(ph<0.05)return Math.sin(ph/0.05*Math.PI);if(ph<0.09)return -0.35*Math.sin((ph-0.05)/0.04*Math.PI);if(ph>0.3&&ph<0.42)return 0.12*Math.sin((ph-0.3)/0.12*Math.PI);return 0;}
+function drawMon(T,x,y,w,h){mon.style.display='block';Object.assign(mon.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  const sv=$('msv');sv.setAttribute('viewBox',`0 0 ${w} ${h}`);const base=h*0.64,A=h*0.4,win=2.6,n=170,x0=24,x1=w-40;
+  const [st,col]=stat(T);let pts=[];for(let i=0;i<=n;i++){const tt=T-win+win*i/n;const v=stat(tt)[2]*beat(tt);pts.push(`${(x0+(x1-x0)*i/n).toFixed(1)},${(base-A*v).toFixed(1)}`);}
+  $('tr').setAttribute('points',pts.join(' '));$('tr').setAttribute('stroke',col);
+  const d=$('dot');d.setAttribute('cx',x1);d.setAttribute('cy',base-A*stat(T)[2]*beat(T));d.setAttribute('fill',col);
+  const s=$('mst');s.textContent=st;s.style.color=col;}
+function year(T,t0,txt,pl){wk.style.display='block';wkh.textContent='TAHUN';wkn.textContent=txt;pop(wk,T,t0+0.2);if(pl){place.style.display='block';place.textContent=pl;pop(place,T,t0+0.5);}}
+function at(w){const x=WORDS.find(v=>v[2].toLowerCase().startsWith(w));return x?x[0]:1e9;}
+const SK='url(#skG)';
+function head(x,y,s,o={}){const f=o.flip?-1:1;const hc=o.hair||'#2B2320';
+  const mouth=o.mask?'':o.open?'<ellipse cx="430" cy="874" rx="9" ry="8" fill="#5A2A24"/>':'<path d="M424 872 C428 873 431 873 434 872" stroke="#A86C55" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  let hat='';
+  if(o.hat==='cap')hat='<path d="M250 800 C270 740 380 735 410 800 L420 812 L240 812Z" fill="#7A3B2E"/>';
+  if(o.hat==='top')hat='<rect x="262" y="660" width="140" height="140" rx="8" fill="#2A2522"/><rect x="232" y="792" width="200" height="22" rx="10" fill="#2A2522"/><rect x="262" y="760" width="140" height="18" fill="#6E2F2B"/>';
+  if(o.hat==='surg')hat='<path d="M226 860 C214 790 280 760 340 768 C392 774 412 800 410 828 L232 868Z" fill="#7FCFC4"/>';
+  if(o.mask==='surg')hat+='<path d="M405 838 C440 836 446 850 444 880 C442 905 430 916 404 918 L380 916 L380 840Z" fill="#E8F4F2" stroke="#BCD9D4" stroke-width="3"/><path d="M380 852 L330 868 M380 904 L330 888" stroke="#BCD9D4" stroke-width="3"/>';
+  if(o.mask==='gas')hat+='<path d="M404 830 C452 826 462 856 458 884 C454 910 436 920 404 920 Z" fill="#8C7B5E" stroke="#5E5240" stroke-width="4"/>';
+  const hairP=o.hair==='none'?'':`<path d="M392 812 C372 786 318 772 270 790 C226 808 214 862 226 904 C236 938 262 958 296 968 L318 968 C318 946 322 924 332 906 C330 892 334 874 346 862 C354 846 366 832 392 812 Z" fill="${hc}"/>`+(o.long?`<path d="M240 880 C228 940 250 1000 300 1020 L320 990 C300 960 300 930 300 900Z" fill="${hc}"/>`:'');
+  return `<g transform="translate(${x} ${y}) scale(${f*s} ${s}) translate(-360 -970)"><path d="M381 815 C395 818 404 824 407 834 C414 832 424 828 431 829 C437 831 436 838 432 843 L428 852 C436 856 438 862 432 866 C438 870 440 878 434 882 C440 890 438 902 426 906 C416 910 410 912 405 918 C408 935 415 950 425 970 L295 968 A 95 85 0 1 1 381 815 Z" fill="${SK}"/>
+   <path d="M407 834 C404 846 404 852 410 856" stroke="#B9835F" stroke-width="3" fill="none" stroke-linecap="round"/>${mouth}${hairP}<ellipse cx="350" cy="884" rx="13" ry="20" fill="#CF9A74" transform="rotate(-15 350 884)"/>${hat}</g>`;}
+const torso=(x,y,w,h,c)=>`<path d="M${x-w/2+6} ${y+h} L${x-w/2} ${y+40} Q${x-w/2} ${y} ${x-w/2+50} ${y-4} L${x+w/2-50} ${y-4} Q${x+w/2} ${y} ${x+w/2} ${y+40} L${x+w/2-6} ${y+h}Z" fill="${c}"/>`;
+const limb=(pts,w,c)=>`<path d="M${pts.map(p=>p.join(' ')).join(' L')}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const arm=(sh,el,hd,c,w=46)=>limb([sh,el],w,c)+limb([el,hd],w-8,SK)+`<circle cx="${hd[0]}" cy="${hd[1]}" r="${w*0.5}" fill="${SK}"/>`;
+const TEAL='#5FA9A0',PANTS='#3F4A57';
+// pasien "kamu" duduk menghadap kanan, leher di (x,y)
+function kamu(x,y,o={}){const s=1.15;return `<g>${limb([[x-10,y+250],[x+170,y+262],[x+190,y+450]],84,PANTS)}<ellipse cx="${x+215}" cy="${y+462}" rx="46" ry="20" fill="#3A2E28"/>${torso(x,y+4,210,262,TEAL)}${head(x,y,s,{open:o.open,mask:o.mask})}${o.arms||arm([x-30,y+50],[x+40,y+190],[x+120,y+200],TEAL)}</g>`;}
+
+const CHAIR=(x)=>`<path d="${'M'+(x-170)} 640 Q${x-180} 600 ${x-120} 600 L${x-50} 600 Q${x} 600 ${x-10} 650 L${x} 1090 L${x-180} 1090Z" fill="#7E2F33"/><rect x="${x-190}" y="1060" width="330" height="60" rx="20" fill="#7E2F33"/><rect x="${x-170}" y="1120" width="24" height="170" fill="#4A2A22"/><rect x="${x+100}" y="1120" width="24" height="170" fill="#4A2A22"/>`;
+const ROOM=(w,f)=>`<rect width="1080" height="1300" fill="${w}"/><rect y="1290" width="1080" height="630" fill="${f}"/>`;
+const BOT=`<g transform="translate(0 0) scale(.42)"><path d="M-22 -190 h44 v60 q60 30 60 90 v210 q0 30 -30 30 h-104 q-30 0 -30 -30 v-210 q0 -60 60 -90Z" fill="#7A4A26" stroke="#4E2E16" stroke-width="8"/><rect x="-26" y="-215" width="52" height="30" rx="8" fill="#B88A55"/><rect x="-55" y="20" width="110" height="80" rx="10" fill="#E9DCC0"/></g>`;
+const FLASK=`<g transform="scale(.5)"><path d="M-40 -200 h80 v120 l130 230 q15 40 -30 40 h-280 q-45 0 -30 -40 l130 -230Z" fill="#EAF6F4" stroke="#7FA9A3" stroke-width="9"/><path d="M-118 120 l60 -100 h116 l60 100 q8 28 -22 28 h-192 q-30 0 -22 -28Z" fill="#D9EFA8" opacity=".8"/></g>`;
+const ILL={};
+// sebelum bius: pasien minum, lalu dipegangi 2 orang
+ILL.tanpa=`<g id="i_tanpa">${ROOM('#D9C7A6','#B8A486')}<rect x="700" y="960" width="300" height="26" rx="8" fill="#7A5A40"/><rect x="730" y="986" width="20" height="300" fill="#6E5139"/><rect x="950" y="986" width="20" height="300" fill="#6E5139"/>
+ <g transform="translate(860 940)"><path d="M-70 0 Q-64 56 0 60 Q64 56 70 0Z" fill="#8A5A3A"/><ellipse rx="70" ry="14" fill="#5E7A3A"/><path d="M-20 -6 q10 -34 34 -28 q-6 28 -34 28Z" fill="#6F9A45"/></g>
+ ${CHAIR(380)}
+ <g id="t_help1">${limb([[120,1080],[110,1400]],66,'#4B3A30')}${limb([[180,1080],[200,1400]],66,'#4B3A30')}${torso(150,790,210,300,'#6B4A2E')}${head(150,790,1.1,{hair:'#3A2A1E'})}${arm([200,850],[280,900],[330,880],'#6B4A2E')}${arm([110,860],[230,980],[330,960],'#6B4A2E')}</g>
+ ${kamu(380,830,{open:true,arms:'<g id="t_parm">'+arm([330,880],[350,1010],[440,1040],TEAL)+'</g>'})}
+ <g id="t_drink">${arm([420,880],[520,860],[500,760],TEAL,44)}<g transform="translate(500 730) rotate(-35)">${BOT}</g></g>
+ <g id="t_help2">${limb([[760,1080],[740,1400]],70,'#3E4E3A')}${limb([[830,1080],[850,1400]],70,'#3E4E3A')}${torso(790,800,230,300,'#556B48')}${head(790,800,1.2,{flip:1,hair:'#5A3B28',hat:'cap'})}${arm([740,850],[620,860],[520,760],'#556B48')}${arm([840,860],[700,950],[470,900],'#556B48')}</g></g>`;
+// 1844: Wells (pasien) dengan masker gas, rekan mencabut
+ILL.wells=`<g id="i_wells">${ROOM('#E6D8BC','#B9A27E')}<rect x="80" y="420" width="250" height="320" rx="10" fill="#CDB892"/><rect x="100" y="440" width="210" height="280" rx="6" fill="#EADCC0"/>${CHAIR(380)}
+ ${kamu(380,830,{mask:'gas',arms:arm([330,880],[350,1010],[440,1040],'#3B3F4A')}).replace(/#5FA9A0/g,'#3B3F4A')}
+ <path d="M470 712 Q560 760 600 860" stroke="#8C7B5E" stroke-width="12" fill="none"/><g id="w_bag"><ellipse cx="640" cy="920" rx="70" ry="90" fill="#D8C9A6" stroke="#8C7B5E" stroke-width="5"/></g>
+ ${limb([[760,1080],[750,1400]],70,'#232020')}${limb([[830,1080],[850,1400]],70,'#232020')}${torso(790,800,230,320,'#3A3330')}<path d="M760 800 L790 880 L820 800Z" fill="#F4EFE6"/>
+ ${head(790,800,1.2,{flip:1,hair:'#4A3A30'})}${arm([740,850],[690,960],[650,960],'#3A3330')}<g id="w_pl"><path d="M520 720 L680 700 M520 724 L680 738" stroke="#5E5A54" stroke-width="12" stroke-linecap="round"/>${arm([850,860],[760,800],[690,730],'#3A3330')}</g></g>`;
+// 1845: pertunjukan di depan umum, pasien berteriak
+ILL.demo=`<g id="i_demo">${ROOM('#E6D8BC','#B9A27E')}<g fill="#CDB892"><rect x="60" y="300" width="960" height="60"/><rect x="60" y="380" width="960" height="40"/></g>${CHAIR(380)}
+ ${kamu(380,830,{open:true,arms:arm([330,880],[260,780],[230,670],TEAL)+arm([420,880],[470,960],[380,990],TEAL)})}
+ ${limb([[760,1080],[750,1400]],70,'#232020')}${limb([[830,1080],[850,1400]],70,'#232020')}${torso(790,800,230,320,'#3A3330')}<path d="M760 800 L790 880 L820 800Z" fill="#F4EFE6"/>${head(790,800,1.2,{flip:1,hat:'top',hair:'#4A3A30'})}
+ <path d="M650 900 Q620 960 640 1000" stroke="#8C7B5E" stroke-width="10" fill="none"/><ellipse cx="640" cy="1040" rx="50" ry="62" fill="#D8C9A6" stroke="#8C7B5E" stroke-width="5"/>${arm([740,850],[690,960],[650,1000],'#3A3330')}
+ <g fill="#5B4A3A" opacity=".6"><g transform="translate(110 1270)"><circle r="62" cy="-100"/><path d="M-110 60 Q-110 -36 0 -36 Q110 -36 110 60Z"/></g><g transform="translate(320 1300)"><circle r="58" cy="-96"/><path d="M-100 60 Q-100 -34 0 -34 Q100 -34 100 60Z"/></g><g transform="translate(540 1280)"><circle r="64" cy="-102"/><path d="M-112 60 Q-112 -38 0 -38 Q112 -38 112 60Z"/></g><g transform="translate(760 1305)"><circle r="56" cy="-94"/><path d="M-98 60 Q-98 -34 0 -34 Q98 -34 98 60Z"/></g><g transform="translate(970 1275)"><circle r="62" cy="-100"/><path d="M-110 60 Q-110 -36 0 -36 Q110 -36 110 60Z"/></g></g></g>`;
+// 1846: Morton, eter, pasien tertidur
+ILL.morton=`<g id="i_morton">${ROOM('#E9DDC6','#BBA684')}
+ <path d="M140 1000 L620 1000 L700 930 L740 950 L660 1060 L140 1060Z" fill="#7E2F33"/><rect x="380" y="1060" width="40" height="230" fill="#4A2A22"/><rect x="280" y="1270" width="240" height="26" rx="12" fill="#4A2A22"/>
+ <g id="m_pat" transform="rotate(-22 380 1000)">${kamu(380,830,{arms:arm([330,880],[360,1000],[460,1010],TEAL)})}</g>
+ ${limb([[770,1080],[760,1400]],70,'#232020')}${limb([[840,1080],[860,1400]],70,'#232020')}${torso(800,800,230,320,'#2A2522')}<path d="M770 800 L800 880 L830 800Z" fill="#F4EFE6"/>${head(800,800,1.2,{flip:1,hair:'#2B2320'})}
+ <g transform="translate(575 660) rotate(-30)">${FLASK}</g>${arm([750,850],[680,760],[615,690],'#2A2522')}</g>`;
+// sekarang: klinik, dokter gigi bermasker
+const CLIN=(tool)=>`${ROOM('#E3F1EE','#CFE3DF')}<path d="M540 330 L540 430" stroke="#9FB6B2" stroke-width="14"/><ellipse cx="540" cy="450" rx="120" ry="40" fill="#DDEBE8" stroke="#9FB6B2" stroke-width="6"/><ellipse cx="540" cy="470" rx="90" ry="20" fill="#FFF7D6"/>
+ <path d="M140 1000 L620 1000 L700 930 L740 950 L660 1060 L140 1060Z" fill="#7FCFC4"/><rect x="380" y="1060" width="40" height="230" fill="#C9D9D5"/><rect x="280" y="1270" width="240" height="26" rx="12" fill="#C9D9D5"/>
+ <g transform="rotate(-22 380 1000)">${kamu(380,830,{open:true,arms:arm([330,880],[360,1000],[460,1010],TEAL)})}</g>
+ ${limb([[770,1060],[690,1080],[700,1260]],70,'#2E8F84')}${torso(820,800,220,280,'#2E8F84')}${head(820,800,1.15,{flip:1,hat:'surg',mask:'surg',hair:'#2B2320'})}
+ ${arm([760,850],[640,860],[560,720],'#2E8F84')}${tool}`;
+const SYR_S=`<g transform="translate(540 700) rotate(150) scale(.32)"><rect x="-300" y="-46" width="440" height="92" rx="20" fill="#EAF6F4" stroke="#7FA9A3" stroke-width="10"/><rect x="-180" y="-34" width="310" height="68" rx="12" fill="#2CCDBD"/><rect x="-420" y="-70" width="40" height="140" rx="12" fill="#5F676B"/><rect x="-380" y="-20" width="90" height="40" fill="#5F676B"/><rect x="140" y="-30" width="40" height="60" fill="#5F676B"/><path d="M180 -6 L360 -1 L360 1 L180 6Z" fill="#8A9396"/></g>`;
+const GEL_S=`<g transform="translate(560 705) rotate(200) scale(.45)"><path d="M-150 -50 h230 l60 20 v60 l-60 20 h-230 q-20 0 -20 -20 v-60 q0 -20 20 -20Z" fill="#FBF8F3" stroke="#2CCDBD" stroke-width="9"/><rect x="140" y="-22" width="60" height="44" rx="8" fill="#2CCDBD"/></g>`;
+ILL.hook=`<g id="i_hook">${CLIN(SYR_S)}</g>`;ILL.gel=`<g id="i_gel">${CLIN(GEL_S)}</g>`;ILL.sun=`<g id="i_sun">${CLIN(SYR_S)}</g>`;
+document.getElementById('ill').innerHTML=Object.values(ILL).join('');
+const ILLS=Object.keys(ILL);
+function ill(name){ILLS.forEach(k=>$('i_'+k).setAttribute('display',k===name?'inline':'none'));}
+window.render=function(T){
+  const sc=T<K.tanpa?'hook':T<K.wells?'tanpa':T<K.morton?'wells':T<K.lokal?'morton':T<K.kok?'lokal':T<K.pro?'kok':T<K.now?'suntik':T<K.cta?'kini':'end';
+  const old=['tanpa','wells','morton'].includes(sc)||(sc==='hook'&&T>=K.dulu);
+  $('bgr').setAttribute('fill',sc==='kini'||sc==='end'?'#EEF7F5':old?'#EADCC3':sc==='hook'?'#EEF7F5':'#F2ECE0');
+  ['ring','gum','dab','per','btl','bowl','bag','flask','vial','vx','syr','tube','spark'].forEach(id=>show(id,false));tg.forEach(e=>e.style.display='none');
+  wk.style.display='none';place.style.display='none';$('stamp').style.display='none';mon.style.display='none';
+  $('ilu').style.display=['tanpa','wells','morton'].includes(sc)?'block':'none';
+  // ---- gigi 3D ----
+  show('pain',false);show('zzz',false);ill(sc==='hook'?'hook':sc==='tanpa'?'tanpa':sc==='wells'?(T<K.umum?'wells':'demo'):sc==='morton'?'morton':sc==='kini'?(T<K.suntik?'gel':'sun'):sc==='end'?'sun':'none');
+  let vis=['lokal'].includes(sc),px=540,py=1080,s=1.25,ry=-0.3+0.32*Math.sin(T*0.75),rx=0.05*Math.sin(T*0.6);
+  if(sc==='hook'){py=1120;s=1.1+0.05*P(T,0,4);}
+  if(sc==='lokal'){s=cl(0.9,1.25,ease(P(T,K.satu-0.3,0.8)));}
+  if(sc==='kini'||sc==='end'){py=1040;s=1.3;}
+  tooth.visible=vis;const wp=place3(px,py);tooth.position.copy(wp);tooth.scale.setScalar(s);tooth.rotation.set(rx,ry,0);
+  const neck=scr(new THREE.Vector3(wp.x,wp.y-0.42*s,0)),top=scr(new THREE.Vector3(wp.x,wp.y+0.9*s,0));
+  if(false){show('gum',true);const gy=neck[1];$('gum').setAttribute('d',`M-20 ${gy+90} Q260 ${gy-50} 540 ${gy-25} Q820 ${gy-50} 1100 ${gy+90} L1100 ${gy+520} L-20 ${gy+520}Z`);}
+  // ---- adegan ----
+  if(sc==='hook'){if(T<K.dulu)drawMon(T,60,1590,960,200);$('ill').style.filter=T>=K.dulu?`sepia(${0.8*P(T,K.dulu,0.6)}) saturate(${1-0.3*P(T,K.dulu,0.6)})`:'none';} else $('ill').style.filter='none';
+  if(sc==='tanpa'){const dr=T>=K.minum&&T<K.pegang+0.3;$('t_drink').setAttribute('display',dr?'inline':'none');$('t_parm').setAttribute('display',dr?'none':'inline');
+    const g=ease(P(T,K.pegang,0.7));$('t_help1').setAttribute('transform',`translate(${-300*(1-g)} 0)`);$('t_help2').setAttribute('transform',`translate(${300*(1-g)} 0)`);$('t_help1').style.opacity=g;$('t_help2').style.opacity=g;
+    if(T>=K.pegang+0.6){show('pain',true);tr('pain',560+4*Math.sin(T*20),640,1);}
+    year(T,K.tanpa,'sebelum 1840-an');tagS(0,T<K.minum?'sakitnya ditahan':'minum alkohol atau ramuan',540,470,T,K.tanpa+0.8,K.pegang);tagS(1,'dipegangi beberapa orang',540,470,T,K.pegang+0.4,K.wells-0.1,true);
+    drawMon(T,60,1590,960,200);}
+  if(sc==='wells'){year(T,K.wells,T<K.umum?'1844':'1845','AMERIKA');
+    if(T<K.umum){const k=1+0.08*Math.sin(T*2.4);$('w_bag').setAttribute('transform',`translate(640 920) scale(${k}) translate(-640 -920)`);$('w_pl').setAttribute('display',T>=K.sendiri?'inline':'none');}
+    tagS(0,T<K.sendiri?'Horace Wells mencoba gas tertawa':'gigi Wells sendiri dicabut',540,470,T,K.gas,K.umum);
+    tagS(1,T<K.teriak?'dipertunjukkan di depan umum':'pasiennya berteriak',540,470,T,K.umum+0.2,K.morton-0.1,T>=K.teriak);
+    if(T>=K.teriak){show('pain',true);tr('pain',560+5*Math.sin(T*22),620,1);}
+    if(T>=K.gagal){const st=$('stamp');st.style.display='block';const k=back(P(T,K.gagal+0.3,0.4));st.style.opacity=P(T,K.gagal+0.3,0.1);st.style.transform=`translateX(-50%) rotate(-12deg) scale(${1.6-0.6*k})`;st.style.top='560px';}
+    drawMon(T,60,1590,960,200);}
+  if(sc==='morton'){year(T,K.morton,'1846','BOSTON');
+    if(T>=K.tidur){show('zzz',true);const zo=P(T,K.tidur,0.3);[['z1',300,560,0],['z2',360,480,0.4],['z3',410,420,0.8]].forEach(([id,x,y,d])=>{const e=$(id);e.setAttribute('x',x+8*Math.sin(T*2+d*5));e.setAttribute('y',y-10*Math.sin(T*1.5+d*4));e.setAttribute('opacity',(zo*(0.6+0.4*Math.sin(T*3+d*4))).toFixed(2));});}
+    tagS(0,T<K.eter?'dokter gigi William Morton':T<K.tidur?'gas eter':'pasien tertidur',540,470,T,K.morton+0.6,K.modern);tagS(1,'awal bius modern',540,470,T,K.modern+0.3,K.lokal-0.1);
+    if(T>=K.modern+0.6){show('spark',true);tr('spark',900,560,0.9+0.15*Math.sin(T*5));}
+    drawMon(T,60,1590,960,200);}
+  if(sc==='lokal'){tagS(0,'gas: seluruh tubuh tidak sadar',540,520,T,K.lokal+0.3,K.satu,true);
+    if(T>=K.satu){show('ring',true);tr('ring',540,(neck[1]+top[1])/2,(0.85+0.08*Math.sin(T*3))*back(P(T,K.satu+0.2,0.5)));$('ringc').setAttribute('transform',`rotate(${T*40})`);}
+    tagS(1,'cukup satu bagian mati rasa',540,480,T,K.satu+0.5,K.kok-0.1);}
+  if(sc==='kok'){year(T,K.kok,'1884');show('vial',true);tr('vial',540,960,1.7*back(P(T,K.kok+0.3,0.5)),4*Math.sin(T*1.2));
+    tagS(0,'ampuh mematikan rasa',540,560,T,K.kok+1.0,K.candu);
+    if(T>=K.candu+0.6){show('vx',true);$('vx').style.opacity=P(T,K.candu+0.6,0.2);}
+    tagS(1,'bikin kecanduan',540,560,T,K.candu+0.5,K.pro-0.1,true);}
+  if(sc==='suntik'){const L=T>=K.lido;year(T,L?K.lido:K.pro,L?'1948':'awal 1900-an');show('syr',true);
+    const k=back(P(T,L?K.lido:K.pro+0.2,0.5));tr('syr',560,900,k*(1+0.02*Math.sin(T*2)),-6);$('syrt').textContent=L?'LIDOCAINE':'PROCAINE';$('liq').setAttribute('fill',L?'#2CCDBD':'#BFE9E2');
+    if(!L)tagS(0,'bius suntik lebih aman',540,560,T,K.aman+0.2,K.lido-0.1);
+    else{tagS(0,'kerjanya lebih cepat',540,560,T,K.cepat+0.2,K.masih);tagS(1,'masih dipakai sampai sekarang',540,560,T,K.masih+0.3,K.now-0.1);
+      if(T>=K.masih+0.6){show('spark',true);tr('spark',840,700,0.9+0.15*Math.sin(T*5));}}}
+  if(sc==='kini'){tagS(0,'gusi diolesi gel bius dulu',540,470,T,K.now+0.6,K.suntik);tagS(1,'baru disuntik',540,470,T,K.suntik+0.2,K.nyaman);
+    if(T>=K.nyaman){tagS(1,'jauh lebih nyaman',540,470,T,K.nyaman+0.1,K.cta-0.1);show('spark',true);tr('spark',300,600,0.9+0.15*Math.sin(T*5));}
+    drawMon(T,60,1590,960,200);}
+  hook.style.display=T<K.fol?'block':'none';hook.style.top='230px';if(T<K.fol){const ah=hook.querySelector('.a');ah.style.transform=`scale(${0.85+0.15*back(P(T,0,0.4))})`;pop($('hc'),T,K.dulu);}
+  let blur=0;cta.style.display='none';fol.style.display='none';ask.style.display='none';
+  if(T>=K.cta&&T<K.card){const o2=Math.min(P(T,K.cta,0.35),1-P(T,K.card-0.3,0.3));blur=10*o2;cta.style.display='block';cta.style.opacity=o2;cta.style.transform=`translateY(${(1-ease(P(T,K.cta,0.5)))*40}px)`;
+    const bb=cta.querySelector('.bub');const k=back(P(T,K.cta+0.6,0.45));bb.style.transform=`scale(${0.6+0.4*k})`;bb.style.opacity=P(T,K.cta+0.6,0.15);
+    ask.style.display='block';ask.style.opacity=o2*P(T,K.cta+0.9,0.25);ask.style.transform=`scale(${0.85+0.15*back(P(T,K.cta+0.9,0.4))})`;
+    [...ask.querySelectorAll('.ch span')].forEach((e,i)=>e.style.transform=`scale(${1+0.06*Math.max(0,Math.sin(T*4-i*1.6))})`);
+    fol.style.display='block';fol.style.opacity=o2*P(T,K.cta+1.2,0.3);fol.querySelector('.bt').style.transform=`scale(${0.6+0.4*back(P(T,K.cta+1.2,0.4))})`;}
+  const f=blur>0.05?`blur(${blur}px)`:'none';cvs.style.filter=f;$('bg').style.filter=f;$('props').style.filter=f;
+  if(T<K.fol||T>=K.cta)sub.style.opacity=0;else kineticSub(sub,T,SUBS,WORDS);
+  card.style.display=T>=K.card?'flex':'none';card.style.opacity=P(T,K.card,0.5);
+  let fo=0;for(const c of [K.tanpa,K.wells,K.morton,K.lokal,K.kok,K.pro,K.now]){if(T>=c-0.2&&T<c+0.4)fo=Math.max(fo,T<c?ease(P(T,c-0.2,0.2)):1-ease(P(T,c,0.4)));}
+  fade.style.opacity=Math.max(0.004,fo*0.9);
+  R.render(scene,cam);
+};
+await document.fonts.load('800 96px Outfit');await document.fonts.load('700 62px Outfit');await document.fonts.load('600 44px Outfit');
+window.ready=true;
+</script></body></html>
