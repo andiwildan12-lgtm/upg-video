@@ -29,3 +29,6 @@ upg-video-projects/*/out/*.mp4
 dist/paket-iklan-*.zip
 
 dist/katalog-wa-*.zip
+
+# Zip skill dibuat ulang kapan saja: bash .claude/scripts/skill-bersama.sh zip (tidak disimpan di repo, perapian 13 Des 2026)
+dist/*.zip
