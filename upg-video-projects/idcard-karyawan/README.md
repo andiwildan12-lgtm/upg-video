@@ -1,6 +1,6 @@
 # ID card karyawan UPG Dental Care
 
-**Usulan dari Tika (Sri Sartika Dewi, Creative Officer), belum disetujui Dir.**
+**Keputusan Dir 13 Des 2026, diusulkan Tika (Sri Sartika Dewi, Creative Officer).** Template resmi ID card karyawan.
 Tanggal: 9 Desember 2026. Pasangannya untuk Ruma ada di repo `ruma-video`, folder `ruma-dental-video/idcard-karyawan/`, cabang yang sama.
 
 ## Alasan
