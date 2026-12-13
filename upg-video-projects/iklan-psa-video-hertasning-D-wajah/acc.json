@@ -1,0 +1,10 @@
+{
+  "status": "ACC_PRODUKSI",
+  "version": "V3",
+  "draft_file": "rancangan-V3.md",
+  "draft_sha256": "fbb339178813b3f5f1904acd1d889fe6ea96c7cd804abcece8e959933c6a041a",
+  "acc_by": "Bayu",
+  "user_message": "langsung render pake suara",
+  "scope": "Tambah suara ElevenLabs ke V2, sinkron adegan & subtitle",
+  "recorded_at": "2026-12-05T07:25:57+00:00"
+}

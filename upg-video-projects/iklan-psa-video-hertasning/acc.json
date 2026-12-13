@@ -1,0 +1,10 @@
+{
+  "status": "ACC_PRODUKSI",
+  "version": "V1",
+  "draft_file": "rancangan-V1.md",
+  "draft_sha256": "d84d0db32b58bd68337ea4c657816a1d09c626c5799ca211ba6add2582713d78",
+  "acc_by": "Bayu",
+  "user_message": "coba render videonya",
+  "scope": "Render video sesuai Rancangan V1 + papan gambar V1 (jawaban atas 'ACC produksi Rancangan V1?')",
+  "recorded_at": "2026-12-05T04:05:51+00:00"
+}
