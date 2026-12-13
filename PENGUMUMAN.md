@@ -4,6 +4,17 @@ Aturan tampil: lihat CLAUDE.md, "Pengumuman aktif". Pengumuman berstatus **AKTIF
 
 ---
 
+## [AKTIF] Alat edit video baru: HyperFrames + ghost-editor, 13 Des 2026 (keputusan Dir)
+
+Claude sekarang bisa mengedit rekaman bicara ke kamera dengan lebih lengkap: memilih take terbaik, memotong jeda, menaruh subtitle dan kartu nama, zoom ke wajah saat orangnya menjawab, emoji animasi, transisi kilat, sampai render MP4. Contoh cara minta:
+- *"Edit 8 klip wawancara ini jadi satu Reels, kasih zoom ke muka waktu jawab"*
+- *"Tambah emoji dan efek suara di jawaban yang lucu"*
+- *"Jawaban terakhir dibikin zoom sombong"*
+
+Aturan tetap: gaya video ikut gaya baku akun, bukan gaya contoh; teks dan emoji tidak menutupi wajah; efek suara hanya yang berlisensi (tanpa sound meme dari YouTube); tidak ada unggah otomatis. Detail: `.claude/skills/panduan-visual-terpadu/references/alat-edit-hyperframes-ghost.md`.
+
+---
+
 ## [AKTIF] Skill Instagram baru, 9 Des 2026 (keputusan Dir)
 
 Claude sekarang punya 13 skill khusus Instagram, dipakai otomatis (tidak perlu sebut namanya). Contoh cara minta:

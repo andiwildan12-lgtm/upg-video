@@ -81,6 +81,8 @@ Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywri
 | Kode Remotion: membuat/mengubah komposisi, caption, render, Studio | `remotion-best-practices` (router resmi Remotion), `remotion-motion-graphics`; gaya baku brand tetap menang |
 | Edit video dengan FFmpeg (potong, gabung, reframe, kecepatan, loudness, HDR ke SDR, ekspor per platform) | `ffmpeg-skill` |
 | Rekaman dokter/staf bicara ke kamera: hapus jeda, buang salah ucap, edit jadi Reels/iklan pendek | `herk-edit-kit` (cut-silences, cut-mistakes, short-form-edit) + skill brand |
+| Rakit video dari HTML: subtitle, kartu nama, zoom ke wajah (punch-in), emoji animasi, transisi, kartu penutup, render MP4 | `hyperframes` (+ `hyperframes-registry` untuk blok siap pakai, `hyperframes-cli`); baca `alat-edit-hyperframes-ghost.md` dulu |
+| Rekaman bicara ke kamera: transkrip per kata, pilih take terbaik, potong jeda, titik wajah untuk zoom, efek suara/emoji berlisensi | `ghost-editor` (tanpa kunci Gemini/ElevenLabs, pustaka `--licensed-only`) + skill brand |
 | Grafik bergerak: pembuka, bumper, promo, tipografi kinetik di browser | `bang-motion`, `remotion-motion-graphics` (gaya tetap dari brand) |
 | Instagram: Reels dari ide mentah (26 rumus hook + skor hook, naskah, teks layar, beat sheet) | `ig-reel` (+ `hook-writer`, `reels-script`; gaya hook per akun dari `alur-kerja-konten.md`) |
 | Instagram: caption + cek caption, carousel 1080x1350, urutan story, rencana minggu | `ig-caption`, `ig-carousel`, `ig-story`, `ig-plan` (desain tetap gaya baku brand: UPG `desain-grafis-upg` 3:4 1080x1440; Ruma `desain-grafis-ruma`) |

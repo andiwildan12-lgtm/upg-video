@@ -132,3 +132,14 @@ ig-reply
 ig-repurpose
 ig-story
 ig-viral
+# HyperFrames + ghost-editor (13 Des 2026, keputusan Dir)
+hyperframes
+hyperframes-cli
+hyperframes-registry
+media-use
+figma
+slideshow
+style-sampling
+reverse-any-video
+remotion-to-hyperframes
+ghost-editor
