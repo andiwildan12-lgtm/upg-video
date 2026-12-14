@@ -1,13 +1,14 @@
 # V2 (revisi Dwi 14 Des 2026): tiap orang dibuka dengan host bertanya (gambar lebar), jawaban pertama zoom ke narasumber,
 # "Kenapa?" zoom ke host, jawaban kedua memakai format V1 (dada ke atas + efek). q0-q1 = pertanyaan host, k = "Kenapa?",
 # b = jawaban kedua mulai, hx/hy = wajah host di frame 1080x1920. Jeda diam antara pertanyaan dan jawaban dibuang.
+# ACC B (Dwi 14 Des 2026): host bertanya (gambar lebar) hanya di orang #1 (tanya=True); #2-#8 mulai dari jawaban, lebar lalu zoom ke narasumber.
 # Rancangan V1 (14 Des 2026, untuk Dwi). Waktu dalam detik klip asli, dari Whisper + energi suara per 0,1 dtk.
 # a/end = potongan dipakai (pertanyaan penanya dibuang, mulai dari jawaban); subs = (mulai, selesai, teks) subtitle;
 # fx, fy = titik wajah penjawab di frame 1080x1920; gambar dipotong ke dada ke atas (KROP x) mengikuti wajah.
 # efek = sentuhan per orang (dijalankan mulai detik 'ef' klip asli).
 KROP = 1.6
 URUTAN = [
- dict(f='IMG_0566.MOV', q0=0.80, q1=3.25, k=5.00, b=6.10, hx=327, hy=960, tempat='UPG', a=3.70, end=9.90, fx=760, fy=950, ef=8.45, efek='sorot',
+ dict(f='IMG_0566.MOV', tanya=True, q0=0.80, q1=3.25, k=5.00, b=6.10, hx=327, hy=960, tempat='UPG', a=3.70, end=9.90, fx=760, fy=950, ef=8.45, efek='sorot',
       subs=[(3.70, 5.00, 'Ketemu banyak orang.'), (5.00, 6.10, 'Kenapa?'), (6.10, 8.45, 'Karena aku orangnya introvert.'), (8.45, 9.90, 'Introvert?')]),
  dict(f='IMG_0576.MOV', q0=0.20, q1=3.50, k=None, b=None, hx=230, hy=897, tempat='UPG', a=4.40, end=6.40, fx=675, fy=930, ef=None, efek=None,
       subs=[(4.40, 6.40, 'Adaptasi sama lingkungan baru.')]),
@@ -27,4 +28,4 @@ URUTAN = [
 # Tambahan durasi dari efek (gambar beku / diperlambat), detik
 TAMBAH = {'sorot': 1.0, 'jauh': 0.9, 'pusing': 0.8, 'dramatis': 1.2, 'enjoy': 0.6, 'panik': 0.0, 'tidur': 2.0}
 TUTUP = 2.0
-def dur(o): return (o['q1'] - o['q0']) + o['end'] - o['a'] + TAMBAH.get(o['efek'], 0)
+def dur(o): return (o['q1'] - o['q0'] if o.get('tanya') else 0) + o['end'] - o['a'] + TAMBAH.get(o['efek'], 0)

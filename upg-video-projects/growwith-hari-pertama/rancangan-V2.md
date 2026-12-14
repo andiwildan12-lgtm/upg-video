@@ -2,6 +2,9 @@
 
 Revisi dari V1 (permintaan Dwi, 14 Des 2026). Urutan orang, subtitle, efek per orang, SFX, penutup, cover, dan caption **sama dengan V1**.
 
+## Keputusan Dwi: ACC B (14 Des 2026)
+Tahap 1 "host bertanya" (gambar lebar) hanya di orang #1. Orang #2–#8 mulai dari jawaban: gambar lebar lalu langsung zoom ke narasumber, zoom ke host saat "Kenapa?", lalu format V1. Durasi ±45 dtk.
+
 ## Yang diubah
 Alur tiap orang jadi 4 tahap:
 1. **Host bertanya**, gambar lebar (format normal, host + narasumber terlihat). Suara pertanyaan host dipakai.

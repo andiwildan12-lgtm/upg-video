@@ -1,10 +1,10 @@
 {
   "status": "ACC_PRODUKSI",
-  "version": "V1",
-  "draft_file": "rancangan-V1.md",
-  "draft_sha256": "5a50bb2bb3fb19e6a25270e80b5721b4c3ba37004fa33b07a2f1f51c564b5383",
+  "version": "V2",
+  "draft_file": "rancangan-V2.md",
+  "draft_sha256": "17c365faeef70c9777f3760e9377c5a088067298a405b56af1709034e5ce4cdf",
   "acc_by": "Dwi",
-  "user_message": "acc",
-  "scope": "rancangan + papan gambar V1, produksi video",
-  "recorded_at": "2026-12-14T06:49:43+00:00"
+  "user_message": "acc b ya",
+  "scope": "rancangan V2 opsi B: host bertanya hanya di orang #1, zoom narasumber/host, format V1 di alasan",
+  "recorded_at": "2026-12-14T07:27:07+00:00"
 }

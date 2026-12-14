@@ -1,4 +1,6 @@
-"""Video GrowWith "Hari pertama kerja, paling panik apa?" rancangan V1 (ACC Dwi 14 Des 2026).
+"""Video GrowWith "Hari pertama kerja, paling panik apa?" rancangan V2 opsi B (ACC Dwi 14 Des 2026).
+V2: orang #1 dibuka host bertanya (gambar lebar); tiap orang: jawaban zoom ke narasumber, "Kenapa?" zoom ke host, alasan = format V1.
+V1:
 Per orang: jawaban (pertanyaan penanya dibuang) dipotong dada ke atas, subtitle per kalimat, pertanyaan di atas sepanjang video,
 lalu satu efek di punchline (beda tiap orang) + SFX ElevenLabs. Cut langsung, suara asli, warna asli iPhone HDR (HLG). Pakai: python3 build.py"""
 import os, subprocess, sys, json, shutil
@@ -31,14 +33,14 @@ Image.new('RGBA', (1080, 1920), (220, 0, 0, 56)).save(f'{K}/merah.png'); hlg(f'{
 # --- efek per orang: potongan (jenis, mulai, selesai/lama, opsi) dalam detik klip asli ---
 # N = normal, F = gambar beku, S = diperlambat; zoom = (z0, z1) ke wajah; glow = cahaya lembut
 P = {
- 'sorot':    lambda o: [('N', o['a'], o['end']), ('F', o['end'] - 0.03, 1.2)],
- None:       lambda o: [('N', o['a'], o['end'])],
- 'jauh':     lambda o: [('N', o['a'], o['end']), ('F', o['end'] - 0.03, 0.9)],
- 'pusing':   lambda o: [('N', o['a'], o['end']), ('F', o['end'] - 0.03, 0.8)],
- 'dramatis': lambda o: [('N', o['a'], o['ef']), ('F', o['ef'], 1.25, dict(langkah=[1.25, 1.55, 1.9]))],
- 'enjoy':    lambda o: [('N', o['a'], 6.35), ('S', 6.35, o['end'], dict(cepat=0.75, glow=1))],
- 'panik':    lambda o: [('N', o['a'], o['end'])],
- 'tidur':    lambda o: [('N', o['a'], o['ef']), ('S', o['ef'], 7.00, dict(cepat=0.6, zoom=(1, 1.4))), ('S', 7.00, o['end'], dict(cepat=1, zoom=(1.4, 1.4))),
+ 'sorot':    lambda o: [('N', o['b'], o['end']), ('F', o['end'] - 0.03, 1.2)],
+ None:       lambda o: [],
+ 'jauh':     lambda o: [('N', o['b'], o['end']), ('F', o['end'] - 0.03, 0.9)],
+ 'pusing':   lambda o: [('N', o['b'], o['end']), ('F', o['end'] - 0.03, 0.8)],
+ 'dramatis': lambda o: [('N', o['b'], o['ef']), ('F', o['ef'], 1.25, dict(langkah=[1.25, 1.55, 1.9]))],
+ 'enjoy':    lambda o: [('N', o['b'], 6.35), ('S', 6.35, o['end'], dict(cepat=0.75, glow=1))],
+ 'panik':    lambda o: [('N', o['b'], o['end'])],
+ 'tidur':    lambda o: [('N', o['b'], o['ef']), ('S', o['ef'], 7.00, dict(cepat=0.6, zoom=(1, 1.4))), ('S', 7.00, o['end'], dict(cepat=1, zoom=(1.4, 1.4))),
                         ('F', o['end'] - 0.03, 1.6, dict(zoom=(1.4, 1.4)))],
 }
 def peta(pot):  # detik klip asli -> detik di video klip ini
@@ -62,14 +64,29 @@ for i, o in enumerate(URUTAN):
     ev = lambda v: int(round(v * sk / 2) * 2)
     HI = f"crop={ev(w)}:{ev(h)}:{ev(x0)}:{ev(y0)}"; hw, hh = ev(w), ev(h)
     px, py = (o['fx'] - x0) * sk, (o['fy'] - y0) * sk  # wajah di gambar HI
-    pot = P[o['efek']](o); M = peta(pot); a0 = o['a']
+    # V2: potongan kamera (C) sebelum format V1: [pertanyaan host lebar] + [jawaban -> zoom narasumber, "Kenapa?" -> zoom host]
+    hx0 = max(0, min(1080 - w, o['hx'] - w / 2)); hy0 = max(0, min(1920 - h, o['hy'] - 450))
+    BING = {'lebar': (1, 0, 0), 'nara': (KROP, x0 * sk, y0 * sk), 'host': (KROP, hx0 * sk, hy0 * sk)}
+    kam = [('C', o['a'], o['b'] or o['end'], dict(jalur=[(0, 'lebar'), (0, 'nara')] + ([(o['k'] - o['a'], 'host')] if o['k'] else [])))]
+    if o.get('tanya'): kam = [('C', o['q0'], o['q1'], dict(jalur=[(0, 'lebar')]))] + kam
+    pot = [p for p in kam + P[o['efek']](o) if p[0] == 'F' or p[2] - p[1] > 0.02]; M = peta(pot); a0 = o['q0'] if o.get('tanya') else o['a']
     D = sum(lama(*p) for p in pot); n = round(D * 30); D = n / 30
     flt = f"[0:v]setsar=1,format=yuv420p10le,split={len(pot)}" + ''.join(f'[v{j}]' for j in range(len(pot))) + ';'
     flt += f"[0:a]{AF},asplit={len(pot)}" + ''.join(f'[a{j}]' for j in range(len(pot))) + ';'
     for j, (k, s0, x, *op) in enumerate(pot):
         op = op[0] if op else {}; L = lama(k, s0, x, op); r0 = s0 - a0
         zp = lambda z0, z1, nf: (f"zoompan=z='{z0}+{z1 - z0}*(1-pow(1-min(on/{max(nf, 1)},1),2))':x='{px:.1f}*(1-1/zoom)':y='{py:.1f}*(1-1/zoom)':d=1:s=1080x1920:fps=30,setsar=1,format=yuv420p10le")
-        if k == 'N':
+        if k == 'C':  # kamera bergerak halus (0,35 dtk, smoothstep) antar-bingkai: lebar / narasumber / host
+            jl = op['jalur']; ex = []
+            for c_ in range(3):
+                v0 = BING[jl[0][1]][c_]; e = f"{v0:.4f}"
+                for (t1, b1), (_, b0) in zip(jl[1:], jl[:-1]):
+                    dv = BING[b1][c_] - BING[b0][c_]
+                    if abs(dv) > 1e-6: e += f"+({dv:.4f})*(clip((on/30-{t1:.3f})/0.35,0,1)*clip((on/30-{t1:.3f})/0.35,0,1)*(3-2*clip((on/30-{t1:.3f})/0.35,0,1)))"
+                ex.append(e)
+            flt += f"[v{j}]trim={r0:.3f}:{x - a0:.3f},setpts=PTS-STARTPTS,fps=30,zoompan=z='{ex[0]}':x='{ex[1]}':y='{ex[2]}':d=1:s=1080x1920:fps=30,setsar=1,format=yuv420p10le,{tp(L)}[p{j}];"
+            flt += f"[a{j}]atrim={r0:.3f}:{x - a0:.3f},asetpts=PTS-STARTPTS,apad,atrim=0:{L:.4f}[q{j}];"
+        elif k == 'N':
             flt += f"[v{j}]trim={r0:.3f}:{x - a0:.3f},setpts=PTS-STARTPTS,fps=30,{HI},{NORM},{tp(L)}[p{j}];"
             flt += f"[a{j}]atrim={r0:.3f}:{x - a0:.3f},asetpts=PTS-STARTPTS,apad,atrim=0:{L:.4f}[q{j}];"
         elif k == 'S':
