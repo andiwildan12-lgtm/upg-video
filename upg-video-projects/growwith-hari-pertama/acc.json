@@ -1,10 +1,10 @@
 {
   "status": "ACC_PRODUKSI",
-  "version": "V2",
-  "draft_file": "rancangan-V2.md",
-  "draft_sha256": "17c365faeef70c9777f3760e9377c5a088067298a405b56af1709034e5ce4cdf",
+  "version": "V3",
+  "draft_file": "rancangan-V3.md",
+  "draft_sha256": "2840e65101456d252e2911c5489d53fcdc672043c2e44d3f96994d642265ab2a",
   "acc_by": "Dwi",
-  "user_message": "acc b ya",
-  "scope": "rancangan V2 opsi B: host bertanya hanya di orang #1, zoom narasumber/host, format V1 di alasan",
-  "recorded_at": "2026-12-14T07:27:07+00:00"
+  "user_message": "acc",
+  "scope": "rancangan V3: zoom halus + SFX whoosh, tukar 0580/0619, 0615 dibuka host bertanya",
+  "recorded_at": "2026-12-14T07:44:13+00:00"
 }

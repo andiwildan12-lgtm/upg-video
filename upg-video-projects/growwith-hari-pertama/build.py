@@ -1,4 +1,5 @@
 """Video GrowWith "Hari pertama kerja, paling panik apa?" rancangan V2 opsi B (ACC Dwi 14 Des 2026).
+V3: zoom halus (scale+crop, 0,5 dtk) + SFX whoosh tiap zoom; urutan 0580/0619 ditukar; 0615 juga dibuka host bertanya.
 V2: orang #1 dibuka host bertanya (gambar lebar); tiap orang: jawaban zoom ke narasumber, "Kenapa?" zoom ke host, alasan = format V1.
 V1:
 Per orang: jawaban (pertanyaan penanya dibuang) dipotong dada ke atas, subtitle per kalimat, pertanyaan di atas sepanjang video,
@@ -17,6 +18,7 @@ ENCF = ['-c:v', 'libx265', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv42
         '-x265-params', 'colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:range=limited:log-level=error']
 def run(*a): subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *a], check=True)
 def tp(d): return f"tpad=stop_mode=clone:stop_duration=1,trim=duration={d:.4f},setpts=PTS-STARTPTS"
+GERAK = 0.5  # lama gerak zoom (detik)
 AF = 'aformat=sample_rates=48000:channel_layouts=stereo'
 # --- teks layar (Playwright) ---
 json.dump([[s[2] for s in o['subs']] for o in URUTAN], open(f'{K}/subs.json', 'w'))
@@ -66,26 +68,31 @@ for i, o in enumerate(URUTAN):
     px, py = (o['fx'] - x0) * sk, (o['fy'] - y0) * sk  # wajah di gambar HI
     # V2: potongan kamera (C) sebelum format V1: [pertanyaan host lebar] + [jawaban -> zoom narasumber, "Kenapa?" -> zoom host]
     hx0 = max(0, min(1080 - w, o['hx'] - w / 2)); hy0 = max(0, min(1920 - h, o['hy'] - 450))
-    BING = {'lebar': (1, 0, 0), 'nara': (KROP, x0 * sk, y0 * sk), 'host': (KROP, hx0 * sk, hy0 * sk)}
+    BING = {'lebar': (1, 0, 0), 'nara': (KROP, x0, y0), 'host': (KROP, hx0, hy0)}  # (zoom, kiri, atas) di koordinat 1080x1920; zooms = saat zoom mulai
     kam = [('C', o['a'], o['b'] or o['end'], dict(jalur=[(0, 'lebar'), (0, 'nara')] + ([(o['k'] - o['a'], 'host')] if o['k'] else [])))]
     if o.get('tanya'): kam = [('C', o['q0'], o['q1'], dict(jalur=[(0, 'lebar')]))] + kam
     pot = [p for p in kam + P[o['efek']](o) if p[0] == 'F' or p[2] - p[1] > 0.02]; M = peta(pot); a0 = o['q0'] if o.get('tanya') else o['a']
     D = sum(lama(*p) for p in pot); n = round(D * 30); D = n / 30
     flt = f"[0:v]setsar=1,format=yuv420p10le,split={len(pot)}" + ''.join(f'[v{j}]' for j in range(len(pot))) + ';'
     flt += f"[0:a]{AF},asplit={len(pot)}" + ''.join(f'[a{j}]' for j in range(len(pot))) + ';'
+    zooms = []
     for j, (k, s0, x, *op) in enumerate(pot):
         op = op[0] if op else {}; L = lama(k, s0, x, op); r0 = s0 - a0
         zp = lambda z0, z1, nf: (f"zoompan=z='{z0}+{z1 - z0}*(1-pow(1-min(on/{max(nf, 1)},1),2))':x='{px:.1f}*(1-1/zoom)':y='{py:.1f}*(1-1/zoom)':d=1:s=1080x1920:fps=30,setsar=1,format=yuv420p10le")
-        if k == 'C':  # kamera bergerak halus (0,35 dtk, smoothstep) antar-bingkai: lebar / narasumber / host
+        if k == 'C':  # V3: kamera halus = gambar diperbesar (scale per frame) lalu dipotong 1080x1920; gerak 0,5 dtk smoothstep
             jl = op['jalur']; ex = []
             for c_ in range(3):
                 v0 = BING[jl[0][1]][c_]; e = f"{v0:.4f}"
                 for (t1, b1), (_, b0) in zip(jl[1:], jl[:-1]):
                     dv = BING[b1][c_] - BING[b0][c_]
-                    if abs(dv) > 1e-6: e += f"+({dv:.4f})*(clip((on/30-{t1:.3f})/0.35,0,1)*clip((on/30-{t1:.3f})/0.35,0,1)*(3-2*clip((on/30-{t1:.3f})/0.35,0,1)))"
-                ex.append(e)
-            flt += f"[v{j}]trim={r0:.3f}:{x - a0:.3f},setpts=PTS-STARTPTS,fps=30,zoompan=z='{ex[0]}':x='{ex[1]}':y='{ex[2]}':d=1:s=1080x1920:fps=30,setsar=1,format=yuv420p10le,{tp(L)}[p{j}];"
+                    if abs(dv) > 1e-6: e += f"+({dv:.4f})*(clip((t-{t1:.3f})/{GERAK},0,1)*clip((t-{t1:.3f})/{GERAK},0,1)*(3-2*clip((t-{t1:.3f})/{GERAK},0,1)))"
+                ex.append(f"({e})")
+            Z, X, Y = ex
+            flt += (f"[v{j}]trim={r0:.3f}:{x - a0:.3f},setpts=PTS-STARTPTS,fps=30,scale=w='2*trunc(540*{Z})':h='2*trunc(960*{Z})':eval=frame,"
+                    f"crop=1080:1920:x='{X}*{Z}':y='{Y}*{Z}',setsar=1,format=yuv420p10le,{tp(L)}[p{j}];")
             flt += f"[a{j}]atrim={r0:.3f}:{x - a0:.3f},asetpts=PTS-STARTPTS,apad,atrim=0:{L:.4f}[q{j}];"
+            for (t1, b1), (_, b0) in zip(jl[1:], jl[:-1]):
+                if b1 != b0: zooms.append(M(s0) + t1)
         elif k == 'N':
             flt += f"[v{j}]trim={r0:.3f}:{x - a0:.3f},setpts=PTS-STARTPTS,fps=30,{HI},{NORM},{tp(L)}[p{j}];"
             flt += f"[a{j}]atrim={r0:.3f}:{x - a0:.3f},asetpts=PTS-STARTPTS,apad,atrim=0:{L:.4f}[q{j}];"
@@ -133,6 +140,7 @@ for i, o in enumerate(URUTAN):
         sfx.append(('alarm.mp3', T, -13, 1.5))
     else:
         flt += "[cv]null[cw];"
+    for zt in zooms: sfx.append(('zoom.mp3', max(0, zt - 0.08), -10, 0.55))  # V3: whoosh lembut tiap zoom
     if ef == 'dramatis':
         for q_, dt in enumerate((0, 0.4, 0.8)): sfx.append(('dundun.mp3', E + dt, -7 + q_ * 2, 0.42 if q_ < 2 else 1.5))
     if ef == 'enjoy': sfx.append(('aaah.mp3', M(6.40), -8, 2.0))
