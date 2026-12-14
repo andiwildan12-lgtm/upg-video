@@ -23,7 +23,7 @@ Dibaca bersama `panduan-visual-terpadu/references/gerbang-mutu.md` (brief → ce
 | Ilustrasi | **2,5D** (gigi 2,5D + garis penunjuk, `alat-tambahan.md`). 3D realistis ditolak; pustaka 3D lama hanya untuk jalur MOTION/SERIAL 3D |
 | Penutup organik | Template standar: oranye menyapu, logo putih, **"Jangan tunggu sakit untuk ke dokter gigi."** + 1 tombol ("Simpan untuk nanti" / "Komen"). **Tanpa WA, tanpa wajah dokter, tanpa nama cabang** |
 | Penutup iklan | Kartu promo + WA cabang yang benar (template rancangan: WA **hanya untuk iklan**) |
-| Footage iPhone HDR | **Wajib diubah ke warna standar (SDR, bt709) sebelum ditempel logo/teks** dan file final ditandai bt709. Cek: `ffprobe ... color_transfer` harus `bt709`, bukan `arib-std-b67`/`smpte2084`. Kalau tidak, oranye UPG tampil kemerahan di HP (temuan Dir 7 Des 2026). Contoh skrip: `upg-video-projects/iklan-behel-reels-hertasning/src/potong.sh` |
+| Footage asli | **Footage asli dipakai apa adanya** (keputusan Dir 14 Des 2026): tidak ada koreksi warna, grading, filter, pertajam, atau konversi HDR→SDR otomatis. Diubah hanya bila footage aslinya jelek (gelap, buram, warna rusak) **dan** ada permintaan Dir/staf. Catatan: footage iPhone HDR tanpa konversi bisa membuat oranye logo/teks tampak kemerahan di HP (temuan 7 Des 2026); bila itu terjadi, tunjukkan ke pembuat konten dan minta izin sebelum mengubah. Skrip konversi bila diminta: `upg-video-projects/iklan-behel-reels-hertasning/src/potong.sh` |
 | Area aman | 1080×1920; teks penting y 250–1520, kanan 120 px kosong. Story desain: bawah 340 px (`desain-grafis-upg`) |
 | Durasi | TikTok min. 40 dtk; IG sesuai isi. Gaya hook per akun: `alur-kerja-konten.md` |
 

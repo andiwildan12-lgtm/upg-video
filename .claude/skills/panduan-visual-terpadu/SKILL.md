@@ -122,6 +122,7 @@ Before-after dan testimoni **wajib izin tertulis pasien**, tanpa klaim berlebiha
 - Ruma, clean dan tenang: soft, low contrast, cahaya merata. Latar bersih, ruang kosong, ekspresi tenang, detail alat/ruangan. Hindari latar berantakan, warna terlalu jenuh, terlalu ramai orang.
 - GrowWith, candid: terang, natural, minim filter. Momen spontan, ekspresi asli, ada gerak. Hindari pose formal, wajah pasien tanpa izin, area tindakan yang tidak steril.
 - Wajah pasien hanya tampil dengan izin tertulis.
+- **Footage video asli dipakai apa adanya (keputusan Dir 14 Des 2026, semua brand):** tanpa koreksi warna, grading, filter, pertajam, atau konversi HDR otomatis. Rasa warna di atas diarahkan lewat cara syuting (cahaya, latar), bukan diubah saat edit. Footage boleh diubah hanya bila aslinya jelek (gelap, buram, warna rusak) **dan** ada permintaan Dir/staf.
 
 ## 11. GrowWith: tiga format video
 

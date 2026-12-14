@@ -406,8 +406,8 @@ Urutan wajib tetap sama: naskah OK → papan gambar ACC → (suara) → audit �
 3. `mkstates.py` (kondisi per frame + animasi pop) → `shotu.js` (render unik) → `build_k.py` (crossfade, zoom bergantian, whoosh tiap potongan, pop tiap stiker, suara ruangan, mix).
 4. Caption gaya label (kotak putih, teks Deep Teal, kata kunci Turquoise), stiker ikon (bukan emoji wajah).
 
-### 12f. Koreksi warna otomatis footage — `scripts/warna/koreksi_warna.py` [TERBUKTI 23 Nov 2026]
-Wajib untuk semua footage asli (UPG & Ruma) sebelum dipakai: tiap klip **diukur** (signalstats, 10 frame) lalu diberi resep sesuai kelasnya.
+### 12f. Koreksi warna footage, hanya bila diminta — `scripts/warna/koreksi_warna.py` [TERBUKTI 23 Nov 2026]
+**Default: footage asli dipakai apa adanya (keputusan Dir 14 Des 2026)**, tanpa koreksi warna, grading, filter, pertajam, atau konversi HDR→SDR otomatis (UPG & Ruma). Skrip ini dipakai hanya bila footage aslinya jelek (gelap, buram, warna rusak) **dan** ada permintaan Dir/staf. Cara kerjanya: tiap klip **diukur** (signalstats, 10 frame) lalu diberi resep sesuai kelasnya.
 - **NORMAL** (luma rata-rata ≥ 70): regang kontras dari persentil 10/90, terang dijaga natural, buang 40% warna cast (dinding kuning), `vibrance` (bukan saturasi rata, supaya baju hijau tidak makin norak), tajam ringan. Brand `upg` = hangat-dekat, kontras maks 1,30; `ruma` = clean-lembut, kontras maks 1,15 (sesuai skill `panduan-visual-terpadu`).
 - **GELAP** (25–70): kurangi bintik (`hqdn3d`) lalu angkat bayangan dengan gamma ke target terang (mis. 30 → ±65).
 - **SANGAT_GELAP** (< 25): resep gelap dengan batas angkat; tandai **cek dulu**, pakai hanya sebagai sisipan pendek.
@@ -422,7 +422,7 @@ Wajib untuk semua footage asli (UPG & Ruma) sebelum dipakai: tiap klip **diukur*
 Permintaan Dir: samarkan hanya mata pasien supaya penonton bisa melihat gigi. MediaPipe FaceLandmarker (`face_landmarker.task` di folder ini; `pip install mediapipe` + `apt-get install -y libegl1 libgles2`), dicari di area pasien (`cari.json` = format samarkan.py) yang diperbesar dengan rotasi 0/90/180/270 (pasien rebahan). Pita mata berputar menutup mata + alis; celah deteksi diinterpolasi ≤1 dtk, selebihnya kotak area penuh (aman). Terbukti 18–50 deteksi per klip scaling. **Wajib cek visual tiap 0,5 dtk**: wajah menyamping (bercermin) bisa meleset → tambah kotak manual berjendela waktu (`samarkan.py`, kunci `dari`/`sampai`). Wajah tertutup dokter / di tepi gambar → tetap kotak.
 
 ### 12i. Lima efek siap pakai: `scripts/efek/efek_lima.py` [TERBUKTI 12 Des 2026, uji 10 klip UPG + Ruma]
-Satu klip efek per panggilan (1080×1920, 30 fps, suara asli klip ikut, file ditandai bt709; footage iPhone HDR otomatis diubah ke SDR). Warna, huruf, dan logo pojok diambil dari skill brand (`--brand upg` = Nunito/Courier/Alfa Slab + oranye; `--brand ruma` = Montserrat + Deep Teal/turquoise). Teks `*kata*` = kata kunci. Semua teks di area aman y 250–1520.
+Satu klip efek per panggilan (1080×1920, 30 fps, suara asli klip ikut, file ditandai bt709; skrip mengubah footage iPhone HDR ke SDR, jadi untuk footage HDR pakai hanya bila pembuat konten setuju, keputusan Dir 14 Des 2026). Warna, huruf, dan logo pojok diambil dari skill brand (`--brand upg` = Nunito/Courier/Alfa Slab + oranye; `--brand ruma` = Montserrat + Deep Teal/turquoise). Teks `*kata*` = kata kunci. Semua teks di area aman y 250–1520.
 ```bash
 E=".claude/skills/produksi-video-klinik/scripts/efek/efek_lima.py"
 python3 -I $E zoom      --brand upg  -i klip.mp4 -o out/zoom.mp4 --dari 12.4 --durasi 3.5 --ketuk 1.5 --titik 560,700 --kalimat "Kapan terakhir kamu *scaling?*"
