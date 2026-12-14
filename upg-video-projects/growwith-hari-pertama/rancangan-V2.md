@@ -29,6 +29,6 @@ Tidak ada narasi. Suara asli host (pertanyaan + "Kenapa?") dan narasumber, ditam
 | 8 | 0597 Ruma | 54,4–63,3 | … → alasan + slow, meredup/ngorok |
 | – | Penutup | 63,3–65,3 | |
 
-Catatan durasi: ±65 dtk, jauh di atas brief (35–40). Alternatif: tahap "host bertanya" hanya di orang #1, orang #2–#8 langsung dari jawaban (tetap ada zoom ke host saat "Kenapa?") → ±44 dtk.
+Catatan durasi: ±65 dtk, jauh di atas brief (35–40). Alternatif: tahap "host bertanya" hanya di orang #1, orang #2–#8 langsung dari jawaban (tetap ada zoom ke host saat "Kenapa?") → ±45 dtk.
 
 Papan: `papan-gambar-V2.jpg`.
