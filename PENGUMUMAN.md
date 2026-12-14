@@ -4,12 +4,12 @@ Aturan tampil: lihat CLAUDE.md, "Pengumuman aktif". Pengumuman berstatus **AKTIF
 
 ---
 
-## [AKTIF] Tambah sound effect, efek, gaya konten, gaya carousel: langsung saja, 14 Des 2026 (keputusan Dir)
+## [AKTIF] Kalian bebas menambah & mengubah gaya, 14 Des 2026 (keputusan Dir)
 
-1. Kalian **boleh langsung menambah** sound effect, efek visual/body effect, gaya konten, gaya/template carousel, dan template desain **tanpa menunggu persetujuan Dir**. Ketik ke Claude: "Tambahkan ke pustaka tim: ...". Claude menyimpannya di folder `pustaka-tim/` dan langsung masuk `main`.
-2. Syarat: **menambah, bukan mengganti** yang sudah ada; berlisensi bebas pakai (sebut sumber); warna, huruf, dan logo resmi; tanpa wajah/data pasien tanpa izin.
-3. Yang tetap lewat usulan: harga, promo, WA, alamat, klaim klinis, warna/font/logo, aturan privasi/ACC/gaya baku, dan menghapus/mengganti skill.
-4. File hasil (render PNG/JPG, PDF, video) **tidak disimpan di repo** lagi; kirim lewat grup/Drive.
+1. **Boleh langsung, tanpa menunggu Dir:** menambah atau mengubah sound effect, efek visual/body effect, transisi, **style editing**, gaya konten, gaya hook, thumbnail, carousel, template, bahkan **gaya baku**. Ketik ke Claude: "Tambahkan/Ubah ... untuk UPG/Ruma: ...". Claude langsung menyimpannya ke `main` (bahan baru di `pustaka-tim/`).
+2. Syarat: bahan **gratis/open source/bebas hak cipta** (sebut sumber); **warna, huruf, dan logo resmi tidak diubah**; **wajah/data pasien hanya bila pasien sudah setuju** (mis. iklan); setiap perubahan gaya baku dicatat Claude.
+3. Yang tetap lewat usulan: harga, promo, WA, alamat, klaim klinis, warna/font/logo, gerbang ACC, pilar, alur kerja, memasang/menghapus skill.
+4. File hasil (render PNG/JPG, PDF, video) **tidak disimpan di repo**; kirim lewat grup/Drive.
 
 ## [AKTIF] Repo dirapikan & hasil kerja langsung tersimpan, 13 Des 2026 (keputusan Dir)
 
