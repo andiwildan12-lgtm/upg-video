@@ -31,9 +31,9 @@ Contoh hasil: proyek `upg-video-projects/trial-kertas-arham-full` (drg. Arham, "
 **Desain feed Instagram (2 Des 2026):** 6 jenis siap pakai (lihat gambar `.claude/skills/desain-grafis-upg/galeri-template.jpg`): **Promo**, **Fakta gigi**, **Tebak 3 clue**, **Kamu tim mana?**, **Carousel**, **Before-after**. Semua latar putih, ukuran 3:4. Contoh minta: *"Bikin feed tebak 3 clue tentang benang gigi"*, *"Bikin carousel 5 slide tentang gigi sensitif"*, *"Bikin before-after dari 2 foto ini, sudah izin pasien, perawatannya tambal gigi depan"*. Before-after butuh izin tertulis pasien; promo hanya data resmi; isi klinis dicek Dir.
 
 ## Yang tidak bisa diubah staf
-Harga, promo, nomor WA, alamat, klaim klinis; warna/font/logo; aturan privasi pasien; pilar & alur kerja; aturan ACC; memasang/menghapus skill. (Gaya, efek, style editing, dan gaya baku boleh diubah langsung, lihat bagian di bawah.) Kalau perlu perubahan, minta Claude menulisnya sebagai **usulan** (cabang `usulan/<nama>-<topik>`), lalu klik **Create PR** agar Dir meninjau. Nama dokter baru boleh langsung dipakai di konten.
+Harga, promo, nomor WA, alamat, klaim klinis; warna/font/logo; aturan privasi pasien; menghapus pilar & alur kerja; aturan ACC; memasang/menghapus skill. (Gaya, efek, style editing, dan gaya baku boleh diubah langsung, lihat bagian di bawah.) Kalau perlu perubahan, minta Claude menulisnya sebagai **usulan** (cabang `usulan/<nama>-<topik>`), lalu klik **Create PR** agar Dir meninjau. Nama dokter baru boleh langsung dipakai di konten.
 
-## Mau menambah atau mengubah sound effect, efek, style editing, gaya konten, gaya carousel, atau gaya baku?
+## Mau menambah atau mengubah sound effect, efek, style editing, style video, gaya konten, gaya carousel, gaya baku, atau pilar?
 **Langsung saja, tidak perlu menunggu Dir** (keputusan Dir 14 Des 2026). Ketik ke Claude:
 
 > Saya **[nama]**, staf. **[Tambahkan / Ubah]** **[sound effect / efek / style editing / gaya konten / gaya carousel / gaya baku]** untuk **[UPG / Ruma / dua brand]**: **[jelaskan singkat]**. Alasannya **[kenapa]**. Sumbernya **[tautan / buatan sendiri]**.
@@ -46,7 +46,7 @@ Syaratnya cuma empat:
 3. **Wajah/data pasien hanya kalau pasien sudah setuju** (misalnya untuk iklan); catat izinnya di proyek.
 4. Perubahan gaya baku dicatat Claude: siapa, tanggal, alasan, sebelum → sesudah.
 
-Yang **tetap perlu usulan ke Dir** (cabang `usulan/[nama]-[topik]` lalu Create PR): harga, promo, nomor WA, alamat, klaim klinis; warna/font/logo; gerbang ACC; pilar konten dan alur kerja; memasang atau menghapus skill.
+Yang **tetap perlu usulan ke Dir** (cabang `usulan/[nama]-[topik]` lalu Create PR): harga, promo, nomor WA, alamat, klaim klinis; warna/font/logo; gerbang ACC; menghapus pilar dan mengubah alur kerja; memasang atau menghapus skill. (Pilar baru boleh langsung ditambah di `pustaka-tim/pilar-tambahan.md`; setiap konten harus masuk salah satu pilar.)
 
 ## Penting
 - Sebut **brand dan cabang** dengan jelas; UPG dan Ruma, Antang dan Hertasning tidak boleh tertukar.

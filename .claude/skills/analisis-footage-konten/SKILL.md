@@ -28,7 +28,7 @@ Skill bersama UPG + Ruma (salinan identik di repo `upg-video` dan `ruma-video`).
 
 | Ide | Pilar / funnel | Hook 3 dtk | Kenapa orang berhenti scroll | Bahan suara | Perlu data dokter? | Bisa jalan hari ini? |
 
-   **Ide WAJIB dipilih dari katalog pilar brand masing-masing, jangan mengarang format baru** (keputusan Dir 25 Nov 2026: pilar UPG dan Ruma dibedakan):
+   **Ide WAJIB dipilih dari katalog pilar brand masing-masing atau pilar tambahan tim di `pustaka-tim/pilar-tambahan.md`** (keputusan Dir 25 Nov 2026: pilar UPG dan Ruma dibedakan; pilar tambahan tim sejak 14 Des 2026). Format atau style video baru boleh, asal masuk salah satu pilar:
    - UPG → `upg-video/references/edukasi-dokter.md` §0 (A dokter ke kamera · C tindakan + teks · D testimoni · E interaksi duduk sampai pulang).
    - Ruma → skill `ruma-dental-video` §10e (Ruma Menjelaskan · Kalau Ditunda · Disiapkan untukmu/Tur Klinik · Cerita Pasien/Before-After).
    Pilar resmi per funnel: `panduan-visual-terpadu` §7. Bila ada obrolan dokter-pasien yang jelas, utamakan format interaksi/cerita (rasa dekat dengan pasien).

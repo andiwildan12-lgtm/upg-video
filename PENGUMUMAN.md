@@ -6,9 +6,9 @@ Aturan tampil: lihat CLAUDE.md, "Pengumuman aktif". Pengumuman berstatus **AKTIF
 
 ## [AKTIF] Kalian bebas menambah & mengubah gaya, 14 Des 2026 (keputusan Dir)
 
-1. **Boleh langsung, tanpa menunggu Dir:** menambah atau mengubah sound effect, efek visual/body effect, transisi, **style editing**, gaya konten, gaya hook, thumbnail, carousel, template, bahkan **gaya baku**. Ketik ke Claude: "Tambahkan/Ubah ... untuk UPG/Ruma: ...". Claude langsung menyimpannya ke `main` (bahan baru di `pustaka-tim/`).
+1. **Boleh langsung, tanpa menunggu Dir:** menambah atau mengubah sound effect, efek visual/body effect, transisi, **style editing, style video**, gaya konten, gaya hook, thumbnail, carousel, template, bahkan **gaya baku**, dan **menambah pilar konten baru**. Syarat: setiap konten masuk salah satu pilar. Ketik ke Claude: "Tambahkan/Ubah ... untuk UPG/Ruma: ...". Claude langsung menyimpannya ke `main` (bahan baru di `pustaka-tim/`).
 2. Syarat: bahan **gratis/open source/bebas hak cipta** (sebut sumber); **warna, huruf, dan logo resmi tidak diubah**; **wajah/data pasien hanya bila pasien sudah setuju** (mis. iklan); setiap perubahan gaya baku dicatat Claude.
-3. Yang tetap lewat usulan: harga, promo, WA, alamat, klaim klinis, warna/font/logo, gerbang ACC, pilar, alur kerja, memasang/menghapus skill.
+3. Yang tetap lewat usulan: harga, promo, WA, alamat, klaim klinis, warna/font/logo, gerbang ACC, menghapus pilar, alur kerja, memasang/menghapus skill.
 4. File hasil (render PNG/JPG, PDF, video) **tidak disimpan di repo**; kirim lewat grup/Drive.
 
 ## [AKTIF] Repo dirapikan & hasil kerja langsung tersimpan, 13 Des 2026 (keputusan Dir)

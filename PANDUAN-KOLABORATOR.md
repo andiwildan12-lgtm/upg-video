@@ -27,7 +27,7 @@ Untuk **Dir** (pemilik repo). Berlaku untuk dua repo: **`upg-video`** (UPG Denta
 6. **Staf mengunggah manual** ke IG/TikTok. Claude tidak pernah mengunggah.
 7. Setelah 7 hari, staf kirim angkanya (IG: simpan, bagikan, jangkauan · TikTok: rata-rata tonton, % sampai habis, komentar) untuk dicatat.
 
-**Batas staf (diperbarui 14 Des 2026):** tidak bisa mengubah harga, promo, WA, alamat, klaim klinis, warna/font/logo, aturan privasi pasien, pilar, alur kerja, aturan ACC, atau memasang/menghapus skill; itu tetap **usulan**. Sound effect, efek, style editing, gaya konten, gaya hook, carousel, template, dan **gaya baku** boleh langsung ditambah/diubah staf (bahan gratis/bebas hak cipta, warna-huruf-logo tetap, wajah pasien hanya dengan persetujuan pasien); setiap perubahan gaya dicatat di catatan pembelajaran dan pesan commit, jadi Dir bisa meninjau atau mengembalikannya. Nama dokter baru boleh dipakai langsung.
+**Batas staf (diperbarui 14 Des 2026):** tidak bisa mengubah harga, promo, WA, alamat, klaim klinis, warna/font/logo, aturan privasi pasien, menghapus pilar, alur kerja, aturan ACC, atau memasang/menghapus skill; itu tetap **usulan**. Sound effect, efek, style editing, style video, pilar baru, gaya konten, gaya hook, carousel, template, dan **gaya baku** boleh langsung ditambah/diubah staf (bahan gratis/bebas hak cipta, warna-huruf-logo tetap, wajah pasien hanya dengan persetujuan pasien); setiap perubahan gaya dicatat di catatan pembelajaran dan pesan commit, jadi Dir bisa meninjau atau mengembalikannya. Nama dokter baru boleh dipakai langsung.
 
 ## C. Usulan dari staf → keputusan Dir
 

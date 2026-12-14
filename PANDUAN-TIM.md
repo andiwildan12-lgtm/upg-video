@@ -51,9 +51,15 @@ Supaya sedikit revisi, sebutkan di permintaan pertama: brand dan cabang, organik
 ## 4. Tambah atau ubah gaya (bebas, tanpa menunggu Dir)
 Anda boleh langsung **menambah atau mengubah**:
 - sound effect, efek visual, body effect, transisi
-- style editing, gaya konten, gaya hook, thumbnail
+- style editing, **style video**, gaya konten, gaya hook, thumbnail
 - gaya dan template carousel, template desain
 - **gaya baku** brand
+- **pilar konten baru**
+
+Syarat utamanya: setiap konten, termasuk yang memakai style video baru, harus **masuk salah satu pilar**, yaitu pilar resmi atau pilar baru yang Anda tambahkan.
+
+**Tambah pilar baru**
+> Saya **[nama]**, staf. Tambahkan pilar baru untuk **[UPG / Ruma]**: nama **[nama pilar]**, funnel **[TOFU / MOFU / BOFU]**, CTA **[...]**, formatnya **[style video / format]**, contohnya proyek **[nama proyek]**.
 
 **Tambah bahan baru**
 > Saya **[nama]**, staf. Tambahkan ke pustaka tim **[UPG / Ruma]**: **[sound effect / efek / template carousel]** berupa **[penjelasan]**. Sumbernya **[tautan / buatan sendiri]**.
@@ -85,7 +91,7 @@ Setelah Claude selesai, buka GitHub, klik **Compare & pull request** lalu **Crea
 | Data resmi | harga, promo, nomor WA, alamat, klaim klinis |
 | Identitas brand | warna, huruf, logo |
 | Gerbang ACC | tahap rancangan → ACC → render |
-| Pilar konten & alur kerja tim | urutan kerja, pembagian akun |
+| Menghapus pilar & mengubah alur kerja tim | urutan kerja, pembagian akun |
 | Skill | memasang skill baru, menghapus skill |
 
 ---

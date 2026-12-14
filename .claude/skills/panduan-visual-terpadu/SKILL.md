@@ -89,6 +89,8 @@ Yang membedakan brand adalah nadanya, bukan sapaannya. Klaim terlarang tetap ber
 | MOFU (pertimbangkan) | Sehari di Klinik, Cerita Pasien · CTA: tanya lewat DM | Tur Klinik, Disiapkan untukmu · CTA: tanyakan langsung |
 | BOFU (putuskan) | Flyer promo, Testimoni · CTA: reservasi WhatsApp | Cerita Pasien lintas usia, Before-After + konteks · CTA: jadwalkan konsultasi |
 
+**Pilar tambahan dari tim (keputusan Dir 14 Des 2026):** staf boleh menambah pilar baru tanpa menunggu Dir, dicatat di `pustaka-tim/pilar-tambahan.md` repo brand-nya (nama pilar, funnel, CTA, format, contoh, siapa, tanggal). Pilar tambahan setara dengan pilar di tabel ini. Pilar yang sudah ada tidak dihapus. Style video boleh diganti bebas, asal setiap konten tetap masuk salah satu pilar (tabel ini atau pilar tambahan).
+
 Before-after dan testimoni **wajib izin tertulis pasien**, tanpa klaim berlebihan. Contoh testimoni di desain selalu placeholder yang jelas ("[Kutipan asli pasien, wajib izin tertulis]"), tidak pernah kutipan karangan.
 
 ## 8. Video / Reels (semua brand)
