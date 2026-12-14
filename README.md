@@ -29,5 +29,9 @@ Repo dipisah: UPG + GrowWith di sini; Ruma + @dalamgigi di `ruma-video`. Skill b
 |---|---|
 | `upg-video-projects/<slug>/` | Semua proyek UPG (Antang, Hertasning) dan GrowWith: rancangan, papan, acc.json, caption, thumbnail |
 | `kalender-konten/` | Kalender & rencana posting |
+| `anti-slop/` | Laporan audit antislop (`audit-NNN-tanggal.md`) |
+| `usulan/` | Lampiran usulan staf yang sudah diputuskan Dir (riwayat); usulan baru lewat cabang `usulan/<nama>-<topik>` |
+| `docs/` | Audit panduan Canva |
+| `aset-drive/` | Salinan footage dari Drive untuk dikerjakan, tidak masuk repo |
 
 **Simpan hasil kerja (13 Des 2026):** hasil kerja Dir dan staf langsung disimpan ke `main` supaya seluruh tim bisa melihatnya; perubahan aturan, data resmi, dan skill tetap lewat usulan ke Dir. Video final (.mp4) disimpan di Google Drive, bukan di repo.
