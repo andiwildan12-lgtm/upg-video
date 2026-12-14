@@ -4,6 +4,13 @@ Aturan tampil: lihat CLAUDE.md, "Pengumuman aktif". Pengumuman berstatus **AKTIF
 
 ---
 
+## [AKTIF] Tambah sound effect, efek, gaya konten, gaya carousel: langsung saja, 14 Des 2026 (keputusan Dir)
+
+1. Kalian **boleh langsung menambah** sound effect, efek visual/body effect, gaya konten, gaya/template carousel, dan template desain **tanpa menunggu persetujuan Dir**. Ketik ke Claude: "Tambahkan ke pustaka tim: ...". Claude menyimpannya di folder `pustaka-tim/` dan langsung masuk `main`.
+2. Syarat: **menambah, bukan mengganti** yang sudah ada; berlisensi bebas pakai (sebut sumber); warna, huruf, dan logo resmi; tanpa wajah/data pasien tanpa izin.
+3. Yang tetap lewat usulan: harga, promo, WA, alamat, klaim klinis, warna/font/logo, aturan privasi/ACC/gaya baku, dan menghapus/mengganti skill.
+4. File hasil (render PNG/JPG, PDF, video) **tidak disimpan di repo** lagi; kirim lewat grup/Drive.
+
 ## [AKTIF] Repo dirapikan & hasil kerja langsung tersimpan, 13 Des 2026 (keputusan Dir)
 
 1. **Hasil kerja kalian sekarang langsung masuk `main`** (rancangan, papan, caption, thumbnail, desain). Tidak perlu cabang atau pull request lagi, dan teman satu tim bisa langsung melihat dan melanjutkan. Claude menyimpannya otomatis setiap selesai satu tahap.

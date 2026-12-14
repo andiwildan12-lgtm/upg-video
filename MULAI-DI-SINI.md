@@ -32,18 +32,19 @@ Contoh hasil: proyek `upg-video-projects/trial-kertas-arham-full` (drg. Arham, "
 Harga, promo, nomor WA, alamat, klaim klinis; warna/font/logo/gaya brand; aturan privasi pasien; pilar & gaya hook; aturan ACC; skill. Kalau perlu perubahan, minta Claude menulisnya sebagai **usulan** (cabang `usulan/<nama>-<topik>`), lalu klik **Create PR** agar Dir meninjau. Nama dokter baru boleh langsung dipakai di konten.
 
 ## Mau menambah sound effect, efek, gaya konten, atau gaya carousel?
-Tambahan seperti ini mengubah skill, jadi harus lewat **usulan** dan baru berlaku setelah Dir merge. Ketik ke Claude kalimat ini, isi bagian dalam kurung:
+**Langsung saja, tidak perlu menunggu Dir** (keputusan Dir 14 Des 2026). Ketik ke Claude:
 
-> Saya **[nama]**, staf. Buat **usulan** untuk **[UPG / Ruma / dua brand]**: tambahkan **[sound effect / efek / gaya konten / gaya carousel]** berupa **[jelaskan singkat]**. Alasannya **[kenapa perlu]**, contohnya ada di proyek **[nama proyek, tanggal]**. Simpan di cabang `usulan/[nama]-[topik]`, lalu beri tahu saya kalau sudah siap untuk Create PR.
+> Saya **[nama]**, staf. Tambahkan ke **pustaka tim [UPG / Ruma]**: **[sound effect / efek / gaya konten / gaya carousel]** berupa **[jelaskan singkat]**. Sumber/lisensinya **[tautan atau "buatan sendiri"]**. Contoh pemakaiannya di proyek **[nama proyek]**.
 
-Setelah Claude selesai:
-1. Buka GitHub repo tersebut, klik **Compare & pull request**, lalu **Create pull request**.
-2. Kirim kabar ke Dir: "Pak Dir, ada usulan [topik] dari saya." Dir yang meninjau dan merge.
+Claude menyimpannya di folder `pustaka-tim/` dan langsung masuk `main`, jadi teman satu tim bisa langsung memakainya.
 
-Catatan:
-- Lampirkan file yang mau ditambahkan (file suara, contoh desain, tautan sumber). Sound effect wajib **berlisensi bebas pakai**; sebut sumbernya.
-- Sebelum usulan disetujui, gaya atau efek baru boleh dicoba di proyek Anda sendiri, tapi belum jadi standar tim.
-- Kalau Claude bilang push ditolak (akun Anda belum jadi kolaborator), salin usulan yang ditulis Claude di obrolan dan kirim ke Dir.
+Syaratnya cuma empat:
+1. **Menambah, bukan mengganti** gaya atau efek yang sudah ada.
+2. Sound effect/musik/gambar **berlisensi bebas pakai**, sebut sumbernya.
+3. Tetap pakai **warna, huruf, dan logo resmi** brand.
+4. Tidak ada wajah/data pasien tanpa izin.
+
+Yang **tetap perlu usulan ke Dir** (cabang `usulan/[nama]-[topik]` lalu Create PR): mengubah harga, promo, nomor WA, alamat, klaim klinis; mengubah warna/font/logo; mengubah aturan privasi, ACC, atau gaya baku; menghapus/mengganti skill.
 
 ## Penting
 - Sebut **brand dan cabang** dengan jelas; UPG dan Ruma, Antang dan Hertasning tidak boleh tertukar.
