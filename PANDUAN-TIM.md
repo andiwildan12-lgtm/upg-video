@@ -41,6 +41,8 @@ Supaya sedikit revisi, sebutkan di permintaan pertama: brand dan cabang, organik
 ---
 
 ## 3. ACC dan revisi
+- **Footage asli dipakai apa adanya** (warna, terang, dan saturasi tidak diubah otomatis). Kalau menurut Anda footage terlalu gelap atau pucat, minta sendiri:
+  > Klip **[nomor / detik]** naikkan **kecerahan** sedikit / naikkan **saturasi** sedikit / kurangi warna kuning. Klip lain jangan diubah.
 - Claude selalu menunjukkan **rancangan + papan gambar** dulu. Belum ada video sebelum Anda ACC.
 - Setuju: balas **acc / gas / ok / setuju**. Anda yang memberi ACC untuk konten buatan Anda.
 - Revisi, sebutkan bagian yang diubah saja:
