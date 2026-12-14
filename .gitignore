@@ -32,3 +32,17 @@ dist/katalog-wa-*.zip
 
 # Zip skill dibuat ulang kapan saja: bash .claude/scripts/skill-bersama.sh zip (tidak disimpan di repo, perapian 13 Des 2026)
 dist/*.zip
+
+# File hasil proyek (render, gambar final, PDF, video) tidak disimpan di repo; dikirim lewat grup chat/Drive (keputusan Dir 14 Des 2026)
+upg-video-projects/*/out/**/*.png
+upg-video-projects/*/out/**/*.jpg
+upg-video-projects/*/out/**/*.jpeg
+upg-video-projects/*/out/**/*.webp
+upg-video-projects/*/output/**/*.png
+upg-video-projects/*/output/**/*.jpg
+upg-video-projects/*/hasil/**/*.png
+upg-video-projects/*/hasil/**/*.jpg
+upg-video-projects/**/*.mp4
+upg-video-projects/**/*.mov
+upg-video-projects/**/*.pdf
+upg-video-projects/**/*.zip
