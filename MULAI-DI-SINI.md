@@ -1,5 +1,7 @@
 # Mulai di Sini (tim marketing)
 
+> **Kalimat siap salin untuk semua tugas (bikin konten, ACC, revisi, tambah/ubah gaya, usulan):** buka **`PANDUAN-TIM.md`**.
+
 Repo ini dipakai Dir dan staf marketing untuk membuat konten UPG Dental Care / Ruma Dental bersama Claude.
 
 ## Cara mulai
@@ -15,7 +17,7 @@ Brand & cabang · organik atau iklan · platform (IG/TikTok/feed/carousel) · pe
 Footage → Claude menawarkan paket (TikTok, IG Reels, carousel, before-after bila ada izin) → pilih → rancangan + papan gambar → Anda balas **acc / gas / ok / setuju** → video dibuat & dicek 2× → video dikirim di chat → thumbnail → **Anda unggah manual**. Setelah 7 hari, kirim angkanya ke Claude untuk dicatat.
 
 ## Baru: gaya video UPG (keputusan Dir, 1 Des 2026)
-Semua video **UPG** sekarang otomatis memakai gaya baku ini (tidak perlu diminta, juga tidak boleh diganti tanpa izin Dir):
+Semua video **UPG** sekarang otomatis memakai gaya baku ini (tidak perlu diminta; sejak 14 Des 2026 staf boleh mengubahnya langsung, lihat `PANDUAN-TIM.md` bagian 4):
 - **Hook footage**: dibuka dengan footage asli penuh layar + judul hook.
 - **Label kertas**: penanda langkah di atas kepala berupa kertas sobek berselotip, tulisan mesin ketik berstabilo oranye (tanpa emoji).
 - **Subtitle**: satu kalimat utuh tampil diam, putih bergaris tepi, 1–2 kata kunci oranye. Tidak ada label "dokter/pasien" saat orang bicara; nama dokter hanya muncul saat perkenalan dokter.
