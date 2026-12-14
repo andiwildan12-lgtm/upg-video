@@ -31,6 +31,20 @@ Contoh hasil: proyek `upg-video-projects/trial-kertas-arham-full` (drg. Arham, "
 ## Yang tidak bisa diubah staf
 Harga, promo, nomor WA, alamat, klaim klinis; warna/font/logo/gaya brand; aturan privasi pasien; pilar & gaya hook; aturan ACC; skill. Kalau perlu perubahan, minta Claude menulisnya sebagai **usulan** (cabang `usulan/<nama>-<topik>`), lalu klik **Create PR** agar Dir meninjau. Nama dokter baru boleh langsung dipakai di konten.
 
+## Mau menambah sound effect, efek, gaya konten, atau gaya carousel?
+Tambahan seperti ini mengubah skill, jadi harus lewat **usulan** dan baru berlaku setelah Dir merge. Ketik ke Claude kalimat ini, isi bagian dalam kurung:
+
+> Saya **[nama]**, staf. Buat **usulan** untuk **[UPG / Ruma / dua brand]**: tambahkan **[sound effect / efek / gaya konten / gaya carousel]** berupa **[jelaskan singkat]**. Alasannya **[kenapa perlu]**, contohnya ada di proyek **[nama proyek, tanggal]**. Simpan di cabang `usulan/[nama]-[topik]`, lalu beri tahu saya kalau sudah siap untuk Create PR.
+
+Setelah Claude selesai:
+1. Buka GitHub repo tersebut, klik **Compare & pull request**, lalu **Create pull request**.
+2. Kirim kabar ke Dir: "Pak Dir, ada usulan [topik] dari saya." Dir yang meninjau dan merge.
+
+Catatan:
+- Lampirkan file yang mau ditambahkan (file suara, contoh desain, tautan sumber). Sound effect wajib **berlisensi bebas pakai**; sebut sumbernya.
+- Sebelum usulan disetujui, gaya atau efek baru boleh dicoba di proyek Anda sendiri, tapi belum jadi standar tim.
+- Kalau Claude bilang push ditolak (akun Anda belum jadi kolaborator), salin usulan yang ditulis Claude di obrolan dan kirim ke Dir.
+
 ## Penting
 - Sebut **brand dan cabang** dengan jelas; UPG dan Ruma, Antang dan Hertasning tidak boleh tertukar.
 - Wajah/data pasien hanya dengan izin; Claude menyamarkan otomatis.
