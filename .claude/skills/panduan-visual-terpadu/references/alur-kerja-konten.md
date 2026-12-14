@@ -32,6 +32,15 @@ H1 pertanyaan asli pasien · H2 kalimat dokter paling tegas/mengejutkan · H3 ak
 
 ## 3. Carousel & before-after (IG)
 - **Carousel**: 5–7 slide, **UPG 3:4 (1080×1440, `desain-grafis-upg`)**, Ruma 4:5 (1080×1350, `desain-grafis-ruma`): sampul pertanyaan → 1 poin per slide (frame footage/3D + teks pendek) → slide ringkasan → slide "Simpan". Palet/font brand; skill teknik `carousel-writer` + panduan brand.
+- **Rumus 5 slide untuk carousel edukasi.** *Usulan dari Tika, belum disetujui Dir* (14 Des 2026). Alasan: urutan ini memberi slide "masalah" sebelum solusi dan slide "contoh nyata" yang membuat orang menyimpan postingan. Sumber: panduan "Rumus Carousel Viral Pake Claude" (@ruangsepri); yang diambil hanya caranya, teksnya tidak disalin.
+  1. **Hook**: judul 2–3 baris; pakai angka, hasil, atau sentil kebiasaan/mitos. Buat 5 pilihan dulu, lalu pilih satu. Ketajaman tetap mengikuti tabel hook di atas (UPG maks. tingkat 2, Ruma 1–2, tidak menakut-nakuti).
+  2. **Masalah dan penyebabnya**: 2–4 kalimat dari situasi sehari-hari pasien, bukan teori.
+  3. **Solusi**: satu jalan keluar yang bisa langsung dicoba; satu slide, satu ide.
+  4. **Pendalaman**: contoh nyata, perbandingan, atau angka. Fakta klinis hanya dari ucapan dokter/data resmi; before-after hanya dengan izin tertulis pasien.
+  5. **Ajakan**: satu ajakan saja (mis. simpan, atau CTA brand; GrowWith hanya follow). Tanpa ajakan "komen kata kunci, nanti dikirim ke DM".
+  - Batas: maks. ±40 kata per slide. Caption maks. ±80 kata, kalimat pertama membuat orang membuka carousel, ajakannya sama dengan slide terakhir.
+  - Nada bahasa tetap per brand (UPG ramah, Ruma kalem), tidak memakai "lu/gua". Boleh ditambah slide ringkasan bila isi perlu 6–7 slide.
+  - Cek sebelum ACC: judul slide 1 terbaca di thumbnail feed, slide 2 menyebut masalah nyata audiens, tiap slide satu ide, ada minimal satu contoh nyata, satu ajakan, caption nyambung.
 - **Before-after**: hanya dengan **izin tertulis pasien**, sudut & cahaya sama, tanpa edit hasil, sertakan konteks (perawatan apa, berapa kunjungan) dan "hasil tiap orang bisa berbeda". Wajah disamarkan kecuali izin wajah.
 
 ## 4. Untuk anggota tim baru
