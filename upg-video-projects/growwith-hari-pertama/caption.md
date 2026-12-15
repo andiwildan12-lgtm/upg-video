@@ -24,3 +24,19 @@ Hari pertama kerja kamu masuk yang mana?
 Semua pernah jadi orang baru. Hari pertama kamu panik karena apa? #growwith #haripertamakerja
 
 Catatan: hashtag di brief tertulis "#harpertamakerja"; di sini ditulis "#haripertamakerja". Kalau ejaan brief memang sengaja, ganti balik.
+
+## Komentar pertama (dipin, gaya poling)
+Kolom komentar IG tidak punya fitur poling, jadi pilihannya pakai emoji: penonton cukup balas satu emoji.
+
+Pilihan utama:
+Hari pertama kerja kamu paling mirip siapa? Balas pakai emoji 👇
+😶 ketemu banyak orang (introvert)
+⏰ takut telat
+🤯 bingung mau ngapain
+😴 suka tidur
+😎 santai, enjoy aja
+
+Cadangan (lebih pendek):
+Tim mana kamu? ⏰ takut telat atau 😴 suka tidur? Balas emojinya 👇
+
+Catatan: kalau mau poling sungguhan, pakai stiker Poll di Story saat membagikan Reels ini (pertanyaan "Hari pertama kerja kamu?", pilihan "Takut telat" / "Suka tidur").
