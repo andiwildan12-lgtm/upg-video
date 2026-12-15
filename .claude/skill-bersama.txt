@@ -143,3 +143,5 @@ style-sampling
 reverse-any-video
 remotion-to-hyperframes
 ghost-editor
+# Adaptasi gaya video referensi ke UPG/Ruma (15 Des 2026, dari Pak Dir; buatan sendiri dari testimoni Tika V15)
+adaptasi-gaya-video
