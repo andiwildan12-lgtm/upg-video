@@ -44,3 +44,7 @@ Catatan: kalau mau poling sungguhan, pakai stiker Poll di Story saat membagikan 
 ## Komentar pertama versi pendek tanpa poling (permintaan Dwi, 15 Des 2026)
 Utama: Jujur, yang "suka tidur" itu relate banget 😴 Kalau kamu, hari pertama kerja panik karena apa?
 Cadangan: Kami juga pernah jadi orang baru kok 😅 Kamu dulu panik karena apa?
+
+## Stiker Poll di Story (nyambung dengan komentar "suka tidur")
+Utama (2 pilihan): Hari pertama kerja, kamu tim mana? → ⏰ Takut telat / 😴 Masih ngantuk
+Opsi 4 pilihan: Hari pertama kerja, paling bikin panik? → ⏰ Takut telat / 😴 Susah bangun / 😶 Ketemu orang baru / 😎 Santai aja
