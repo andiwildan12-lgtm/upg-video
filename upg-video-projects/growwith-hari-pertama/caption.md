@@ -40,3 +40,7 @@ Cadangan (lebih pendek):
 Tim mana kamu? ⏰ takut telat atau 😴 suka tidur? Balas emojinya 👇
 
 Catatan: kalau mau poling sungguhan, pakai stiker Poll di Story saat membagikan Reels ini (pertanyaan "Hari pertama kerja kamu?", pilihan "Takut telat" / "Suka tidur").
+
+## Komentar pertama versi pendek tanpa poling (permintaan Dwi, 15 Des 2026)
+Utama: Jujur, yang "suka tidur" itu relate banget 😴 Kalau kamu, hari pertama kerja panik karena apa?
+Cadangan: Kami juga pernah jadi orang baru kok 😅 Kamu dulu panik karena apa?
