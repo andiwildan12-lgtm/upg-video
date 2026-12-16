@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head><body>
+<canvas id=c width=1400 height=1500></canvas>
+<script>
+// Ilustrasi 2.5D carousel mitos ulat gigi. Bentuk gigi diambil dari template resmi
+// .claude/skills/upg-video/alat-tambahan/template/tooth25d.html (muka datar + ketebalan samping, bukan 3D realistis).
+// ?v= sehat | plak | asam | lubang | ulat | sikat | periksa
+const v=new URLSearchParams(location.search).get('v')||'sehat';
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+let S=300,CX=560,CY=700;
+const P=a=>a.map(([x,y])=>[CX+x*S,CY-y*S]);
+function path(pts,dx=0,dy=0){const p=new Path2D(),n=pts.length,q=i=>pts[(i+n)%n];p.moveTo(q(0)[0]+dx,q(0)[1]+dy);
+ for(let i=0;i<n;i++){const p0=q(i-1),p1=q(i),p2=q(i+1),p3=q(i+2);
+  p.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6+dx,p1[1]+(p2[1]-p0[1])/6+dy,p2[0]-(p3[0]-p1[0])/6+dx,p2[1]-(p3[1]-p1[1])/6+dy,p2[0]+dx,p2[1]+dy);}
+ p.closePath();return p;}
+function gigi(mode){
+ const OUT=P([[-0.66,0],[-0.84,0.45],[-0.86,0.9],[-0.62,1.18],[-0.36,1.14],[0,0.98],[0.36,1.14],[0.62,1.18],[0.86,0.9],[0.84,0.45],[0.66,0],[0.6,-0.45],[0.5,-1.15],[0.36,-1.6],[0.22,-1.5],[0.15,-0.75],[0,-0.5],[-0.15,-0.75],[-0.22,-1.5],[-0.36,-1.6],[-0.5,-1.15],[-0.6,-0.45]]);
+ const DEN=P([[-0.56,0.02],[-0.72,0.45],[-0.72,0.84],[-0.55,1.02],[-0.34,0.99],[0,0.86],[0.34,0.99],[0.55,1.02],[0.72,0.84],[0.72,0.45],[0.56,0.02],[0.52,-0.45],[0.43,-1.13],[0.33,-1.5],[0.25,-1.44],[0.2,-0.78],[0,-0.58],[-0.2,-0.78],[-0.25,-1.44],[-0.33,-1.5],[-0.43,-1.13],[-0.52,-0.45]]);
+ const PULP=P([[-0.36,0.38],[-0.36,0.6],[-0.22,0.72],[0,0.64],[0.22,0.72],[0.36,0.6],[0.36,0.38],[0.4,-0.2],[0.36,-1.3],[0.31,-1.36],[0.26,-0.25],[0.1,0.18],[-0.1,0.18],[-0.26,-0.25],[-0.31,-1.36],[-0.36,-1.3],[-0.4,-0.2]]);
+ const LUBANG=P([[-0.19,1.0],[-0.25,0.82],[-0.15,0.63],[0,0.59],[0.15,0.63],[0.25,0.82],[0.19,1.0]]);
+ const BINTIK=P([[-0.15,0.99],[-0.17,0.9],[0,0.86],[0.17,0.9],[0.15,0.99]]);
+ g.fillStyle='rgba(60,40,20,.18)';g.beginPath();g.ellipse(CX+60,CY+S*1.68,S*0.62,S*0.09,0,0,7);g.fill();
+ const D=34;for(let i=D;i>0;i--){g.fillStyle=i===D?'#C9B79F':'#E2D3BE';g.fill(path(OUT,i*0.9,i*0.45));}
+ g.fillStyle='#FFFDF8';g.fill(path(OUT));
+ g.fillStyle='#F3D99C';g.fill(path(DEN));
+ g.fillStyle='#E8737A';g.fill(path(PULP));
+ if(mode==='plak'||mode==='asam'||mode==='lubang'){ // lapisan plak tipis di permukaan mahkota (garis terbuka, ujung membulat)
+  const TOP=P([[-0.82,0.62],[-0.86,0.9],[-0.62,1.18],[-0.36,1.14],[0,0.98],[0.36,1.14],[0.62,1.18],[0.86,0.9],[0.82,0.62]]);
+  const t=new Path2D();t.moveTo(...TOP[0]);for(let i=1;i<TOP.length-1;i++){const m=[(TOP[i][0]+TOP[i+1][0])/2,(TOP[i][1]+TOP[i+1][1])/2];t.quadraticCurveTo(TOP[i][0],TOP[i][1],m[0],m[1]);}t.lineTo(...TOP[TOP.length-1]);
+  g.save();g.clip(path(OUT));g.strokeStyle='rgba(205,176,86,.9)';g.lineWidth=46;g.lineCap='round';g.lineJoin='round';g.stroke(t);
+  g.fillStyle='rgba(120,96,40,.55)';
+  [[-0.7,1.05],[-0.5,1.13],[-0.3,1.08],[-0.12,0.99],[0.1,0.99],[0.3,1.08],[0.52,1.13],[0.72,1.04],[-0.82,0.8],[0.82,0.8]].forEach(([x,y],i)=>{
+   g.beginPath();g.ellipse(CX+x*S,CY-y*S,9,5,i*0.7,0,7);g.fill();});
+  g.restore();}
+ if(mode==='asam'){g.fillStyle='rgba(255,255,255,.95)';g.fill(path(BINTIK));g.strokeStyle='rgba(142,122,98,.6)';g.lineWidth=3;g.stroke(path(BINTIK));}
+ if(mode==='lubang'||mode==='ulat'){g.fillStyle='#3B2A22';g.fill(path(LUBANG));}
+ g.lineWidth=5;g.strokeStyle='#8E7A62';g.stroke(path(OUT));
+ g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=10;g.lineCap='round';g.beginPath();g.moveTo(CX-S*0.66,CY-S*0.95);g.quadraticCurveTo(CX-S*0.7,CY-S*1.12,CX-S*0.52,CY-S*1.14);g.stroke();
+}
+function ulat(){ // ulat polos, warna kalem, tanpa wajah (tidak kartun, tidak seram)
+ const pts=[];for(let t=0;t<=1.0001;t+=0.05){const a=t*3.4;pts.push([CX+S*(0.02+0.36*Math.sin(a)*t),CY-S*(0.82+1.05*t)]);}
+ for(let i=0;i<pts.length;i++){const [x,y]=pts[i];g.fillStyle='#B98A76';g.beginPath();g.arc(x+8,y+5,30,0,7);g.fill();}
+ for(let i=0;i<pts.length;i++){const [x,y]=pts[i];g.fillStyle='#DDB2A0';g.beginPath();g.arc(x,y,30,0,7);g.fill();
+  if(i%2===0){g.strokeStyle='rgba(150,100,84,.45)';g.lineWidth=3;g.beginPath();g.arc(x,y,24,Math.PI*1.1,Math.PI*1.9);g.stroke();}}
+ const [hx,hy]=pts[pts.length-1];g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.ellipse(hx-9,hy-11,9,5,-0.5,0,7);g.fill();
+}
+function balok(x,y,w,h,r,muka,sisi,dx=16,dy=10){ // kotak bulat 2.5D
+ const rr=(X,Y)=>{const p=new Path2D();p.roundRect(X,Y,w,h,r);return p;};
+ for(let i=dx;i>0;i-=2){g.fillStyle=sisi;g.fill(rr(x+i,y+i*dy/dx));}
+ g.fillStyle=muka;g.fill(rr(x,y));
+}
+function sikat(){
+ g.save();g.translate(110,1130);g.rotate(-1.12);
+ balok(0,0,980,58,29,'#FA7209','#CF6515');        // gagang oranye brand
+ balok(770,58,190,86,10,'#FFFFFF','#D9D2C6',10,6); // bulu sikat (menghadap gigi)
+ g.strokeStyle='#E4DED3';g.lineWidth=3;for(let x=790;x<955;x+=22){g.beginPath();g.moveTo(x,60);g.lineTo(x,140);g.stroke();}
+ g.fillStyle='#FFFFFF';g.strokeStyle='#CFC7BA';g.lineWidth=4;g.beginPath();g.moveTo(785,148);
+ for(let x=785;x<=945;x+=32){g.quadraticCurveTo(x+16,190,x+32,156);}
+ g.lineTo(945,144);g.lineTo(785,144);g.closePath();g.fill();g.stroke();
+ g.restore();
+ // tube pasta gigi
+ g.save();g.translate(430,1230);g.rotate(0.04);g.scale(0.85,0.85);
+ const tb=new Path2D();tb.moveTo(0,0);tb.lineTo(520,-30);tb.lineTo(520,110);tb.lineTo(0,80);tb.closePath();
+ for(let i=14;i>0;i-=2){g.fillStyle='#D9D2C6';g.save();g.translate(i,i*0.6);g.fill(tb);g.restore();}
+ g.fillStyle='#FFFFFF';g.fill(tb);g.strokeStyle='#CFC7BA';g.lineWidth=4;g.stroke(tb);
+ g.fillStyle='#FA7209';g.fillRect(120,-6,260,22);g.fillRect(120,48,260,12);
+ balok(520,-14,110,108,14,'#FA7209','#CF6515',10,6);
+ g.restore();
+}
+function kaca(){ // kaca mulut pemeriksaan
+ g.save();g.translate(1250,1150);g.rotate(-1.99);
+ balok(0,0,620,34,17,'#B8C0C4','#8E989D',10,6);
+ balok(620,8,170,18,9,'#B8C0C4','#8E989D',8,5);
+ g.fillStyle='#8E989D';g.beginPath();g.arc(850,26,78,0,7);g.fill();
+ g.fillStyle='#E7ECEE';g.beginPath();g.arc(842,20,78,0,7);g.fill();
+ g.fillStyle='#CBD5D9';g.beginPath();g.arc(842,20,62,0,7);g.fill();
+ g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=9;g.lineCap='round';g.beginPath();g.arc(842,20,44,3.6,4.6);g.stroke();
+ g.restore();
+}
+if(v==='sikat'){S=220;CX=720;CY=560;gigi('sehat');sikat();}
+else if(v==='periksa'){S=250;CX=600;CY=600;gigi('sehat');kaca();}
+else{gigi(v);if(v==='ulat')ulat();}
+window.DONE=true;
+</script></body></html>
