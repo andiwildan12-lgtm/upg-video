@@ -1,0 +1,5 @@
+kerja/
+out/
+*.jpg
+*.png
+node_modules/
