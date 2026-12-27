@@ -13,6 +13,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#555 url(bgblur.
 .fol b{font:700 46px/1 M;color:#020202}
 .fol i{width:72px;height:72px;border-radius:50%;background:#01AB7A;display:flex;align-items:center;justify-content:center}
 .sub{position:absolute;left:0;right:0;top:1468px;text-align:center;font:700 35px/1.2 M;color:rgba(255,255,255,.55)}
+
+@keyframes pop{0%{opacity:0;transform:translateX(-50%) scale(.6)}70%{opacity:1;transform:translateX(-50%) scale(1.06)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes bg{from{filter:blur(0) brightness(1.25)}to{filter:none}}
+.pill{animation:pop .45s cubic-bezier(.2,.8,.3,1.2) .05s both}
+.ln{animation:grow .3s ease-out .35s both}
+.t1{animation:up .35s ease-out .45s both}
+.blk span{animation:wipe .35s cubic-bezier(.6,0,.2,1) .65s both}
+.fol{animation:pop .45s cubic-bezier(.2,.8,.3,1.2) .95s both}
+.sub{animation:fade .4s ease-out 1.25s both}
 </style></head><body>
 <div class="pill"><img src="logo-growwith-utama.png"></div>
 <div class="ln"></div>

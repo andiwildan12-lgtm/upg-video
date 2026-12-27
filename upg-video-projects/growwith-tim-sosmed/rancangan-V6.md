@@ -11,6 +11,7 @@ Revisi dari V5 (permintaan Dwi, 27 Des 2026): **penutup diganti ke model yang bi
 - Kapsul putih "Follow @growwithupgruma" + bulatan hijau panah.
 - Teks kecil abu-abu "buat kenalan sama orang-orangnya."
 - Huruf Montserrat. Bunyi pop saat penutup muncul.
+- **Animasi masuk bertahap (±1,6 dtk), lalu diam:** kapsul logo pop (0,05 dtk) → garis hijau memanjang (0,35) → "Di tempat kerjamu," naik pelan (0,45) → blok oranye terbuka dari kiri ke kanan (0,65) → kapsul Follow pop (0,95) → teks kecil muncul pelan (1,25).
 
 ## Riwayat V5
 Revisi dari V4 (permintaan Dwi): musik tidak diulang; durasi dan pengambilan footage dibuat ulang seperti referensi.
