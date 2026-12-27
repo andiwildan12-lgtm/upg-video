@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#333}
+.bg{position:absolute;inset:-80px;background:url(bgsharp.png) center/1080px 1920px no-repeat;animation:bl .3s ease-out both}
+@keyframes bl{from{filter:blur(0) brightness(1) saturate(1)}to{filter:blur(40px) brightness(.62) saturate(.8)}}
+.el{position:absolute;animation:out .3s ease-in 3.5s both}
+@keyframes out{to{opacity:0}}
+.pill{left:50%;top:330px;width:600px;height:256px;margin-left:-300px;border-radius:128px;background:#fff;box-shadow:0 14px 36px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;animation:pop .3s cubic-bezier(.2,.8,.3,1.25) .1s both,out .3s ease-in 3.5s both}
+.pill img{width:500px;animation:wipe .4s cubic-bezier(.4,0,.2,1) .3s both}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.ln{left:50%;top:928px;width:132px;height:7px;margin-left:-66px;background:#01AB7A;border-radius:4px;animation:grow .2s ease-out .75s both,out .3s ease-in 3.5s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.t1{left:0;right:0;top:972px;text-align:center;font:700 54px/1.1 M;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.w{display:inline-block;animation:up .25s ease-out both}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.blk{left:0;right:0;top:1062px;display:flex;justify-content:center}
+.bk{position:relative;white-space:nowrap;display:inline-block;font:800 72px/1 M;color:#fff;padding:10px 26px 12px;letter-spacing:.5px}
+.bk::before{content:"";position:absolute;inset:0;background:#F28621;border-radius:6px;z-index:-1;animation:wipe .2s ease-out 1.5s both}
+.fol{left:50%;top:1312px;width:842px;height:120px;margin-left:-421px;border-radius:60px;background:#fff;box-shadow:0 14px 36px rgba(0,0,0,.28);display:flex;align-items:center;padding:0 22px 0 50px;justify-content:space-between;animation:pop .28s cubic-bezier(.2,.8,.3,1.25) 1.75s both,out .3s ease-in 3.5s both}
+.fol b{font:700 46px/1 M;color:#020202}
+.fol i{width:72px;height:72px;border-radius:50%;background:#01AB7A;display:flex;align-items:center;justify-content:center}
+.sub{left:0;right:0;top:1468px;text-align:center;font:700 35px/1.2 M;color:rgba(255,255,255,.55);animation:fd .3s ease-out 2.1s both,out .3s ease-in 3.5s both}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+</style></head><body><div class="bg"></div>
+<div class="el pill"><img src="logo-growwith-utama.png"></div>
+<div class="el ln"></div>
+<div class="el t1"><span class="w" style="animation-delay:.9s">Di</span> <span class="w" style="animation-delay:1.0s">tempat</span> <span class="w" style="animation-delay:1.1s">kerjamu,</span></div>
+<div class="el blk"><span class="bk"><span class="w" style="animation-delay:1.15s">SIAPA</span> <span class="w" style="animation-delay:1.25s">PALING</span> <span class="w" style="animation-delay:1.35s">HEBOH?</span></span></div>
+<div class="el fol"><b>Follow @growwithupgruma</b><i><svg width="38" height="38" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+<div class="el sub">buat kenalan sama orang-orangnya.</div>
+</body></html>
