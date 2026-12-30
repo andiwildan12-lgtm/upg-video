@@ -1,0 +1,33 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Overlay GrowWith harapan 2027</title><style>
+/* Overlay GrowWith "Harapan 2027 (versi jujur)" untuk Dwi, 30 Des 2026. Params lewat location.hash (JSON):
+   {n:nama, r:peran, s:subtitle, p:punchline, bg:gambar opsional}. Logo atas tengah sesuai aturan GrowWith. */
+@font-face{font-family:M;src:url(kerja/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(kerja/montserrat-latin-800-normal.woff2);font-weight:800}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:M}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.lg{position:absolute;left:425px;top:110px;width:230px;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}
+.hd{position:absolute;left:0;right:0;top:330px;display:flex;justify-content:center;gap:12px}
+.hd span{font:800 50px/1 M;color:#020202;padding:12px 22px 14px;border-radius:10px;background:#01AB7A;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.hd span.o{background:#F28621}
+.nm{position:absolute;left:0;right:0;top:440px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.nm b{font:800 48px/1 M;color:#020202;background:#fff;padding:10px 20px 12px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.nm i{font:700 36px/1 M;font-style:normal;color:#020202;background:#F28621;padding:8px 16px 10px;border-radius:8px}
+.sb{position:absolute;left:70px;right:70px;top:1500px;text-align:center;font:800 54px/1.18 M;color:#fff;-webkit-text-stroke:10px #020202;paint-order:stroke fill}
+.pc{position:absolute;left:0;right:0;top:1180px;display:flex;justify-content:center}
+.pc span{font:800 84px/1.05 M;color:#fff;background:#F28621;padding:16px 34px 20px;border-radius:14px;transform:rotate(-4deg);box-shadow:0 12px 30px rgba(0,0,0,.3);text-align:center;max-width:960px}
+</style></head><body>
+<img id=bg>
+<img class=lg src="aset/logo-growwith-utama.png">
+<div class=hd><span>Harapan 2027</span><span class=o>versi jujur</span></div>
+<div class=nm id=nm><b id=n></b><i id=r></i></div>
+<div class=sb id=s></div>
+<div class=pc id=pw><span id=p></span></div>
+<script>
+const q=JSON.parse(decodeURIComponent(location.hash.slice(1)||'{}'));
+if(q.bg)document.getElementById('bg').src=q.bg;else document.getElementById('bg').remove();
+if(q.n){n.textContent=q.n;r.textContent=q.r}else nm.remove();
+if(q.s)s.textContent=q.s;else s.remove();
+if(q.p)p.innerHTML=q.p;else pw.remove();
+if(q.nohd)document.querySelector('.hd').remove();
+</script></body></html>

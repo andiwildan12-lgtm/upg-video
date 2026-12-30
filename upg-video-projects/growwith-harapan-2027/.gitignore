@@ -1,0 +1,8 @@
+kerja/
+out/
+*.jpg
+*.png
+*.mp4
+*.mp3
+*.wav
+!aset/logo-growwith-utama.png
