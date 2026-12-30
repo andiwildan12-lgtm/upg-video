@@ -10,7 +10,7 @@ Footage: Drive 1cXrz2Tc51nZDty4gXlB85S9_SgZj3uif (9 klip + referensi). Referensi
 1. Akun: GrowWith (lintas UPG + Ruma). Format: Reality/candid, harapan sarkas 2027, nada lucu.
 2. Durasi: ±68 dtk (9 orang ±60 dtk + reaksi + penutup 3,8 dtk). Semua 9 orang dipakai (jawaban Dwi no. 3); bagian diam dipangkas.
 3. Layar penuh 1080×1920, footage HLG di-tone map ke SDR, suara asli orang.
-4. Logo GrowWith atas tengah; judul tetap "Harapan 2027 | versi jujur" (blok hijau + oranye); label nama (blok putih) + peran (blok oranye) tiap orang.
+4. Logo GrowWith atas tengah; judul tetap "Harapan 2027" (blok hijau); label nama (blok putih) + peran (blok oranye) tiap orang.
 5. Subtitle putih bergaris tepi hitam, Montserrat ExtraBold 54 px, ±y 1500.
 6. Reaksi lucu setelah tiap orang selesai: zoom cepat ke wajah (±0,8 dtk) + efek suara + teks reaksi miring di blok oranye.
 7. Kata "mampus" (Hardi) disensor bunyi "tiit", subtitle "####".
