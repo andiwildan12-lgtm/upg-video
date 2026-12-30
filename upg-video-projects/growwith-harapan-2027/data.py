@@ -1,8 +1,9 @@
 # Usulan urutan, potongan, teks (rancangan V1, Dwi 30 Des 2026). Waktu = detik di file sumber.
 # subs: (mulai, selesai, teks) dalam waktu sumber. punch: teks reaksi setelah orang selesai bicara.
 KLIP = [
- dict(f='1454', face=(515,925), a=3.72, b=6.80, n='Tari', r='Front Office · Ruma Dental', hook=True,
-      subs=[(3.72,5.2,'biar omsetku makin banyak,'),(5.2,6.8,'supaya kerjaanku juga banyak')]),
+ dict(f='1454', face=(515,925), a=1.25, b=6.80, n='Tari', r='Front Office · Ruma Dental',
+      subs=[(1.25,3.6,'Semoga pasienku makin banyak,'),(3.6,5.2,'biar omsetku makin banyak,'),(5.2,6.8,'supaya kerjaanku juga banyak')],
+      punch='Kerjaan banyak<br>= bahagia?', sfx='dundun'),
  dict(f='1467', face=(600,925), a=1.30, b=8.55, n='Dwi', r='Sosmed Specialist',
       subs=[(1.3,4.4,'Semoga jam kerja saya ditambah'),(4.4,7.1,'dari 7 jam jadi 12 jam,'),(7.1,8.55,'biar makin rajin')],
       punch='12 JAM?!', sfx='zoom'),
@@ -15,9 +16,6 @@ KLIP = [
  dict(f='1453', face=(530,925), a=0.40, b=5.95, n='Dian', r='Admin Online · Ruma Dental',
       subs=[(0.4,3.32,'Semoga komplain saya makin sedikit'),(3.32,5.95,'biar mentalku sebagai admin aman')],
       punch='Chat masuk: 99+', sfx='alarm'),
- dict(f='1454', face=(515,925), a=1.25, b=6.80, n='Tari', r='Front Office · Ruma Dental',
-      subs=[(1.25,3.6,'Semoga pasienku makin banyak,'),(3.6,5.2,'biar omsetku makin banyak,'),(5.2,6.8,'supaya kerjaanku juga banyak')],
-      punch='Kerjaan banyak<br>= bahagia?', sfx='dundun'),
  dict(f='1460', face=(525,975), a=0.50, b=6.55, n='Hardi', r='Helper · Ruma Dental',
       subs=[(0.5,3.2,'Semoga Ruma Dental luasnya'),(3.2,4.6,'mencapai satu hektar'),(4.6,6.55,'supaya saya #### membersihkan')],
       punch='1 HEKTAR?!', sfx='pusing', beep=(5.18,5.64)),
