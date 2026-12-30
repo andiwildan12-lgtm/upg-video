@@ -1,7 +1,7 @@
 # Usulan urutan, potongan, teks (rancangan V1, Dwi 30 Des 2026). Waktu = detik di file sumber.
 # subs: (mulai, selesai, teks) dalam waktu sumber. punch: teks reaksi setelah orang selesai bicara.
 KLIP = [
- dict(f='1467', face=(600,925), a=1.30, b=8.55, n='Dwi', r='Sosmed Specialist · UPG Dental Care',
+ dict(f='1467', face=(600,925), a=1.30, b=8.55, n='Dwi', r='Sosmed Specialist',
       subs=[(1.3,4.4,'Semoga jam kerja saya ditambah'),(4.4,7.1,'dari 7 jam jadi 12 jam,'),(7.1,8.55,'biar makin rajin')],
       punch='12 JAM?!', sfx='zoom'),
  dict(f='1455', face=(510,925), a=0.65, b=7.65, n='Lia', r='Perawat · Ruma Dental',

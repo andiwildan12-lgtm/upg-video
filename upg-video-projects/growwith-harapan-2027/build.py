@@ -18,7 +18,10 @@ for k in KLIP:
 js.append("await b.close()})()"); open(f'{K}/o.js','w').write(''.join(js)); sh('node',f'{K}/o.js')
 AF="highpass=f=90,afftdn=nf=-25,loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,aformat=channel_layouts=stereo"
 segs=[]
+ONLY=__import__('os').environ.get('ONLY')
 for idx,k in enumerate(KLIP):
+    if ONLY is not None and str(idx) not in ONLY.split(','):
+        segs+=[f'seg{idx}a.mp4',f'seg{idx}b.mp4']; continue
     f=k['f']; src=f"{A}/IMG_{f}.MOV"; a,b=k['a'],k['b']
     parts=[(a,k['cut'][0]),(k['cut'][1],b)] if 'cut' in k else [(a,b)]
     def rel(t):  # waktu sumber -> waktu segmen
