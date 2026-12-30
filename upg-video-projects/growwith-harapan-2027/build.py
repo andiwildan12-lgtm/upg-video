@@ -13,15 +13,15 @@ def png(name,q):
     h=urllib.parse.quote(json.dumps(q))
     js.append(f"await p.goto('file://'+process.cwd()+'/overlay.html?{name}#{h}');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(100);await p.screenshot({{path:'{K}/{name}.png',omitBackground:true}});")
 for k in KLIP:
-    for i,(s0,s1,t) in enumerate(k['subs']): png(f"s{k['f']}_{i}",dict(n=k['n'],r=k['r'],s=t))
-    png(f"p{k['f']}",dict(n=k['n'],r=k['r'],p=k['punch']))
+    for i,(s0,s1,t) in enumerate(k['subs']): png(f"s{k['f']}{'h' if k.get('hook') else ''}_{i}",dict(n=k['n'],r=k['r'],s=t))
+    if not k.get('hook'): png(f"p{k['f']}",dict(n=k['n'],r=k['r'],p=k['punch']))
 js.append("await b.close()})()"); open(f'{K}/o.js','w').write(''.join(js)); sh('node',f'{K}/o.js')
 AF="highpass=f=90,afftdn=nf=-25,loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,aformat=channel_layouts=stereo"
 segs=[]
 ONLY=__import__('os').environ.get('ONLY')
 for idx,k in enumerate(KLIP):
     if ONLY is not None and str(idx) not in ONLY.split(','):
-        segs+=[f'seg{idx}a.mp4',f'seg{idx}b.mp4']; continue
+        segs+=[f'seg{idx}a.mp4']+([] if k.get('hook') else [f'seg{idx}b.mp4']); continue
     f=k['f']; src=f"{A}/IMG_{f}.MOV"; a,b=k['a'],k['b']
     parts=[(a,k['cut'][0]),(k['cut'][1],b)] if 'cut' in k else [(a,b)]
     def rel(t):  # waktu sumber -> waktu segmen
@@ -44,9 +44,11 @@ for idx,k in enumerate(KLIP):
     if 'beep' in k: fc.append(f"sine=f=1000:d={b1-b0+0.02},volume=0.25,adelay={int(b0*1000)}|{int(b0*1000)},aresample=48000,aformat=channel_layouts=stereo[bp];[as][bp]amix=inputs=2:normalize=0:duration=first[as2]")
     last='[vb]'; ins=['-i',src]
     for i,(s0,s1,t) in enumerate(k['subs']):
-        ins+=['-i',f'{K}/s{f}_{i}.png']; e0=rel(s0); e1=rel(s1) if i<len(k['subs'])-1 else dur+1
+        ins+=['-i',f"{K}/s{f}{'h' if k.get('hook') else ''}_{i}.png"]; e0=rel(s0); e1=rel(s1) if i<len(k['subs'])-1 else dur+1
         fc.append(f"{last}[{i+1}:v]overlay=0:0:enable='gte(t,{e0:.3f})*lt(t,{e1:.3f})'[o{i}]"); last=f'[o{i}]'
     ff(*ins,'-filter_complex',';'.join(fc),'-map',last,'-map','[as2]' if 'beep' in k else '[as]','-t',f'{dur:.3f}','-c:v','libx264','-crf','17','-preset','fast','-c:a','aac','-b:a','192k','-ar','48000',f'{K}/seg{idx}a.mp4')
+    if k.get('hook'):
+        segs.append(f'seg{idx}a.mp4'); print('ok hook',f,round(dur,2),flush=True); continue
     # reaksi: zoom ke wajah + teks + sfx
     fx,fy=k['face']; N=int(PD*30)
     Z="if(lt(on,6),1+0.45*(1-pow(1-on/6,3)),1.45+0.02*(on-6)/24)"
