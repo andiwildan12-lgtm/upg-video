@@ -15,7 +15,10 @@ Footage: Drive 1cXrz2Tc51nZDty4gXlB85S9_SgZj3uif (9 klip + referensi). Referensi
 9. Penutup: animasi penutup GrowWith (sama dengan video tim sosmed V11): "Versi jujurmu," / "HARAPAN 2027 APA?" / Follow @growwithupgruma / "buat kenalan sama orang-orangnya." Tanpa promo, harga, WA, lowongan.
 Asumsi: semua yang tampil sudah setuju tampil; semua harapan jelas bercanda (sarkas), tidak ada data pasien.
 
-## Urutan & naskah (ucapan asli, dipangkas)
+## Naskah narasi
+Tidak ada narasi/voice over. Suara = ucapan asli 9 orang (lihat tabel Storyboard), teks layar = subtitle + reaksi.
+
+## Storyboard (urutan & ucapan asli, dipangkas)
 | # | Klip | Orang | Ucapan (subtitle) | Reaksi | SFX |
 |---|---|---|---|---|---|
 | 1 | 1467 (1,3–8,55) | Dwi, Sosmed Specialist · UPG Dental Care | Semoga jam kerja saya ditambah / dari 7 jam jadi 12 jam, / biar makin rajin | 12 JAM?! | zoom |

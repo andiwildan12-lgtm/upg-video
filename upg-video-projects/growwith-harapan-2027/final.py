@@ -1,0 +1,11 @@
+"""Gabung isi + penutup, musik pelan di bawah suara, pop di penutup, loudnorm -14 LUFS."""
+import subprocess
+def ff(*a): subprocess.run(['ffmpeg','-v','error','-y',*a],check=True)
+dur=lambda f: float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f]))
+I='kerja/b/isi.mp4'; C='kerja/b/cta.mp4'; d=dur(I); T=d+3.8
+M='../edukasi-cabut-firdha/public/backsound.mp3'; P='../ainun-tusuk-gigi/public/sfx/pop.mp3'
+fc=(f"[0:v][1:v]concat=n=2:v=1:a=0[v];[0:a]apad,atrim=0:{T}[sp];"
+    f"[2:a]atrim=0:{d},afade=t=in:d=0.5,afade=t=out:st={d-0.6}:d=0.6,volume=-23dB,aresample=48000,aformat=channel_layouts=stereo[m];"
+    f"[3:a]asplit=2[p1][p2];[p1]volume=-4dB,adelay={int((d+0.1)*1000)}|{int((d+0.1)*1000)}[q1];[p2]volume=-9dB,adelay={int((d+1.75)*1000)}|{int((d+1.75)*1000)}[q2];"
+    f"[sp][m][q1][q2]amix=inputs=4:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
+ff('-i',I,'-i',C,'-i',M,'-i',P,'-filter_complex',fc,'-map','[v]','-map','[a]','-c:v','libx264','-crf','18','-preset','slow','-profile:v','high','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','out/growwith-harapan-2027-V1.mp4')
