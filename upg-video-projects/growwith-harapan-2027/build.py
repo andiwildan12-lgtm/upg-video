@@ -35,7 +35,7 @@ for idx,k in enumerate(KLIP):
     fc=[]; vl=[]; al=[]
     for j,(p0,p1) in enumerate(parts):
         fc.append(f"[0:v]trim={p0}:{p1},setpts=PTS-STARTPTS[v{j}]"); fc.append(f"[0:a]atrim={p0}:{p1},asetpts=PTS-STARTPTS[a{j}]"); vl.append(f"[v{j}]"); al.append(f"[a{j}]")
-    fc.append(f"{''.join(vl)}concat=n={len(parts)}:v=1:a=0,scale=1080:1920,{TM},fps=30[vb]")
+    fc.append(f"{''.join(vl)}concat=n={len(parts)}:v=1:a=0,scale=1080:1920,{TM},fps=30{',hue=s=0' if k.get('hook') else ''}[vb]")  # hook abu-abu (V8)
     au=f"{''.join(al)}concat=n={len(parts)}:v=0:a=1"
     if 'beep' in k:
         b0,b1=rel(k['beep'][0]),rel(k['beep'][1])
