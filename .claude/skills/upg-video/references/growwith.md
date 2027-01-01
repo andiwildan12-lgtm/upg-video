@@ -81,6 +81,13 @@ Grading foto/video: **candid**, terang dan natural, minim filter. Rekam momen sp
 - **Logo GrowWith di atas**, ukuran proporsional, logo asli tanpa ubah proporsi, tanpa bayangan, ada ruang kosong, tidak di atas foto ramai. **File logo GrowWith belum ada di repo, minta ke Dir.** Sampai ada, pakai handle @growwithupgruma.
 - Dipakai untuk: cover video, kutipan cerita, pengenalan orang tim, ajakan follow. Bukan untuk promo, harga, lowongan.
 
+### Gaya feed terbaru (dipilih Dir 1 Jan 2027)
+- Template: `templates/growwith/carousel-dialog.html` (1080×1440, 3:4).
+- Latar **foto ruangan klinik asli** penuh, kalimat pertama di **kotak hijau**, balasan di **kotak oranye**, semua lurus, logo di tengah atas. Latar putih polos ditolak; hijau penuh jangan diulang terus.
+- Logo sudah ada: `templates/growwith/aset/logo-pil.png`.
+- Sebelum dikirim, taruh di simulasi feed bersama postingan terakhir supaya tidak tampak lain sendiri.
+- Kalimat lucu harus dikenal pekerja umum, bukan hanya orang klinik. Ajakan hanya follow atau tag teman.
+
 ## 6. Checklist sebelum kirim ke Dir
 
 - [ ] Akun benar (GrowWith), funnel TOFU, tanpa promo/harga/WA/reservasi/lowongan

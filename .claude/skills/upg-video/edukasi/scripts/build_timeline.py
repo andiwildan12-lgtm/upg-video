@@ -15,7 +15,7 @@ Waktu event boleh berupa angka (detik video hasil) atau JANGKAR:
   "c3@1.5"          -> 1,5 dtk setelah potongan ke-3 mulai;  "c3@end" -> akhir potongan
   "...+0.2" / "...-0.3" -> geser
   "end"             -> akhir potongan terakhir (awal end card)
-SFX otomatis (sfx_auto, default true): pop tiap stiker, whoosh kartu masuk/keluar, ding item checklist,
+SFX otomatis (sfx_auto, default false sejak 1 Jan 2027: video UPG tanpa bunyi perpindahan/pop, kata Dir "mengganggu"): pop tiap stiker, whoosh kartu masuk/keluar, ding item checklist,
 ketik tiap bubble chat, swish judul/pill, sparkle burst. SFX manual di "sfx" ditambahkan di atasnya.
 Bunyi perpindahan (whoosh/swish/zoom otomatis) dibatasi: jarak min. "sfx_jarak" dtk (bawaan 8), zoom tanpa bunyi kecuali "sfx_zoom": true (keputusan Dir 2 Des 2026).
 """
@@ -111,8 +111,8 @@ def walk(o):
     return o
 
 # ---------- caption ----------
-# Bawaan (keputusan Dir 1 Des 2026, subtitle S1): satu KALIMAT utuh tampil diam (maks 7 kata / 44 huruf),
-# putus di tanda baca atau jeda > 0,6 dtk; kata pertama berhuruf kapital. "caption_mode": "per-kata" = gaya lama 1–3 kata.
+# Bawaan (gaya baku 1 Jan 2027): potongan pendek sesuai ucapan, tampil diam (maks 5 kata / 28 huruf),
+# putus di tanda baca atau jeda > 0,4 dtk. "caption_mode": "per-kata" = gaya lama 1–3 kata.
 PER_KATA = E.get("caption_mode") == "per-kata"
 captions = []
 for ws in words_by_cut:
@@ -129,7 +129,7 @@ for ws in words_by_cut:
             putus = len(grp) >= 3 or sum(len(g["text"]) for g in grp) + len(w["text"]) > 20 or w["at"] - grp[-1]["end"] > 0.35 \
                     or ((w["key"] in HL) != (grp[-1]["key"] in HL)) if grp else False
         else:
-            putus = (len(grp) >= 7 or sum(len(g["text"]) + 1 for g in grp) + len(w["text"]) > 44 or w["at"] - grp[-1]["end"] > 0.6) if grp else False
+            putus = (len(grp) >= 5 or sum(len(g["text"]) + 1 for g in grp) + len(w["text"]) > 28 or w["at"] - grp[-1]["end"] > 0.4) if grp else False
         if putus:
             flush(w["at"]); grp = []
         grp.append(w)
@@ -180,7 +180,7 @@ if counter:
 sfx = walk(E.get("sfx", []))
 for _x in sfx: _x["manual"] = True
 
-if E.get("sfx_auto", True):
+if E.get("sfx_auto", False):
     for s in stickers:
         sfx.append({"at": s["at"], "file": "sparkle.mp3" if s.get("kind") == "burst" else "pop.mp3", "vol": 0.45})
     for n_ in notes:
@@ -268,7 +268,7 @@ for x in sfx:
     x["len"] = round(_dur[x["file"]] + 0.1, 2)
 sfx.sort(key=lambda s: s["at"])
 
-end = {"sec": 3.0, "line1": "Jangan tunggu sakit\nuntuk ke dokter gigi.", "cta": "Simpan untuk nanti", **E.get("end", {})}  # kalimat penutup tetap organik UPG (Dir 23 Nov 2026)  # penutup standar organik UPG: line1 = kalimat penutup, cta = tombol
+end = {"sec": 4.0, "line1": "", "line2": "Jangan tunggu sakit\nuntuk ke dokter gigi.", "cta": "Tulis di komentar", **E.get("end", {})}  # isi line1+line2 dengan pertanyaan untuk penonton per video (gaya baku 1 Jan 2027)
 out = f"""// DIBUAT OTOMATIS oleh edukasi/scripts/build_timeline.py dari edit.json — jangan diedit manual.
 export const CUTS = {json.dumps(cuts, ensure_ascii=False)};
 export const CAPTIONS = {json.dumps(captions, ensure_ascii=False)};

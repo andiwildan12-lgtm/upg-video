@@ -9,8 +9,8 @@ export const CUTS = [
 	{src: 0.0, dur: 8.0},
 ];
 
-// 2) SUBTITLE S1 (gaya baku 1 Des 2026; waktu = detik di VIDEO HASIL, bukan di footage asli).
-//    Satu grup = SATU KALIMAT UTUH yang tampil diam (bukan per kata). hl:true pada 1-2 kata kunci per kalimat (teks oranye).
+// 2) SUBTITLE (gaya baku 1 Jan 2027; waktu = detik di VIDEO HASIL, bukan di footage asli).
+//    Satu grup = potongan pendek sesuai ucapan (maks. ±5 kata), tampil diam di kotak gelap. hl:true pada kata kunci (oranye muda).
 //    Ejaan nama/istilah dicek manual (transkrip otomatis sering salah).
 export const CAPTIONS = [
 	// {from: 0.2, to: 2.4, words: [{text: 'Karang'}, {text: 'gigi', hl: true}, {text: 'tidak'}, {text: 'hilang'}, {text: 'dengan'}, {text: 'sikat'}, {text: 'gigi.'}]},
@@ -21,12 +21,12 @@ export const PROMO = null;
 // export const PROMO = {from: 4, to: 7.5, pos: 'top', title: 'HAPPY HOUR SCALING', price: 'Rp200.000',
 //   lines: ['Senin–Jumat', '10.00–14.00 WITA'], note: 'S&K berlaku'};
 
-// 4) TEKS JUDUL/POIN di atas video (opsional). pos: 'top' | 'center'.
+// 4) LABEL TAHAP (pos 'top': kotak krem kecil kiri atas) dan JUDUL HOOK (pos 'center': di dada, pisahkan baris dengan \n, baris terakhir jadi kotak oranye).
 export const LABELS = [
-	// {from: 0.0, to: 2.5, text: 'Kerak kuning nggak hilang?', pos: 'top'},
+	// {from: 0.0, to: 2.5, text: 'Kerak kuning,\nkenapa tidak hilang?', pos: 'center'},
 ];
 
-// 5) LOGO oranye kiri atas (true/false) dan END CARD (detik, 0 = tanpa end card).
+// 5) LOGO putih kiri atas (true/false) dan END CARD (detik, 0 = tanpa end card).
 //    WA WAJIB diisi dari skill cabang video ini (Hertasning 0896-7341-5806 / Antang 0895-1013-2102).
 //    Sengaja kosong: render ditolak bila END_CARD_SEC > 0 dan WA kosong, supaya WA cabang tidak tertukar.
 export const LOGO_BUG = true;

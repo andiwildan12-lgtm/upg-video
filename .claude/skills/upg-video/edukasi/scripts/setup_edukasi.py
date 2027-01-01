@@ -22,7 +22,7 @@ for f in TPL.iterdir():
     if f.name == "timeline.js" and dst.exists():
         continue
     shutil.copy2(f, dst)
-for f in [*ASSETS.glob("nunito-latin-*-normal.woff2"), *ASSETS.glob("*-latin-*-normal.woff2")]:
+for f in [*ASSETS.glob("poppins-latin-*-normal.woff2"), *ASSETS.glob("*-latin-*-normal.woff2")]:
     shutil.copy2(f, P / "public" / "fonts" / f.name)
 shutil.copy2(ASSETS / "logo-upg-resmi.png", P / "public" / "logo-upg-resmi.png")
 for _l in ("logo-upg-mendatar.png", "logo-upg-mendatar-putih.png"):  # logo pojok + penutup standar organik (versi mendatar resmi, Dir 23 Nov 2026)

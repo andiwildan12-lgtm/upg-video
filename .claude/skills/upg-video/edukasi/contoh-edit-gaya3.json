@@ -371,7 +371,7 @@
  "logo": true,
  "end": {
   "sec": 3.5,
-  "line1": "Jangan tunggu sakit untuk ke dokter gigi.",
+  "line1": "", "line2": "Jangan tunggu sakit\nuntuk ke dokter gigi.",
   "komen": true
  }
 }

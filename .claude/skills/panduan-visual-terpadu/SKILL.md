@@ -41,8 +41,8 @@ Proporsi (usulan): putih/soft 50%, hijau 20%, orange 20%, hitam 10%.
 
 | Medium | UPG | Ruma | GrowWith |
 |---|---|---|---|
-| Grafis | Nunito ExtraBold (judul, harga) + Nunito (isi) | Neue Montreal (judul) + Montserrat (isi) | Neue Montreal + Montserrat |
-| Video | Nunito; Gaya 3 boleh Alfa Slab One + Caveat + Courier Prime | Neue Montreal + Montserrat | Neue Montreal + Montserrat |
+| Grafis | Poppins ExtraBold (judul, harga) + Poppins (isi) | Neue Montreal (judul) + Montserrat (isi) | Neue Montreal + Montserrat |
+| Video | Poppins; Gaya 3 boleh Alfa Slab One + Caveat + Courier Prime | Neue Montreal + Montserrat | Neue Montreal + Montserrat |
 
 - Maksimal 2 keluarga font per desain (kecuali video Gaya 3 UPG).
 - Huruf kapital semua hanya untuk judul retro Gaya 3. Bold hanya untuk informasi penting.
@@ -67,7 +67,7 @@ Cek cepat: buka di HP, kecerahan sedang. Kalau harus menyipitkan mata, kontras b
 - Posisi: feed edukasi di bawah atau sudut atas · flyer di atas atau bawah · story di atas, ukuran proporsional · banner di area yang mudah terlihat. GrowWith: logo di atas.
 - Layout: hierarki jelas, seimbang, rata konsisten, ruang kosong cukup.
 - **Urutan flyer promo (UPG dan Ruma):** logo → headline → gambar utama → nama layanan → harga → benefit → ajakan reservasi → nomor WhatsApp.
-- Format: feed/carousel 1080 × 1350, story 1080 × 1920. **Pembaruan UPG 2 Des 2026:** feed/carousel UPG = **3:4 (1080 × 1440), latar putih** (`desain-grafis-upg`); 4:5 hanya untuk iklan Meta.
+- Format: feed/carousel 1080 × 1350, story 1080 × 1920. **Pembaruan UPG 2 Des 2026:** feed/carousel UPG = **3:4 (1080 × 1440), latar foto klinik pudar** (`desain-grafis-upg`, 1 Jan 2027); 4:5 hanya untuk iklan Meta.
 - Ruma: lebih banyak putih, teks lebih sedikit, tanpa blok warna besar yang ramai; hindari kata "murah".
 - Tombol carousel "Geser →" boleh (fungsi ajakan geser, bukan dekorasi).
 
@@ -102,8 +102,8 @@ Before-after dan testimoni **wajib izin tertulis pasien**, tanpa klaim berlebiha
 - **Subtitle selalu ada**, maksimal 2 baris, 5–7 kata per baris. UPG Gaya 1/3 memakai caption per kata (1–3 kata per kemunculan); aturan 2 baris tetap jadi batas atas.
 - **Cover/thumbnail:** judul maksimal 6 kata, wajah atau objek jelas, warna brand.
 - **Story:** satu pesan per slide, stiker poll/tanya di tengah layar, tidak di area atas/bawah.
-- UPG: hook teks tebal di sepertiga atas, kata kunci pill oranye #FA7209 dengan teks gelap. **Pembaruan 1 Des 2026:** video UPG memakai **gaya baku** (hook footage, label kertas, subtitle S1 kalimat utuh diam, logo oranye kiri atas), menggantikan caption per kata, pill, dan stiker emoji (`upg-video/references/aturan-berlaku.md`).
-- Ruma: teks Deep Teal tanpa blok, subtitle pill putih (atau putih di atas latar Deep Teal transparan 30%).
+- **Gaya terbaru 1 Jan 2027, UPG dan Ruma: `references/gaya-video-2027.md` (wajib dibaca).** Judul hook di **dada**, bukan di sepertiga atas; penutup berisi pertanyaan untuk penonton + tombol komentar.
+- UPG: `upg-video/references/gaya-baku.md`. Ruma: `ruma-dental-video/references/aturan-berlaku.md` §2.
 - GrowWith: judul hijau/orange besar, teks isi hitam, subtitle jelas, **label nama dan peran** orang yang tampil.
 
 ## 9. Editing per brand
@@ -112,9 +112,9 @@ Before-after dan testimoni **wajib izin tertulis pasien**, tanpa klaim berlebiha
 |---|---|---|---|
 | Animasi teks | fade in, slide up, pop ringan | fade halus; footage slow zoom in/out | jump cut mengikuti cerita |
 | Transisi | white flash / white fade (**sudah tidak bawaan**, lihat aturan berlaku UPG) | hampir tanpa transisi, cut bersih (**video footage Ruma: standar natural 21 Nov 2026**, lihat aturan berlaku Ruma) | cut langsung |
-| SFX | whoosh lembut, click, pop soft (+ ding) | ambience lembut, sangat minim | suara asli lokasi, musik pelan |
-| Overlay | stiker emoji, kartu ilustrasi (polaroid), zoom wajah, blur data pasien | clean, minimalis | label nama dan peran |
-| Layout teks | caption per kata tebal, kata kunci pill oranye teks gelap; Gaya 3: judul retro + coretan | tipis, tanpa stroke, kalimat singkat | teks hitam di atas blok hijau/orange |
+| SFX | **organik tanpa bunyi perpindahan** (31 Des 2026) | ambience lembut, sangat minim | suara asli lokasi, musik pelan |
+| Overlay | label krem, kartu ilustrasi gigi bila perlu, blur data pasien | kartu putih ilustrasi gigi bernomor | label nama dan peran |
+| Layout teks | judul di dada + subtitle kotak gelap; Gaya 3: judul retro + coretan | judul kotak putih + Turquoise di dada, subtitle 2–4 kata | teks hitam di atas blok hijau/orange |
 
 ## 10. Foto dan grading
 
@@ -122,7 +122,7 @@ Before-after dan testimoni **wajib izin tertulis pasien**, tanpa klaim berlebiha
 - Ruma, clean dan tenang: soft, low contrast, cahaya merata. Latar bersih, ruang kosong, ekspresi tenang, detail alat/ruangan. Hindari latar berantakan, warna terlalu jenuh, terlalu ramai orang.
 - GrowWith, candid: terang, natural, minim filter. Momen spontan, ekspresi asli, ada gerak. Hindari pose formal, wajah pasien tanpa izin, area tindakan yang tidak steril.
 - Wajah pasien hanya tampil dengan izin tertulis.
-- **Footage video asli dipakai apa adanya (keputusan Dir 14 Des 2026, semua brand):** tanpa koreksi warna, grading, filter, pertajam, atau konversi HDR otomatis. Rasa warna di atas diarahkan lewat cara syuting (cahaya, latar), bukan diubah saat edit. Footage boleh diubah hanya bila aslinya jelek (gelap, buram, warna rusak) **dan** ada permintaan Dir/staf.
+- **Warna rekaman tetap asli**: tanpa koreksi warna, filter, saturasi, atau pertajam. Rekaman iPhone HDR harus jadi warna standar sebelum ditempel teks dan logo, dengan alat Apple, bukan FFmpeg biasa (hasilnya pucat): di Mac `avconvert --preset Preset1920x1080 --source A.MOV --output A-sdr.mov` (pakai `Preset3840x2160` bila akan di-zoom). Di sesi cloud yang tidak punya `avconvert`, minta rekaman versi standar: iPhone, Pengaturan, Kamera, Rekam Video, matikan Video HDR (semua brand).
 
 ## 11. GrowWith: tiga format video
 
@@ -168,5 +168,5 @@ Setiap permintaan konten (Dir maupun staf): buka **`references/peta-skill.md`** 
 
 - Halaman duplikat: 6/7 (kontras) dan 9–13 (contoh reels, termasuk halaman 12 yang kosong) belum bisa dihapus/digabung lewat alat. Saran: sisakan 1 halaman kontras + 2 halaman contoh reels (UPG, Ruma).
 - Latar halaman palet UPG (hlm 16) masih oranye lama #E97818 → ganti manual ke #FA7209.
-- Font di gambar contoh (mockup) belum Nunito/Neue Montreal → ganti manual oleh tim desain.
+- Font di gambar contoh (mockup) belum Poppins/Neue Montreal → ganti manual oleh tim desain.
 - Nomor WA Ruma sudah resmi (0898-7735-463, skill `ruma-dental-video`); di deck Canva perlu diganti manual bila masih placeholder.

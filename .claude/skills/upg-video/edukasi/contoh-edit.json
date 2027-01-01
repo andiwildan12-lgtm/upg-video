@@ -7,8 +7,7 @@
    "out": 5.35,
    "fx": 528,
    "fy": 1142,
-   "scale": 1.3,
-   "flash": false
+   "scale": 1.0
   },
   {
    "clip": "0173",
@@ -16,7 +15,7 @@
    "out": 8.3,
    "fx": 539,
    "fy": 1064,
-   "scale": 1.3
+   "scale": 1.0
   },
   {
    "clip": "0175",
@@ -24,7 +23,7 @@
    "out": 6.85,
    "fx": 527,
    "fy": 1156,
-   "scale": 1.3
+   "scale": 1.0
   },
   {
    "clip": "0181",
@@ -32,8 +31,7 @@
    "out": 9.75,
    "fx": 484,
    "fy": 1094,
-   "scale": 1.3,
-   "flash": false
+   "scale": 1.0
   },
   {
    "clip": "0183",
@@ -41,7 +39,7 @@
    "out": 8.85,
    "fx": 507,
    "fy": 1113,
-   "scale": 1.3
+   "scale": 1.0
   },
   {
    "clip": "0185",
@@ -49,7 +47,7 @@
    "out": 13.45,
    "fx": 531,
    "fy": 1114,
-   "scale": 1.3
+   "scale": 1.0
   },
   {
    "clip": "0186",
@@ -57,7 +55,7 @@
    "out": 6.95,
    "fx": 539,
    "fy": 1019,
-   "scale": 1.3
+   "scale": 1.0
   },
   {
    "clip": "0189",
@@ -65,8 +63,7 @@
    "out": 16.05,
    "fx": 530,
    "fy": 1072,
-   "scale": 1.3,
-   "flash": false
+   "scale": 1.0
   },
   {
    "clip": "0191",
@@ -74,7 +71,7 @@
    "out": 13.35,
    "fx": 522,
    "fy": 1093,
-   "scale": 1.3
+   "scale": 1.0
   },
   {
    "clip": "0193",
@@ -82,7 +79,7 @@
    "out": 9.05,
    "fx": 518,
    "fy": 1075,
-   "scale": 1.3
+   "scale": 1.0
   }
  ],
  "replace": {
@@ -115,70 +112,30 @@
    "kind": "hook",
    "text": "Pasien takut\ncabut gigi?",
    "from": 0.05,
-   "to": "c0@end",
-   "y": 300,
-   "size": 104
+   "to": "c0@end"
   },
   {
    "kind": "pill",
-   "top": "Bukan karena sakit",
-   "text": "tapi karena takut",
+   "text": "Bukan karena sakit",
    "from": "c1:bukan",
-   "to": "c1@end",
-   "y": 300
+   "to": "c1@end"
   },
   {
    "kind": "pill",
-   "top": "Yang paling utama",
-   "text": "rasa tenang dan aman",
+   "text": "Rasa tenang dulu",
    "from": "c5:tenang",
-   "to": "c5@end",
-   "y": 300
+   "to": "c5@end"
   },
   {
    "kind": "hook",
    "text": "Jangan takut\nke dokter gigi ya!",
    "from": "c9:jangan",
    "to": "c9@end",
-   "y": 300,
-   "size": 88,
    "nocap": true
   }
  ],
  "stickers": [],
- "zooms": [
-  {
-   "from": "c0:takut",
-   "to": "c0@end",
-   "scale": 1.12
-  },
-  {
-   "from": "c1:ketakutannya",
-   "to": "c1@end",
-   "scale": 1.14
-  },
-  {
-   "from": "c4@0",
-   "to": "c4@end",
-   "scale": 1.12,
-   "mode": "slow"
-  },
-  {
-   "from": "c5:paling",
-   "to": "c5:aman>",
-   "scale": 1.15
-  },
-  {
-   "from": "c8:komunikatif",
-   "to": "c8:emosional>+0.3",
-   "scale": 1.12
-  },
-  {
-   "from": "c9:jangan",
-   "to": "c9@end",
-   "scale": 1.08
-  }
- ],
+ "zooms": [],
  "cards": [
   {
    "type": "chat",
@@ -234,8 +191,9 @@
  "music": null,
  "logo": true,
  "end": {
-  "sec": 3.0,
-  "line1": "Jangan tunggu sakit untuk ke dokter gigi.",
-  "cta": "Simpan untuk nanti"
+  "sec": 4.0,
+  "line1": "Kamu paling takut bagian mana",
+  "line2": "waktu cabut gigi?",
+  "cta": "Tulis di komentar"
  }
 }

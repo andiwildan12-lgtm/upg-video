@@ -50,7 +50,7 @@ def brand(nama):
         b = dict(
             nama="upg", aksen=(250, 114, 9), aksen_tua=(207, 101, 21), gelap=(42, 42, 42), kertas=(255, 253, 247),
             teks=(255, 255, 255), garis=(20, 20, 20),
-            f_judul=a / "nunito-latin-900-normal.woff2", f_tebal=a / "nunito-latin-800-normal.woff2",
+            f_judul=a / "poppins-latin-800-normal.woff2", f_tebal=a / "poppins-latin-700-normal.woff2",
             f_isi=a / "courier-prime-latin-700-normal.woff2", f_mast=a / "alfa-slab-one-latin-400-normal.woff2",
             f_serif=a / "instrument-serif-latin-400-italic.woff2",
             logo=a / "logo-upg-mendatar.png", logo_xy=(60, 160), logo_w=270, logo_h=None,

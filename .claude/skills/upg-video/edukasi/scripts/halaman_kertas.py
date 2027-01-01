@@ -101,7 +101,7 @@ NAME.alpha_composite(hl); ImageDraw.Draw(NAME).text((npd + 30, npd + 22), K["nam
 logo = Image.open(P / "public" / "logo-upg-mendatar.png").convert("RGBA"); logo = logo.resize((270, int(logo.height * 270 / logo.width)), Image.LANCZOS)
 LOGO = Image.new("RGBA", (logo.width + 40, logo.height + 40), (0, 0, 0, 0)); s_ = Image.new("RGBA", logo.size, (0, 0, 0, 255))
 s_.putalpha(logo.getchannel("A").filter(ImageFilter.GaussianBlur(3)).point(lambda v: int(v * 0.4))); LOGO.alpha_composite(s_, (20, 21)); LOGO.alpha_composite(logo, (20, 20))
-fcap = F("nunito-latin-900-normal", 62)
+fcap = F("poppins-latin-800-normal", 62)
 caps = [g for g in CAPS if T0 - 0.01 <= g["from"] < T0 + DUR]
 
 def draw_caption(can, t, alpha):

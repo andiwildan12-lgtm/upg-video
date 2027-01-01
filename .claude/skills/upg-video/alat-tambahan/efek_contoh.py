@@ -7,7 +7,7 @@ KS = Path("/Users/wildanpangeran/Documents/Kerja Claude/.claude/skills")
 ASET = KS / "upg-video/assets"; CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 TM = "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
 PY = "/Users/wildanpangeran/Documents/Kerja Claude/.venv-media/bin/python"
-for f in ["logo-upg-mendatar.png", "nunito-latin-900-normal.woff2", "nunito-latin-800-normal.woff2", "courier-prime-latin-700-normal.woff2",
+for f in ["logo-upg-mendatar.png", "poppins-latin-800-normal.woff2", "poppins-latin-700-normal.woff2", "courier-prime-latin-700-normal.woff2",
           "caveat-latin-700-normal.woff2", "instrument-serif-latin-400-italic.woff2", "alfa-slab-one-latin-400-normal.woff2"]:
     shutil.copy(ASET / f, W / f)
 def run(a): subprocess.run(a, check=True)
@@ -26,15 +26,15 @@ def prep(nama, klip, t, d):
     run(["ffmpeg", "-v", "error", "-y", "-i", str(s2), "-vf", pt, "-c:v", "libx264", "-crf", "15", "-preset", "veryfast", "-c:a", "copy", str(out)])
     return out
 
-FONT = """@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}
-@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2)}
+FONT = """@font-face{font-family:Poppins;font-weight:900;src:url(poppins-latin-800-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:800;src:url(poppins-latin-700-normal.woff2)}
 @font-face{font-family:Courier;font-weight:700;src:url(courier-prime-latin-700-normal.woff2)}
 @font-face{font-family:Caveat;font-weight:700;src:url(caveat-latin-700-normal.woff2)}
 @font-face{font-family:Serif;font-style:italic;src:url(instrument-serif-latin-400-italic.woff2)}
 @font-face{font-family:Slab;src:url(alfa-slab-one-latin-400-normal.woff2)}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
 .logo{position:absolute;left:60px;top:160px;width:270px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
-.demo{position:absolute;right:150px;top:262px;background:#2A2A2A;color:#fff;font:800 30px Nunito;padding:8px 18px;border-radius:30px}
+.demo{position:absolute;right:150px;top:262px;background:#2A2A2A;color:#fff;font:800 30px Poppins;padding:8px 18px;border-radius:30px}
 """
 def shot(name, css, body, bg=None):
     h = W / f"{name}.html"
@@ -57,7 +57,7 @@ hasil = []
 v = prep("doc", "0498", 90.0, D)
 txt = shot("g1", """.p{position:absolute;left:110px;right:150px;top:420px;height:400px;border-radius:36px;border:3px solid rgba(255,255,255,.75);
  background:linear-gradient(135deg,rgba(40,30,20,.28),rgba(40,30,20,.12));box-shadow:0 20px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:center;padding:0 50px}
-.p b{font:900 88px/1.05 Nunito;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.35)}.p b i{font-style:normal;color:#FA7209}.p s{text-decoration:none;font:italic 56px Serif;color:#fff;margin-bottom:6px;text-shadow:0 2px 8px rgba(0,0,0,.6)}""",
+.p b{font:900 88px/1.05 Poppins;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.35)}.p b i{font-style:normal;color:#FA7209}.p s{text-decoration:none;font:italic 56px Serif;color:#fff;margin-bottom:6px;text-shadow:0 2px 8px rgba(0,0,0,.6)}""",
  '<div class="p"><s>kata drg. Meuthia,</s><b>Takut <i>dibius</i>?</b></div>')
 fc = ["[0:v]split[a][b]", "[b]crop=820:400:110:420,boxblur=28:2,eq=brightness=0.06[g]", "[a][g]overlay=110:420:enable='gte(t,0.4)'[c]",
       "[1:v]format=rgba,fade=t=in:st=0.4:d=0.35:alpha=1[t]", "[c][t]overlay=0:0[d]", "[d][2:v]overlay=0:0[v]"]
@@ -87,7 +87,7 @@ hasil.append(out)
 # 4. PAPER CUT: footage jadi guntingan kertas sobek di atas kertas krem
 v = prep("pol2", "0536", 16.0, D)
 bgp = shot("p4bg", """body{background:#FFF7EF}.t{position:absolute;left:110px;top:1470px;font:700 64px Caveat;color:#CF6515;transform:rotate(-3deg)}
-.l{position:absolute;left:110px;right:150px;top:300px;font:900 70px/1.1 Nunito;color:#2A2A2A}.l i{font-style:normal;background:linear-gradient(transparent 55%,rgba(250,114,9,.45) 55%)}""",
+.l{position:absolute;left:110px;right:150px;top:300px;font:900 70px/1.1 Poppins;color:#2A2A2A}.l i{font-style:normal;background:linear-gradient(transparent 55%,rgba(250,114,9,.45) 55%)}""",
  '<div class="l">Langkah terakhir:<br><i>dipoles</i></div><div class="t">← biar permukaannya halus</div>', bg=True)
 frm = shot("p4f", """.f{position:absolute;left:150px;top:520px;width:780px;height:900px;border:22px solid #fff;
  clip-path:polygon(0 2%,8% 0,20% 2%,33% 0,47% 2%,60% 0,74% 2%,88% 0,100% 2%,99% 30%,100% 60%,99% 98%,85% 100%,70% 98%,55% 100%,40% 98%,25% 100%,10% 98%,0 100%,1% 60%,0 30%)}
@@ -121,7 +121,7 @@ hasil.append(finish(5, ["-i", str(v), *sum([["-loop", "1", "-i", str(W / f"d{k}.
 v = prep("bius", "0516", 21.0, D)
 langkah = ["Dibersihkan dulu", "Dibius", "Pasang rubber dam", "Bahan dioles", "Disinari", "Dirapikan, dipoles"]
 css6 = """.c{position:absolute;left:110px;right:150px;top:420px;background:#FFFDF7;padding:44px 50px 50px;transform:rotate(-1.2deg);box-shadow:0 14px 40px rgba(0,0,0,.35)}
-.c h3{font:900 40px Nunito;color:#FA7209;letter-spacing:1px;margin-bottom:22px}.c li{list-style:none;font:700 52px/1.6 Courier;color:#2A2A2A}
+.c h3{font:900 40px Poppins;color:#FA7209;letter-spacing:1px;margin-bottom:22px}.c li{list-style:none;font:700 52px/1.6 Courier;color:#2A2A2A}
 .c li:before{content:"\\2610  ";color:#bbb}.c li.ok:before{content:"\\2611  ";color:#FA7209}.c li.ok{text-decoration:line-through;text-decoration-color:rgba(250,114,9,.7)}"""
 inp = ["-i", str(v)]
 for k in range(len(langkah) + 1):
@@ -137,9 +137,9 @@ hasil.append(finish(6, inp + ["-loop", "1", "-i", str(logo_demo(6, "Checklist"))
 # 7. COVER STORY: dokter jadi sampul majalah
 v = prep("doc3", "0498", 24.0, D)
 cov = shot("cv", """.m{position:absolute;left:90px;right:150px;top:300px;text-align:center;font:400 168px/1 Slab;color:#FA7209;letter-spacing:-2px;text-shadow:0 4px 16px rgba(0,0,0,.25)}
-.k{position:absolute;left:90px;top:520px;width:470px;font:900 58px/1.1 Nunito;color:#2A2A2A}.k i{font:italic 48px Serif;display:block;color:#CF6515}
-.n{position:absolute;right:150px;top:1260px;text-align:right;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 3px #141414,3px 3px 0 #141414,-3px -3px 0 #141414,3px -3px 0 #141414,-3px 3px 0 #141414}.n b{display:block;font:900 72px Nunito}.n i{font:italic 46px Serif}
-.e{position:absolute;left:110px;top:1440px;font:800 30px Nunito;color:#fff;background:#2A2A2A;padding:6px 16px}""",
+.k{position:absolute;left:90px;top:520px;width:470px;font:900 58px/1.1 Poppins;color:#2A2A2A}.k i{font:italic 48px Serif;display:block;color:#CF6515}
+.n{position:absolute;right:150px;top:1260px;text-align:right;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 3px #141414,3px 3px 0 #141414,-3px -3px 0 #141414,3px -3px 0 #141414,-3px 3px 0 #141414}.n b{display:block;font:900 72px Poppins}.n i{font:italic 46px Serif}
+.e{position:absolute;left:110px;top:1440px;font:800 30px Poppins;color:#fff;background:#2A2A2A;padding:6px 16px}""",
  '<div class="m">SENYUM</div><div class="k"><i>edisi takut dibius</i>Digigit semut, bukan harimau</div>'
  '<div class="n"><b>drg. Meuthia</b><i>dokter gigi UPG Dental Care</i></div><div class="e">EDISI DES 2026</div>')
 fc = ["[0:v]eq=contrast=1.05[a]", "[1:v]format=rgba,fade=t=in:st=0.3:d=0.4:alpha=1[c]", "[a][c]overlay=0:0[b]", "[b][2:v]overlay=0:0[v]"]

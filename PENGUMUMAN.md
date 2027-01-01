@@ -4,6 +4,28 @@ Aturan tampil: lihat CLAUDE.md, "Pengumuman aktif". Pengumuman berstatus **AKTIF
 
 ---
 
+## [AKTIF] Gaya video dan desain terbaru, berlaku mulai 1 Jan 2027 (keputusan Dir)
+
+Claude otomatis memakai gaya ini, tidak perlu diminta. Konten lama tidak perlu diulang.
+
+**Video UPG**
+1. Buka dengan kalimat dokter yang paling bikin penasaran, sejak detik 0.
+2. Subtitle di kotak gelap, kata kunci oranye. Label kecil krem di kiri atas. Huruf Poppins.
+3. Tanpa musik dan tanpa bunyi perpindahan. Wajah dokter jangan di-zoom dekat.
+4. Penutup buram berisi pertanyaan untuk penonton dan tombol komentar.
+
+**Video Ruma:** judul di dada, kartu ilustrasi gigi, penutup berisi pertanyaan. Alamat yang benar **Jl. Rusa No. 65A**.
+
+**Untuk keduanya:** sekitar 50 detik sampai 1 menit lebih, satu video satu pesan satu dokter, ucapan dokter jangan terpotong.
+
+**Desain UPG:** latar foto klinik yang dipudarkan, judul Poppins berstabilo oranye, semua kotak lurus. Kertas sobek dan selotip tidak dipakai lagi.
+
+**GrowWith:** foto ruangan klinik, kotak hijau lalu oranye, logo di tengah atas.
+
+**Merekam dengan iPhone:** matikan Video HDR (Pengaturan, Kamera, Rekam Video) supaya warna tidak berubah saat diedit.
+
+---
+
 ## [AKTIF] Kalian bebas menambah & mengubah gaya, 14 Des 2026 (keputusan Dir)
 
 1. **Boleh langsung, tanpa menunggu Dir:** menambah atau mengubah sound effect, efek visual/body effect, transisi, **style editing, style video**, gaya konten, gaya hook, thumbnail, carousel, template, bahkan **gaya baku**, dan **menambah pilar konten baru**. Syarat: setiap konten masuk salah satu pilar. Ketik ke Claude: "Tambahkan/Ubah ... untuk UPG/Ruma: ...". Claude langsung menyimpannya ke `main` (bahan baru di `pustaka-tim/`).
@@ -52,7 +74,7 @@ Aturan tetap: desain ikut gaya baku brand (UPG 3:4 1080x1440), data harga/WA han
 
 ---
 
-## [AKTIF] Gaya video UPG terbaru, berlaku mulai 1 Des 2026 (keputusan Dir)
+## [SELESAI] Gaya video UPG terbaru, berlaku mulai 1 Des 2026 (keputusan Dir)
 
 **Semua video UPG sekarang otomatis memakai gaya ini** (tidak perlu diminta, tidak boleh diganti tanpa izin Dir):
 1. **Pembuka pakai footage asli**: footage klinik penuh layar + judul pertanyaan.
@@ -70,7 +92,7 @@ Berlaku untuk UPG saja; Ruma Dental belum berubah. Usulan perubahan gaya → sam
 
 ---
 
-## [AKTIF] Desain feed Instagram UPG, berlaku mulai 2 Des 2026 (keputusan Dir)
+## [SELESAI] Desain feed Instagram UPG, berlaku mulai 2 Des 2026 (keputusan Dir)
 
 Semua **feed, carousel, before-after, dan promo** UPG sekarang dibuat Claude dengan gaya baku (tidak perlu diminta):
 - **Latar putih**, ukuran **3:4 (1080×1440)**, judul besar maks. ±6 kata dengan stabilo oranye, kertas sobek + selotip, foto asli berbingkai, logo kiri atas.

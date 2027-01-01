@@ -17,7 +17,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 .timecard span{display:inline-block;background:rgba(42,42,42,.85);color:#fff;font-weight:900;font-size:44px;border-radius:999px;padding:12px 36px}
 .cap{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.5)}
 .hp{position:absolute;left:250px;top:330px;width:580px;background:#1E1E28;border-radius:46px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.hp .scr{background:#fff;border-radius:30px;padding:26px;font-family:Nunito}
+.hp .scr{background:#fff;border-radius:30px;padding:26px;font-family:Poppins}
 .stamp{position:absolute;left:330px;top:520px;transform:rotate(-14deg);border:10px solid #E0533D;color:#E0533D;font-weight:900;font-size:110px;padding:0 30px;border-radius:20px;background:rgba(255,255,255,.75)}
 .tl{position:absolute;left:80px;right:80px;top:960px;background:rgba(255,255,255,.95);border-radius:36px;padding:26px 34px;box-shadow:0 20px 50px rgba(0,0,0,.3);font-weight:900}
 .bar{position:relative;height:56px;background:#EFE6DC;border-radius:16px;margin:10px 0 22px}
@@ -64,7 +64,7 @@ const FR={
  7:()=>{fresh();terraceMalam(true);
    return {cam:cam(46,[-0.3,1.85,4.8],[-0.3,1.5,0.6]),dark:1,filter:'grayscale(.85) brightness(.75)',ov:HP+`<div class="stamp">HOAKS</div><div class="tag" style="left:120px;top:880px;background:#2F80C0">MITOS 1 · "Sedikit-sedikit = gigi aman"</div>`+sub('NARATOR',`Hati-hati dengan ${H('info')} yang beredar.`)};},
  8:()=>{fresh();W3.mouth();W3.acid();
-   return {cam:cam(45,[0.4,1.3,3.6],[0,0.2,0]),dark:1,ov:`<div class="big"><div style="font-size:110px;line-height:1">20–30</div><div style="font-size:44px;font-family:Nunito;font-weight:800">menit serangan asam</div></div><div class="tl"><div style="font-size:38px">Makan manis <span style="color:#22A45D">sekali</span></div><div class="bar"><b style="left:4%;width:14%"></b></div><div style="font-size:38px">Dicicil <span style="color:#E0533D">sore sampai malam</span></div><div class="bar">${[4,20,36,52,68,84].map(x=>`<b style="left:${x}%;width:14%"></b>`).join('')}</div></div>`+sub('NARATOR',`…gigi justru ${H('diserang')} ${H('terus-menerus.')}`)};},
+   return {cam:cam(45,[0.4,1.3,3.6],[0,0.2,0]),dark:1,ov:`<div class="big"><div style="font-size:110px;line-height:1">20–30</div><div style="font-size:44px;font-family:Poppins;font-weight:800">menit serangan asam</div></div><div class="tl"><div style="font-size:38px">Makan manis <span style="color:#22A45D">sekali</span></div><div class="bar"><b style="left:4%;width:14%"></b></div><div style="font-size:38px">Dicicil <span style="color:#E0533D">sore sampai malam</span></div><div class="bar">${[4,20,36,52,68,84].map(x=>`<b style="left:${x}%;width:14%"></b>`).join('')}</div></div>`+sub('NARATOR',`…gigi justru ${H('diserang')} ${H('terus-menerus.')}`)};},
  9:()=>{fresh();terraceSore();
    return {cam:cam(50,[-1.4,1.95,6.6],[0.35,1.25,1.2]),filter:'grayscale(.85) sepia(.25) brightness(.85)',ov:`<div class="timecard"><span>⏪ tadi sore</span></div><div class="tag" style="left:420px;top:560px;background:#2E9E6B">MITOS 2 · "Gula alami aman"</div>`+sub('NARATOR',`Gula merah, aren, madu… semuanya ${H('tetap')} ${H('gula.')}`)};},
  10:()=>{fresh();W3.mouth();W3.plaque.forEach(p=>p.visible=false);W3.swell.forEach(p=>p.visible=false);W3.drops.forEach(p=>p.visible=false);W3.gumMat.color.set('#F1A7A0');

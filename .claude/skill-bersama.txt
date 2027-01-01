@@ -145,3 +145,20 @@ remotion-to-hyperframes
 ghost-editor
 # Adaptasi gaya video referensi ke UPG/Ruma (15 Des 2026, dari Pak Dir; buatan sendiri dari testimoni Tika V15)
 adaptasi-gaya-video
+# Skill penunjang video dan desain (1 Jan 2027, atas permintaan Dir; MIT/Apache-2.0, asal di SUMBER.md tiap folder; bahasa-slide buatan sendiri)
+animation-principles
+aesthetic-foundations
+beat-sync-editing
+color-motion
+motion-art-direction
+motion-background
+shot-composition
+logo-animation
+captions-overlay
+remove-background
+bahasa-slide
+antislop-human
+taste-color
+taste-typography
+taste-motion
+taste-design-review

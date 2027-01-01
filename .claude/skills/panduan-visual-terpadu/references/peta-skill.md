@@ -89,6 +89,14 @@ Penutup setiap pekerjaan: `antislop` (+ `antislop-ui` visual / `antislop-copywri
 | Instagram: riset reels yang sedang ramai di niche, evaluasi postingan lama, skor profil/bio | `ig-viral` (pengguna menempelkan link/data; tanpa scraping otomatis), `ig-audit`, `ig-profile` |
 | Instagram: balas komentar, komentar di akun lain, DM, ubah video panjang jadi reels | `ig-reply`, `ig-comment`, `ig-dm` (semua dikirim manual oleh staf, tanpa otomatis), `ig-repurpose` |
 | Teks Instagram masih terasa buatan AI | `ig-human` (+ `humanizer`, `antislop-copywriting`) |
+| Video terasa kaku, gerak teks janggal, tempo membosankan (1 Jan 2027) | `animation-principles`, `beat-sync-editing`, `motion-art-direction` |
+| Komposisi adegan, posisi orang dan teks, versi 9:16 (1 Jan 2027) | `shot-composition` |
+| Latar atau warna bergerak, pembuka logo (1 Jan 2027) | `motion-background`, `color-motion`, `logo-animation` (warna dan logo resmi tidak diubah) |
+| Subtitle menempel rapi di video HyperFrames (1 Jan 2027) | `captions-overlay` |
+| Menulis atau merevisi teks slide dan postingan (1 Jan 2027) | `bahasa-slide` |
+| Menilai desain: kurang enak dilihat, warna, huruf (1 Jan 2027) | `aesthetic-foundations`, `taste-design-review`, `taste-color`, `taste-typography`, `taste-motion` (pengetahuan saja; palet dan huruf dari brand) |
+| Cek kontras teks supaya terbaca (1 Jan 2027) | `antislop-human` (`contrast-check.py`) |
+| Hapus latar belakang foto (1 Jan 2027) | `remove-background` (berjalan lokal, foto tidak dikirim keluar) |
 | Koreksi yang berulang mau dijadikan aturan | `gerbang-mutu.md` §5, `learn-taste` (repo UPG) |
 
 ## Aturan pakai

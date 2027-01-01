@@ -42,7 +42,7 @@ Ringkasan yang paling sering terlanggar saat meniru referensi:
 | | UPG | Ruma |
 |---|---|---|
 | Logo | oranye 270 px, x 60 · y 160, sepanjang video | 72 px, x 72 · y 262, tanpa kapsul putih |
-| Huruf | Nunito 900/800 | Montserrat (Neue Montreal bila ada) |
+| Huruf | Poppins 900/800 | Montserrat (Neue Montreal bila ada) |
 | Palet | #FA7209, #CF6515, #2A2A2A, #FFF7EF, #F8C000 | Turquoise #28CDBD (blok), Deep Teal #354B49 (teks), putih, Mint |
 | Subtitle | S1: kalimat utuh diam, putih bergaris tepi gelap, kata kunci oranye, dipatok bawah y 1520 | label kotak putih, teks Deep Teal, kata kunci blok Turquoise, 2-4 kata |
 | Transisi | kilatan putih **tidak dipakai**; bunyi perpindahan jarang (≥ 8 dtk), zoom tanpa bunyi | crossfade ±0,24 dtk, "kertas dibalik", punch-in |

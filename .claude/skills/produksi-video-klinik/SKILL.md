@@ -407,7 +407,7 @@ Urutan wajib tetap sama: naskah OK → papan gambar ACC → (suara) → audit �
 4. Caption gaya label (kotak putih, teks Deep Teal, kata kunci Turquoise), stiker ikon (bukan emoji wajah).
 
 ### 12f. Koreksi warna footage, hanya bila diminta — `scripts/warna/koreksi_warna.py` [TERBUKTI 23 Nov 2026]
-**Default: footage asli dipakai apa adanya (keputusan Dir 14 Des 2026)**, tanpa koreksi warna, grading, filter, pertajam, atau konversi HDR→SDR otomatis (UPG & Ruma). Skrip ini dipakai hanya bila footage aslinya jelek (gelap, buram, warna rusak) **dan** ada permintaan Dir/staf. Cara kerjanya: tiap klip **diukur** (signalstats, 10 frame) lalu diberi resep sesuai kelasnya.
+**Default: warna rekaman tetap asli**, tanpa koreksi warna, grading, filter, atau pertajam (UPG & Ruma). HDR iPhone diubah dengan `avconvert`, lihat bagian 13. Skrip ini dipakai hanya bila footage aslinya jelek (gelap, buram, warna rusak) **dan** ada permintaan Dir/staf. Cara kerjanya: tiap klip **diukur** (signalstats, 10 frame) lalu diberi resep sesuai kelasnya.
 - **NORMAL** (luma rata-rata ≥ 70): regang kontras dari persentil 10/90, terang dijaga natural, buang 40% warna cast (dinding kuning), `vibrance` (bukan saturasi rata, supaya baju hijau tidak makin norak), tajam ringan. Brand `upg` = hangat-dekat, kontras maks 1,30; `ruma` = clean-lembut, kontras maks 1,15 (sesuai skill `panduan-visual-terpadu`).
 - **GELAP** (25–70): kurangi bintik (`hqdn3d`) lalu angkat bayangan dengan gamma ke target terang (mis. 30 → ±65).
 - **SANGAT_GELAP** (< 25): resep gelap dengan batas angkat; tandai **cek dulu**, pakai hanya sebagai sisipan pendek.
@@ -454,7 +454,7 @@ Nama konektor ElevenLabs bisa berubah setelah masuk ulang (mis. `ElevenLabs-5689
 
 - Model konsultasi dokter (hook ucapan → konsultasi → tindakan → pesan sesudahnya): `scripts/konsultasi-dokter/` (Ruma: Konsultasi Tambal drg. Ainun v1, 21 Nov 2026).
 
-- **Footage iPhone (HLG HDR 4K60)**: cukup `scale` biasa (hasil natural, sesuai grading Ruma clean-soft); jangan tonemap hable (terlalu hangat) atau zscale langsung (highlight terbakar). Pola iklan full footage + narasi Ricky: `scripts/iklan-footage-narasi/` (Iklan Scaling Ruma v1, 21 Nov 2026).
+- **Footage iPhone (HLG HDR)**: warna asli, tanpa koreksi warna, filter, saturasi, atau pertajam. Rekaman iPhone HDR harus jadi warna standar sebelum ditempel teks dan logo, dengan alat Apple, bukan FFmpeg biasa (hasilnya pucat): di Mac `avconvert --preset Preset1920x1080 --source A.MOV --output A-sdr.mov` (pakai `Preset3840x2160` bila akan di-zoom). Di sesi cloud yang tidak punya `avconvert`, minta rekaman versi standar: iPhone, Pengaturan, Kamera, Rekam Video, matikan Video HDR. Menggantikan "cukup `scale` biasa" (28 Des 2026). Pola iklan full footage + narasi Ricky: `scripts/iklan-footage-narasi/` (Iklan Scaling Ruma v1, 21 Nov 2026).
 
 - **Bug mix audio (konten 3 drg. Ainun, 23 Nov 2026):** bila tidak ada lapisan yang mulai tepat di detik 0, keluaran `amix` mulai dari pts lapisan pertama → file audio lebih pendek (24,5 vs 27,8 dtk) dan semua suara maju 3,3 dtk. Wajib `amix=...,aresample=48000:async=1:first_pts=0,apad=whole_dur=T` (sudah dipasang di `mix_k1/k2/k3.py`). Selalu cek durasi WAV = durasi video sebelum digabung.
 

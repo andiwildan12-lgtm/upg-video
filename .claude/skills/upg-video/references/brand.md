@@ -23,7 +23,7 @@ Deskripsi logo (untuk acuan, bukan untuk digambar ulang): ikon gigi garis tungga
 
 ## Palet (terkonfirmasi 20 Nov 2026)
 
-Awalnya hasil sampling logo. **Sudah sesuai Canva "Panduan Visual Terpadu" (DAHbTZUHi_Q)**: Krem `#FFF7EF` latar, Oranye `#FA7209` aksen/CTA, Oranye Tua `#CF6515` judul besar di krem, Teks Gelap `#2A2A2A`, aksen Kuning-Amber `#F8C000`; font **Nunito** (ExtraBold judul/harga). Video UPG: 1080×1920, 30 fps, −14 LUFS, caption per kata 1–3 kata, kata kunci pill oranye dengan teks gelap, area aman 250 px atas / 400 px bawah / 120 px kanan, SFX pop/whoosh/ding. Gaya 3 (POV staf) boleh Alfa Slab One + Caveat + Courier Prime dengan Krem `#FFF1D0` + Cokelat `#7A3608`. Turquoise Ruma tidak dipakai. Untuk akun GrowWith lihat `growwith.md`.
+Awalnya hasil sampling logo. **Sudah sesuai Canva "Panduan Visual Terpadu" (DAHbTZUHi_Q)**: Krem `#FFF7EF` latar, Oranye `#FA7209` aksen/CTA, Oranye Tua `#CF6515` judul besar di krem, Teks Gelap `#2A2A2A`, aksen Kuning-Amber `#F8C000`; font **Poppins** (menggantikan Nunito, 16 Des 2026) (ExtraBold judul/harga). Video UPG: 1080×1920, 30 fps, −14 LUFS, caption per kata 1–3 kata, kata kunci pill oranye dengan teks gelap, area aman 250 px atas / 400 px bawah / 120 px kanan, SFX pop/whoosh/ding. Gaya 3 (POV staf) boleh Alfa Slab One + Caveat + Courier Prime dengan Krem `#FFF1D0` + Cokelat `#7A3608`. Turquoise Ruma tidak dipakai. Untuk akun GrowWith lihat `growwith.md`.
 
 | Peran | Hex | Sumber |
 |---|---|---|
@@ -41,7 +41,7 @@ Catatan:
 
 - Instagram/handle → sembunyikan dari video sampai dikonfirmasi
 - Alamat singkat → sembunyikan sampai dikonfirmasi
-- Font resmi → usulkan font sans membulat yang mirip nuansa logo (mis. Nunito/Quicksand, lisensi OFL) dengan label [usulan]
+- Font resmi → usulkan font sans membulat yang mirip nuansa logo (sudah diputuskan: Poppins, OFL)
 - Kode warna resmi → pakai palet usulan di atas
 - ~~Pelafalan "UPG"~~ → **keputusan Dir 4 Des 2026:** dibaca **"U-Pe-Ge"** (naskah TTS ditulis "U-Pe-Ge", teks layar tetap "UPG"; lihat `audio-bahasa.md`)
 - Harga/promo aktif → minta setiap kali ada konten promo

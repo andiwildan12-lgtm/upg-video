@@ -1,43 +1,48 @@
-# Gaya baku tampilan video UPG (keputusan Dir, 1 Des 2026)
+# Gaya baku tampilan video UPG (versi 1 Jan 2027)
 
-Berlaku untuk **semua jalur video UPG** (MOTION, MOTION + FOOTAGE, SERIAL CERITA 3D, EDUKASI DOKTER & POV STAF, EDIT REKAMAN, HALAMAN KERTAS PERKENALAN DOKTER), "sebisa mungkin, terutama logo, subtitle, dan label kertas" (kata Dir). Hanya untuk UPG; Ruma Dental tidak memakai aturan ini.
-Asal: trial `upg-video-projects/trial-kertas-arham-full` (drg. Arham, "Habis scaling kok gigi terasa bercelah?"), V1–V5, 1 Des 2026.
+Berlaku untuk semua jalur video UPG. Asalnya video TikTok dan Instagram UPG 2 sampai 10 Januari 2027 yang disetujui Dir 31 Des 2026, dijadikan acuan repo atas persetujuan Dir 1 Jan 2027. Hanya untuk UPG; Ruma punya gaya sendiri.
+Gaya lama (kertas sobek, selotip, mesin ketik, subtitle bergaris tepi, penutup oranye) tidak dipakai untuk video baru. Video lama tidak perlu dirender ulang.
 
-## 4 unsur wajib
+## Unsur
 | Unsur | Ketentuan | Di template |
 |---|---|---|
-| **1. Hook footage** | Jalur yang memakai footage asli dibuka dengan **footage penuh layar + judul hook** (bukan halaman kertas, bukan animasi). MOTION / 3D tanpa footage: tidak berlaku | edukasi `titles.kind:"hook"`; rekaman: potongan pertama + label |
-| **2. Label kertas B** | Pengganti pill putih + emoji dan label teks layar: **kertas putih tepi sobek** (#FFFDF7), miring −2°, bayangan lembut, **selotip** krem di sudut kanan atas, **label kecil oranye** Nunito 900 (mis. "LANGKAH 1", "PENJELASAN DOKTER"), teks utama **Courier Prime 700** gelap #2A2A2A dengan **stabilo oranye** (rgba 250,114,9,.47). **Tanpa emoji.** Posisi di atas kepala (y ±300) | edukasi: `titles` `kind:"pill"` + `"top"`; rekaman: `labels` + `"top"` |
-| **3. Subtitle S1** | **Satu kalimat utuh tampil diam** (tidak berjalan per kata), putih tebal Nunito 900 bergaris tepi gelap, **1–2 kata kunci oranye** #FA7209 per kalimat. **Tanpa penanda pembicara** (tidak ada label "drg. …"/"Pasien" saat orang bicara). Nama dokter hanya muncul di **perkenalan dokter** (name tag kertas atau halaman kertas) | edukasi: bawaan; kalimat rapi lewat `"kalimat": [...]` di edit.json; rekaman: `CAPTIONS` + `hl` |
-| **4. Logo UPG oranye kiri atas** | `logo-upg-mendatar.png` (oranye), lebar 270 px, **x 60, y 160**, bayangan gelap tipis, **tampil sepanjang video** (kecuali penutup oranye) supaya potongan/screenshot tetap ketahuan dari UPG. Tidak disembunyikan saat label/kartu tampil | edukasi `"logo": true` (bawaan); rekaman `LOGO_BUG` |
+| **1. Judul hook** | Kalimat dokter yang paling kuat, terdengar sejak **detik 0**, sekaligus jadi judul. 2 baris di dada (y ±1010), Poppins 800 80 px, baris terakhir di kotak oranye tua **#C65A00** teks putih, miring −1,6°. Hilang saat kalimat selesai. Jangan menutupi wajah | edukasi `titles` `kind:"hook"` (baris dipisah `\n`); rekaman `LABELS` `pos:"center"` |
+| **2. Subtitle** | Potongan pendek sesuai ucapan, maks. ±5 kata. Poppins 600 50 px putih, kotak rgba(31,31,31,.77), sudut 12 px, kata kunci #FF9A4D. Ujung bawah y 1520. Ucapan pasien diawali "Pasien:" | bawaan; kata kunci lewat `"hl"` |
+| **3. Label tahap** | Kotak krem #FFF8EE kecil di bawah logo (x 64, y 282), Poppins 700 40 px, **lurus**. Contoh: "Diperiksa dulu", "Langkah berikutnya" | `kind:"pill"`; rekaman `pos:"top"` |
+| **4. Label nama** | Sekali saja, ±3 detik: kotak gelap x 64, y 1130, "drg. Nama" + "UPG Dental Care Hertasning" | `nametag` (`name`, `sub`) |
+| **5. Logo** | `logo-upg-mendatar-putih.png`, lebar 290, x 64, y 170, sepanjang video | `"logo": true` |
+| **6. Kartu ilustrasi** | Pilihan, hanya bila menjelaskan hal yang tidak terlihat. Kartu krem sudut 24 px di kiri atas | tempel lewat alat tambahan |
+| **7. Penutup** | 4 dtk: gambar terakhir diburamkan dan digelapkan, logo tegak oranye, garis, pertanyaan untuk penonton, tombol putih "Tulis di komentar" | `end`: `line1`, `line2` (bergaris bawah), `cta` |
 
-Name tag (perkenalan dokter di jalur 4): label kertas sobek berisi **"drg. Nama"** bertulisan mesin ketik + stabilo oranye.
+## Gambar dan suara
+- Perpindahan adegan halus ±0,24 dtk. **Tanpa bunyi perpindahan, pop, ding, dan musik** di video organik.
+- Wajah dokter memakai lebar rekaman asli, tanpa zoom dekat.
+- **Warna rekaman tetap asli**: tanpa koreksi warna, filter, saturasi, atau pertajam. Rekaman iPhone HDR harus jadi warna standar sebelum ditempel teks dan logo, dengan alat Apple, bukan FFmpeg biasa (hasilnya pucat): di Mac `avconvert --preset Preset1920x1080 --source A.MOV --output A-sdr.mov` (pakai `Preset3840x2160` bila akan di-zoom). Di sesi cloud yang tidak punya `avconvert`, minta rekaman versi standar: iPhone, Pengaturan, Kamera, Rekam Video, matikan Video HDR.
+- Urutan isi: pembuka, diperiksa, dijelaskan, dikerjakan, pesan di meja. Jangan ada adegan diam atau berulang sebelum penutup.
+- Kertas di meja, layar, alat dan foto rontgen, serta wajah pasien yang jelas terlihat tetap disamarkan sesuai `aturan-berlaku.md` §4.
 
-## Penerapan per jalur
-- **EDUKASI DOKTER & POV STAF, HALAMAN KERTAS**: sudah bawaan `edukasi/template` (Gaya 1 dan Gaya 3).
-- **EDIT REKAMAN**: sudah bawaan `rekaman/template` (subtitle S1, label kertas, logo oranye kiri atas). Kartu promo tetap.
-- **MOTION / MOTION + FOOTAGE / SERIAL 3D** (HTML): tambahkan logo pojok dan, bila ada teks layar/subtitle narasi, pakai potongan CSS di bawah. Ilustrasi/3D sendiri tidak berubah.
+## Sampul
+Boleh memakai gambar detik pertama video yang sudah berjudul, atau template `thumbnail/`.
 
+## CSS untuk jalur HTML (MOTION, 3D, papan gambar)
 ```html
 <style>
-@font-face{font-family:"Courier Prime";font-weight:700;src:url(courier-prime-latin-700-normal.woff2)}
-.upg-logo{position:absolute;left:60px;top:160px;width:270px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 2px 8px rgba(0,0,0,.25))}
-.label-kertas{position:absolute;top:300px;left:50%;transform:translateX(-50%) rotate(-2deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.28))}
-.label-kertas .kertas{background:#FFFDF7;padding:18px 44px 22px;clip-path:polygon(0% 6%,8% 1%,17% 5%,27% 0%,38% 4%,49% 1%,60% 5%,71% 0%,82% 4%,92% 1%,100% 5%,99% 50%,100% 95%,90% 100%,79% 96%,68% 100%,57% 95%,46% 99%,35% 95%,24% 100%,13% 96%,3% 100%,0% 94%,1% 50%)}
-.label-kertas .kecil{font:900 36px Nunito;color:#FA7209;letter-spacing:1px}
-.label-kertas .utama{font:700 64px "Courier Prime";color:#2A2A2A;white-space:nowrap}
-.label-kertas .utama span{background:linear-gradient(transparent 38%,rgba(250,114,9,.47) 38%,rgba(250,114,9,.47) 92%,transparent 92%);padding:0 6px}
-.label-kertas .selotip{position:absolute;right:-16px;top:-14px;width:140px;height:40px;background:rgba(236,224,196,.85);transform:rotate(-8deg)}
-.sub-s1{position:absolute;left:90px;right:150px;top:1240px;text-align:center;font:900 66px/1.25 Nunito;color:#fff;
-  text-shadow:0 0 2px #141414,3px 3px 0 #141414,-3px -3px 0 #141414,3px -3px 0 #141414,-3px 3px 0 #141414,0 4px 0 #141414,0 -4px 0 #141414,4px 0 0 #141414,-4px 0 0 #141414,0 6px 14px rgba(0,0,0,.45)}
-.sub-s1 b{color:#FA7209}
+@font-face{font-family:P;font-weight:600;src:url(poppins-latin-600-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(poppins-latin-700-normal.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(poppins-latin-800-normal.woff2)}
+.lg{position:absolute;left:64px;top:170px;width:290px;filter:drop-shadow(0 2px 8px #0008)}
+.th{position:absolute;left:64px;top:282px;background:#FFF8EE;color:#2A2A2A;font:700 40px P;padding:10px 24px;border-radius:12px}
+.j{position:absolute;left:0;right:0;top:1010px;text-align:center;font:800 80px/1.25 P;color:#fff}
+.j b{text-shadow:0 0 14px #000c,0 4px 10px #000c}
+.j span{display:inline-block;background:#C65A00;padding:4px 30px 8px;transform:rotate(-1.6deg)}
+.nm{position:absolute;left:64px;top:1130px;background:#2b2b2bcc;color:#fff;font:600 32px/1.35 P;padding:14px 22px}.nm b{display:block;font:700 46px/1.25 P}
+.sb{position:absolute;left:120px;right:120px;bottom:400px;text-align:center}
+.sb span{display:inline-block;background:#1f1f1fc4;color:#fff;font:600 50px/1.35 P;padding:12px 26px;border-radius:12px}.sb i{font-style:normal;color:#FF9A4D}
 </style>
-<img class="upg-logo" src="logo-upg-mendatar.png">
-<div class="label-kertas"><div class="kertas"><div class="kecil">LANGKAH 1</div><div class="utama"><span>Ditanya dulu</span></div></div><div class="selotip"></div></div>
-<div class="sub-s1">Sudah pernah bersihkan <b>karang gigi?</b></div>
+<img class="lg" src="logo-upg-mendatar-putih.png"><div class="th">Diperiksa dulu</div>
+<div class="j"><b>Gigi palsu depan,</b><br><span>kenapa dicoba dulu?</span></div>
+<div class="sb"><span>jadi masih <i>bisa diubah</i></span></div>
 ```
 
-## Yang tidak berubah
-Penutup standar organik (oranye menyapu, logo putih, "Jangan tunggu sakit untuk ke dokter gigi." + CTA), tanpa musik untuk organik, privasi/mosaik, gerbang ACC, kartu checklist/chat (kartu ilustrasi tetap).
-
-- **Subtitle dipatok dari bawah (perbaikan Dental Spa V8, 11 Des 2026):** `.sub-s1{top:auto;bottom:400px}` sehingga subtitle 3–4 baris tumbuh ke atas dan ujung bawahnya tetap di y 1520 (batas area aman). Jangan memakai `top` tetap untuk subtitle.
+## Gaya 3 (retro, POV staf)
+Tetap ada sebagai pilihan: judul slab diketik dan coretan tangan. Subtitle, logo, dan penutupnya ikut gaya baku ini.

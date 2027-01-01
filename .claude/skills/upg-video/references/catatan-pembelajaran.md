@@ -298,3 +298,9 @@ Buka file ini bila perlu riwayat atau alasan sebuah aturan. Isinya keputusan yan
 - Hasil akhir veneer/komposit/mahkota harus **sejajar gigi sebelah**: panjang dan tepi gigit sama, tidak menonjol ke depan, tidak melebar ke samping, tanpa anak tangga di tepi samping/leher.
 - Lapisan dibuat dari permukaan depan yang digeser tipis (komposit ±0,25 mm, veneer ±0,35 mm) dan menipis ke sisi; jangan menebalkan seluruh gigi. Mekarkan permukaan ±0,05 mm supaya tidak berimpit dengan gigi asli (bintik hitam).
 - Selalu cek tampilan depan dekat hasil akhir berdampingan dengan gigi sebelah sebelum storyboard dikirim.
+
+## 1 Jan 2027 (gaya terbaru masuk repo, disetujui Dir)
+- Gaya baku video dan desain UPG diganti mengikuti konten Januari 2027: Poppins, judul di dada, subtitle kotak gelap, label krem, logo putih, penutup buram, tanpa bunyi perpindahan; desain berlatar foto klinik pudar, semua kotak lurus.
+- Skill penunjang video dan desain ditambahkan (daftar di `.claude/skill-bersama.txt`).
+- Warna rekaman tetap asli; HDR iPhone diubah dengan alat Apple, bukan FFmpeg biasa (pucat).
+- Proyek lama tidak diubah dan tidak dirender ulang.

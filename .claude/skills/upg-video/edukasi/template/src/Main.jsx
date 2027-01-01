@@ -1,10 +1,11 @@
 // Komposisi EDUKASI DOKTER (Gaya 1 dan Gaya 3), UPG Video.
-// Talking-head dokter + subtitle S1 + label kertas + zoom punch-in + kartu ilustrasi (video jadi polaroid) + SFX secukupnya.
+// Talking-head dokter + subtitle kotak + label krem + zoom punch-in + kartu ilustrasi (video jadi polaroid) + SFX secukupnya.
 // Tanpa emoji bawaan (audit antislop 002 no 7): emoji/stiker hanya tampil bila diisi di edit.json, dan hanya bila Dir minta. Kanvas 1080x1920 @30fps.
 // Isi proyek TIDAK diketik di sini: src/timeline.js dibuat oleh scripts/build_timeline.py dari edit.json.
-import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Freeze, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {CAPTIONS, CARDS, COUNTER, CUTS, DOTS, END, GAYA, LOGO, MUSIC, NAMETAG, NOTES, SFX, STICKERS, TITLES, ZOOMS, cutsEnd} from './timeline.js';
-// Sejak 1 Des 2026 semua gaya memakai label kertas B, subtitle S1 dan logo oranye kiri atas. GAYA 1 = default. GAYA 3 = retro: judul slab diketik, caption kotak putih, pill cokelat, coretan tangan, penghitung.
+// Gaya baku sejak 1 Jan 2027: judul hook di dada (baris terakhir kotak oranye tua), subtitle kotak gelap, label krem kiri atas, logo putih, penutup rekaman buram.
+// GAYA 1 = default. GAYA 3 = retro: judul slab diketik, caption kotak putih, pill cokelat, coretan tangan, penghitung.
 const G3 = GAYA === 3;
 // BR = cokelat-oranye tua turunan #CF6515 UPG (antislop audit 001 #10: identitas UPG, bukan cokelat template). Putih di atasnya ±7:1.
 const BR = '#7A3608', CRM = '#FFF1D0';
@@ -13,7 +14,7 @@ const SLAB = '"Alfa Slab One", "Noto Color Emoji", serif', HAND = 'Caveat, "Noto
 
 const W = 1080, H = 1920, FPS = 30;
 const C = {or: '#FA7209', yl: '#F8C000', or2: '#CF6515', ink: '#2A2A2A', cream: '#FFF7EF', red: '#E5484D', mute: '#8A7F75'};
-const FONT = 'Nunito, "Noto Color Emoji", sans-serif';
+const FONT = 'Poppins, "Noto Color Emoji", sans-serif';
 const EMO = '"Noto Color Emoji", sans-serif';
 const out3 = Easing.bezier(0.22, 1, 0.36, 1);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -27,9 +28,9 @@ const pop = (t, a, d = 0.35) => {
 const vis = (t, a, b, d = 0.2) => Math.min(prog(t, a, a + d), 1 - prog(t, b - d, b));
 
 const fontFace = `
-@font-face{font-family:Nunito;font-weight:600;src:url(${staticFile('fonts/nunito-latin-600-normal.woff2')}) format("woff2")}
-@font-face{font-family:Nunito;font-weight:800;src:url(${staticFile('fonts/nunito-latin-800-normal.woff2')}) format("woff2")}
-@font-face{font-family:Nunito;font-weight:900;src:url(${staticFile('fonts/nunito-latin-900-normal.woff2')}) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;src:url(${staticFile('fonts/poppins-latin-600-normal.woff2')}) format("woff2")}
+@font-face{font-family:Poppins;font-weight:800;src:url(${staticFile('fonts/poppins-latin-700-normal.woff2')}) format("woff2")}
+@font-face{font-family:Poppins;font-weight:900;src:url(${staticFile('fonts/poppins-latin-800-normal.woff2')}) format("woff2")}
 @font-face{font-family:"Alfa Slab One";src:url(${staticFile('fonts/alfa-slab-one-latin-400-normal.woff2')}) format("woff2")}
 @font-face{font-family:Caveat;font-weight:700;src:url(${staticFile('fonts/caveat-latin-700-normal.woff2')}) format("woff2")}
 @font-face{font-family:"Courier Prime";font-weight:700;src:url(${staticFile('fonts/courier-prime-latin-700-normal.woff2')}) format("woff2")}`;
@@ -254,31 +255,24 @@ const Titles = ({t}) => TITLES.map((k, i) => {
 		);
 	}
 	if (k.kind === 'hook') {
+		// Judul hook: baris terakhir di kotak oranye tua #C65A00 (putih di atasnya ±4,5:1), posisi di dada supaya wajah tidak tertutup
+		const ls = k.text.split('\n');
 		return (
-			<div key={i} style={{position: 'absolute', left: 60, right: 60, top: y, textAlign: 'center', opacity: v, transform: `scale(${s})`}}>
-				{k.text.split('\n').map((ln, j) => (
-					<div key={j} style={{fontWeight: 900, fontSize: k.size || 96, lineHeight: 1.08, color: '#fff', letterSpacing: -1,
-						textShadow: '0 6px 0 rgba(0,0,0,.18), 0 4px 18px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.9)'}}>{ln}</div>
+			<div key={i} style={{position: 'absolute', left: 0, right: 0, top: k.y ?? 1010, textAlign: 'center', opacity: v, transform: `translateY(${(1 - v) * 26}px)`}}>
+				{ls.map((ln, j) => (
+					<div key={j} style={{fontWeight: 900, fontSize: k.size || 80, lineHeight: 1.25, color: '#fff'}}>
+						{ls.length > 1 && j === ls.length - 1
+							? <span style={{display: 'inline-block', background: '#C65A00', padding: '4px 30px 8px', transform: 'rotate(-1.6deg)'}}>{ln}</span>
+							: <span style={{textShadow: '0 0 14px rgba(0,0,0,.8), 0 4px 10px rgba(0,0,0,.8)'}}>{ln}</span>}
+					</div>
 				))}
 			</div>
 		);
 	}
-	// Label kertas sobek (gaya baku semua jalur, keputusan Dir 1 Des 2026): kertas tepi sobek + selotip + label kecil oranye + teks mesin ketik berstabilo
-	const jag = (() => { let r = 7 + i * 13; const rnd = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
-		const pts = []; for (let x = 0; x <= 100; x += 3) pts.push(`${x}% ${rnd() * 5}%`); for (let y = 0; y <= 100; y += 8) pts.push(`${100 - rnd() * 1.2}% ${y}%`);
-		for (let x = 100; x >= 0; x -= 3) pts.push(`${x}% ${100 - rnd() * 5}%`); for (let y = 100; y >= 0; y -= 8) pts.push(`${rnd() * 1.2}% ${y}%`);
-		return `polygon(${pts.join(',')})`; })();
+	// Label tahap: kotak krem kecil di bawah logo, lurus
 	return (
-		<div key={i} style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', opacity: v, transform: `translateY(${(1 - v) * -30}px)`}}>
-			<div style={{position: 'relative', transform: 'rotate(-2deg)', filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.28))'}}>
-				<div style={{background: '#FFFDF7', clipPath: jag, padding: '18px 44px 22px 44px'}}>
-					<div style={{fontWeight: 900, fontSize: 36, color: C.or, letterSpacing: 1}}>{k.top || ''}</div>
-					<div style={{fontFamily: MONO, fontWeight: 700, fontSize: k.size || 64, color: C.ink, whiteSpace: 'nowrap', lineHeight: 1.1}}>
-						<span style={{background: 'linear-gradient(transparent 38%, rgba(250,114,9,.47) 38%, rgba(250,114,9,.47) 92%, transparent 92%)', padding: '0 6px'}}>{k.text}</span></div>
-				</div>
-				<div style={{position: 'absolute', right: -16, top: -14, width: 140, height: 40, background: 'rgba(236,224,196,.85)', transform: 'rotate(-8deg)'}} />
-			</div>
-		</div>
+		<div key={i} style={{position: 'absolute', left: 64, top: k.y ?? 282, background: '#FFF8EE', color: C.ink, fontWeight: 800, fontSize: k.size || 40, lineHeight: 1.4,
+			padding: '10px 24px', borderRadius: 12, maxWidth: 820, opacity: v, transform: `translateY(${(1 - v) * 26}px)`}}>{k.text}</div>
 	);
 });
 
@@ -314,23 +308,21 @@ const Stickers = ({t}) => STICKERS.map((k, i) => {
 	);
 });
 
-// ---------- subtitle S1 (kalimat utuh) ----------
-const Word = ({w, t, dark}) => { // Subtitle S1 (keputusan Dir 1 Des 2026): kalimat tampil utuh & diam, putih bergaris tepi gelap + kata kunci oranye
-	const base = {display: 'inline-block', margin: '0 7px', fontSize: 66, fontWeight: 900, lineHeight: 1.25};
-	const outline = '0 0 2px #141414, 3px 3px 0 #141414, -3px -3px 0 #141414, 3px -3px 0 #141414, -3px 3px 0 #141414, 0 4px 0 #141414, 0 -4px 0 #141414, 4px 0 0 #141414, -4px 0 0 #141414, 0 6px 14px rgba(0,0,0,.45)';
-	if (dark) return <span style={{...base, color: w.hl ? C.or : C.ink}}>{w.text}</span>;
-	return <span style={{...base, color: w.hl ? C.or : '#fff', textShadow: outline}}>{w.text}</span>;
-};
+// ---------- subtitle ----------
+// Kotak gelap transparan, potongan pendek sesuai ucapan, kata kunci (hl) oranye muda. Jangkar bawah y 1520 supaya baris tambahan naik, tidak keluar area aman.
 const Captions = ({t}) => {
 	const g = CAPTIONS.find((c) => t >= c.from && t < c.to);
 	if (!g) return null;
 	if (TITLES.some((k) => k.nocap && t >= k.from && t < k.to)) return null; // judul sudah memuat kalimat yang sama
 	const p = cardState(t);
-	const st = p > 0.5 ? {left: PIP.x + PIP.w + 40, right: 120, top: 1250} : {left: 90, right: 150, top: 1240};
-	// Gaya 3 juga memakai subtitle S1 (keputusan Dir 1 Des 2026: berlaku untuk semua gaya)
-
-	// Tanpa penanda pembicara (keputusan Dir 1 Des 2026); nama dokter cukup di name tag / halaman kertas perkenalan dokter
-	return <div style={{position: 'absolute', ...st, textAlign: 'center'}}>{g.words.map((w, i) => <Word key={i} w={w} t={t} dark={p > 0.5} />)}</div>;
+	const st = p > 0.5 ? {left: PIP.x + PIP.w + 30, right: 120} : {left: 120, right: 120};
+	return (
+		<div style={{position: 'absolute', ...st, bottom: 400, textAlign: 'center'}}>
+			<span style={{display: 'inline-block', background: 'rgba(31,31,31,.77)', color: '#fff', fontWeight: 600, fontSize: 50, lineHeight: 1.35, padding: '12px 26px', borderRadius: 12}}>
+				{g.words.map((w, i) => <span key={i} style={{color: w.hl ? '#FF9A4D' : '#fff'}}>{i ? ' ' : ''}{w.text}</span>)}
+			</span>
+		</div>
+	);
 };
 
 // ---------- coretan tangan + panah (Gaya 3) ----------
@@ -377,43 +369,45 @@ const Counter = ({t}) => {
 
 const NameTag = ({t}) => {
 	if (!NAMETAG) return null;
-	const v = vis(t, NAMETAG.from, NAMETAG.to, 0.3);
+	const v = vis(t, NAMETAG.from, NAMETAG.to, 0.22);
 	if (v <= 0) return null;
 	return (
-		// Name tag = label kertas sobek + nama mesin ketik berstabilo (keputusan Dir 1 Des 2026; nama hanya di perkenalan dokter)
-		<div style={{position: 'absolute', left: 60, top: 1060, opacity: v, transform: `translateX(${(1 - v) * -60}px) rotate(-3deg)`, filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.28))'}}>
-			<div style={{background: '#FFFDF7', padding: '14px 30px 16px 30px',
-				clipPath: 'polygon(0% 6%, 8% 1%, 17% 5%, 27% 0%, 38% 4%, 49% 1%, 60% 5%, 71% 0%, 82% 4%, 92% 1%, 100% 5%, 99% 50%, 100% 95%, 90% 100%, 79% 96%, 68% 100%, 57% 95%, 46% 99%, 35% 95%, 24% 100%, 13% 96%, 3% 100%, 0% 94%, 1% 50%)'}}>
-				<div style={{fontFamily: MONO, fontWeight: 700, fontSize: 60, color: C.ink, whiteSpace: 'nowrap'}}>
-					<span style={{background: 'linear-gradient(transparent 38%, rgba(250,114,9,.47) 38%, rgba(250,114,9,.47) 92%, transparent 92%)', padding: '0 6px'}}>{NAMETAG.name}</span></div>
-				{NAMETAG.sub && <div style={{fontWeight: 800, fontSize: 30, color: C.ink}}>{NAMETAG.sub}</div>}
-			</div>
+		<div style={{position: 'absolute', left: 64, top: NAMETAG.y ?? 1130, background: 'rgba(43,43,43,.8)', color: '#fff', padding: '14px 22px', opacity: v, transform: `translateY(${(1 - v) * 26}px)`}}>
+			<div style={{fontWeight: 800, fontSize: 46, lineHeight: 1.25, whiteSpace: 'nowrap'}}>{NAMETAG.name}</div>
+			{NAMETAG.sub && <div style={{fontWeight: 600, fontSize: 32, lineHeight: 1.35}}>{NAMETAG.sub}</div>}
 		</div>
 	);
 };
 
-const Logo = ({t}) => { // Logo oranye kiri atas tampil sepanjang video sebagai cap UPG (keputusan Dir 1 Des 2026); "logo": false hanya bila Dir minta
+const Logo = () => { // logo mendatar putih kiri atas sepanjang video; "logo": false hanya bila Dir minta
 	if (!LOGO) return null;
-	return <Img src={staticFile('logo-upg-mendatar.png')} style={{position: 'absolute', left: 60, top: 160, width: 270,
-		filter: 'drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 2px 8px rgba(0,0,0,.25))'}} />;
+	return <Img src={staticFile('logo-upg-mendatar-putih.png')} style={{position: 'absolute', left: 64, top: 170, width: 290, filter: 'drop-shadow(0 2px 8px rgba(0,0,0,.53))'}} />;
 };
 
-// Penutup standar konten organik UPG (keputusan Dir 23 Nov 2026): oranye penuh menyapu dari bawah, logo mendatar putih,
-// 1 kalimat penutup per konten (END.line1), 1 tombol putih (END.cta). Tanpa wajah dokter,
-// tanpa nama cabang. Beda dari Ruma (mint, diam). Teks di atas oranye selalu gelap #2A2A2A.
+// Penutup organik: gambar terakhir rekaman diburamkan dan digelapkan, logo oranye, garis, pertanyaan untuk penonton, tombol putih.
+// END.line1 = baris biasa, END.line2 = baris tebal bergaris bawah oranye, END.cta = isi tombol. Tanpa WA dan harga di organik.
 const EndCard = ({t}) => {
-	const w = prog(t, cutsEnd - 0.4, cutsEnd); // menyapu di atas 0,4 dtk terakhir video
-	const cta = END.komen ? 'Komen' : (END.cta || 'Simpan untuk nanti');
+	const w = prog(t, cutsEnd, cutsEnd + 0.35);
+	const last = CUTS[CUTS.length - 1];
+	const cta = END.komen ? 'Tulis di komentar' : (END.cta || 'Tulis di komentar');
+	const m = (at) => ({opacity: prog(t, cutsEnd + at, cutsEnd + at + 0.35), transform: `translateY(${(1 - prog(t, cutsEnd + at, cutsEnd + at + 0.35)) * 30}px)`});
 	return (
-		<AbsoluteFill style={{alignItems: 'center'}}>
-			<AbsoluteFill style={{background: C.or, transform: `translateY(${(1 - w) * 100}%)`}} />
-			<Img src={staticFile('logo-upg-mendatar-putih.png')} style={{position: 'absolute', top: 560, width: 640, transform: `scale(${pop(t, cutsEnd + 0.3, 0.45)})`}} />
-			{END.line1 && <div style={{position: 'absolute', top: 840, left: 90, right: 90, fontWeight: 900, fontSize: 60, lineHeight: 1.18, color: C.ink, textAlign: 'center', whiteSpace: 'pre-line',
-				opacity: prog(t, cutsEnd + 0.7, cutsEnd + 1.0)}}>{END.line1}</div>}
-			{END.line2 && <div style={{position: 'absolute', top: 1010, left: 90, right: 90, fontWeight: 800, fontSize: 42, color: C.ink, textAlign: 'center', opacity: prog(t, cutsEnd + 0.8, cutsEnd + 1.1)}}>{END.line2}</div>}
-			<div style={{position: 'absolute', top: 1110, display: 'flex', alignItems: 'center', gap: 14, background: '#fff', borderRadius: 48, padding: '20px 56px',
-				fontWeight: 900, fontSize: 50, color: C.ink, transform: `scale(${pop(t, cutsEnd + 1.0, 0.4)})`}}>
-				{cta}</div>
+		<AbsoluteFill style={{overflow: 'hidden', background: '#2A2A2A'}}>
+			{last && <Freeze frame={0}>
+				<div style={{position: 'absolute', inset: -90, filter: `blur(${34 * w}px) brightness(${1 - 0.58 * w})`}}>
+					<OffthreadVideo muted src={staticFile(`clips/${last.clip}.mp4`)} startFrom={Math.max(0, Math.round((last.in + last.dur) * FPS) - 2)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+				</div>
+			</Freeze>}
+			<div style={{position: 'absolute', left: 60, right: 60, top: 470, textAlign: 'center', color: '#fff'}}>
+				<div style={m(0.2)}><Img src={staticFile('logo-upg-resmi.png')} style={{width: 430}} />
+					<div style={{width: 120, height: 5, background: C.or, margin: '34px auto'}} /></div>
+				<div style={m(0.6)}>
+					{END.line1 && <div style={{fontWeight: 600, fontSize: 56, lineHeight: 1.4, whiteSpace: 'pre-line'}}>{END.line1}</div>}
+					{END.line2 && <div style={{fontWeight: 900, fontSize: 62, lineHeight: 1.35, whiteSpace: 'pre-line', textDecoration: 'underline', textDecorationColor: C.or, textDecorationThickness: 9, textUnderlineOffset: 10}}>{END.line2}</div>}
+				</div>
+				<div style={{...m(1.0), display: 'inline-flex', alignItems: 'center', gap: 16, marginTop: 70, background: '#fff', color: C.ink, fontWeight: 800, fontSize: 48, padding: '24px 30px 24px 52px', borderRadius: 70}}>
+					{cta}<span style={{background: C.or, width: 72, height: 72, lineHeight: '68px', borderRadius: 36}}>→</span></div>
+			</div>
 		</AbsoluteFill>
 	);
 };
@@ -442,7 +436,7 @@ export const Main = () => {
 			{main && <Notes t={t} />}
 			{main && <Counter t={t} />}
 			{main && <Captions t={t} />}
-			{t >= cutsEnd - 0.4 && <EndCard t={t} />}
+			{!main && <EndCard t={t} />}
 			{SFX.map((s, i) => (
 				<Sequence key={i} from={Math.max(0, Math.round(s.at * FPS))} durationInFrames={Math.round((s.len || 3) * FPS)}>
 					<Audio src={staticFile(`sfx/${s.file}`)} volume={s.vol ?? 0.5} />

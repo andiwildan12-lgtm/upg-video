@@ -37,7 +37,7 @@ Skill ini menghasilkan **paket konsep video** (brief, storyboard, prompt) untuk 
 - **Tone:** hangat, energik, dekat dengan warga, jelas, sedikit humor.
 - **Visual:** cerah, ramai tapi rapi, potongan cepat (cut 1–2 detik), teks bold, banyak wajah tim/pasien (dengan izin).
 - **Musik:** ikuti jalur di skill `upg-video` (MOTION tanpa musik; edukasi/rekaman boleh backsound berlisensi atau ElevenLabs Music). Jangan lagu trending tanpa lisensi.
-- **Warna/font:** Oranye #FA7209, Krem #FFF7EF, teks #2A2A2A (teks di atas oranye selalu gelap), Nunito.
+- **Warna/font:** Oranye #FA7209, Krem #FFF7EF, teks #2A2A2A (teks di atas oranye selalu gelap), Poppins.
 - **Kata kunci:** cepat ditangani, tim berpengalaman, harga transparan, jadwal fleksibel.
 
 ### Ruma Dental

@@ -14,7 +14,7 @@ function kpCard(){card.innerHTML=`<img src="card_logo.png" style="width:440px" i
 <div id="c3" style="font:600 44px/1.3 Outfit;background:#2CCDBD;color:#06332F;padding:12px 30px 16px;border-radius:12px;margin-top:50px">kondisi · pilihan · biaya<br>dijelaskan sebelum tindakan</div>
 <div id="c4" style="font:600 46px Outfit;color:#0F4F4B;margin-top:40px">dikerjakan dokter gigi</div>
 <div id="c5" style="font:500 40px Outfit;color:#5E6B67;margin-top:60px">Tempat Nyaman untuk Kembali Tersenyum</div>
-<div id="c6" style="font:500 44px/1.45 Inter,Outfit;color:#1F2A28;margin-top:24px">Jl. Rusa No. 65, Maricaya, Makassar</div>
+<div id="c6" style="font:500 44px/1.45 Inter,Outfit;color:#1F2A28;margin-top:24px">Jl. Rusa No. 65A, Maricaya, Makassar</div>
 <div id="c7" style="font:700 44px Inter,Outfit;color:#1F2A28">WA 0898-7735-463</div>`;}
 tbCard=kpCard;
 const _rs4=window.renderScene;

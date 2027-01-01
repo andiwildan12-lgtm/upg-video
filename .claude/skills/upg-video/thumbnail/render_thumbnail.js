@@ -4,7 +4,7 @@
 // folder-kerja berisi gambar latar (1080x1920); keluaran: <folder-kerja>/thumbnail-<nama>.jpg
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const [dir,list]=process.argv.slice(2);const K=__dirname;
-for(const f of ['thumbnail.html','logo-upg-mendatar-putih.png','nunito-latin-800-normal.woff2','nunito-latin-900-normal.woff2'])
+for(const f of ['thumbnail.html','logo-upg-mendatar-putih.png','poppins-latin-700-normal.woff2','poppins-latin-800-normal.woff2'])
   fs.copyFileSync(path.join(f.endsWith('.html')?K:path.join(K,'..','assets'),f),path.join(dir,f));
 const items=JSON.parse(fs.readFileSync(list));
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});

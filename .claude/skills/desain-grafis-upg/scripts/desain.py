@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Alat desain grafis UPG (keputusan Dir 2 Des 2026).
 
-  python3 desain.py siapkan <folder-proyek> <promo|beforeafter|carousel|fakta|tebak|tim|iklan|ucapan>
-      -> salin template + upg.css + aset (logo, Nunito) ke upg-video-projects/<slug>/, buat foto/ dan .gitignore (foto & out tidak di-commit)
+  python3 desain.py siapkan <folder-proyek> <promo|beforeafter|carousel|fakta|tebak|tim|iklan|ucapan|info>
+      -> salin template + upg.css + aset (logo, Poppins) ke upg-video-projects/<slug>/, buat foto/ dan .gitignore (foto & out tidak di-commit)
   python3 desain.py cek <file.html>
       -> tiap .canvas: ukuran 1080x1440 (story 1080x1920, iklan45 1080x1350, kotak 1080x1080), isi tidak keluar bidang, teks >= 24 px,
          pojok kanan atas (x > 860, y < 200) kosong karena ditutup ikon Instagram, teks tidak tertutup foto/kartu lain dan tidak menimpa foto/kartu lain (mis. nomor halaman di atas foto), foto ada (tidak rusak)
@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 TPL = HERE.parent / "templates"
 JENIS = {"promo": "feed-promo.html", "beforeafter": "feed-beforeafter.html", "carousel": "carousel.html",
          "fakta": "feed-fakta.html", "tebak": "feed-tebak.html", "tim": "feed-tim.html",
-         "iklan": "iklan.html", "ucapan": "ucapan.html"}
+         "iklan": "iklan.html", "ucapan": "ucapan.html", "info": "story-info.html"}
 
 JS = r"""() => {
   const out = [];
@@ -76,7 +76,7 @@ JS = r"""() => {
 }"""
 
 def browser(p):
-    chrome = next((shutil.which(n) for n in ("google-chrome", "chromium", "chromium-browser") if shutil.which(n)), None)
+    chrome = next((shutil.which(n) for n in ("google-chrome", "chromium", "chromium-browser") if shutil.which(n)), None) or next((c for c in ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"] if Path(c).exists()), None)
     return p.chromium.launch(executable_path=chrome) if chrome else p.chromium.launch()
 
 def buka(p, html, scale=1):

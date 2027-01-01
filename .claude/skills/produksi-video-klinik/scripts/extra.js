@@ -25,7 +25,7 @@ card.innerHTML=`<img src="card_logo.png" style="width:470px" id="c0"><div id="c1
 <div id="c4" style="font:700 128px/1.05 Outfit;color:#0F4F4B;letter-spacing:-2px">Rp1.530.000</div>
 <div id="c5" style="font:600 54px Outfit;color:#0F4F4B;margin-top:8px">diskon 10%</div>
 <div id="c6" style="font:500 40px Outfit;color:#5E6B67;margin-top:90px">Tempat Nyaman untuk Kembali Tersenyum</div>
-<div id="c7" style="font:500 44px/1.45 Inter,Outfit;color:#1F2A28;margin-top:26px">Jl. Rusa No. 65, Maricaya, Makassar<br><b style="font-weight:700">WA 0898-7735-463</b></div>`;
+<div id="c7" style="font:500 44px/1.45 Inter,Outfit;color:#1F2A28;margin-top:26px">Jl. Rusa No. 65A, Maricaya, Makassar<br><b style="font-weight:700">WA 0898-7735-463</b></div>`;
 document.getElementById('wrap').insertBefore(card,ov);
 // ----- tooth -----
 function toothGeo(){

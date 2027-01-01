@@ -1,4 +1,4 @@
-# Aturan Berlaku UPG: satu sumber kebenaran (dirapikan 2 Des 2026)
+# Aturan Berlaku UPG: satu sumber kebenaran (diperbarui 1 Jan 2027)
 
 Ringkasan aturan UPG yang **sedang berlaku**, diambil dari keputusan Dir terbaru. **Kalau file lain di skill ini, skill cabang, atau skill bersama bertentangan dengan file ini, file ini yang menang.** Bila ada keputusan Dir yang lebih baru, perbarui file ini dulu (sesi Dir), lalu catatan pembelajaran.
 Dibaca bersama `panduan-visual-terpadu/references/gerbang-mutu.md` (brief → cek sebelum draf → revisi jadi aturan).
@@ -7,28 +7,28 @@ Dibaca bersama `panduan-visual-terpadu/references/gerbang-mutu.md` (brief → ce
 | Hal | Aturan berlaku | Sumber |
 |---|---|---|
 | Palet | Oranye **#FA7209** · Oranye Tua #CF6515 · Teks Gelap **#2A2A2A** · Krem #FFF7EF · Amber #F8C000 (gradasi logo). Berlaku juga untuk **Antang** (kode lama #E8771E/#262626/#F7EEE3 tidak dipakai lagi) | Panduan Visual Terpadu (dikunci) |
-| Huruf | Nunito (judul 900/800, isi). Label kertas: **Courier Prime 700** + label kecil Nunito 900 oranye. Huruf lain hanya dari **alat tambahan visual** (`alat-tambahan.md`) bila dipilih untuk video tertentu. **Pengecualian Gaya 3 (retro) edukasi:** Alfa Slab One untuk judul retro dan Caveat untuk catatan tangan, **hanya di Gaya 3** (Panduan Visual Terpadu §3; keputusan Dir 2 Des 2026, audit antislop 002 no 10). Gaya 1 dan jalur lain tetap Nunito + Courier Prime | gaya baku 1 Des 2026 |
-| Logo video | `logo-upg-mendatar.png` **oranye**, lebar 270 px, **x 60 · y 160**, kiri atas, **tampil sepanjang video**, tidak disembunyikan saat label tampil. Posisi y 160 sengaja di atas area aman (pengecualian resmi). Penutup: logo putih | `gaya-baku.md` (menggantikan `visual.md`, `jalur-rekaman.md` pojok kanan, logo transparan/auto-sembunyi) |
+| Huruf | **Poppins** untuk semua video dan desain UPG (600 isi dan subtitle, 700 dan 800 judul), menggantikan Nunito (keputusan Dir 16 Des 2026). Poppins lebih lebar: cek ulang teks panjang. Pengecualian Gaya 3 (retro): Alfa Slab One, Caveat, Courier Prime. Berkas Nunito masih disimpan hanya untuk membuka proyek lama | keputusan Dir 16 Des 2026 |
+| Logo video | `logo-upg-mendatar-putih.png` **putih**, lebar 290 px, **x 64, y 170**, kiri atas, tampil sepanjang video, bayangan tipis. Penutup: logo tegak oranye `logo-upg-resmi.png` | `gaya-baku.md`, 1 Jan 2027 |
 | Logo desain | kiri atas + rubrik di sebelahnya, **pojok kanan atas kosong** | `desain-grafis-upg` |
 | Kontras | Teks di atas oranye = #2A2A2A (bukan putih). **Teks kecil desain (< 48 px di kanvas 1080) = #2A2A2A**; oranye tua #CF6515 hanya untuk judul besar ≥ 48 px tebal (keputusan Dir 2 Des 2026, audit antislop 002 no 1). Turquoise tidak dipakai UPG | Panduan Visual Terpadu §4 |
 
 ## 2. Video (semua jalur UPG)
 | Hal | Aturan berlaku |
 |---|---|
-| Gaya baku | **Hook footage · label kertas B · subtitle S1 · logo oranye kiri atas** (`gaya-baku.md`). Ini menggantikan caption per kata, pill putih + emoji, dan stiker emoji yang masih tertulis di file lama |
-| Subtitle | **S1**: satu kalimat utuh tampil diam, putih tebal bergaris tepi gelap, 1–2 kata kunci oranye. **Tanpa penanda pembicara**. Nama dokter hanya di perkenalan (name tag kertas / halaman kertas) |
-| Musik | **Organik: tanpa musik/backsound** (23 Nov, ditegaskan lagi 27 Nov). **Iklan/rekaman Dir: boleh** musik dari Dir yang berlisensi jelas |
-| Bunyi perpindahan | **Boleh, tapi jarang** (keputusan Dir 2 Des 2026: "boleh ada bunyi perpindahan tapi jangan terlalu sering, itu mengganggu, annoying"). Hanya di perpindahan besar (hook → isi, masuk kartu/halaman kertas, penutup); **jarak minimal ±8 dtk** antar-bunyi perpindahan; satu jenis bunyi lembut (whoosh pelan); **punch-in/zoom tanpa bunyi**; tidak pernah menimpa ucapan. Bawaan `build_timeline.py` (`sfx_jarak` 8, `sfx_zoom` false). Pilihan "tanpa bunyi sama sekali" tetap ada (`alat-tambahan.md` H) |
+| Gaya baku | **Kalimat dokter di detik 0 jadi judul di dada, subtitle kotak gelap, label krem kecil kiri atas, logo putih, penutup buram dengan pertanyaan** (`gaya-baku.md`). Menggantikan label kertas sobek, subtitle bergaris tepi, dan penutup oranye |
+| Subtitle | Potongan pendek sesuai ucapan (maks. ±5 kata), Poppins 600 50 px putih di kotak gelap transparan, kata kunci oranye muda #FF9A4D, ujung bawah y 1520. Suara pasien diawali "Pasien:". Nama dokter cukup sekali di label nama |
+| Musik | **Organik: tanpa musik.** Iklan/rekaman Dir boleh, musik berlisensi dari Dir. Urutan volume: musik paling pelan, lalu efek, lalu suara orang (musik ±27 dB di bawah suara saat bicara, ±22 dB saat jeda) |
+| Bunyi perpindahan | **Video organik UPG: tanpa bunyi perpindahan, pop, atau ding** (koreksi Dir 31 Des 2026: "mengganggu"). `sfx_auto` bawaan `false`. Hanya dipakai bila Dir/staf meminta untuk video tertentu, maks. satu bunyi lembut tiap ±8 dtk |
 | Kilatan putih | Tidak dipakai sebagai bawaan (ditolak 23 Nov) |
-| Ilustrasi | **2,5D** (gigi 2,5D + garis penunjuk, `alat-tambahan.md`). 3D realistis ditolak; pustaka 3D lama hanya untuk jalur MOTION/SERIAL 3D |
-| Penutup organik | Template standar: oranye menyapu, logo putih, **"Jangan tunggu sakit untuk ke dokter gigi."** + 1 tombol ("Simpan untuk nanti" / "Komen"). **Tanpa WA, tanpa wajah dokter, tanpa nama cabang** |
+| Ilustrasi | Kartu krem kecil berisi ilustrasi gigi, hanya bila menjelaskan hal yang tidak terlihat di rekaman. 3D realistis ditolak; pustaka 3D lama hanya untuk jalur MOTION/SERIAL 3D |
+| Penutup organik | 4 dtk: gambar terakhir diburamkan dan digelapkan, logo oranye, garis, **pertanyaan untuk penonton** (baris kedua bergaris bawah oranye), tombol "Tulis di komentar". **Tanpa WA, harga, dan nama cabang** |
 | Penutup iklan | Kartu promo + WA cabang yang benar (template rancangan: WA **hanya untuk iklan**) |
-| Footage asli | **Footage asli dipakai apa adanya** (keputusan Dir 14 Des 2026): tidak ada koreksi warna, grading, filter, pertajam, atau konversi HDR→SDR otomatis. Diubah hanya bila footage aslinya jelek (gelap, buram, warna rusak) **dan** ada permintaan Dir/staf. Catatan: footage iPhone HDR tanpa konversi bisa membuat oranye logo/teks tampak kemerahan di HP (temuan 7 Des 2026); bila itu terjadi, tunjukkan ke pembuat konten dan minta izin sebelum mengubah. Skrip konversi bila diminta: `upg-video-projects/iklan-behel-reels-hertasning/src/potong.sh` |
+| Footage asli | **Warna rekaman tetap asli**: tanpa koreksi warna, filter, saturasi, atau pertajam. Rekaman iPhone HDR harus jadi warna standar sebelum ditempel teks dan logo, dengan alat Apple, bukan FFmpeg biasa (hasilnya pucat): di Mac `avconvert --preset Preset1920x1080 --source A.MOV --output A-sdr.mov` (pakai `Preset3840x2160` bila akan di-zoom). Di sesi cloud yang tidak punya `avconvert`, minta rekaman versi standar: iPhone, Pengaturan, Kamera, Rekam Video, matikan Video HDR. Jangan memakai rekaman berlatar **dinding hijau** (klinik UPG lama); cek sampai pinggir gambar |
 | Area aman | 1080×1920; teks penting y 250–1520, kanan 120 px kosong. Story desain: bawah 340 px (`desain-grafis-upg`) |
-| Durasi | TikTok min. 40 dtk; IG sesuai isi. Gaya hook per akun: `alur-kerja-konten.md` |
+| Durasi dan isi | Organik **±50 dtk sampai 1 menit lebih sedikit**. Satu video, satu pesan, satu dokter. Ucapan dokter tidak boleh terpotong dan pembahasan selesai sampai jawabannya. Wajah dokter **tidak di-zoom dekat**: pakai lebar rekaman asli. Gaya hook per akun: `alur-kerja-konten.md` dan `gaya-video-2027.md` |
 
 ## 3. Desain grafis
-- Semua feed/carousel/before-after/promo/story/ucapan UPG **Hertasning** = skill `desain-grafis-upg`: **latar putih, 3:4 (1080×1440)**, judul maks. ±6 kata berstabilo oranye, kertas sobek + selotip, foto asli berbingkai. **Tidak boleh keluar dari gaya baku ini.** Ukuran 4:5 di Panduan Visual Terpadu sudah diganti, kecuali **iklan Meta 4:5** (template `iklan.html`).
+- Semua feed/carousel/before-after/promo/story/ucapan UPG **Hertasning** = skill `desain-grafis-upg`: **3:4 (1080×1440), foto klinik dipudarkan jadi latar krem, judul Poppins maks. ±6 kata berstabilo oranye, kotak dan foto lurus** (versi 1 Jan 2027, menggantikan latar putih + kertas sobek + selotip). **Tidak boleh keluar dari gaya baku ini.** Ukuran 4:5 di Panduan Visual Terpadu sudah diganti, kecuali **iklan Meta 4:5** (template `iklan.html`).
 - **Antang:** belum punya gaya desain. **Tanya Dir dulu** sebelum membuat desain Antang (poster gradasi lama di `upg-antang-video` bukan acuan).
 - Isi klinis desain: ucapan dokter UPG yang dicocokkan dengan jurnal/buku, atau langsung dari sumber; sumber dicatat.
 - Foto dari internet hanya yang bebas hak cipta, sumber dicatat di `FOTO.md`.
@@ -56,7 +56,7 @@ Disusun dari catatan pembelajaran 15 Nov–2 Des 2026. **Cek daftar ini sebelum 
 5. **Efek suara menimpa ucapan**, atau bunyi perpindahan terlalu sering ("annoying, template").
 6. **Privasi terlewat**: mosaik bergeser, mata/wajah pasien sempat terlihat, monitor atau rontgen terlihat.
 7. **Unsur dekoratif tidak cocok**: stiker/emoji tidak sesuai ekspresi, label lebih banyak dari ucapan, gaya ramai tanpa fungsi.
-8. **Gaya lama terpakai**: caption per kata, pill emoji, logo kanan/transparan, musik di organik, kartu WA di organik.
+8. **Gaya lama terpakai**: kertas sobek, selotip, subtitle bergaris tepi, caption per kata, pill emoji, musik atau bunyi perpindahan di organik, kartu WA di organik.
 9. **Thumbnail salah fokus**: harus foto dokter (bila dokter menjelaskan), satu fokus, judul ≤ 6 kata di bawah dada.
 10. **Video full motion/animasi** saat footage ada. Utamakan footage asli; motion hanya untuk menjelaskan yang tidak terlihat.
 

@@ -24,11 +24,10 @@ for f in TPL.iterdir():
     if f.name in ("timeline.js", "meta.js") and dst.exists():
         continue                                       # jangan timpa isi proyek
     shutil.copy2(f, dst)
-for f in ASSETS.glob("nunito-latin-*-normal.woff2"):
+for f in ASSETS.glob("poppins-latin-*-normal.woff2"):
     shutil.copy2(f, P / "public" / "fonts" / f.name)
 shutil.copy2(ASSETS / "logo-upg-dental-care.jpg", P / "public" / "logo-upg-dental-care.jpg")
-shutil.copy2(ASSETS / "logo-upg-mendatar.png", P / "public" / "logo-upg-mendatar.png")  # logo pojok oranye (keputusan Dir 1 Des 2026)
-shutil.copy2(ASSETS / "courier-prime-latin-700-normal.woff2", P / "public" / "fonts" / "courier-prime-latin-700-normal.woff2")  # label kertas
+shutil.copy2(ASSETS / "logo-upg-mendatar-putih.png", P / "public" / "logo-upg-mendatar-putih.png")  # logo pojok putih (gaya baku 1 Jan 2027)
 
 gi = P / ".gitignore"
 if not gi.exists():

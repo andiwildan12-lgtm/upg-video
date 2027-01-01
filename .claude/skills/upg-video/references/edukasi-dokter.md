@@ -1,5 +1,7 @@
 # Jalur EDUKASI DOKTER & POV STAF (Gaya 1 / Gaya 3): konten organik UPG dari rekaman asli
 
+> **Pembaruan 1 Jan 2027:** tampilan video mengikuti `gaya-baku.md` versi baru (judul di dada, subtitle kotak gelap, label krem, penutup buram, tanpa bunyi perpindahan). Sebutan "label kertas B", "subtitle S1", "logo oranye", dan "penutup oranye" di bawah adalah riwayat.
+
 Dibuat atas permintaan Dir (20 Nov 2026): *"jadikan skill untuk konten khusus edukasi UPG"*. Proyek pertama: `edukasi-cabut-firdha`.
 Pakai jalur ini saat Dir mengirim **rekaman dokter yang berbicara ke kamera** (biasanya banyak take dari DJI Mimo/HP) dan
 ingin dijadikan **Reels edukasi bergaya "Gaya 1"**. Untuk iklan promo dengan kartu harga, tetap pakai EDIT REKAMAN.

@@ -6,47 +6,38 @@ import {CAPTIONS, CUTS, END_CARD_SEC, LABELS, LOGO_BUG, MUSIC, PROMO, WA, totalS
 
 const W = 1080, H = 1920;
 const C = {or: '#FA7209', yl: '#F8C000', or2: '#CF6515', ink: '#2A2A2A', bg: '#FFF7EF'};
-const FONT = 'Nunito, sans-serif';
+const FONT = 'Poppins, sans-serif';
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 const prog = (t, a, b) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
 const fade = (t, from, to, d = 0.25) => Math.min(prog(t, from, from + d), 1 - prog(t, to - d, to));
 
 const fontFace = `
-@font-face{font-family:Nunito;font-weight:600;src:url(${staticFile('fonts/nunito-latin-600-normal.woff2')}) format("woff2")}
-@font-face{font-family:Nunito;font-weight:800;src:url(${staticFile('fonts/nunito-latin-800-normal.woff2')}) format("woff2")}
-@font-face{font-family:Nunito;font-weight:900;src:url(${staticFile('fonts/nunito-latin-900-normal.woff2')}) format("woff2")}
-@font-face{font-family:"Courier Prime";font-weight:700;src:url(${staticFile('fonts/courier-prime-latin-700-normal.woff2')}) format("woff2")}`;
-const MONO = '"Courier Prime", monospace';
+@font-face{font-family:Poppins;font-weight:600;src:url(${staticFile('fonts/poppins-latin-600-normal.woff2')}) format("woff2")}
+@font-face{font-family:Poppins;font-weight:800;src:url(${staticFile('fonts/poppins-latin-700-normal.woff2')}) format("woff2")}
+@font-face{font-family:Poppins;font-weight:900;src:url(${staticFile('fonts/poppins-latin-800-normal.woff2')}) format("woff2")}`;
 
-// Subtitle S1 (keputusan Dir 1 Des 2026, semua jalur): kalimat tampil utuh & diam, putih bergaris tepi gelap, kata kunci (hl) oranye.
-const OUTLINE = '0 0 2px #141414, 3px 3px 0 #141414, -3px -3px 0 #141414, 3px -3px 0 #141414, -3px 3px 0 #141414, 0 4px 0 #141414, 0 -4px 0 #141414, 4px 0 0 #141414, -4px 0 0 #141414, 0 6px 14px rgba(0,0,0,.45)';
-const Word = ({w}) => <span style={{display: 'inline-block', margin: '0 8px', fontSize: 72, fontWeight: 900, lineHeight: 1.2,
-	color: w.hl ? C.or : '#fff', textShadow: OUTLINE}}>{w.text}</span>;
+// Subtitle (gaya baku 1 Jan 2027): kotak gelap transparan, kata kunci (hl) oranye muda, jangkar bawah y 1520.
 const Captions = ({t}) => {
 	const g = CAPTIONS.find((c) => t >= c.from && t < c.to);
 	if (!g) return null;
-	return <div style={{position: 'absolute', left: 90, right: 150, top: 1260, textAlign: 'center'}}>{g.words.map((w, i) => <Word key={i} w={w} />)}</div>;
+	return <div style={{position: 'absolute', left: 120, right: 120, bottom: 400, textAlign: 'center'}}>
+		<span style={{display: 'inline-block', background: 'rgba(31,31,31,.77)', color: '#fff', fontWeight: 600, fontSize: 50, lineHeight: 1.35, padding: '12px 26px', borderRadius: 12}}>
+			{g.words.map((w, i) => <span key={i} style={{color: w.hl ? '#FF9A4D' : '#fff'}}>{i ? ' ' : ''}{w.text}</span>)}</span></div>;
 };
 
-// Label = kertas sobek + selotip + teks mesin ketik berstabilo oranye (keputusan Dir 1 Des 2026, semua jalur). l.top = label kecil oranye (opsional).
-const SOBEK = 'polygon(0% 6%, 8% 1%, 17% 5%, 27% 0%, 38% 4%, 49% 1%, 60% 5%, 71% 0%, 82% 4%, 92% 1%, 100% 5%, 99% 50%, 100% 95%, 90% 100%, 79% 96%, 68% 100%, 57% 95%, 46% 99%, 35% 95%, 24% 100%, 13% 96%, 3% 100%, 0% 94%, 1% 50%)';
+// Label tahap: kotak krem kecil di bawah logo, lurus. pos "center" = judul di dada, baris terakhir di kotak oranye tua.
 const Label = ({l, t}) => {
 	const a = fade(t, l.from, l.to);
 	if (a <= 0) return null;
-	const top = l.pos === 'center' ? 820 : 300;
-	return (
-		<div style={{position: 'absolute', left: 0, right: 0, top, display: 'flex', justifyContent: 'center', opacity: a, transform: `translateY(${(1 - a) * -30}px)`}}>
-			<div style={{position: 'relative', transform: 'rotate(-2deg)', filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.28))', maxWidth: 940}}>
-				<div style={{background: '#FFFDF7', clipPath: SOBEK, padding: '18px 44px 22px 44px'}}>
-					{l.top && <div style={{fontWeight: 900, fontSize: 36, color: C.or, letterSpacing: 1}}>{l.top}</div>}
-					<div style={{fontFamily: MONO, fontWeight: 700, fontSize: 60, color: C.ink, lineHeight: 1.15}}>
-						<span style={{background: 'linear-gradient(transparent 38%, rgba(250,114,9,.47) 38%, rgba(250,114,9,.47) 92%, transparent 92%)', padding: '0 6px',
-							boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>{l.text}</span></div>
-				</div>
-				<div style={{position: 'absolute', right: -16, top: -14, width: 140, height: 40, background: 'rgba(236,224,196,.85)', transform: 'rotate(-8deg)'}} />
-			</div>
-		</div>
-	);
+	const gerak = {opacity: a, transform: `translateY(${(1 - a) * 26}px)`};
+	if (l.pos === 'center') {
+		const ls = l.text.split('\n');
+		return <div style={{position: 'absolute', left: 0, right: 0, top: 1010, textAlign: 'center', ...gerak}}>{ls.map((ln, j) => (
+			<div key={j} style={{fontWeight: 900, fontSize: 80, lineHeight: 1.25, color: '#fff'}}>{ls.length > 1 && j === ls.length - 1
+				? <span style={{display: 'inline-block', background: '#C65A00', padding: '4px 30px 8px', transform: 'rotate(-1.6deg)'}}>{ln}</span>
+				: <span style={{textShadow: '0 0 14px rgba(0,0,0,.8), 0 4px 10px rgba(0,0,0,.8)'}}>{ln}</span>}</div>))}</div>;
+	}
+	return <div style={{position: 'absolute', left: 64, top: 282, maxWidth: 820, background: '#FFF8EE', color: C.ink, fontWeight: 800, fontSize: 40, lineHeight: 1.4, padding: '10px 24px', borderRadius: 12, ...gerak}}>{l.text}</div>;
 };
 
 const Promo = ({t}) => {
@@ -68,10 +59,9 @@ const Promo = ({t}) => {
 	);
 };
 
-// Logo UPG oranye mendatar di kiri atas, tampil sepanjang video sebagai cap UPG (keputusan Dir 1 Des 2026, semua jalur).
+// Logo mendatar putih kiri atas sepanjang video.
 const LogoBug = () => (
-	<Img src={staticFile('logo-upg-mendatar.png')} style={{position: 'absolute', left: 60, top: 160, width: 270,
-		filter: 'drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 2px 8px rgba(0,0,0,.25))'}} />
+	<Img src={staticFile('logo-upg-mendatar-putih.png')} style={{position: 'absolute', left: 64, top: 170, width: 290, filter: 'drop-shadow(0 2px 8px rgba(0,0,0,.53))'}} />
 );
 
 // Kartu penutup jalur rekaman (iklan/rekaman Dir): tombol WA gelap #2A2A2A teks putih, sama dengan tombol WA desain grafis (audit antislop 002 no 2, 13).
